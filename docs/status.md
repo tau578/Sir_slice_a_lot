@@ -12,6 +12,7 @@ Updated 2026-12-18.
 - Russian and English, with a switch in the corner.
 - The whole progression in grey: several cuts, unequal shares, seven kinds of items, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
 - 58 tests for the cut, several cuts, the items, the knife trail, volume and scoring. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
+- A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next
 
@@ -25,6 +26,7 @@ Updated 2026-12-18.
 | Question | When we decide |
 |---|---|
 | Art style | separate discussion |
+| The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | Order of the customers, the epilogue and what happens to the Moon, see [story.md](story.md) | under discussion now |
 | Score threshold: 0.25 from the brief or 0.10, see [design.md](design.md) | before the results table |
 | The makeweight | after the playtest |

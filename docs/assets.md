@@ -5,6 +5,7 @@ The row is added in the same change as the file itself. An asset without a licen
 | Asset | Path | Source or tool | Licence | What we changed | Suitable for other projects |
 |---|---|---|---|---|---|
 | Dash of the knife trail | `Assets/_Project/Materials/Dash.png` | Made by a script: a white 64×4 strip, 60% opaque | Our own | — | no |
+| Twin, the first customer | `Assets/_Project/ClayTwins/SM_Twin.fbx` | Modelled from code in Blender: `ClayTwins/Source~/sculpt_twin.py` | Our own | — | not decided |
 
 There are no third-party assets yet: the cheese and the scale are built from code and Unity primitives.
 
