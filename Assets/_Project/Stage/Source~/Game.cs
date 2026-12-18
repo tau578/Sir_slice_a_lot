@@ -38,13 +38,14 @@ public static class Game
         public string Name, Skin = "#E9A27C", Sleeve = "#5B3A5E", Brows = "#7A3E22";
         public string[] Parts;
         public int Side, Shift;
+        public Stance Stance;
         // The centre of the head at the side of the item and behind the scale.
         public Vector3 Waits, Weighs;
         public float Size = 1f, WeighingSize = 1f;
         // The twins' eyes and mouths, moved and scaled to the face.
         public Vector3 Eyes, Mouth = new(0f, -0.06f, 0f);
         public float EyeSize = 1f, MouthSize = 1f;
-        public bool OneEye, HasNeck;
+        public bool HasNeck;
         public Vector3 NeckRoot;
     }
 
@@ -102,6 +103,10 @@ public static class Game
             item.CopyPropertiesFromMaterial(_clay);
             item.SetFloat("_ClayScale", 0.8f);
             EditorUtility.SetDirty(item);
+            Material gold = Saved("StageGold", () => new Material(item));
+            gold.CopyPropertiesFromMaterial(item);
+            gold.SetFloat("_Metal", 1f);
+            EditorUtility.SetDirty(gold);
             Material shade = Saved("StageShadow", () => new Material(Load<Material>(Frame + "CheeseShadow.mat")));
             shade.SetFloat("_Height", 0.52f);
             shade.SetFloat("_FarEdge", 1.54f);
@@ -109,7 +114,7 @@ public static class Game
 
             Set(stage.gameObject.AddComponent<Day>(), ("board", Root("Board").GetComponent<SwipeBoard>()), ("text", text), ("time", time), ("shelves", shelves), ("groups", groups),
                 ("scaleHands", hands), ("pans", pans), ("dials", dials), ("cuttingBoard", shop.Find("Cutting Board")), ("threads", threads), ("crumbs", crumbs),
-                ("cheeseRind", Load<Material>(Twins + "TwinsCheeseRind.mat")), ("cheeseFlesh", Load<Material>(Twins + "TwinsCheeseFlesh.mat")), ("clay", item), ("counterShadow", shade), ("pupil", Pupil(stage)));
+                ("cheeseRind", Load<Material>(Twins + "TwinsCheeseRind.mat")), ("cheeseFlesh", Load<Material>(Twins + "TwinsCheeseFlesh.mat")), ("clay", item), ("gold", gold), ("counterShadow", shade), ("pupil", Pupil(stage)));
 
             // A scene cannot be saved over an open one.
             if (replaces) EditorSceneManager.CloseScene(opened, true);
@@ -160,14 +165,14 @@ public static class Game
         Vector3[] places =
         {
             new(-3.9f, a, -0.8f), new(3.9f, c, -0.8f), new(-3.96f, c, -0.6f), new(3.94f, a, -0.7f), new(-3.9f, b, -0.8f),
-            new(3.94f, b, -0.7f), new(4.08f, c, 0.3f), new(-4.08f, a, 0.3f), new(4f, a, 0.2f), new(-4.08f, b, 0.25f)
+            new(3.94f, b, -0.7f), new(4.08f, c, 0.3f), new(-4.08f, a, 0.3f), new(4f, a, 0.2f)
         };
         GameObject Gift(int i, string mesh) => Thing(mesh, goods, places[i - 1], Load<Mesh>(Meshes + "SM_" + mesh.Replace(" ", "") + ".asset"), _clay).gameObject;
         GameObject Good(string name) => goods.Find(name).gameObject;
         GameObject[] gifts =
         {
             Good("Gift 1 Bow Tie"), Good("Gift 2 Scale"), Gift(3, "Gift 3 Hat"), Gift(4, "Gift 4 Mane"), Gift(5, "Gift 5 Patches"),
-            Gift(6, "Gift 6 Tooth"), Gift(7, "Gift 7 Button"), Gift(8, "Gift 8 Mask"), Gift(9, "Gift 9 Crown"), Gift(10, "Gift 10 Galaxy")
+            Gift(6, "Gift 6 Tooth"), Gift(7, "Gift 7 Button"), Gift(8, "Gift 8 Mask"), Gift(9, "Gift 9 Crown")
         };
         // Turned to the player a little, as the first two.
         for (int i = 2; i < gifts.Length; i++) gifts[i].transform.localRotation = Quaternion.Euler(0f, places[i].x < 0f ? -23f : 23f, 0f);
@@ -175,7 +180,7 @@ public static class Game
         {
             Thing("Wheel of the First Day", goods, places[0], Load<Mesh>(Frame + "Meshes/SM_WheelOrange.asset"), _clay).gameObject,
             Thing("Wheel under the Beam", goods, places[1], Load<Mesh>(Frame + "Meshes/SM_WheelRed.asset"), _clay).gameObject,
-            Good("Half Wheel Red"), Good("Wheel Orange"), Good("Wheel Blue"), Good("Half Wheel Blue"), Good("Jar Olive"), Good("Jar Purple"), Good("Wheel Red"), Good("Bottle Green")
+            Good("Half Wheel Red"), Good("Wheel Orange"), Good("Wheel Blue"), Good("Half Wheel Blue"), Good("Jar Olive"), Good("Jar Purple"), Good("Wheel Red")
         };
         var shelves = goods.gameObject.AddComponent<Shelves>();
         Set(shelves, ("sold", sold), ("gifts", gifts), ("hanging", new[] { "Garlic", "Salami 1", "Salami 2", "Salami 3", "Lamp" }.Select(Good).ToArray()));
@@ -264,7 +269,9 @@ public static class Game
             return new Who
             {
                 Name = "Musketeer " + i, Parts = new[] { "Musketeer " + i }, Side = x < 0 ? -1 : 1, Skin = skin, Sleeve = cloth, Brows = brows, Mouth = new Vector3(0f, -0.1f, 0f), Shift = 5 * i,
-                Waits = back ? new(x, 2.68f, -1.9f) : new(x, 1.75f, -1.3f), Size = 0.74f, WeighingSize = 0.8f, Weighs = Row(i - 1, 4, 1.75f, 0.8f, i % 2 == 0 ? 0.1f : 0.2f)
+                Waits = back ? new(x, 2.68f, -1.9f) : new(x, 1.75f, -1.3f), Size = 0.74f, WeighingSize = 0.8f, Weighs = Row(i - 1, 4, 1.75f, 0.8f, i % 2 == 0 ? 0.1f : 0.2f),
+                // The two behind have nothing to lean on.
+                Stance = i == 1 ? Stance.HandsOnHips : i == 4 ? Stance.ArmsCrossed : Stance.OnTheBelly
             };
         }
         Group("musketeers", Put(all, Musketeer(1, -2.95f, Skin1, "#2E2030")), Put(all, Musketeer(2, -2.02f, Skin3, "#8A4426")), Put(all, Musketeer(3, 2.02f, Skin1, "#A9A296")), Put(all, Musketeer(4, 2.95f, Skin2, "#B4622C")));
@@ -297,6 +304,7 @@ public static class Game
         (boss.Waits, boss.Weighs, boss.WeighingSize) = (new(-2.3f, 2.45f, -1.3f), Row(0, 3, 2.1f, 0.95f, 0.15f), 0.95f);
         (safecracker.Waits, safecracker.Size, safecracker.Weighs, safecracker.WeighingSize) = (new(2.95f, 2.75f, -1.9f), 0.82f, Row(1, 3, 2.1f, 0.85f, 0.25f), 0.85f);
         (lookout.Waits, lookout.Size, lookout.Weighs, lookout.WeighingSize, lookout.Shift) = (new(1.98f, 1.72f, -1.2f), 0.68f, Row(2, 3, 2.1f, 0.72f, 0.35f), 0.72f, 13);
+        safecracker.Stance = Stance.ArmsCrossed;
         boss.Mouth = safecracker.Mouth = new Vector3(0f, -0.1f, 0f);
         Group("robbers", Put(all, boss), Put(all, safecracker), Put(all, lookout));
 
@@ -308,19 +316,9 @@ public static class Game
         };
         Group("kings", kings.Select((k, i) => Put(all, new Who
         {
-            Name = "King " + k.name, Parts = new[] { "King " + k.name }, Side = k.x < 0 ? -1 : 1, Skin = k.skin, Sleeve = k.robe, Brows = k.skin == Skin4 ? "#3A1C18" : Hair, Shift = 7 * i,
+            Name = "King " + k.name, Parts = new[] { "King " + k.name }, Side = k.x < 0 ? -1 : 1, Skin = k.skin, Sleeve = k.robe, Brows = k.skin == Skin4 ? "#3A1C18" : Hair, Shift = 7 * i, Stance = !k.back ? Stance.OnTheBelly : k.x < 0 ? Stance.HandsOnHips : Stance.ArmsCrossed,
             Waits = k.back ? new(k.x, 2.62f, -1.9f) : new(k.x, 1.62f, -1.25f), Size = 0.6f, WeighingSize = 0.62f, Weighs = Row(i, 6, 1.3f, 0.62f), Mouth = new Vector3(0f, k.name == "Red" ? -0.1f : -0.06f, 0f)
         })).ToArray());
-
-        // 10. As alike as the twins.
-        Who Alien(int side)
-        {
-            Who alien = Side("Alien", side, "#7CC8C6", "#5B3A5E");
-            (alien.Name, alien.OneEye, alien.Brows) = (side < 0 ? "Alien Left" : "Alien Right", true, "#5FAFAE");
-            alien.Shift = 0;
-            return alien;
-        }
-        Group("aliens", Put(all, Alien(-1)), Put(all, Alien(1)));
         return groups.ToArray();
     }
 
@@ -346,26 +344,11 @@ public static class Game
         }
         Transform look = Moved("Eyes", new Vector3(0f, 0.13f, 0.36f), who.Eyes, who.EyeSize), mouth = Moved("Mouths", new Vector3(0f, -0.38f, 0.45f), who.Mouth, who.MouthSize);
 
-        Transform Eye(string name, string pivot, Material material, string part, string e)
-        {
-            Vector3 p = _pivots[$"{pivot} {e}"] - HeadCentre;
-            if (!who.OneEye) return Joint(name + " " + e, look, p, material, part + " " + e);
-            // The other eye is there for the code, but there is nothing to see.
-            if (e == "R") return New(name + " None", look);
-            bool isBrow = pivot == "Brow";
-            Transform one = Joint(name, look, new Vector3(0f, isBrow ? 0.5f : 0.1f, isBrow ? 0.4f : 0.24f), material, part + " " + e);
-            one.GetChild(0).localScale *= isBrow ? 1.5f : 1.7f;
-            return one;
-        }
+        Transform Eye(string name, string pivot, Material material, string part, string e) =>
+            Joint(name + " " + e, look, _pivots[$"{pivot} {e}"] - HeadCentre, material, part + " " + e);
         Transform[] Pair(Func<string, Transform> make) => new[] { make("L"), make("R") };
         Transform[] eyes = Pair(e => Eye("Eye", "Eye", twin, "Eye", e));
-        Transform[] pupils = eyes.Select((eye, i) =>
-        {
-            if (who.OneEye && i == 1) return New("Pupil None", eye);
-            Transform pupil = Joint("Pupil", eye, Vector3.zero, twin, i == 0 ? "Pupil L" : "Pupil R");
-            if (who.OneEye) pupil.GetChild(0).localScale *= 1.7f;
-            return pupil;
-        }).ToArray();
+        Transform[] pupils = eyes.Select((eye, i) => Joint("Pupil", eye, Vector3.zero, twin, i == 0 ? "Pupil L" : "Pupil R")).ToArray();
         GameObject Mouth(string name, Vector3 pivot, Material material, string part) => Joint(name, mouth, pivot - HeadCentre, material, part).gameObject;
         string own = OwnSkin(who.Skin);
 
@@ -390,7 +373,7 @@ public static class Game
             ("arms", arms), ("hands", hands), ("fingers", fingers));
 
         var customer = place.gameObject.AddComponent<Customer>();
-        Set(customer, ("puppet", puppet), ("waiting", who.Waits), ("weighing", who.Weighs), ("size", who.Size), ("weighingSize", who.WeighingSize), ("shift", who.Shift));
+        Set(customer, ("puppet", puppet), ("waiting", who.Waits), ("weighing", who.Weighs), ("size", who.Size), ("weighingSize", who.WeighingSize), ("shift", who.Shift), ("stance", (int)who.Stance));
         if (who.HasNeck) Set(customer, ("neck", Sausage("Neck of " + who.Name, parent, skin)), ("neckRoot", who.NeckRoot));
         return customer;
     }

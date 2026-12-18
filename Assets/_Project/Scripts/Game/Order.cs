@@ -20,7 +20,6 @@ namespace SliceALot.Game
             new("robbers", ItemKind.Nugget, 2, Tilted(-15f, 20f), ("boss", 3), ("safecracker", 2), ("lookout", 1)),
             new("kings", ItemKind.Island, 3, Tilted(-40f, 0f),
                 ("king", 1), ("king", 1), ("king", 1), ("king", 1), ("king", 1), ("king", 1)),
-            new("aliens", ItemKind.Galaxy, 1, Tilted(-50f, 0f), ("alien", 1), ("alien", 1)),
             // The epilogue: nobody is owed anything, so nothing is weighed.
             new("moon", ItemKind.Moon, 1, Tilted(0f, 0f))
         };

@@ -39,7 +39,6 @@ public static class Models
         Couple();
         Robbers();
         Kings();
-        Alien();
         Gifts();
         KitchenScale();
 
@@ -207,8 +206,15 @@ public static class Models
         foreach (int e in Sides)
         {
             Ball(V(e * 0.85f, 0.4f, 0.05f), V(0.5f, 0.42f, 0.45f), green, 0.2f);
-            Segment(V(e * 1.05f, 0.15f, 0.35f), V(e * 1.3f, -0.42f, 1.15f), 0.24f, 0.2f, green, 0.15f);
-            for (int i = -1; i <= 1; i++) Ball(V(e * 1.3f + 0.15f * i, -0.5f, 1.32f), V(0.09f, 0.08f, 0.13f), green, 0.05f);
+            // Over the edge of the counter, and the paws lie on it: its top is at -0.64, its far edge at 1.13.
+            Segment(V(e * 1.05f, 0.15f, 0.35f), V(e * 1.62f, -0.12f, 0.95f), 0.25f, 0.2f, green, 0.15f);
+            Segment(V(e * 1.62f, -0.12f, 0.95f), V(e * 1.55f, -0.47f, 1.5f), 0.2f, 0.16f, green, 0.1f);
+            Ball(V(e * 1.54f, -0.54f, 1.62f), V(0.22f, 0.11f, 0.2f), green, 0.1f);
+            for (int i = -1; i <= 1; i++)
+            {
+                Ball(V(e * 1.54f + 0.15f * i, -0.56f, 1.8f - 0.03f * i * i), V(0.085f, 0.085f, 0.14f), green, 0.04f);
+                Ball(V(e * 1.54f + 0.16f * i, -0.57f, 1.94f - 0.03f * i * i), V(0.045f, 0.045f, 0.07f), Bone);
+            }
         }
         for (int i = -2; i <= 2; i++) Segment(V(i * 0.3f, 0.92f - 0.04f * i * i, -0.2f), V(i * 0.33f, 1.2f - 0.05f * i * i, -0.25f), 0.12f, 0.02f, "#B23B33");
     }
@@ -309,10 +315,9 @@ public static class Models
         }
         One("Boss", Skin1, 1f, 1.12f, 0.34f, false, null, () =>
         {
-            Add(Kind.Cylinder, V(0, 0.72f, -0.03f), V(0.42f, 0.2f, 0.36f), Red, 0.05f);
-            Ball(V(0, 0.97f, -0.03f), V(0.06f, 0.05f, 0.06f), Black);
-            Segment(V(0, 0.97f, -0.03f), V(0.3f, 0.86f, 0.2f), 0.022f, 0.022f, Black);
-            Segment(V(0.3f, 0.86f, 0.2f), V(0.34f, 0.66f, 0.26f), 0.035f, 0.05f, Black);
+            // Leans away from the gold, the lookout's one leans to it.
+            Ball(V(-0.09f, 0.58f, -0.03f), V(0.58f, 0.19f, 0.51f), Red, 0f, Turn(0, 0, 0.14f));
+            Segment(V(-0.09f, 0.74f, -0.03f), V(-0.13f, 0.85f, -0.03f), 0.032f, 0.026f, "#A83224");
         });
         One("Safecracker", Skin3, 1.05f, 1f, 0f, true, () => Moustache(Brown, 0.27f, 0.05f, 0.075f), () =>
         {
@@ -404,24 +409,6 @@ public static class Models
         });
     }
 
-    // ---------- order 10: both are the same ----------
-
-    static void Alien()
-    {
-        const string skin = "#7CC8C6";
-        Start("Alien", "Head", 0.05f);
-        Face(skin, 0.98f, 1.08f);
-        Ball(V(0, 0.4f, 0.3f), V(0.36f, 0.09f, 0.2f), skin, 0.06f);
-        foreach (int e in Sides)
-        {
-            Segment(V(e * 0.22f, 0.5f, 0f), V(e * 0.42f, 0.86f, 0f), 0.07f, 0.045f, skin, 0.05f);
-            Add(Kind.Torus, V(e * 0.48f, 1.02f, 0f), V(0.12f, 0.05f, 0f), Red, 0f, 0f, Turn(Mathf.PI / 2f));
-        }
-        Start("Alien", "Body", 0.08f);
-        Body(Plum, skin);
-        Bow();
-    }
-
     // ---------- the gifts: the pivot is on the shelf ----------
 
     static void Gifts()
@@ -478,17 +465,6 @@ public static class Models
             Ball(V(Mathf.Sin(angle) * 0.22f, 0.42f, Mathf.Cos(angle) * 0.22f), V(0.05f, 0.05f, 0.05f), Red);
         }
         foreach (int e in Sides) Ball(V(e * 0.1f, 0.12f, 0.2f), V(0.035f, 0.035f, 0.025f), "#3F8F8A");
-
-        Gift("Gift 10 Galaxy");
-        Add(Kind.Cylinder, V(0, 0.24f, 0), V(0.2f, 0.21f, 0.2f), "#33298A", 0.05f);
-        Add(Kind.Cylinder, V(0, 0.52f, 0), V(0.16f, 0.04f, 0.15f), "#7CCBC8", 0.03f);
-        Ball(V(0, 0.26f, 0.24f), V(0.06f, 0.05f, 0.03f), White);
-        for (int i = 0; i < 12; i++)
-        {
-            float angle = i % 2 * Mathf.PI + i * 0.32f, r = 0.06f + 0.009f * i;
-            float x = Mathf.Cos(angle) * r;
-            Ball(V(x, 0.26f + Mathf.Sin(angle) * r * 0.8f, 0.25f - 1.2f * x * x), V(0.022f, 0.022f, 0.016f), i % 3 == 0 ? White : "#C9A8E6");
-        }
     }
 
     // ---------- the kitchen scale: the pivot is on the counter ----------

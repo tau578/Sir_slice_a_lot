@@ -46,7 +46,6 @@ namespace SliceALot.Game
             ["robbers.task"] = ("На троих, пожалуйста.", "Three ways, please."),
             ["robbers.below"] = ("И без лишних вопросов.", "And no questions asked."),
             ["kings.task"] = ("Остров. На шестерых.", "The island. Six ways."),
-            ["aliens.task"] = ("Галактику. Пополам.", "The galaxy. In half."),
             ["moon.task"] = ("Луну. Сколько не жалко.", "The Moon. Help yourself."),
             ["notEnough"] = ("Не всем хватило", "Not enough for everyone"),
             ["piecesOf"] = ("{0} {1} из {2}", "{0} {1} of {2}"),
@@ -75,8 +74,6 @@ namespace SliceALot.Game
                                "The gold nugget: half for the boss, a third for the safecracker, a sixth for the lookout"),
             ["kings.who"] = ("Шесть королей", "Six kings"),
             ["kings.ask"] = ("Остров с горой на шесть равных частей", "The island with its mountain in six equal parts"),
-            ["aliens.who"] = ("Два одинаковых пришельца", "Two identical aliens"),
-            ["aliens.ask"] = ("Галактику пополам", "The galaxy in half"),
             ["moon.who"] = ("Мышь вернулась и показывает на Луну", "The mouse is back, pointing at the Moon"),
             ["moon.ask"] = ("Отрежьте, сколько не жалко. Взвешивать никто не будет", "Cut off as much as you like. Nobody will weigh it"),
 
@@ -92,7 +89,6 @@ namespace SliceALot.Game
             ["safecracker"] = ("Взломщик", "Safecracker"),
             ["lookout"] = ("Дозорный", "Lookout"),
             ["king"] = ("Король", "King"),
-            ["alien"] = ("Пришелец", "Alien"),
         };
 
         // By ErrorStep, docs/art/verdicts.md. The English lines are a proposal.

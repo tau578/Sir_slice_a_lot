@@ -127,12 +127,13 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 ## The game scene
 
-`Stage/Game.unity` is the whole game in the agreed look: ten orders, the Moon, the list of errors. It takes the cutting, the hand, the pans, the poses and the clay words from `SliceALot.TwinsMotion`, the rules from `Core` and the table of orders from `SliceALot.Game`. Its own assembly is `SliceALot.Stage`. `Prototype` and `Progression` do not use it.
+`Stage/Game.unity` is the whole game in the agreed look: nine orders, the Moon, the list of errors. It takes the cutting, the hand, the pans, the poses and the clay words from `SliceALot.TwinsMotion`, the rules from `Core` and the table of orders from `SliceALot.Game`. Its own assembly is `SliceALot.Stage`. `Prototype` and `Progression` do not use it.
 
 | Component | Responsible for |
 |---|---|
 | `Day` | The only clock, 12 steps per second, and the order of events: landing, inspection, weighing, leaving, the Moon, the final list. All the motion of the pieces and scales |
-| `CustomerGroup`, `Customer` | Who comes with an order. A customer has two places, at the item and behind the scale, a size, a neck and folded hands; the pose itself is put on by `TwinPuppet` |
+| `CustomerGroup`, `Customer` | Who comes with an order. A customer has two places, at the item and behind the scale, a size, a neck and a stance for the hands that do not reach the counter; the pose itself is put on by `TwinPuppet` |
+| `Stances` | The idle poses of the back row: hands on hips, crossed arms |
 | `ClayDial` | A kitchen scale: the body, the plate that sinks, the needle |
 | `CounterText` | All the words on the counter and the final list, from `UI/Counter.uxml` |
 | `Shelves` | The gifts of the customers who have left; the garlic and sausages that hide the six kings |
@@ -144,11 +145,13 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 - The eyes, brows, mouths, hands and sleeves of every customer are the twins' ones, recoloured. `Game.cs` says where they sit on each head.
 - The pupils of the round one are separate objects: the mesh of the lump is too coarse for them. Each is a child of the piece that has the front of the eye.
 - The weight: about 170,000 vertices in `Stage/Meshes/` for all groups together, of which one group is on the screen, and 9 MB in the repository. Not measured in a browser.
+- The nugget has its own material, `StageGold.mat`: the same clay shader with `_Metal` at 1. Gold is mostly dark and bright reflections, so a plain highlight on yellow clay looked like plastic. `_Metal` is 0 everywhere else.
+- In the editor the Moon is built in about 350 ms and the nugget in about 510 ms, the slowest of all the items; not measured in a browser.
 - For checks `Day.Where` tells the order, the part, the step and what the knife is doing.
 
 ## Running and checking
 
-- To play: open `Progression.unity` (the whole game) or `Prototype.unity` (one cut) and press Play. In `Progression` the keys 1–9 and 0 jump to an order, the minus to the epilogue; `firstOrder` on "Game" sets the one to start with.
+- To play: open `Progression.unity` (the whole game) or `Prototype.unity` (one cut) and press Play. In `Progression` the keys 1–9 jump to an order, 0 to the epilogue; `firstOrder` on "Game" sets the one to start with.
 - To play in the agreed look: open `Stage/Game.unity` and press Play. The keys are the same as in `Progression`; `firstOrder` is on "Stage".
 - To try the agreed motion: open `TwinsMotion/TwinsMotion.unity` and press Play.
 - A script that plays with a fixed frame time: set `Time.captureDeltaTime` to 1/60, then one step of the film is exactly five frames. Set it back to 0. Such a run goes faster or slower than real time, so the speed of the motion cannot be judged from it.

@@ -7,12 +7,11 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Clay_5B3A5E
+  m_Name: StageGold
   m_Shader: {fileID: 4800000, guid: f56b4a2a493b4df42a460a451d37adfd, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _TINT
+  m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -27,16 +26,17 @@ Material:
     m_Ints: []
     m_Floats:
     - _BumpStrength: 1
-    - _ClayScale: 1
+    - _ClayScale: 0.8
     - _Exposure: 0.43
     - _EyeSpecStrength: 0.9
     - _EyeSpecWidth: 0.21545
     - _Fingerprints: 1
+    - _Metal: 1
     - _RimStrength: 0.35
     - _SpecDetail: 0.4
     - _SpecStrength: 0.045
     - _SpecWidth: 0.7
-    - _UseTint: 1
+    - _UseTint: 0
     - _Wrap: 0.12
     m_Colors:
     - _Fill: {r: 0.62, g: 0.557, b: 0.537, a: 1}
@@ -44,6 +44,6 @@ Material:
     - _Ground: {r: 0.62, g: 0.485, b: 0.45, a: 1}
     - _Seed: {r: 0, g: 0, b: 0, a: 0}
     - _Sky: {r: 0.7194311, g: 0.818053, b: 0.9227969, a: 0.992}
-    - _Tint: {r: 0.35686275, g: 0.22745098, b: 0.36862746, a: 1}
+    - _Tint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

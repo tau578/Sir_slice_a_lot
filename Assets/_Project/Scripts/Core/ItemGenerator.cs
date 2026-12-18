@@ -15,7 +15,8 @@ namespace SliceALot.Core
         // A ball fills the frame much more than a flat item of the same radius: the Moon would cover the text.
         const float MoonRadius = 1.45f;
 
-        const float Cell = 0.07f;
+        // The rims of the small craters are thin.
+        const float Cell = 0.07f, MoonCell = 0.05f;
 
         public static Solid Create(ItemKind kind, int seed)
         {
@@ -26,17 +27,16 @@ namespace SliceALot.Core
                 ItemKind.CrookedCheese => CheeseGenerator.Create(seed, CheeseShape.Default),
                 ItemKind.Blanket => Fit(Blanket(random), new Vector3(1.9f, 0.8f, 1.5f)),
                 ItemKind.RoundOne => RoundOne.Create(seed),
-                ItemKind.Nugget => Fit(Nugget(random), new Vector3(1.7f, 1.1f, 1.1f)),
+                ItemKind.Nugget => Fit(Nugget(random), new Vector3(1.95f, 1.25f, 1.25f)),
                 ItemKind.Island => Fit(Island(random), new Vector3(1.9f, 1.5f, 1.9f)),
-                ItemKind.Galaxy => Fit(Galaxy(random), new Vector3(2.1f, 0.6f, 2.1f)),
-                ItemKind.Moon => Fit(Moon(random), new Vector3(1.1f, 1.1f, 1.1f), MoonRadius),
+                ItemKind.Moon => Fit(Moon(random), new Vector3(1.15f, 1.15f, 1.15f), MoonRadius, MoonCell),
                 _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null)
             };
         }
 
-        static Solid Fit(Func<Vector3, float> field, Vector3 halfSize, float radius = Radius)
+        static Solid Fit(Func<Vector3, float> field, Vector3 halfSize, float radius = Radius, float cell = Cell)
         {
-            Solid solid = ImplicitMesher.Create(field, halfSize, Cell);
+            Solid solid = ImplicitMesher.Create(field, halfSize, cell);
             Vector3 center = solid.Bounds().center;
             float farthest = 0f;
             foreach (Vector3 p in solid.Positions) farthest = Mathf.Max(farthest, (p - center).magnitude);
@@ -64,12 +64,14 @@ namespace SliceALot.Core
         }
 
         /// <summary>
-        /// A long lump with flat faces and one thick end, so that it does not look like one more cheese.
-        /// The faces make a convex body and the dents are shallow: the knife must not leave the silhouette halfway.
+        /// A long lump with one thick end, covered with knobs as a real nugget is, so that it does not look like one more cheese.
+        /// The faces make a convex body and the knobs are low: the knife must not leave the silhouette halfway.
         /// </summary>
         static Func<Vector3, float> Nugget(System.Random random)
         {
-            const int Faces = 24;
+            const int Faces = 24, Knobs = 18;
+            // No knob reaches this far from the faces: beyond it only the sign matters, and counting further is a waste.
+            const float Far = 0.5f;
             Vector3 thick = new Vector3(-0.75f, 0f, 0f), thin = new Vector3(1.4f, Range(random, -0.3f, 0.3f), Range(random, -0.3f, 0.3f));
             float thickRadius = Range(random, 0.8f, 0.9f), thinRadius = Range(random, 0.05f, 0.12f), turn = Angle(random);
             var faces = new Vector4[Faces];
@@ -81,6 +83,16 @@ namespace SliceALot.Core
                 float reach = Mathf.Max(Vector3.Dot(normal, thick) + thickRadius, Vector3.Dot(normal, thin) + thinRadius);
                 faces[i] = new Vector4(normal.x, normal.y, normal.z, reach * Range(random, 0.86f, 1f));
             }
+            var knobs = new Vector4[Knobs];
+            for (int i = 0; i < Knobs; i++)
+            {
+                float y = 1f - (2f * i + 1f) / Knobs, around = turn + 1f + 2.39996f * i, r = Mathf.Sqrt(1f - y * y);
+                // Along the whole lump, and lower towards the thin end.
+                float way = (i * 0.618f + Range(random, 0f, 0.2f)) % 1f * 0.8f, body = Mathf.Lerp(thickRadius, thinRadius, way);
+                Vector3 side = (new Vector3(0.5f * y, r * Mathf.Cos(around), r * Mathf.Sin(around)) + 0.2f * Direction(random)).normalized;
+                Vector3 knob = Vector3.Lerp(thick, thin, way) + side * (body * 0.84f);
+                knobs[i] = new Vector4(knob.x, knob.y, knob.z, body * Range(random, 0.26f, 0.36f));
+            }
             float a = Angle(random), b = Angle(random), c = Angle(random);
             return p =>
             {
@@ -88,8 +100,11 @@ namespace SliceALot.Core
                 foreach (Vector4 face in faces)
                 {
                     float outside = Vector3.Dot(p, face) - face.w;
-                    nugget = float.IsNegativeInfinity(nugget) ? outside : SmoothMax(nugget, outside, 0.06f);
+                    if (outside > Far) return outside;
+                    nugget = float.IsNegativeInfinity(nugget) ? outside : SmoothMax(nugget, outside, 0.1f);
                 }
+                if (nugget < -Far) return nugget;
+                foreach (Vector4 knob in knobs) nugget = SmoothMin(nugget, (p - (Vector3)knob).magnitude - knob.w, 0.07f);
                 return nugget + 0.035f * Mathf.Sin(4.1f * p.x + a) * Mathf.Sin(4.7f * p.y + b) * Mathf.Sin(4.4f * p.z + c);
             };
         }
@@ -116,42 +131,35 @@ namespace SliceALot.Core
             };
         }
 
-        /// <summary>A lopsided disc with two raised arms. It has no real gaps: one cut must not leave loose pieces.</summary>
-        static Func<Vector3, float> Galaxy(System.Random random)
-        {
-            float start = Angle(random), heavy = Angle(random), side = Angle(random);
-            Vector2 core = new Vector2(Mathf.Cos(side), Mathf.Sin(side)) * 0.28f;
-            return p =>
-            {
-                Vector2 ground = new Vector2(p.x, p.z) - core;
-                float r = ground.magnitude, angle = Mathf.Atan2(ground.y, ground.x);
-                float arm = 0.5f + 0.5f * Mathf.Cos(2f * (angle - start) - 5f * Mathf.Log(r + 0.25f));
-                // One side is wider, thicker and has a fatter arm: otherwise any line through the middle would be fair.
-                float weight = 1f + 0.55f * Mathf.Cos(angle - heavy);
-                float rim = 1.25f + 0.3f * Mathf.Cos(angle - heavy) + 0.3f * (arm - 0.5f) * Mathf.SmoothStep(0f, 1f, r);
-                float half = 0.14f + 0.08f * Mathf.Cos(angle - heavy) * Mathf.SmoothStep(0f, 1f, r) + 0.28f * Mathf.Exp(-r * r / 0.09f)
-                    + 0.15f * arm * arm * weight * Mathf.SmoothStep(0f, 1f, r / 0.4f);
-                return Slab(r - rim, p.y, half, 0.09f) * 0.7f;
-            };
-        }
-
-        /// <summary>A ball with craters and a large chipped area.</summary>
+        /// <summary>A ball covered with craters that have raised rims, and one chipped place, half turned to the player.</summary>
         static Func<Vector3, float> Moon(System.Random random)
         {
-            var craters = new Vector4[12];
-            for (int i = 0; i < craters.Length; i++)
+            const int Craters = 26;
+            var craters = new Vector4[Craters];
+            float turn = Angle(random);
+            for (int i = 0; i < Craters; i++)
             {
-                float radius = Range(random, 0.14f, 0.36f);
-                Vector3 c = Direction(random) * (1f + radius * 0.5f);
-                craters[i] = new Vector4(c.x, c.y, c.z, radius);
+                // Spread evenly and then pushed aside, large ones among small ones: no side of the Moon is bare.
+                float y = 1f - (2f * i + 1f) / Craters, around = turn + 2.39996f * i, r = Mathf.Sqrt(1f - y * y);
+                Vector3 c = (new Vector3(r * Mathf.Cos(around), y, r * Mathf.Sin(around)) + 0.16f * Direction(random)).normalized;
+                craters[i] = new Vector4(c.x, c.y, c.z, (i % 4) switch { 0 => Range(random, 0.32f, 0.4f), 2 => Range(random, 0.2f, 0.27f), _ => Range(random, 0.11f, 0.16f) });
             }
-            Vector3 chip = Direction(random) * 1.45f;
+            Vector3 chip = new Vector3(Sign(random) * Range(random, 0.6f, 0.8f), Range(random, 0.3f, 0.6f), -0.55f).normalized * 1.5f;
             return p =>
             {
-                float moon = p.magnitude - 1f;
+                Vector3 way = p.normalized;
+                float floor = 0f, rim = 0f;
                 foreach (Vector4 crater in craters)
-                    moon = SmoothMax(moon, crater.w - (p - (Vector3)crater).magnitude, 0.04f);
-                return SmoothMax(moon, 0.85f - (p - chip).magnitude + 0.04f * Mathf.Sin(7f * p.x) * Mathf.Sin(6f * p.y + 2f * p.z), 0.04f);
+                {
+                    float far = (way - (Vector3)crater).magnitude / crater.w;
+                    if (far > 1.6f) continue;
+                    // A bowl with a flat floor and a steep wall; the rim is a ridge around it.
+                    floor = Mathf.Max(floor, crater.w * 0.36f * Mathf.SmoothStep(0f, 1f, (1f - far) / 0.5f));
+                    rim = Mathf.Max(rim, crater.w * 0.17f * Mathf.Exp(-(far - 1.08f) * (far - 1.08f) / 0.028f));
+                }
+                // One crater inside another breaks the rim of the older one.
+                float moon = p.magnitude - 1f - rim * (1f - Mathf.Clamp01(floor / 0.05f)) + floor;
+                return SmoothMax(moon * 0.8f, 0.79f - (p - chip).magnitude + 0.03f * Mathf.Sin(7f * p.x) * Mathf.Sin(6f * p.y + 2f * p.z), 0.04f);
             };
         }
 

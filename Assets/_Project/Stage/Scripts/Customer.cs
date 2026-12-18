@@ -6,8 +6,8 @@ namespace SliceALot.Stage
     /// <summary>One customer: a puppet with the twins' poses, its own size and its own places. Mock-up units, z towards the player.</summary>
     public sealed class Customer : MonoBehaviour
     {
-        // Where hands lie on the counter, and how far down an arm of size 1 reaches.
-        const float Counter = 0.4f, Reach = -2.9f;
+        // Where hands lie on the counter, how far its edge is, and how far down and forward an arm of size 1 reaches.
+        const float Counter = 0.4f, Edge = -0.9f, Reach = -2.9f, Forward = 0.86f;
 
         [SerializeField] TwinPuppet puppet;
         [Header("The centre of the head")]
@@ -16,12 +16,14 @@ namespace SliceALot.Stage
         [SerializeField] float size = 1f;
         [SerializeField] float weighingSize = 1f;
         [Tooltip("Steps by which the waiting is shifted, so that nobody moves together"), SerializeField] int shift;
+        [Tooltip("When the counter is too far for the hands"), SerializeField] Stance stance;
         [Header("Only a head of the dragon has a neck")]
         [SerializeField] ClaySausage neck;
         [Tooltip("Where the neck leaves the body"), SerializeField] Vector3 neckRoot;
 
         public int Side => puppet.Side;
         public int Shift => shift;
+        public Stance Stance => stance;
 
         public Vector3 Place(float middle) => Vector3.Lerp(waiting, weighing, middle);
 
@@ -47,9 +49,8 @@ namespace SliceALot.Stage
             pose.At = Vector2.zero;
             float rest = (Counter - at.y) / s;
             pose.Rest.y = rest;
-            if (rest < Reach)
+            if (rest < Reach || at.z + Forward * s < Edge)
             {
-                // Too far from the counter: the hands lie on the belly.
                 pose.Left = Folded(pose.Left, -1);
                 pose.Right = Folded(pose.Right, 1);
             }
@@ -59,8 +60,7 @@ namespace SliceALot.Stage
             if (neck != null) ShowNeck(pose, at, s, down);
         }
 
-        static TwinPose.Arm Folded(TwinPose.Arm? arm, int side) => arm is { } raised && raised.Hand.y > -1.8f ? raised
-            : new TwinPose.Arm(new Vector3(side * 0.3f, -1.42f, 0.72f), new Vector3(side * 0.98f, -1.5f, 0.3f));
+        TwinPose.Arm Folded(TwinPose.Arm? arm, int which) => arm is { } raised && raised.Hand.y > -1.8f ? raised : Stances.Idle(stance, Side, which);
 
         // Out of the body to the side and up to the head, round the item.
         void ShowNeck(TwinPose pose, Vector3 at, float s, float down)

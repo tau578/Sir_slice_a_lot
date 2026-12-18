@@ -32,6 +32,7 @@ Material:
     - _EyeSpecStrength: 0.9
     - _EyeSpecWidth: 0.21545
     - _Fingerprints: 1
+    - _Metal: 0
     - _RimStrength: 0.35
     - _SpecDetail: 0.4
     - _SpecStrength: 0.045

@@ -59,7 +59,7 @@
 
 - **Scales** (Sergei, 2026-12-18). The balance with two pans for the 1:1 orders, and kitchen scales, one for each customer, for all the others: [three](art/weigh-1-dials-3.jpg), [six](art/customers-weigh-6.jpg). The green mark at the top of the dial is the share this customer is owed: the needle on it means exactly the fair share, left is too little, right is too much. So 2:1 and 3:2:1 read the same way as equal shares.
 
-- **Matte plasticine** (Sergei, 2026-12-18): variant B of three, [close-up](art/clay-7-matte-closeup.jpg), [all frames](art/clay-7-matte-variants.jpg). The clay has only a weak, wide highlight; the eyes stay glossy. The cheese keeps a soft highlight on purpose: without it the dents almost disappear, see [three rotations](art/clay-7-matte-cheese.jpg). What made the first draft look wet: [cause](art/clay-7-matte-cause.jpg).
+- **Matte plasticine** (Sergei, 2026-12-18): variant B of three, [close-up](art/clay-7-matte-closeup.jpg), [all frames](art/clay-7-matte-variants.jpg). The clay has only a weak, wide highlight; the eyes stay glossy. The cheese keeps a soft highlight on purpose: without it the dents almost disappear, see [three rotations](art/clay-7-matte-cheese.jpg). What made the first draft look wet: [cause](art/clay-7-matte-cause.jpg). The one exception is the nugget of order 8: it is metal, because in matte clay it did not look like gold ([decision 68](decisions.md)).
 
   | Material | Highlight strength | Highlight width | Break-up by bumps | Rim light | Shadow softness |
   |---|---|---|---|---|---|

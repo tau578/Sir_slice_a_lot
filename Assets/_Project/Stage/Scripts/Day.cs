@@ -10,7 +10,7 @@ using UnityEngine.Rendering;
 namespace SliceALot.Stage
 {
     /// <summary>
-    /// The whole game in the agreed look: ten orders, the Moon and the list of errors. One clock, 12 steps per second, moves the
+    /// The whole game in the agreed look: nine orders, the Moon and the list of errors. One clock, 12 steps per second, moves the
     /// customers, the scales, the words and the cut pieces; the whole item and the sawing hand move smoothly by the same clock.
     /// The motion is the one of docs/art/animation.md, spread from two pieces to as many as there are customers.
     /// </summary>
@@ -47,11 +47,12 @@ namespace SliceALot.Stage
         [SerializeField] Material cheeseRind;
         [SerializeField] Material cheeseFlesh;
         [Tooltip("Vertex colours: everything that is not cheese"), SerializeField] Material clay;
+        [Tooltip("The same for the nugget"), SerializeField] Material gold;
         [Tooltip("Darkens the counter and never the customers"), SerializeField] Material counterShadow;
         [Tooltip("For the round one: made for an eye of radius 0.18, with the centre of the eye as its own"), SerializeField] GameObject pupil;
 
         [Header("Playing")]
-        [Tooltip("Order to begin with: 1 to 10, 11 is the epilogue. In Play Mode press 1 to 9, 0 or minus"), Range(1, 11), SerializeField] int firstOrder = 1;
+        [Tooltip("Order to begin with: 1 to 9, 10 is the epilogue. In Play Mode press 1 to 9 or 0"), Range(1, 10), SerializeField] int firstOrder = 1;
         [Tooltip("Number of the first set of shapes; 0 is random"), SerializeField] int firstSeed;
 
         [Header("Reaction: decision 58")]
@@ -68,7 +69,7 @@ namespace SliceALot.Stage
         Part _part;
         CustomerGroup _group;
         CheesePiece _whole;
-        Material _clay;
+        Material _clay, _gold;
         Vector3 _exit, _boardPlace, _boardGone;
         int _index, _frame, _waiting, _seed, _cutsShown;
         float _clock, _answer, _timeFrom, _timeTo, _cutTime;
@@ -121,6 +122,7 @@ namespace SliceALot.Stage
         void Start()
         {
             _clay = time.Copy(clay);
+            _gold = time.Copy(gold);
             _timeTo = TimeOf(firstOrder - 1);
             Begin(firstOrder - 1);
             Show();
@@ -130,7 +132,7 @@ namespace SliceALot.Stage
         {
             Keyboard keyboard = Keyboard.current;
             for (int i = 0; keyboard != null && i < Order.All.Length; i++)
-                if (keyboard[i < 10 ? Key.Digit1 + i : Key.Minus].wasPressedThisFrame) Begin(i);
+                if (keyboard[Key.Digit1 + i].wasPressedThisFrame) Begin(i);
 
             // After a long frame the film does not hurry to catch up.
             float frames = Mathf.Min(Time.deltaTime, 0.25f) * Film.FramesPerSecond;
@@ -197,6 +199,7 @@ namespace SliceALot.Stage
             foreach (Transform crumb in crumbs) crumb.gameObject.SetActive(false);
 
             if (IsCheese) board.Use(cheeseRind, cheeseFlesh);
+            else if (Current.Item == ItemKind.Nugget) board.Use(_gold, _gold);
             else board.Use(_clay, _clay);
             board.Clear();
             board.Place(ItemGenerator.Create(Current.Item, Shape), Current.View, Current.Cuts, People);
@@ -302,7 +305,7 @@ namespace SliceALot.Stage
             for (int i = 0; i < _group.Customers.Count; i++) _group.Customers[i].Show(pose(_group.Customers[i], i), middle, sunk);
         }
 
-        TwinPose Waiting(Customer c) => TwinPoses.Waiting(c.Side, _waiting + c.Shift);
+        TwinPose Waiting(Customer c) => Stances.Waiting(c.Stance, c.Side, _waiting + c.Shift);
 
         // ---------- turning, marking, cutting ----------
 

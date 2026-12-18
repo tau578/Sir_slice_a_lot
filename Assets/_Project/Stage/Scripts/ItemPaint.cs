@@ -38,9 +38,8 @@ namespace SliceALot.Stage
         static Color32 Inside(ItemKind kind) => kind switch
         {
             ItemKind.Blanket => Hex(0xF3E6C8),
-            ItemKind.Nugget => Hex(0xE8A21C),
+            ItemKind.Nugget => Hex(0xF7AE22),
             ItemKind.Island => Hex(0x7A4C30),
-            ItemKind.Galaxy => Hex(0x5A3F9A),
             ItemKind.Moon => Hex(0xF0C24A),
             _ => Hex(0xEAD2A2)
         };
@@ -52,23 +51,23 @@ namespace SliceALot.Stage
                 case ItemKind.Blanket:
                     return (p, _) => Patches[Wrap(Mathf.FloorToInt(p.x / 0.52f) * 2 + Mathf.FloorToInt(p.z / 0.52f) * 3 + seed, Patches.Length)];
                 case ItemKind.Nugget:
-                    return (p, _) => Color32.Lerp(Hex(0xC9780F), Hex(0xEDB02A), Mathf.PerlinNoise(p.x * 1.6f + 9f, p.y * 1.6f + p.z * 1.1f + 9f));
+                    return (p, _) => Color32.Lerp(Hex(0xD07C0C), Hex(0xF6AE26), Mathf.PerlinNoise(p.x * 1.6f + 9f, p.y * 1.6f + p.z * 1.1f + 9f));
                 case ItemKind.Island:
                     return (p, n) => n.y < -0.35f ? Hex(0x6B4330)
                         : p.y > 0.62f ? Hex(0xF4F1E8)
                         : p.y > 0.2f ? Hex(0x8C8078)
                         : n.y < 0.45f && p.y < -0.25f ? Hex(0xD9B677)
                         : new Vector2(p.x, p.z).magnitude > 1.42f ? Hex(0xE3C486) : Hex(0x5F9440);
-                case ItemKind.Galaxy:
-                    // The arms are raised, so the height tells them apart.
+                case ItemKind.Moon:
+                    // By the distance from the centre: the rims are light, the floors of the craters dark, and the chip shows the cheese.
                     return (p, _) =>
                     {
-                        float high = Mathf.Abs(p.y);
-                        Color32 arms = Color32.Lerp(Hex(0x2A2478), Hex(0xB89BE2), Mathf.InverseLerp(0.16f, 0.24f, high));
-                        return Color32.Lerp(arms, Hex(0xF6EBD2), Mathf.InverseLerp(0.33f, 0.4f, high));
+                        float high = p.magnitude;
+                        Color32 stone = Color32.Lerp(Hex(0xE6CC84), Hex(0xB4945C), Mathf.SmoothStep(0f, 1f, Mathf.PerlinNoise(p.x * 1.1f + seed % 50 + 9f, p.y * 1.1f + p.z * 0.9f + 9f) * 2.2f - 0.6f));
+                        Color32 ground = high > 1.37f ? Color32.Lerp(stone, Hex(0xFFF0C0), Mathf.InverseLerp(1.37f, 1.42f, high))
+                            : Color32.Lerp(Hex(0x6E5436), stone, Mathf.InverseLerp(1.22f, 1.35f, high));
+                        return Color32.Lerp(Hex(0xF0B42E), ground, Mathf.InverseLerp(1.12f, 1.15f, high));
                     };
-                case ItemKind.Moon:
-                    return (p, _) => Color32.Lerp(Hex(0xC9B27C), Hex(0xF3E7BE), Mathf.InverseLerp(1.24f, 1.36f, p.magnitude));
                 default:
                     Func<Vector3, RoundOne.Part> parts = RoundOne.Parts(seed);
                     return (p, _) => parts(p) switch

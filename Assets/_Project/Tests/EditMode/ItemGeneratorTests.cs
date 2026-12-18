@@ -21,7 +21,7 @@ namespace SliceALot.Tests
         }
 
         [Test]
-        public void ItemFitsTheFrame([Values(ItemKind.Blanket, ItemKind.RoundOne, ItemKind.Nugget, ItemKind.Island, ItemKind.Galaxy, ItemKind.Moon)] ItemKind kind)
+        public void ItemFitsTheFrame([Values(ItemKind.Blanket, ItemKind.RoundOne, ItemKind.Nugget, ItemKind.Island, ItemKind.Moon)] ItemKind kind)
         {
             float farthest = 0f;
             foreach (Vector3 p in ItemGenerator.Create(kind, 1).Positions) farthest = Mathf.Max(farthest, p.magnitude);
@@ -99,6 +99,21 @@ namespace SliceALot.Tests
                 if (part is RoundOne.Part.Eye or RoundOne.Part.Lips or RoundOne.Part.Button) Assert.That(p.z, Is.LessThan(0f));
             }
             Assert.That(found, Is.EquivalentTo(System.Enum.GetValues(typeof(RoundOne.Part))));
+        }
+
+        // The first Moon could turn a bare side to the player.
+        [Test]
+        public void EverySideOfTheMoonHasDeepCraters([Values(1, 2, 3, 4, 5, 6)] int seed)
+        {
+            Solid moon = ItemGenerator.Create(ItemKind.Moon, seed);
+            float radius = moon.Positions.Max(p => p.magnitude);
+            foreach (Vector3 side in new[] { Vector3.back, Vector3.forward, Vector3.left, Vector3.right, Vector3.up, Vector3.down })
+            {
+                float[] heights = moon.Positions.Where(p => Vector3.Dot(p.normalized, side) > 0.6f).Select(p => p.magnitude / radius).ToArray();
+                Assert.That(heights.Count(h => h < 0.9f) / (float)heights.Length, Is.GreaterThan(0.1f), $"craters, {side}");
+                // The rims are the highest, the ground between the craters is at 0.94.
+                Assert.That(heights.Count(h => h > 0.92f) / (float)heights.Length, Is.GreaterThan(0.2f), $"ground, {side}");
+            }
         }
 
         [Test]

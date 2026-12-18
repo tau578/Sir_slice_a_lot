@@ -6,8 +6,8 @@ Updated 2026-12-18.
 
 ## Done
 
-- **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the nine orders, the sawing hand, both kinds of scales, the reactions, the customers' lines, the gifts, the Moon and the list of errors. A script played it with simulated mouse events while there were still ten orders: all of them and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures](art/game-1-orders.jpg). The customers other than the twins are first drafts.
-- **Playtest 1**: Sergei played the whole game three times and likes it. The remarks are done: the paws, the back row, the gold, the beret, the Moon, no aliens, see [playtests.md](playtests.md#playtest-1-of-the-whole-game-2026-12-18).
+- **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the nine orders, the sawing hand, both kinds of scales, the reactions, the customers' lines, the gifts, the Moon and the list of errors. A script played it with simulated mouse events while there were still ten orders: all of them and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures before playtest 1](art/game-1-orders.jpg). The customers other than the twins are first drafts.
+- **Playtest 1**: Sergei played the whole game three times and likes it. The remarks are done: the paws, the back row, the gold, the beret, the Moon, no aliens: [pictures](art/game-2-after-playtest-1.jpg). After that a script played all nine orders, the epilogue and "Again", no errors in the console. See [playtests.md](playtests.md#playtest-1-of-the-whole-game-2026-12-18).
 - The Unity project and this wiki.
 - Cutting with a swipe, as in Fruit Ninja: a dashed trail, straight or curved. The right button rotates.
 - Uneven cheese, scale, percentages, "Again" with a new shape.
@@ -16,7 +16,7 @@ Updated 2026-12-18.
 - The whole progression in grey: several cuts, unequal shares, seven kinds of items, two pans or a kitchen scale for each customer, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
 - An order is weighed only when every customer has a piece, see [design.md](design.md#when-the-cutting-ends). This came from Sergei's first run.
 - The robbers with a gold nugget replaced the pirates (order 8): Sergei's cut of the pirate ship ended in the gap between the mast and the hull, see [design.md](design.md#what-is-cut). After playtest 1 it is knobbly and made of metal.
-- 107 tests for the cut, several cuts, the cheese, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console. With the new cheese only order 2 was played this way, in a copy of the project.
+- 109 tests for the cut, several cuts, the cheese, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console. With the new cheese only order 2 was played this way, in a copy of the project.
 - The customers are agreed in mock-ups: who they are, how they look, stand and react, see [customers.md](art/customers.md). The twins have a model, the others first drafts in `Game.unity`.
 - A tribute to The Neverhood is agreed as the new order 7: the round customer asks to be cut in four, see [neverhood.md](art/neverhood.md). The couple and the dragon with three heads swapped places. The code has the new row and his shape since 2026-12-18, see [design.md](design.md#what-is-cut). Order 7 has been played only by a script, in `Game.unity` and in `Progression.unity`.
 - The final screen and the points formula are agreed in mock-ups, see [leaderboard.md](art/leaderboard.md). Neither is in the code yet.

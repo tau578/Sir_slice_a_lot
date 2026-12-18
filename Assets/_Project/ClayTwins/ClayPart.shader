@@ -21,6 +21,7 @@ Shader "Sir Slice-a-lot/Clay Part"
 
         _RimStrength ("Rim light strength", Range(0, 2)) = 0.35
         _Exposure ("Exposure", Range(0, 1)) = 0.43
+        _Metal ("Metal: 0 is clay, 1 is gold", Range(0, 1)) = 0
         _Sky ("Light from above", Color) = (0.765, 0.807, 0.877, 1)
         _Ground ("Bounce from below", Color) = (0.62, 0.485, 0.45, 1)
         _Fill ("Fill light from the right", Color) = (0.62, 0.557, 0.537, 1)
@@ -33,7 +34,7 @@ Shader "Sir Slice-a-lot/Clay Part"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
-            float _UseTint, _ClayScale, _BumpStrength, _Exposure;
+            float _UseTint, _ClayScale, _BumpStrength, _Exposure, _Metal;
             float _SpecStrength, _SpecWidth, _SpecDetail, _EyeSpecStrength, _EyeSpecWidth, _Wrap, _RimStrength;
             float4 _Tint, _Glow, _Seed, _Sky, _Ground, _Fill;
         CBUFFER_END
@@ -145,6 +146,18 @@ Shader "Sir Slice-a-lot/Clay Part"
 
                 float3 c = albedo * (key.color * diffuse + ambient + _Fill.rgb * fill) + spark * key.color
                     + _Glow.rgb * (0.4 + 0.6 * shadow) + rim * float3(0.54, 0.36, 0.27);
+                if (_Metal > 0.0)
+                {
+                    // Metal has no colour of its own light, only tinted reflections: a lamp by the key light, a window on the right, a dark floor.
+                    float3 r = reflect(-v, n);
+                    float lamp = smoothstep(0.72, 0.9, dot(r, key.direction)) * shadow, window = smoothstep(0.8, 0.93, dot(r, normalize(float3(0.8, 0.15, -0.58))));
+                    // Dark below and at the horizon, bright above: without dark reflections gold looks like yellow plastic.
+                    float3 room = float3(0.2, 0.1, 0.04) + _Sky.rgb * float3(1.1, 0.95, 0.7) * smoothstep(0.05, 0.9, r.y) + float3(0.5, 0.26, 0.1) * smoothstep(-0.25, -0.8, r.y);
+                    float3 tint = lerp(albedo, float3(1.0, 0.72, 0.3), 0.5 * pow(1.0 - saturate(dot(n, v)), 4.0));
+                    float3 gold = tint * (room + key.color * (diffuse * 0.55 + lamp * 3.4) + _Fill.rgb * window * 1.6) * (0.35 + 0.65 * open)
+                        + smoothstep(0.96, 0.995, dot(r, key.direction)) * shadow * key.color * float3(2.6, 2.2, 1.4);
+                    c = lerp(c, gold, _Metal);
+                }
                 return half4(Tonemap(c * _Exposure), 1.0);
             }
             ENDHLSL
