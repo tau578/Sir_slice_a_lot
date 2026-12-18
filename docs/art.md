@@ -54,19 +54,21 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 
 ## Waiting for approval
 
-**The look of the street stall**, four variants on the same frame: [day](art/shop-4-street-day.jpg), [night](art/shop-4-street-night.jpg), left to right, top to bottom. The [first street draft](art/shop-2-street.jpg), the [wooden](art/shop-1-wood.jpg) and the [brick](art/shop-3-brick.jpg) shops are kept for comparison.
+**The look of the street stall**, second round: [day](art/shop-5-day.jpg), [night](art/shop-5-night.jpg), [six customers at the scales](art/shop-5-six.jpg), left to right, top to bottom. The fair's town square stays behind the customers, because Sergei liked it best; the stalls differ in how they are built.
 
 | Variant | Idea | Weak side |
 |---|---|---|
-| 1. Fair | Twisted posts, flags, a town square with houses close behind | The busiest background, the least sky |
-| 2. Knight's tent | Curtains at the sides, a shield for a sign, a castle far away: the Sir is a knight | Red and white stripes pull the eye |
-| 3. Cheese cart **[proposal]** | A narrow counter on two wheels, an arched awning, a road to the hills | The right wheel is behind the Sir's hand |
-| 4. Crooked arch | One lump of clay with little windows, as in The Neverhood | Says "cheese shop" only by its sign |
+| 1. From the seller's place | We stand inside: a timber frame, shelves with cheese and jars, sausages and a lantern overhead | The frame takes the sides; there is no sign, it faces the customers |
+| 2. Cheese head **[proposal]** | The stall is cut out of one huge cheese with holes and a red rind | Its flesh has to stay pale, or it competes with the cheese being cut |
+| 3. Little house | Tiles, shutters, flowers, a curtain | The cosiest, but it says nothing about cheese |
+| 4. Table under a tree | No stall at all: a checked tablecloth, a branch with lanterns and a sign | The tree is hard to model well; under the task the checks need to stay quiet |
 
-- Recommended: the cart. It has the most open sky, which the dragon's necks, the flying saucer and the Moon need, and its outline is the easiest to recognise. The tent's curtains can be added to it.
-- [Six customers with kitchen scales](art/shop-4-cart-six.jpg) fit into all four; only the cart was drawn in full quality. Nothing hangs inside the middle 4:3 of the frame, so no face is covered.
+- Recommended: the cheese head. It explains the shop without a word, works as the game's emblem, and is simple to model: a disc with holes.
+- The yellow stays with the cheese being cut: the stall is cream and red.
 - The sign follows the "fame" idea from [story.md](story.md): "Cheese" now, "Cheese and disputes" later. The longer text has not been tried.
 - Colours are drafts; they are decided in the palette topic.
+
+First round, not accepted (Sergei, 2026-12-18: "the fair is not bad", but none of the stalls): [fair, knight's tent, cart, crooked arch](art/shop-4-street-day.jpg), [at night](art/shop-4-street-night.jpg). All four were the same striped awning and bare counter with different decoration. Earlier drafts: [wood](art/shop-1-wood.jpg), [street](art/shop-2-street.jpg), [brick](art/shop-3-brick.jpg).
 
 **The transition between customers**, a draft in a separate scene, `Assets/_Project/ClayTransition/ClayTransition.unity`: [storyboard](art/clay-6-transition.jpg). The Sir's hands push the twins into one lump, knead it and tear it in two, and a groom and a bride come out. The hat, the veil and the cheese fall from above. The figures change 12 times per second; the cheese falls smoothly. It lasts 4.5 s.
 
