@@ -18,13 +18,13 @@
 |---|---|
 | 0% | 1000 |
 | 1% | 871 |
-| 3.1%, crooked cheese halved by its outline | 651 |
-| 5.6%, crooked cheese cut blind | 460 |
+| 3.6%, crooked cheese halved by its outline | 607 |
+| 5.1%, crooked cheese cut blind | 493 |
 | 8.6%, nugget cut blind | 304 |
 | 10% | 250 |
 | 14.3%, island cut blind | 138 |
 
-- Why not a threshold: with 0.25 from the brief a blind cut of the cheese gives 776, with 0.10 everything from 10% up gives zero, and the island is not worth trying. Here a better cut always earns more.
+- Why not a threshold: with 0.25 from the brief a blind cut of the cheese gives 796, with 0.10 everything from 10% up gives zero, and the island is not worth trying. Here a better cut always earns more.
 - The 5 is to be tuned in playtests. The errors come from simple strategies that divide in half, not from people or the real shares.
 - **[proposal]** The points are computed from the exact error, not from the rounded one on the screen, and the total is the sum of the rounded points, so that the receipt adds up.
 
