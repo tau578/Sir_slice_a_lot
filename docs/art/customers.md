@@ -22,7 +22,7 @@ Both variants with the new customers: [A, at the sides](customers-count-sides.jp
 - The dragon has one body behind the cheese and its necks go round it, so its heads are placed like separate customers.
 - **[proposal]** Size shows the share when the shares differ: the lion is about twice the mouse, and the captain, the boatswain and the parrot go down in size as 3:2:1 does.
 - **[proposal]** Feathers and hats of the front row lean towards the cheese, or they cover the faces behind.
-- The stall is one of the drafts in [art.md](../art.md), and cheese stands in for the ship and the island. The husband and wife, the twins and the aliens stand like any other two.
+- The stall is one of the drafts in [art.md](../art.md), and cheese stands in for the ship and the island.
 - Earlier pictures with customers who are now out: [3](customers-layout-3.jpg), [4](customers-layout-4.jpg), [6 at the sides](customers-layout-6-sides.jpg), [6 in a row](customers-layout-6-row.jpg).
 
 **At the scales [proposal].** The cheese is gone and the middle is free, so the customers step into one row, each behind their own piece, in the same order from left to right. [Six at the kitchen scales](customers-weigh-6.jpg). Which scales are used in which order: [art.md](../art.md#agreed).
@@ -35,16 +35,18 @@ Both variants with the new customers: [A, at the sides](customers-count-sides.jp
 
 The numbers are the orders in [story.md](../story.md); the order itself is a proposal.
 
+Pictures: [dragon, lion and mouse, pirates, musketeers, kings](customers-count-sides.jpg); [husband and wife, aliens](customers-spouses-aliens.jpg); [twins](twins-model-1-inspect.jpg).
+
 | No. | Group | Look | Funny detail | State |
 |---|---|---|---|---|
 | 1 | Twins | Curls, plum jumpers, red bow ties | to discuss | from the accepted mock-ups; [first model](#the-twins-as-a-model) waits for Sergei |
 | 2, 5 | Dragon | Green, cream belly, red spikes, horns. One body, long necks, so that the cheese hides no head | Two heads at first, three when it returns; one stomach for all | chosen; draft look **[proposal]** |
 | 3 | Musketeers, 4 | Blue tabards with a white cross, big hats with feathers; four builds and four different moustaches | "One for all", but each wants his own cheese | chosen; draft look **[proposal]** |
 | 4 | Lion and mouse | A huge dark mane and a tiny grey mouse with big ears. The lion is red-brown, because yellow belongs to the cheese | Literally the lion's share | chosen; draft look **[proposal]** |
-| 6 | Husband and wife | Nightcaps | Each holds an end of the blanket | **[proposal]** |
+| 6 | Husband and wife | He: striped pyjamas, big moustache, nightcap with a bobble. She: pink nightdress and hair curlers | Each holds an end of the patchwork blanket | chosen; draft look **[proposal]** |
 | 7 | Pirates: captain, boatswain, parrot | Captain: black beard, eyepatch, hat with a skull. Boatswain: thin, striped shirt, bandana. Parrot: red and blue, with angry brows | The parrot gets a share too | draft look **[proposal]** |
 | 8 | Kings, 6 | One colour each, white fur collars and one absurd crown each: tall spikes, balls, three crowns stacked, a tiny one, horns, a castle. Invented: no real flags or national dress | All six kingdoms fit on the counter | chosen; draft look **[proposal]** |
-| 9 | Aliens, 2 **[proposal]** | to discuss | As alike as the twins of order 1 **[proposal]** | chosen, not drawn; the number is a proposal |
+| 9 | Aliens, 2 **[proposal]** | Pale turquoise, one big eye, two antennae with rings | The same plum jumpers and red bow ties as the twins of order 1, and just as alike **[proposal]** | chosen; draft look and number are a **[proposal]** |
 
 ## The twins as a model
 
