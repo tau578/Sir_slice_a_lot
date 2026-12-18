@@ -166,6 +166,31 @@ Frames of the approved mock-up, 12 per second, 6 s:
 
 The stall, the town and the mouse in the mock-up are stand-ins: the stall is being chosen in [art.md](../art.md), the mouse is a draft look from [customers.md](customers.md). The flying saucer with the galaxy, order 9, is not drawn yet.
 
+## UI motion
+
+What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is only about how it moves. **Waiting for Sergei's choice** between two manners, shown side by side:
+
+- **A. Modelled [proposal], recommended.** Every letter is a lump of clay that drops on the counter, is pressed flat and becomes a letter: ball, pancake, too tall, letter, one frame each, 12 steps per second like everything else. To leave, a line is squashed into the counter in 3 frames.
+- **B. Smooth.** Lines fade in and rise a little in 0.36 s and fade out in 0.2 s, 60 frames per second. The percentages run from 50% to the answer in 0.6 s.
+
+| Moment | A | B |
+|---|---|---|
+| The task, after the cheese has landed | Two letters per frame from left to right, 0.75 s for "Двоим поровну" | The whole line at once |
+| A dash for a cut left | Pressed in after the line. Four frames after the knife comes out, when the hand no longer covers it, it breaks in two and falls, 4 frames | Fades in and out |
+| Mouse hints, order 1 only | After the dash; squashed at the first press of the knife | Fade in and out |
+| The pieces fall | The task is squashed | The task fades out |
+| The scale has stopped, the reaction starts | The left percentage, 3 frames later the next one | All together, the numbers run |
+| The error, the button | 7 and 11 frames after the first percentage | 0.6 and 0.72 s after it |
+| "Next" pressed | Everything is squashed at once | Everything fades out |
+
+In both, **[proposal]**:
+
+- The button answers on the same frame as the mouse and does not wait for the 12 per second clock: lighter under the cursor, darker, smaller and lower when pressed.
+- "Next" works from the moment the button appears, even if the reaction is not over.
+- The cream glove passes over the cream letters at the end of a cut from top to bottom, and for about 5 frames the task is hard to read. It is not needed at that moment.
+- Nothing on the screen loops, blinks or calls for attention by itself.
+- With six percentages all six land within 1 s, so they are one frame apart or two.
+
 ## Topics
 
 | Topic | Status |
