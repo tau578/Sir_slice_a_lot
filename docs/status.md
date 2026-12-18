@@ -52,7 +52,7 @@ Updated 2026-12-19.
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | Sound in `Game.unity`: the volumes, the moments, the music during the cutting, whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | after Sergei listens to the game |
 | The itch.io page: the texts, the tags, the AI disclosure; which key art, cover and background, see [itch.md](itch.md) | after Sergei looks at the draft and the pictures |
-| The bit of receipt after each order: only the points, now that the big label shows the accuracy, see [leaderboard.md](art/leaderboard.md#screens) | before the receipt is built in Unity |
+| The place of the bit of receipt next to the customers' line, see [leaderboard.md](art/leaderboard.md#screens) | after Sergei sees it in `Game.unity` |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
 | Git LFS for models and textures | before the first large asset |

@@ -53,7 +53,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | From the menu | The board with the five best games and their dates, "Back" | [states](leaderboard-2-states.jpg), bottom left |
 | From the menu, nothing played yet | Five dashes and a line | [states](leaderboard-2-states.jpg), bottom right |
 
-- **[proposal]** The bit of receipt shows only the points: the big [label](ui.md#the-result-label) already says how exact the cut was. Before the label it also carried "Off by 3.3%". Not drawn together with the label yet.
+- **The bit of receipt shows only the points** (Sergei, 2026-12-19): the big [label](ui.md#the-result-label) already says how exact the cut was. Before the label it also carried "Off by 3.3%". Its place next to the customers' line is not drawn and not agreed yet.
 - If this game is not among the best five, the board has no red line.
 - A game left halfway does not go into the table.
 - Everything stays in the middle 4:3 of the window.
@@ -74,7 +74,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | Board, menu link | Доска почёта | Wall of Fame |
 | Empty board | Сыр ещё цел | The cheese is still whole |
 | Buttons | Ещё раз, Назад | Again, Back |
-| After an order, on the bit of receipt **[proposal]** | 633 очка | 633 points |
+| After an order, on the bit of receipt | 633 очка | 633 points |
 | Credits | Автор: Сергей Воронов, Шрифт: Rubik | Made by Sergei Voronov, Typeface: Rubik |
 
 The music has to join the credits as soon as a scene plays it: its licence requires the [text](sound.md#credit). It stands on the [slip](#the-receipt-redrawn), in English in both languages.
