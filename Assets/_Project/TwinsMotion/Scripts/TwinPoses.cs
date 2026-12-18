@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace SliceALot.TwinsMotion
 {
-    /// <summary>What went wrong, if anything. The limits are a proposal: nobody has agreed on them.</summary>
+    /// <summary>What went wrong, if anything. The limits are in TwinsOrder.</summary>
     enum Verdict { Even, Slight, Big }
 
     /// <summary>The approved poses of order 1, frame by frame. See docs/art/animation.md for the tables.</summary>

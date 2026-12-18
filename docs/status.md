@@ -36,7 +36,6 @@ Updated 2026-12-18.
 | Question | When we decide |
 |---|---|
 | The sawing hand in Unity: is it the one from the mock-up, and is its speed right, see [animation.md](art/animation.md#the-cut) | after Sergei plays `TwinsMotion.unity` |
-| The limits of the three reactions, now 5% and 15%: are these numbers right, see [animation.md](art/animation.md#the-test-scene-in-unity), or should 15% become 10% to match the lines, see [verdicts.md](art/verdicts.md#together-with-the-reactions-proposal) | after Sergei plays `TwinsMotion.unity` |
 | The customers' lines about the result: the English texts and the place on the screen, see [verdicts.md](art/verdicts.md) | before they go into the code |
 | The base of the reference frame in Unity: is it close enough to the mock-up, and do the plank walls stay, see [art.md](art.md#the-frame-in-unity) | after Sergei looks at the picture |
 | The wood colours of the shop in the four palettes, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the picture |

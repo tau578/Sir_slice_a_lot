@@ -39,7 +39,7 @@ What differs from the mock-ups:
 
 - The cheese does not bend around the blade. It gives way a little as a whole, and a dark gap follows the knife. A local dent needs a change in the cheese mesh or its shader.
 - The size of the swing is the same, but the final tilt depends on the difference between the pieces.
-- The limits of the reactions are wider than the first proposal of 2% and 8% (Sergei, 2026-12-18). **[proposal]** The new numbers: an error below 5% is even (up to 45:55), below 15% a little off (up to 35:65), from 15% far off. The scene has them since the new cut. Moving 15% to 10% is proposed in [verdicts.md](verdicts.md#together-with-the-reactions-proposal), so that the gesture changes together with the customers' line.
+- The limits of the reactions are wider than the first proposal of 2% and 8% (Sergei, 2026-12-18). An error below 5% is even (up to 45:55), below 15% a little off (up to 35:65), from 15% far off. Sergei chose the 15%; the 5% is Claude's number, and Sergei left it as it is. The scene has them since the new cut. Rejected: 10% instead of 15%, see [verdicts.md](verdicts.md#together-with-the-reactions).
 - "Off by 4%" stands where the receipt will be. The font is the one of the prototype.
 - After "next" the same twins get a new cheese: the transition between customers is not in the test.
 - There is no shop, only the counter. The cheese is yellow, as in the whole game.

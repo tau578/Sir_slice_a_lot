@@ -47,17 +47,17 @@ A lower limit belongs to its step: exactly 10% is "10–20%". The English lines 
 - The line stands under "Off by 3.3%", in small text, size 22. Not drawn yet, also not together with the [bit of receipt](leaderboard.md#screens) and six percentages.
 - Below 1% the line stands alone, without the number, so "Off by 0.0%" is never shown.
 
-## Together with the reactions **[proposal]**
+## Together with the reactions
 
-The present limits of the [three reactions](animation.md#the-test-scene-in-unity) are 5% and 15%, and 15% is in the middle of a step. Moving the second to 10% makes the line and the gesture change together:
+The limits of the [three reactions](animation.md#the-test-scene-in-unity) do not follow the steps of the lines (Sergei, 2026-12-18): far off starts at 15%, in the middle of the step 10–20%. So the same line can come with the quarrel over the piece or with despair and laughter.
 
 | Off by | Reaction |
 |---|---|
 | below 5% | the nod |
-| 5–10% | a little off: the quarrel over the piece |
-| from 10% | far off: despair and laughter |
+| 5–15% | a little off: the quarrel over the piece |
+| from 15% | far off: despair and laughter |
 
-This is stricter than the 15% of [decision 58](../decisions.md), which was made wider on purpose, but the funniest reaction is seen more often. Until Sergei decides, 5% and 15% stay.
+Rejected: far off from 10%, so that the line and the gesture change together.
 
 ## Not verified
 
