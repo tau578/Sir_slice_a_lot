@@ -103,8 +103,8 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 | Component | Responsible for |
 |---|---|
-| `TwinsOrder` | The only clock, 12 steps per second, and the order of events: from the falling cheese to "next" |
-| `SwipeBoard` | The cheese and the knife. The mouse and the cut are handled every frame, `Step` changes the picture |
+| `TwinsOrder` | The only clock, 12 steps per second, and the order of events: from the falling cheese to "next". `Show` poses everything on a step, `ShowCheese` moves the cheese on every frame |
+| `SwipeBoard` | The cheese and the knife. The mouse, the cut and the turning are handled every frame. `Step` changes the picture of the knife, `Show` the shape of the cheese |
 | `Film` | Keys, easing, and the conversion from mock-up units to Unity: twice as large, z flipped |
 | `TwinPoses`, `TwinPose`, `TwinPuppet` | What a twin does on a step, the pose as numbers, the pose on the model |
 | `SirHand`, `ClayScale`, `ClaySausage` | Gloves, scale, and bending arms, sleeves and cheese threads |
@@ -117,8 +117,8 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 ## Running and checking
 
 - To play: open `Progression.unity` (the whole game) or `Prototype.unity` (one cut) and press Play. In `Progression` the keys 1–9 and 0 jump to an order; `firstOrder` on "Game" sets the one to start with.
-- To try the agreed motion: open `TwinsMotion/TwinsMotion.unity` and press Play. The button in the upper right corner changes how the cheese turns: 12 steps per second, 24, smooth.
-- A script that plays with a fixed frame time: set `Time.captureDeltaTime` to 1/24, then one step of the film is exactly two frames. Set it back to 0.
+- To try the agreed motion: open `TwinsMotion/TwinsMotion.unity` and press Play.
+- A script that plays with a fixed frame time: set `Time.captureDeltaTime` to 1/60, then one step of the film is exactly five frames. Set it back to 0. Such a run goes faster or slower than real time, so the speed of the motion cannot be judged from it.
 - Tests: Window → General → Test Runner → EditMode, or `unity command test run --mode editor` with the editor open. The command refuses to run if the scene has unsaved changes.
 - In Play Mode, each attempt writes a `[Playtest]` line to the console: attempt and shape numbers, shares, error, number of pieces, inspection time.
 - `Progression` writes one `[Playtest]` line per order (order, shape, shares, error, pieces, seconds until the last cut) and one at the end with all the errors.

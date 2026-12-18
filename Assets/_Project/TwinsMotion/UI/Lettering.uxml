@@ -14,6 +14,5 @@
         <ui:VisualElement name="right" class="line right" picking-mode="Ignore" />
         <ui:Label name="error" class="small error" picking-mode="Ignore" />
         <ui:Button name="next" class="next blank" />
-        <ui:Button name="turn" class="turn" />
     </ui:VisualElement>
 </ui:UXML>

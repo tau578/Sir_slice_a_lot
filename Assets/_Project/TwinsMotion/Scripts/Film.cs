@@ -61,6 +61,24 @@ namespace SliceALot.TwinsMotion
         /// <summary>The same, but slow at every key: for swinging.</summary>
         public static float Swing(float frame, params (float at, float value)[] keys) => Between(frame, keys, true);
 
+        /// <summary>A smooth line through all the keys, without a stop at each of them: for flying.</summary>
+        public static float Curve(float frame, params (float at, float value)[] keys)
+        {
+            if (frame <= keys[0].at) return keys[0].value;
+            for (int i = 1; i < keys.Length; i++)
+            {
+                if (frame > keys[i].at) continue;
+                float length = keys[i].at - keys[i - 1].at, t = (frame - keys[i - 1].at) / length;
+                float a = Slope(keys, i - 1) * length, b = Slope(keys, i) * length;
+                float t2 = t * t, t3 = t2 * t;
+                return (2f * t3 - 3f * t2 + 1f) * keys[i - 1].value + (t3 - 2f * t2 + t) * a + (3f * t2 - 2f * t3) * keys[i].value + (t3 - t2) * b;
+            }
+            return keys[^1].value;
+        }
+
+        static float Slope((float at, float value)[] keys, int i) =>
+            i == 0 || i == keys.Length - 1 ? 0f : (keys[i + 1].value - keys[i - 1].value) / (keys[i + 1].at - keys[i - 1].at);
+
         /// <summary>Held poses: the last key that has been reached, nothing in between.</summary>
         public static float Hold(float frame, float first, params (float at, float value)[] keys)
         {

@@ -8,7 +8,8 @@ namespace SliceALot.TwinsMotion
 {
     /// <summary>
     /// A test of the agreed motion: order 1 from the falling cheese to the "next" button. One clock, 12 steps per second,
-    /// moves everything: the twins, the knife, the pieces, the scale and the lettering.
+    /// moves the twins, the knife, the scale and the lettering. The cheese alone moves smoothly, by the same clock with fractions;
+    /// on a pan it goes with the pan.
     /// </summary>
     [DefaultExecutionOrder(100)]
     public sealed class TwinsOrder : MonoBehaviour
@@ -18,6 +19,7 @@ namespace SliceALot.TwinsMotion
         // Frames of docs/art/animation.md. The storyboard "from the cut to the scale" starts 2 frames after the knife is out;
         // the scale stands on the counter on its frame 18, and from there the frames of the scale are counted.
         const int KnifeOut = 2, ScaleDown = 18, Stopped = 38, Silence = 6, LeaveTime = 12;
+        const float FallTime = 2.6f;
         const float KnifeSize = 0.82f, GloveSize = 0.8f, OnPan = 0.92f;
 
         static readonly double[] Halves = { 1, 1 };
@@ -42,7 +44,7 @@ namespace SliceALot.TwinsMotion
         [Tooltip("Below this error the twins nod"), SerializeField] float evenBelow = 0.02f;
         [Tooltip("Below this error they quarrel over the piece, above it one despairs"), SerializeField] float slightBelow = 0.08f;
 
-        readonly List<CheesePiece> _loose = new();
+        readonly List<(CheesePiece piece, float height)> _loose = new();
         readonly Vector3[] _threadLeft = new Vector3[3], _threadRight = new Vector3[3];
         readonly Flight[] _flights = new Flight[2];
         Part _part;
@@ -65,17 +67,9 @@ namespace SliceALot.TwinsMotion
 
         void Awake() => _seed = firstSeed != 0 ? firstSeed : Environment.TickCount & 0xFFFFFF;
 
-        void OnEnable()
-        {
-            lettering.NextClicked += Next;
-            lettering.TurnClicked += ChangeTurning;
-        }
+        void OnEnable() => lettering.NextClicked += Next;
 
-        void OnDisable()
-        {
-            lettering.NextClicked -= Next;
-            lettering.TurnClicked -= ChangeTurning;
-        }
+        void OnDisable() => lettering.NextClicked -= Next;
 
         void Start()
         {
@@ -86,7 +80,8 @@ namespace SliceALot.TwinsMotion
         void Update()
         {
             // After a long frame the film does not hurry to catch up.
-            _clock += Mathf.Min(Time.deltaTime, 0.25f) * Film.FramesPerSecond;
+            float frames = Mathf.Min(Time.deltaTime, 0.25f) * Film.FramesPerSecond;
+            _clock += frames;
             while (_clock >= 1f)
             {
                 _clock -= 1f;
@@ -96,12 +91,7 @@ namespace SliceALot.TwinsMotion
                 Show();
                 lettering.Step();
             }
-        }
-
-        void ChangeTurning()
-        {
-            board.TurnRate = board.TurnRate switch { 12 => 24, 24 => 0, _ => 12 };
-            lettering.ShowRate(board.TurnRate);
+            ShowCheese(_frame + _clock, frames);
         }
 
         void Next()
@@ -135,6 +125,36 @@ namespace SliceALot.TwinsMotion
             }
         }
 
+        // ---------- the cheese: on every frame of the screen ----------
+
+        /// <param name="frame">As _frame, with a fraction.</param>
+        /// <param name="passed">Frames since the last call.</param>
+        void ShowCheese(float frame, float passed)
+        {
+            if (_part == Part.Landing) Fall(frame);
+            else if (_part == Part.Inspection) board.Show(passed);
+            else if (_part == Part.Weighing)
+            {
+                foreach (Flight flight in _flights) Fly(flight, frame - KnifeOut);
+                foreach ((CheesePiece piece, float height) in _loose) Drop(piece, height, frame);
+                ShowThreads(frame);
+                ShowCrumbs(frame);
+            }
+        }
+
+        void Fall(float frame)
+        {
+            if (frame < FallTime)
+            {
+                float fallen = frame / FallTime;
+                board.Lift(Mathf.Lerp(5.4f, 1.9f, fallen * fallen), 1f + 0.05f * Mathf.Sin(fallen * Mathf.PI));
+                return;
+            }
+            // Flattened by the blow, it wobbles and calms down; the bottom stays where it is.
+            float after = frame - FallTime, flat = 0.26f * Mathf.Exp(-0.9f * after) * Mathf.Sin(1.9f * after);
+            board.Lift(1.9f - 1.75f * flat, 1f - flat);
+        }
+
         // ---------- the cheese falls in ----------
 
         void Land()
@@ -152,8 +172,6 @@ namespace SliceALot.TwinsMotion
 
         void ShowLanding()
         {
-            board.Lift(Film.Key(_frame, (0, 5.4f), (1, 3.7f), (2, 1.62f), (3, 2.06f), (4, 1.86f), (5, 1.9f)),
-                Film.Key(_frame, (1, 1.05f), (2, 0.84f), (3, 1.06f), (4, 0.98f), (5, 1f)));
             foreach (TwinPuppet twin in twins) twin.Show(TwinPoses.Waiting(twin.Side, _waiting));
         }
 
@@ -219,7 +237,7 @@ namespace SliceALot.TwinsMotion
             if (left.transform.position.x > right.transform.position.x) (left, right) = (right, left);
             _flights[0] = Plan(left, -1);
             _flights[1] = Plan(right, 1);
-            _loose.AddRange(bySize.GetRange(2, bySize.Count - 2));
+            foreach (CheesePiece piece in bySize.GetRange(2, bySize.Count - 2)) _loose.Add((piece, piece.transform.localPosition.y));
 
             for (int i = 0; i < threads.Length; i++)
             {
@@ -242,7 +260,7 @@ namespace SliceALot.TwinsMotion
             var difference = (float)(_rightShare - _leftShare);
             _answer = Mathf.Sign(difference) * Mathf.Min(0.17f, 0.17f * Mathf.Sqrt(Mathf.Abs(difference) / 0.2f));
             Debug.Log($"[Motion test] cheese={_seed} shares={Texts.Percent(_leftShare)}/{Texts.Percent(_rightShare)} " +
-                      $"error={Texts.Percent(_error)} reaction={_verdict} turning={board.TurnRate}");
+                      $"error={Texts.Percent(_error)} reaction={_verdict}");
         }
 
         static Flight Plan(CheesePiece piece, int side)
@@ -277,10 +295,6 @@ namespace SliceALot.TwinsMotion
             float near = Film.Key(f, (5, 2.5f), (11, 2.3f), (12, 2f), (13, 1.6f), (14, 1.1f), (15, 0.65f), (16, 0.3f), (17, 0.1f), (18, 0f));
             if (f >= 6) scale.Show(tilt, up, near);
             ShowScaleHands(f, up, near);
-            foreach (Flight flight in _flights) Fly(flight, f);
-            foreach (CheesePiece piece in _loose) Drop(piece, _frame);
-            ShowThreads(_frame);
-            ShowCrumbs(_frame);
 
             if (_frame < 5) HoldKnife(Vector3.Lerp(GripAt(_exit), new(3.6f, -2.9f, 3.4f), Film.Key(_frame, (2, 0f), (3, 0.3f), (4, 0.75f))), 1f);
             else knifeHand.Hide();
@@ -309,17 +323,18 @@ namespace SliceALot.TwinsMotion
             return p;
         }
 
-        void Fly(Flight flight, int f)
+        void Fly(Flight flight, float f)
         {
-            int g = f + KnifeOut, side = flight.Side;
-            float open = Film.Key(g, (0, 0.03f), (2, 0.03f), (3, 0.07f), (4, 0.1f), (5, 0.15f), (6, 0.21f), (7, 0.29f), (8, 0.4f), (9, 0.54f), (10, 0.7f),
+            int side = flight.Side;
+            float g = f + KnifeOut;
+            float open = Film.Curve(g, (0, 0.03f), (2, 0.03f), (3, 0.07f), (4, 0.1f), (5, 0.15f), (6, 0.21f), (7, 0.29f), (8, 0.4f), (9, 0.54f), (10, 0.7f),
                 (12, 1.05f), (14, 1.42f), (16, 1.74f), (18, 1.95f), (20, 2.05f));
             // First away from the cut, wherever it goes, then each to its own side.
-            Vector3 apart = flight.Start + flight.Away * open + Vector3.up * Film.Key(g, (0, 0.1f), (1, -0.04f), (2, 0.02f), (3, 0f));
-            var aside = new Vector3(side * open, Film.Key(g, (5, 1.86f), (8, 1.84f), (12, 1.98f), (16, 2.2f), (20, 2.32f)), Mathf.Lerp(1f, 1.45f, Film.Soft(g, 8, 18)));
+            Vector3 apart = flight.Start + flight.Away * open + Vector3.up * Film.Swing(g, (0, 0f), (1, 0.06f), (2.2f, -0.03f), (3.4f, 0f));
+            var aside = new Vector3(side * open, Film.Curve(g, (5, 1.86f), (8, 1.84f), (12, 1.98f), (16, 2.2f), (20, 2.32f)), Mathf.Lerp(1f, 1.45f, Film.Soft(g, 8, 18)));
             Vector3 p = Vector3.Lerp(apart, aside, Film.Soft(g, 5, 14));
 
-            if (f > 12)
+            if (f > 12f)
             {
                 // Until the scale stands still the piece aims at the place where its pan will be.
                 Vector3 rest = OnThePan(flight);
@@ -334,38 +349,39 @@ namespace SliceALot.TwinsMotion
         }
 
         // A curved line can cut off more than two pieces: the small ones fall on the counter.
-        void Drop(CheesePiece piece, int g)
+        void Drop(CheesePiece piece, float height, float g)
         {
             Transform t = piece.transform;
             Vector3 p = t.localPosition;
-            p.y = Mathf.Max(0.17f + piece.DepthBelowPivot(t.localRotation) * board.Size, p.y - 0.09f * g);
+            p.y = Mathf.Max(0.17f + piece.DepthBelowPivot(t.localRotation) * board.Size, height - 0.045f * g * g);
             t.localPosition = p;
         }
 
-        void ShowThreads(int g)
+        void ShowThreads(float g)
         {
             for (int i = 0; i < threads.Length; i++)
             {
                 int snaps = 7 + 2 * i;
-                if (g < 3 || g >= snaps)
+                if (g < 2f || g >= snaps)
                 {
                     threads[i].Hide();
                     continue;
                 }
                 Vector3 a = Film.Place(transform.InverseTransformPoint(_flights[0].Piece.transform.TransformPoint(_threadLeft[i])));
                 Vector3 b = Film.Place(transform.InverseTransformPoint(_flights[1].Piece.transform.TransformPoint(_threadRight[i])));
-                float radius = 0.055f * Mathf.Max(0.3f, 1f - (g - 3f) / (snaps - 2f));
-                threads[i].Show(a, (a + b) / 2f + Vector3.down * (0.025f * (g - 3)), b, radius * 1.7f, radius * 0.75f, radius * 1.7f);
+                // Thinner and thinner until it snaps.
+                float radius = 0.055f * Mathf.Min(1f, g - 1.5f) * Mathf.Max(0.12f, 1f - Mathf.Max(0f, g - 3f) / (snaps - 3f));
+                threads[i].Show(a, (a + b) / 2f + Vector3.down * (0.025f * Mathf.Max(0f, g - 3f)), b, radius * 1.7f, radius * 0.75f, radius * 1.7f);
             }
         }
 
-        void ShowCrumbs(int g)
+        void ShowCrumbs(float g)
         {
-            float t = (g + 1) / Film.FramesPerSecond;
+            float t = (g + 0.5f) / Film.FramesPerSecond;
             for (int i = 0; i < crumbs.Length; i++)
             {
                 float y = _exit.y + CrumbJump[i] * t * 1.6f - 5.5f * t * t;
-                crumbs[i].gameObject.SetActive(y > 0.2f && g < 12);
+                crumbs[i].gameObject.SetActive(y > 0.2f && g < 12f);
                 crumbs[i].localPosition = Film.Place(new(_exit.x + CrumbSpeed[i] * t * 3.4f + 0.05f * i, y, _exit.z + 0.1f * i));
             }
         }

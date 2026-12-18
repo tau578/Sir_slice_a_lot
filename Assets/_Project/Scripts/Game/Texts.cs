@@ -32,14 +32,12 @@ namespace SliceALot.Game
             ["summary"] = ("Сколько досталось не тому", "How much went to the wrong one"),
             ["crumbs"] = ("Крошки", "Crumbs"),
 
-            // The test scene of the agreed motion. The lines are approved in docs/art/ui.md, the last two are for the test only.
+            // The test scene of the agreed motion. The lines are approved in docs/art/ui.md.
             ["twins.task"] = ("Двоим поровну", "Equal shares for two"),
             ["hint.cut"] = ("Режьте", "Cut"),
             ["hint.turn"] = ("Вращайте", "Turn"),
             ["off"] = ("Мимо на {0}", "Off by {0}"),
             ["nextPlease"] = ("Следующие", "Next, please"),
-            ["test.turn"] = ("Проверка поворота, шагов в секунду: {0}", "Turning test, steps per second: {0}"),
-            ["test.smooth"] = ("плавно", "smooth"),
 
             ["twins.who"] = ("Близнецы", "Twins"),
             ["twins.ask"] = ("Сыр пополам, обоим поровну", "The cheese in half, the same for both"),

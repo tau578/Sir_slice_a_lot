@@ -1,10 +1,12 @@
 # Animation
 
-**Status: the motion is agreed (Sergei, 2026-12-18).** All of it was approved from moving mock-ups with the twins as the example. Small details marked **[proposal]** were not confirmed separately. What is still to be drawn is in the [list for production](#list-for-production). Order 1 with the twins is built in Unity as a [test scene](#the-test-scene-in-unity); Sergei has not played it yet.
+**Status: the motion is agreed (Sergei, 2026-12-18).** All of it was approved from moving mock-ups with the twins as the example. Small details marked **[proposal]** were not confirmed separately. What is still to be drawn is in the [list for production](#list-for-production). Order 1 with the twins is built in Unity as a [test scene](#the-test-scene-in-unity); after it Sergei asked for a smooth cheese.
 
 ## Agreed
 
-- **Everything moves in steps, 12 times per second** (Sergei, 2026-12-18): the customers, the cheese and the knife, as in a puppet film. Chosen from two moving mock-ups side by side; the other one kept the cheese and the knife smooth.
+- **Everything except the cheese moves in steps, 12 times per second** (Sergei, 2026-12-18): the customers, the Sir's hands, the knife, the scale and the lettering, as in a puppet film.
+
+- **The cheese moves smoothly, on every frame of the screen** (Sergei, 2026-12-18, on trial): turning, falling in, giving way under the knife, the pieces, the threads and the crumbs. In the mock-ups the cheese was stepped too; in the [test scene](#the-test-scene-in-unity) that looked jerky to Sergei. Everything smooth was tried next and looked too fast.
 
 - **The transition: the lump is torn by hand** (Sergei, 2026-12-18), not chopped with a knife. Customers who stand apart are torn apart; a customer with one body is pulled out of the lump in one piece. The motion is approved on two examples: [twins to the dragon](animation-1-dragon.jpg), 5 s, and [tearing in two](animation-2-tear.jpg), 4.8 s. Every change is made by the Sir's hands: nothing grows or lands by itself except the cheese.
 
@@ -25,23 +27,24 @@
 ## What this means for the code
 
 - **[proposal]** The mouse is read every frame and only the picture is stepped. The cut follows the real path of the mouse, so stepping does not make the cut less accurate.
-- **[proposal]** All objects share one 12 per second clock, so they change on the same frame.
-- **[not verified]** How turning the cheese at 12 steps per second feels. The [test scene](#the-test-scene-in-unity) has a button to compare it with 24 and with smooth turning; then watch for it over a whole game in the [playtest](../playtests.md).
+- **[proposal]** All objects share one 12 per second clock, so they change on the same frame. The cheese goes by the same clock with fractions, so it stays in time with the rest.
+- A piece on a pan moves with the pan, so there it is stepped like the scale: otherwise it would slide on it.
+- **[not verified]** How the smooth cheese looks next to the stepped knife: the gap opens in steps together with the blade. Watch for it in the [playtest](../playtests.md).
 
 ## The test scene in Unity
 
-`Assets/_Project/TwinsMotion/TwinsMotion.unity`: order 1 from the falling cheese to "next", all in 12 steps per second. How it is built: [architecture.md](../architecture.md#the-test-scene-of-the-motion).
+`Assets/_Project/TwinsMotion/TwinsMotion.unity`: order 1 from the falling cheese to "next", the cheese smooth and the rest in 12 steps per second. How it is built: [architecture.md](../architecture.md#the-test-scene-of-the-motion).
 
-It was played by a script with simulated mouse events: turning, a release inside the cheese, a slow swipe, one so fast that it crosses the screen in one step, a swipe past the cheese, and all three reactions, with the larger piece on the left and on the right for the strong one. No errors in the console.
+It was played by a script with simulated mouse events: turning, a release inside the cheese, a slow swipe, one so fast that it crosses the screen in one step, a swipe past the cheese, and all three reactions, with the larger piece on the left and on the right for the strong one. After the cheese was made smooth, the script played it again at 60 frames per second: turning, a release inside the cheese, a slow and a one-step swipe, the three reactions, "next". The cheese changed on every frame, the rest on every fifth; no errors in the console. Sergei has played the fully stepped version and has not played this one yet.
 
 What differs from the mock-ups:
 
-- The cheese does not bend around the blade. It is pressed flat as a whole for two steps, then a dark gap follows the knife. A local dent needs a change in the cheese mesh or its shader.
+- The cheese does not bend around the blade. It is pressed flat as a whole for 1/6 of a second, then a dark gap follows the knife. A local dent needs a change in the cheese mesh or its shader.
 - The size of the swing is the same, but the final tilt depends on the difference between the pieces.
 - **[proposal]** The limits of the reactions: an error below 2% is even, below 8% a little off, from 8% far off.
 - "Off by 4%" stands where the receipt will be. The font is the one of the prototype.
 - After "next" the same twins get a new cheese: the transition between customers is not in the test.
-- There is no shop, only the counter. The cheese turned yellow later, together with the whole game; the scene was not looked at again after that.
+- There is no shop, only the counter. The cheese is yellow, as in the whole game.
 
 Seen in the pictures: when the knife comes from the left or goes sideways, the sleeve covers the cheese while the player is aiming. From above, as in the mock-up, the line stays visible.
 
@@ -243,7 +246,7 @@ Everything that moves, collected from this page and its neighbours. "Approved" m
 | No. | Animation | Frames | State |
 |---|---|---|---|
 | 1 | Waiting: one loop for each customer, not in step with the others | 72, loops | Twins approved, the others not drawn |
-| 2 | The player turns the item | while the button is held | By the rule, 12 steps per second; not drawn |
+| 2 | The player turns the item | while the button is held | Smooth, in the test scene |
 | 3 | The hand with the knife comes to the cursor | 4 | [Approved](#the-cut) |
 | 4 | Dent, the blade goes in, the gap opens behind it | as long as the swipe | Approved |
 | 5 | The customers while cutting: watch, strain, gape | with 3–4 | Twins approved |

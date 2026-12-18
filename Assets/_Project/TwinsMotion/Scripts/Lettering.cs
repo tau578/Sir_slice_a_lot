@@ -34,10 +34,9 @@ namespace SliceALot.TwinsMotion
         Lump _cutHint, _turnHint, _error;
         VisualElement _dash, _dashA, _dashB;
         int _dashIn = Never, _dashBreak = Never, _nextIn = Never, _nextOut = Never, _frame;
-        Button _next, _turn;
+        Button _next;
 
         public event Action NextClicked;
-        public event Action TurnClicked;
 
         void OnEnable()
         {
@@ -54,21 +53,16 @@ namespace SliceALot.TwinsMotion
             _dashA = root.Q("dash-a");
             _dashB = root.Q("dash-b");
             _next = root.Q<Button>("next");
-            _turn = root.Q<Button>("turn");
             _next.clicked += OnNext;
-            _turn.clicked += OnTurn;
-            ShowRate(12);
             Pose();
         }
 
         void OnDisable()
         {
             _next.clicked -= OnNext;
-            _turn.clicked -= OnTurn;
         }
 
         void OnNext() => NextClicked?.Invoke();
-        void OnTurn() => TurnClicked?.Invoke();
 
         /// <param name="delay">Steps until the first letters land.</param>
         public void ShowTask(int delay)
@@ -101,10 +95,6 @@ namespace SliceALot.TwinsMotion
         }
 
         public void SquashResult() => _left.Out = _right.Out = _error.Out = _nextOut = _frame;
-
-        /// <param name="rate">Steps per second, 0 is smooth.</param>
-        public void ShowRate(int rate) =>
-            _turn.text = string.Format(Texts.Get("test.turn"), rate == 0 ? Texts.Get("test.smooth") : rate.ToString());
 
         /// <summary>One step of the film.</summary>
         public void Step()

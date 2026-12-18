@@ -6,8 +6,8 @@ using UnityEngine;
 namespace SliceALot.TwinsMotion
 {
     /// <summary>
-    /// The cheese in front of the player. The mouse is read every frame and the cut follows its real path; only the picture
-    /// is stepped. The picture of the knife may lag one or two steps behind a fast swipe.
+    /// The cheese in front of the player. The mouse is read every frame and the cut follows its real path.
+    /// The cheese moves smoothly, the knife in steps: its picture may lag one or two steps behind a fast swipe.
     /// </summary>
     [DefaultExecutionOrder(50)]
     public sealed class SwipeBoard : MonoBehaviour
@@ -56,14 +56,14 @@ namespace SliceALot.TwinsMotion
         // Indexes in the path: where the knife went in, what the picture shows, where the mouse was a step ago.
         int _entry = -1, _shown, _before;
         int _touched, _sinceCut, _sinceCancel;
-        float _front, _turnClock;
+        float _front;
+        // How flat the cheese is, and the frames since the knife touched it or the button was released inside.
+        float _flat = 1f, _sinceTouch;
         bool _held, _isCut;
 
         public Blade State { get; private set; }
         /// <summary>Steps since the button was pressed or released.</summary>
         public int Steps { get; private set; }
-        /// <summary>Turning: steps per second, or 0 for a smooth picture. Only to compare; 12 is agreed.</summary>
-        public int TurnRate { get; set; } = 12;
         public IReadOnlyList<CheesePiece> Pieces => _pieces;
         public float Size => size;
         public bool HasPath => _path.Count > 0;
@@ -102,6 +102,7 @@ namespace SliceALot.TwinsMotion
             _entry = -1;
             State = Blade.Away;
             Steps = 1000;
+            _flat = 1f;
             gap.enabled = false;
 
             _carving = new Carving(solid);
@@ -122,30 +123,31 @@ namespace SliceALot.TwinsMotion
             squash.localScale = new Vector3(1f, flat, 1f);
         }
 
-        void Update()
+        /// <summary>The smooth part, for every frame of the screen: the cheese gives way under the knife.</summary>
+        /// <param name="frames">How much time has passed, in frames of 1/12 of a second.</param>
+        public void Show(float frames)
         {
-            if (TurnRate == 12) return;
-            _turnClock += Time.deltaTime;
-            if (TurnRate > 0 && _turnClock < 1f / TurnRate) return;
-            _turnClock = 0f;
-            ShowTurn();
-        }
-
-        void ShowTurn()
-        {
-            if (!_held && !_isCut) anchor.localRotation = _aim;
+            _sinceTouch += frames;
+            float flat = State switch
+            {
+                // While the line is being aimed the cheese is not flattened any more: what is seen is what is cut.
+                Blade.Touching or Blade.Inside => Film.Swing(_sinceTouch, (0, 1f), (0.8f, 0.86f), (1.2f, 0.86f), (2, 1f)),
+                Blade.Cancelled => Film.Swing(_sinceTouch, (0, 1f), (1, 0.96f), (2.5f, 1.08f), (4, 0.94f), (5.2f, 1.04f), (6.2f, 0.985f), (7, 1f)),
+                _ => 1f
+            };
+            _flat = Mathf.MoveTowards(_flat, flat, 0.3f * frames);
+            Lift(1.9f, _flat);
         }
 
         void Rotate(Vector2 pixels)
         {
             Vector2 degrees = pixels * (degreesPerScreen / Screen.height);
             _aim = Quaternion.AngleAxis(degrees.y, view.transform.right) * Quaternion.AngleAxis(-degrees.x, view.transform.up) * _aim;
+            if (!_held && !_isCut) anchor.localRotation = _aim;
         }
 
         void StartStroke(Vector2 screen)
         {
-            // The player aims at what is on the screen, so the cheese stays as it is shown, not where the mouse has turned it.
-            _aim = anchor.localRotation;
             Quaternion toCheese = Quaternion.Inverse(_aim);
             Vector3 centre = stage.TransformPoint(Film.Place(new Vector3(0f, 1.9f, 1f)));
             _viewpoint = new Viewpoint(toCheese * (view.transform.position - centre) / (size * stage.lossyScale.x), toCheese * view.transform.rotation);
@@ -203,6 +205,7 @@ namespace SliceALot.TwinsMotion
             Steps = 0;
             State = _entry >= 0 && _silhouette.Contains(_path[^1]) ? Blade.Cancelled : Blade.Away;
             _sinceCancel = 0;
+            _sinceTouch = 0f;
             if (State == Blade.Away) gap.enabled = false;
         }
 
@@ -213,14 +216,12 @@ namespace SliceALot.TwinsMotion
             if (State == Blade.Through) return;
             if (State == Blade.Cancelled) StepBack();
             else if (_held || _isCut) StepKnife();
-            else if (TurnRate == 12) ShowTurn();
         }
 
         // The button was released inside the cheese.
         void StepBack()
         {
             int c = _sinceCancel++;
-            Lift(1.9f, Film.Key(c, (0, 1f), (1, 0.96f), (2, 1.04f), (3, 1.1f), (4, 0.93f), (5, 1.05f), (6, 0.98f), (7, 1f)));
             ShowGap(Film.Key(c, (0, 1f), (3, 0.6f), (4, 0f)));
             if (c >= 7) State = Blade.Away;
         }
@@ -235,20 +236,17 @@ namespace SliceALot.TwinsMotion
             {
                 State = Blade.Ready;
                 _shown = _path.Count - 1;
-                Lift(1.9f, 1f);
                 gap.enabled = false;
             }
             else if (++_touched <= (_isCut ? 1 : 2))
             {
                 State = Blade.Touching;
                 _shown = _entry;
-                Lift(1.9f, _touched == 1 && !_isCut ? 0.92f : 0.86f);
+                if (_touched == 1) _sinceTouch = 0f;
             }
             else
             {
                 State = Blade.Inside;
-                // While the line is being aimed the cheese is not flattened any more: what is seen is what is cut.
-                Lift(1.9f, 1f);
                 if (!_isCut) _shown = Mathf.Max(_shown, mouse, _entry);
                 else if (_sinceCut++ == 0) _shown = (Mathf.Max(_shown, _entry) + _path.Count - 1) / 2;
                 else

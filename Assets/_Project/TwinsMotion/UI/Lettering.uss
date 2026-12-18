@@ -24,8 +24,3 @@
 .next:hover { background-color: rgb(236, 98, 72); }
 .next:active { background-color: rgb(184, 52, 34); translate: -50% -44%; scale: 0.97 0.94; }
 .next.blank { color: rgba(0, 0, 0, 0); }
-.turn {
-    position: absolute; right: 24px; top: 24px; margin: 0; padding: 10px 20px; font-size: 24px;
-    color: rgb(243, 223, 180); background-color: rgba(30, 24, 30, 0.75); border-width: 0; border-radius: 10px;
-}
-.turn:hover { background-color: rgba(70, 54, 70, 0.9); }
