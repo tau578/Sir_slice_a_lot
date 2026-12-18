@@ -9,6 +9,7 @@ Updated 2026-12-19.
 - **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the nine orders, the sawing hand, both kinds of scales, the reactions, the customers' lines, the gifts, the Moon and the list of errors. A script played it with simulated mouse events while there were still ten orders: all of them and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures before playtest 1](art/game-1-orders.jpg). The customers other than the twins are first drafts.
 - **Playtest 1**: Sergei played the whole game three times and likes it. The remarks are done: the paws, the back row, the gold, the beret, the Moon, no aliens: [pictures](art/game-2-after-playtest-1.jpg). After that a script played all nine orders, the epilogue and "Again", no errors in the console. See [playtests.md](playtests.md#playtest-1-of-the-whole-game-2026-12-18).
 - **The sound is in `Game.unity`**: the music and nine of the ten chosen sounds, see [sound.md](art/sound.md#in-the-game-scene-proposal). A script played all nine orders and the Moon: every sound came at its moment, no errors in the console.
+- **The customers say why they came**, one line before the item falls, in orders 1, 5–9 and with the Moon, see [story.md](story.md#what-they-say-when-they-come). In `Game.unity`.
 - The Unity project and this wiki.
 - Cutting with a swipe, as in Fruit Ninja: a dashed trail, straight or curved. The right button rotates.
 - Uneven cheese, scale, percentages, "Again" with a new shape.
@@ -28,7 +29,7 @@ Updated 2026-12-19.
 - The cheese is yellow in every scene. The base of the reference frame is built in a separate scene, `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`: the timber shop, the square, the goods, the light. The musketeers, the glove and the letters are stand-ins. [Compared with the mock-up](art.md#the-frame-in-unity); no errors in the console, not run in Play Mode.
 - The clay has no fingerprints any more, in every scene that uses it, see [art.md](art.md#agreed). Looked at only in the reference frame.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
-- **A draft of the itch.io page**: texts in two languages, a cover, five screenshots, the colours. No build on it, not public, see [itch.md](itch.md).
+- **A draft of the itch.io page**: texts in two languages, the key art, the cover and the background Sergei chose, the colours, five screenshots that are out of date. No build on it, not public, see [itch.md](itch.md).
 
 ## Next
 
@@ -42,6 +43,7 @@ Updated 2026-12-19.
 | Question | When we decide |
 |---|---|
 | The first drafts of the customers in `Game.unity`, the reactions of three and more customers, the pieces of the round one growing into whole ones, the new poses of the back row, the gold, the new Moon, see [design.md](design.md#the-game-in-the-agreed-look) | after Sergei plays `Game.unity` |
+| The new line of the mouse, "А я за сыром.", the English lines and how long a line stays, see [story.md](story.md#what-they-say-when-they-come) | after Sergei plays `Game.unity` |
 | The sawing hand in Unity: is it the one from the mock-up, and is its speed right, see [animation.md](art/animation.md#the-cut) | after Sergei plays `TwinsMotion.unity` |
 | The base of the reference frame in Unity: is it close enough to the mock-up, and do the plank walls stay, see [art.md](art.md#the-frame-in-unity) | after Sergei looks at the picture |
 | Order 7, the round one: the reactions, the gift and his name on the receipt are proposals, see [neverhood.md](art/neverhood.md) and [leaderboard.md](art/leaderboard.md#texts) | after Sergei plays the order |
@@ -51,7 +53,7 @@ Updated 2026-12-19.
 | The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the kings is staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | Sound in `Game.unity`: the volumes, the moments, the music during the cutting, whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | after Sergei listens to the game |
-| The itch.io page: the texts, the tags, the AI disclosure; which key art, cover and background, see [itch.md](itch.md) | after Sergei looks at the draft and the pictures |
+| The itch.io page: the texts, the tags, the AI disclosure, see [itch.md](itch.md) | after Sergei looks at the draft |
 | The place of the bit of receipt next to the customers' line, see [leaderboard.md](art/leaderboard.md#screens) | after Sergei sees it in `Game.unity` |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |

@@ -25,24 +25,28 @@
 
 All are in [itch/](itch/).
 
-- [Cover](itch/cover.png), 1260×1000: a frame of order 1 from `Game.unity` with the letters cut out of the approved [menu mock-up](art/main-menu-1-title.jpg).
+- [Cover](itch/cover.png), 1260×1000: the two-headed dragon quarrels with itself over a cheese.
+- [Key art](itch/key-art.jpg), 1920×1080: all the customers look at one cheese, the Sir's hand with the knife in front. On the page it is the "Embed BG", the picture behind the button that starts the game. itch.io does not scale that picture, so the page has [a copy of exactly 960×540](itch/key-art-960.jpg), the size of the window.
+- [Background](itch/background.jpg), 1440×1080: cheese, the customers' gifts and the goods of the shop on blue clay. It has no seams and repeats in both directions from the centre; at a window 1536 wide about 280 pixels are seen on each side of the column.
 - Screenshots, 1920×1080, from a scripted run of `Game.unity` on 2026-12-18: [lion and mouse](itch/screenshot-1.jpg), [musketeers](itch/screenshot-2.jpg), [the round one](itch/screenshot-3.jpg), [robbers](itch/screenshot-4.jpg), [kings](itch/screenshot-5.jpg). On the page the musketeers come first. The Moon is left out so as not to give the finale away. They were taken before commit 6c32284 and show the old look: the robbers' boss still has the fez (now a red beret), and the back rows of musketeers and kings have the old poses.
 
-## Key art, cover and background: drafts **[proposal]**
+## How the pictures were chosen
 
-Sergei asked for variants on 2026-12-18. Nothing is chosen yet and nothing of this is on the page.
+Sergei chose on 2026-12-19 (decision 77): key art A, cover C, background 3 with more things on it. The drafts:
 
 [Three key arts](itch/keyart-drafts.jpg), each as 16:9, as the 630×500 cover and as small as in a list of games:
 
 | | Idea | For | Against |
 |---|---|---|---|
-| A | Everybody wants this cheese: all the customers behind the counter, the Sir's hand with the knife in front | Shows the cast, the cheese and the action at once; Claude's choice for the key art | Faces get small in a list; the round one and two musketeers are not in it yet |
+| A | Everybody wants this cheese: all the customers behind the counter, the Sir's hand with the knife in front | Shows the cast, the cheese and the action at once; Claude's choice for the key art | Faces get small in a list |
 | B | The lion got a crumb, the mouse the rest | One joke that is read without words, also when small; Claude's choice for the cover | Shows only two customers; in the game the lion is owed more |
 | C | The two-headed dragon quarrels with itself | Large, clear shapes | Says the least about cutting and shares |
 
-[Three backgrounds](itch/background-drafts.jpg) behind the real draft page, for a window 1920 wide: 1, inside the shop (Claude's choice); 2, the clay town; 3, cheese and the customers' gifts as wrapping paper. How itch.io places a background on other widths and on a long page is **[not verified]**.
+[Three backgrounds](itch/background-drafts.jpg) behind the real draft page, for a window 1920 wide: 1, inside the shop (Claude's choice); 2, the clay town; 3, cheese and the customers' gifts as wrapping paper.
 
-The frames are made by [KeyArt.cs](itch/KeyArt.cs). It poses a preview copy of `Game.unity` and saves nothing in the project. It was run in a separate copy of the project: `Art.Run` as an editor script, with the folder for the pictures in `ART_OUT`. The letters were put on afterwards.
+The final pictures are made by [KeyArt.cs](itch/KeyArt.cs): it poses a preview copy of `Game.unity`, models the letters of the title as cheese and saves nothing in the project. It was run in a separate copy of the project: `Art.Run` as an editor script, with the folder for the pictures in `ART_OUT`. [Tile.cs](itch/Tile.cs) then blends the edges of the background. By hand: one stray white dot next to the robber on the left of the key art is painted over.
+
+**[not verified]** How the key art looks behind the start button: itch.io shows it only when there is a build.
 
 ## Before it goes public
 
