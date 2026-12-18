@@ -1,78 +1,88 @@
 # One more order: a tribute to The Neverhood
 
-**Status: under discussion.** Sergei asked for one more order that pays tribute to The Neverhood (2026-12-18). The only customer is the round one. What is cut, the shares and the place in the order are open. Everything below is a **[proposal]** unless it says otherwise. The nine agreed orders are in [story.md](../story.md#orders).
+**Status: the idea is agreed (Sergei, 2026-12-18).** One customer modelled in the manner of The Neverhood asks the Sir to cut him in three. Details marked **[proposal]** were not confirmed separately. The other pages and the game do not have this order yet, see [what has to change](#what-has-to-change).
 
-## Asked by Sergei
+## Agreed
 
-- The order must look like The Neverhood, as an homage (2026-12-18). The first drafts, our usual town and customers with only a joke from the game, did not look like it even roughly. They are rejected and not kept here.
-- In the second round he likes the character on the right, the round one. The long one on the left and the hole they wanted cut need another idea (2026-12-18).
-- In the third round he keeps only the round one, without a partner. The item needs more thought, and it does not have to be cut in two (2026-12-18).
+- **The customer** is the round one, alone.
+- **What is cut** is the customer himself, in three equal parts.
+- **The background stays ours**: the usual shop and town. The black void and the land of the game are out, so the tribute is in the customer and his joke.
+- **The order is added to the agreed row** by its difficulty, and the others keep their sequence. Sergei left the exact place to the curve; order 7 is the **[proposal]** from it, see below.
 
-## The look
+## The order
 
-Compared with screenshots of the game. In this one order the picture leaves our town:
-
-| In the game | In the mock-ups |
+| | |
 |---|---|
-| Buildings on scraps of land in a black void | No sky and no town: black, with small islands far away |
-| Green ground on brown cliffs | The green hills behind the customers; in the second variant, the counter itself |
-| Cream houses like bottles, with an arched door and pegs | Our own house of the same kind |
-| Rust-red arches with holes, purple spirals | A tree bent into an arch, curls at the edges |
-| Post-like heads on thin necks, thick lips, ball eyes, big buttons, puffed sleeves, large hands | One character of our own, see below |
-| Rough clay, dark shadows, one warm light | Deeper marks on the clay and less fill light than in the other orders |
+| Place | 7, between the husband and wife and the robbers. The robbers become 8, the kings 9, the aliens 10 |
+| Shares, planned cuts | 1:1:1, 2 |
+| The line on the counter | Мне скучно. Порежьте меня на троих. / I'm bored. Make three of me. The Russian one was in the mock-up he chose; the English one is a **[proposal]** |
+| What is new for the player | The customer is the item. His face and button mark the middle, but a third is needed |
+| What it recalls | The creator alone in an empty world who made himself company; a world where everything is clay |
 
-Two variants of the place, both drawn with the first pair, which is rejected:
+Pictures: [the order](neverhood-1-order.jpg), [after a good cut](neverhood-2-good.jpg), [after a bad cut](neverhood-3-bad.jpg). The dashed lines only show the number of cuts. The figures keep the volume: their sizes agree with the percentages.
 
-- [The void comes to the shop](neverhood-1-shop.jpg): the timber stall stays, only the view outside changes. Cheaper, and the shelves with the gifts stay.
-- [The shop is in their land](neverhood-2-land.jpg), recommended: a scrap of land stands where the counter was, with the line on its cliff. Closer to the game. The shelves are gone for one order.
+## How he looks
 
-## The round one
+A wide cream head, two ball eyes of different sizes, one eyelid half down, thick red lips, three pegs for hair, an orange vest with a big purple button, puffed sleeves, large hands. From the manner of the game: thick lips, ball eyes, the big button, puffed sleeves. The clay and the light are the same as for the other customers.
 
-Sergei likes him (2026-12-18), so he stays as drawn. A wide cream head, two ball eyes of different sizes, one eyelid half down, thick red lips, three pegs for hair, an orange vest with a big purple button, puffed sleeves. He comes alone.
+To be cut he sits on the counter as one solid lump: no neck, arms pressed to the sides, hands on the belly. There are no gaps between the arms and the body, see the [constraints](../story.md#constraints).
 
-## What he wants cut
+## Scene by scene **[proposal]**
 
-He is alone, so the joke starts with the question why he needs shares at all. Three variants:
+1. He comes to the counter alone, climbs on it and presses himself into a lump.
+2. While the player turns him, only his eyes move.
+3. The cut shows plain clay: no insides, no blood, and he is not hurt.
+4. On the [kitchen scales](../design.md#kitchen-scales) each piece grows into a whole one of its own size.
+5. **Good cut:** three equal ones look at each other, and all start talking at once.
+6. **Bad cut**, the gesture of the group: the big one looks down at the others and is pleased, the middle one bares his teeth at him, the tiny one pouts. Who is who depends on the share.
+7. **Gift:** his spare button, purple.
 
-| | Himself (recommended) | For later | Guests |
-|---|---|---|---|
-| Picture | [Order](neverhood-3-himself.jpg), [after a bad cut](neverhood-4-himself-bad.jpg) | [Order](neverhood-5-later.jpg) | [Order](neverhood-6-guests.jpg) |
-| What is cut | He himself: he sits on the spot as one lump, arms pressed to his sides | A crooked fruit: a heavy bottom, a thin bent top | A lopsided birthday cake in three tiers |
-| Shares, planned cuts | 1:1:1, 2 | 1:3, 1 | 1:1:1, 2 |
-| The line | Мне скучно. Порежьте меня на троих. / I'm bored. Make three of me. | Четверть сейчас. Остальное на потом. / A quarter now. The rest for later. | Жду троих гостей. Режьте поровну. / Three guests are coming. Equal slices. |
-| What it recalls | The lonely creator who made himself company; everything there is clay | The fruit and the very long burp | The empty world |
-| What is new for the player | The customer is the item. His face and button mark the middle, but a third is needed | The only order where the smaller share is a quarter | Little: the dragon with three heads asks for the same shares |
-| After a good cut | Each piece grows into a whole small one, and the three start talking at once | He eats the quarter, waits a second, eats the rest, then one very long burp | Nobody comes. He puts on the hats in turn and eats for each guest |
-| After a bad cut | A big, a middle and a tiny one, and they do not get on | "Now" turns out bigger than "later", and he is offended by his own lunch | The hats do not match the slices |
-| Gift | His spare button | The fruit's leaf | A party hat |
+## Why order 7
 
-The first is recommended: no other order cuts the customer, the line is funny without knowing the game, and it carries the main thought of the game, a creator alone in an empty world. It is clay inside as well, so it does not look cruel.
+| Order | Shares | Why he is harder or easier |
+|---|---|---|
+| 5. Dragon with three heads | 1:1:1 | The same shares on a cheese. He comes later: he is no wheel, and his face pulls the knife to the wrong place |
+| 6. Husband and wife | 1:1 | One cut. The first order without cheese, so he follows it |
+| **7. The round one** | **1:1:1** | **Two cuts on a lump with a wide belly and a narrower head** |
+| 8. Robbers | 3:2:1 | Two cuts too, but three different shares |
+| 9. Six kings | 1:1:1:1:1:1 | Three cuts |
 
-The sizes in the picture of the bad cut agree with the percentages under it; the dashed lines only show the number of cuts.
+Calculated on 2026-12-18 on a simplified lump of 14 ellipsoids with the proportions of the mock-up, 300 random angles:
 
-**[not verified]** None of the items has been measured like those in [design.md](../design.md#what-is-cut), so how hard they are to cut is a guess.
+- **In half, blind through the centre**, as in [design.md](../design.md#what-is-cut): median error 4.5%, from 11.6% for the worst tenth. That is close to the crooked cheese and the blanket (5.1%).
+- **In thirds, at equal widths of the silhouette**: median error 17.9%. A plain ellipsoid gives 14.8%, so a third by eye is a little harder on him than on an even lump.
 
-## Other ideas
+This is a calculation, not player behaviour, and the script is not in the repository. The shape in the game has to be measured again **[not verified]**.
 
-| Idea | What is cut | The joke | Why it is not above |
-|---|---|---|---|
-| Beast | The same fruit, 1:1 | "He usually eats me. Today we share." After a bad cut the beast eats the round one too | Needs a second customer |
-| Author | A lump of leftover clay, 1:1 | A huge human hand shares the leftovers with the one it modelled | Needs a second customer |
-| Headless | A spare head, 1:1 | "He needs a head. I need a spare." | Needs a second customer |
-| Hole | A funnel with turf around its edge, 1:1 | They come to a cheese shop for a hole and jump into their halves | Sergei asked for another item |
-| Chronicle | A slab covered with writing, 1:1 | Nobody wants the bigger share: it has to be read | Needs a second customer, and the text to be read |
+## What has to change
 
-The pictures of the beast, the author and the headless one are in the commit `d096c20`.
+| Page | Change |
+|---|---|
+| [story.md](../story.md) | The new row 7, ten orders, the robbers, kings and aliens move by one. The constraint "Living things are never cut" needs this exception, or the order contradicts it |
+| [design.md](../design.md) | Ten orders, the lump in the table of items, the keys in Play Mode: 1–9 are no longer enough |
+| [customers.md](customers.md) | A row in "Who they are" and a row in the reactions; new numbers for the last three groups |
+| [ui.md](ui.md) | The line in both languages |
+| [art.md](../art.md) | The gift in the list, ten gifts; the four times of day are counted from 0, 3, 6 and 9 orders |
+| [leaderboard.md](leaderboard.md) | One more line in the receipt, 10,000 points at most instead of 9,000 |
+| [decisions.md](../decisions.md) | A row for this order; decisions 24, 41 and 42 speak of nine |
+| [status.md](../status.md) | The discussion is closed |
 
-## Place in the order
+In the game: `Order.cs`, `Texts.cs`, a new solid for the lump, a place on the shelves.
 
-An extra, tenth order between the robbers and the kings: a short joke between two hard orders. The nine agreed orders keep their sequence. The cost: one more line in the receipt, 10,000 points at most instead of 9,000, and about 40 seconds of play **[not verified]**.
+## Rejected
 
-The other way is a secret order without points; then few players see it.
+| Idea | Why |
+|---|---|
+| Our usual customers with only a joke from the game | Did not look like The Neverhood even roughly (Sergei) |
+| The black void and the land of the game as the background | The background stays ours (Sergei) |
+| A second customer: a long one, a beast, the author's hand, a headless one | He stays alone (Sergei) |
+| Other items: a hole, a fruit, a lump of clay, a spare head, a cake for three guests | He himself was chosen (Sergei) |
+
+The pictures of the rejected variants are in the commits `a70119c`, `d096c20` and `a61f3a2`.
 
 ## Rights
 
-According to articles and a fan wiki, the rights to The Neverhood belong to Electronic Arts; there is no official confirmation **[not verified]**. Its characters, names, music and pictures would need permission. The mock-ups follow its manner, but the character, the house and the land are our own, and nothing was copied from the game's files.
+According to articles and a fan wiki, the rights to The Neverhood belong to Electronic Arts; there is no official confirmation **[not verified]**. Its characters, names, music and pictures would need permission. This order takes none of them: the customer and the joke are our own, only the manner is a tribute, and nothing was copied from the game's files.
 
 ## Sources
 
