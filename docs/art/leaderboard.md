@@ -8,6 +8,7 @@
 - **Points: every 5 percentage points of error halve them** (Sergei, 2026-12-18), see below.
 - **The screens and their texts** (Sergei, 2026-12-18): [the end of the game](leaderboard-1-final-ru.jpg), [the other states](leaderboard-2-states.jpg).
 - **Only your own best games, kept in this browser** (Sergei, 2026-12-18). This confirms [decision 12](../decisions.md): no server, no names, no shared ranking.
+- **The list is called "Доска почёта" in Russian, "Wall of Fame" in English** (Sergei, 2026-12-18), on the board and in the menu link. It is a real board hanging in the shop, and all five places belong to the same person. Not taken: "Таблица лидеров" / "Leaderboard", "Лучшие игры" / "Best games", "Глаз-алмаз" / "A Good Eye", "Лучшие чеки" / "Best Receipts", "Зал славы" / "Hall of Fame".
 
 ## Points
 
@@ -56,13 +57,13 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | Total | Итого, из 9 000 | Total, of 9,000 |
 | Bottom of the receipt | Луна возврату не подлежит | No refunds on the Moon |
 | Stamp | Рекорд | Record |
-| Board | Лучшие игры | Best games |
+| Board, menu link | Доска почёта | Wall of Fame |
 | Empty board | Сыр ещё цел | The cheese is still whole |
 | Buttons | Ещё раз, Назад | Again, Back |
 | After an order | Мимо на 3,3 % | Off by 3.3% |
 | Credits | Автор: Сергей Воронов, Шрифт: Rubik | Made by Sergei Voronov, Typeface: Rubik |
 
-The sounds join the credits when there are any. **[proposal]** The [main menu](main-menu.md) calls its link "Таблица лидеров" / "Leaderboard"; since the list is your own, "Лучшие игры" / "Best games" is the more exact name.
+The sounds join the credits when there are any.
 
 ## Type
 
