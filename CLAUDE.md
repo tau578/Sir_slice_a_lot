@@ -1,4 +1,4 @@
-# Sir Slice-a-lot ("Поровну", "Even Shares")
+# Sir Slice-a-lot ("Поровну", "Fair Share")
 
 A short comedy game about judging by eye: cut cheese into equal shares, and in the finale cut the Moon. Unity 6000.3.11f1, URP; the target is a browser and a mouse.
 

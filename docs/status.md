@@ -37,7 +37,6 @@ Updated 2026-12-18.
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early, see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
-| Title: "Поровну" ("Even Shares") or Sir Slice-a-lot | before publishing |
 | Git LFS for models and textures | before the first large asset |
 
 ## Not verified
