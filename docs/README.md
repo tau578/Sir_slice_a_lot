@@ -8,6 +8,7 @@ One page answers one question. Each fact is written down in one place, and the o
 | [brief.md](brief.md) | What the game is and why (the original brief, not edited) |
 | [decisions.md](decisions.md) | What was decided after the brief, and why |
 | [design.md](design.md) | How the game behaves now, with all the numbers |
+| [story.md](story.md) | Who comes to the counter, in what order, what is cut and how it ends (under discussion) |
 | [architecture.md](architecture.md) | How the code and the scene are organised |
 | [art.md](art.md) | How the game looks (under discussion) |
 | [quality-bar.md](quality-bar.md) | The criteria for good work. Private: exists only on Sergei's computer and is not in git |

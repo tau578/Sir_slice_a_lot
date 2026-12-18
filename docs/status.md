@@ -23,9 +23,9 @@ Updated 2026-12-18.
 | Question | When we decide |
 |---|---|
 | Art style | separate discussion |
+| Order of the customers, the epilogue and what happens to the Moon, see [story.md](story.md) | under discussion now |
 | Score threshold: 0.25 from the brief or 0.10, see [design.md](design.md) | before the results table |
 | The makeweight | after the playtest |
-| How the scale shows 3, 4 and 6 pieces and 2:1 shares: now there are two pans, balanced only at 50:50 | before several cuts |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place | before several cuts |
 | What goes in the table before there are customers | before the results table |
 | Title: "Поровну" ("Even Shares") or Sir Slice-a-lot | before publishing |
