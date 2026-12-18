@@ -4,6 +4,7 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 
 | No. | Date | Decision | Why | Who |
 |---|---|---|---|---|
+| 70 | 2026-12-18 | The credits stand on a paper slip under the Moon, with the full text the licence of the music asks for. See [art/leaderboard.md](art/leaderboard.md#the-receipt-redrawn) | No reason was recorded. Rejected: short lines on the counter with links, which Claude had recommended | Sergei |
 | 69 | 2026-12-18 | The lines of orders 7 and 8 stand on the counter in two lines, one large and one small; their English texts and the hint of order 7, "Three cuts, four pieces", are agreed. See [art/ui.md](art/ui.md#tasks) | They are too long for one line | Sergei agreed to Claude's proposal |
 | 68 | 2026-12-18 | The nugget is metal and knobbly, the Moon has craters with rims on every side and shows yellow cheese where it is chipped. The customers of the back row stand with hands on hips or crossed arms, and the dragon's paws lie on the counter | Playtest 1: the nugget did not look like gold, the Moon looked pale and poor, the musketeers behind leaned on an invisible table, the paws hung in the air | Sergei: what is wrong; how it is done, and the same poses for the two kings and the safecracker behind: Claude |
 | 67 | 2026-12-18 | The robbers' boss wears a red beret, not a fez | A fez could offend people. All three robbers now wear berets or a cap, each of a different colour | Sergei |
