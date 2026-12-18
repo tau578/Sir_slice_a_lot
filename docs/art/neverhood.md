@@ -1,6 +1,6 @@
 # One more order: a tribute to The Neverhood
 
-**Status: the idea is agreed (Sergei, 2026-12-18).** One customer modelled in the manner of The Neverhood asks the Sir to cut him in four. Details marked **[proposal]** were not confirmed separately. The other pages and the game do not have this order yet, see [what has to change](#what-has-to-change).
+**Status: the idea is agreed (Sergei, 2026-12-18).** One customer modelled in the manner of The Neverhood asks the Sir to cut him in four. Details marked **[proposal]** were not confirmed separately. The other pages have this order; the game does not yet, see [what has to change](#what-has-to-change).
 
 ## Agreed
 
@@ -15,7 +15,8 @@
 |---|---|
 | Place | 7, between the dragon with three heads and the robbers |
 | Shares, planned cuts | 1:1:1:1, 3 |
-| The line on the counter | Мне скучно. Порежьте меня на четверых. / I'm bored. Make four of me. The English one is a **[proposal]** |
+| The line on the counter | Мне скучно. Порежьте меня на четверых. / I'm bored. Make four of me. The English one is a **[proposal]**. The Russian one is too long for one line together with its dashes, see [ui.md](ui.md#tasks) |
+| Name on the receipt | Круглый / The round one **[proposal]** |
 | What is new for the player | The customer is the item. Three cuts that must not cross: the musketeers taught the cross, here it makes a piece too many |
 | What it recalls | The creator alone in an empty world who made himself company; a world where everything is clay |
 
@@ -71,18 +72,7 @@ This is a calculation, not player behaviour, and the script is not in the reposi
 
 ## What has to change
 
-| Page | Change |
-|---|---|
-| [story.md](../story.md) | The husband and wife move to 5 and the dragon to 6, also in the turning points. The new row 7, ten orders, the robbers, kings and aliens move by one. The constraint "Living things are never cut" needs this exception, or the order contradicts it |
-| [design.md](../design.md) | Ten orders, the lump in the table of items, the keys in Play Mode: 1–9 are no longer enough, the hint about the cuts that must not cross |
-| [customers.md](customers.md) | A row in "Who they are" and a row in the reactions; new numbers for the spouses, the dragon and the last three groups |
-| [ui.md](ui.md) | The line in both languages |
-| [art.md](../art.md) | The gift in the list, ten gifts, the spouses' and the dragon's in the new order; the four times of day are counted from 0, 3, 6 and 9 orders |
-| [leaderboard.md](leaderboard.md) | One more line in the receipt, the spouses before the dragon, 10,000 points at most instead of 9,000 |
-| [decisions.md](../decisions.md) | A row for this order, the swap and the three obligatory cuts; decisions 24, 41 and 42 speak of nine |
-| [status.md](../status.md) | The discussion is closed |
-
-In the game: `Order.cs`, `Texts.cs`, a new solid for the lump, a place on the shelves.
+The wiki has this order since 2026-12-18. The game still has nine orders. It needs: `Order.cs`, `Texts.cs`, a new solid for the lump, a place for the gift on the shelves.
 
 ## Rejected
 

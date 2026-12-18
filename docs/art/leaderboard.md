@@ -53,7 +53,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | Receipt, title | Поровну | Fair Share |
 | Receipt, columns | мимо, очки | off by, points |
 | Lines 1–6 | Близнецы, Дракон, Мушкетёры, Лев и мышь, Муж и жена, Снова дракон | Twins, Dragon, Musketeers, Lion and mouse, Married couple, Dragon again |
-| Line 7, the [round one](neverhood.md) | no name yet | no name yet |
+| Line 7, the [round one](neverhood.md) | Круглый **[proposal]** | The round one **[proposal]** |
 | Lines 8–10 | Грабители, Короли, Инопланетяне | Robbers, Kings, Aliens |
 | Last line | Луна: даром | The Moon: free |
 | Total | Итого, из 10 000 | Total, of 10,000 |
@@ -74,5 +74,5 @@ Rubik for everything, as in [ui.md](ui.md#shared-rules-for-every-screen). Black 
 ## Not verified
 
 - What happens to the points when a cut leaves a lot of crumbs: they count as an error, and nobody has played it yet.
-- The receipt with ten lines: the pictures have nine, so whether the tenth fits has not been checked.
+- The receipt with ten lines: the pictures have nine. By calculation the tenth fits if the lines stand 33 apart instead of 36; not drawn yet.
 - The receipt in UI Toolkit. The paper is a picture, the lines on it are ordinary labels.

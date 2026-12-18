@@ -50,7 +50,7 @@ Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The
 
 Line 8 does not name the shares: the fractions in front of the robbers do. It is too long for one line even at size 30 (an estimate from the number of letters). **[proposal]** The first sentence is the task at full size, the second goes below it in small text, like "2 pieces of 3"; when pieces are missing, that message replaces both.
 
-Whether line 7 fits on one line has not been measured **[not verified]**.
+Line 7, measured in Rubik Black in a browser: at size 40 the Russian line is 896 wide (line 3 is 497), so it fits into 700 only at size 31, and then nothing is left for the three dashes. **[proposal]** Two lines, as for line 8, but the other way round: "Мне скучно." small above, "Порежьте меня на четверых." below it at full size. The English line is 559 wide and needs no change.
 
 ## Shared rules for every screen
 
@@ -65,7 +65,7 @@ Taken from the approved mock-ups. Sizes are given for a window height of 720.
 
 ## Languages and long strings
 
-- The longest task takes 540 of the 700 free on the counter at size 39-44; none of the tasks above goes lower, except line 8, which takes two lines, and line 7, which has not been measured. A longer one shrinks to 30 at most, then it is rewritten.
+- The longest task takes 540 of the 700 free on the counter at size 39-44; none of the tasks above goes lower, except line 8, which takes two lines, and the Russian line 7, which does not fit together with its dashes. A longer one shrinks to 30 at most, then it is rewritten.
 - The task and its dashes are centred together, so both languages stay in the middle.
 - The button is wide enough for both languages and does not change size.
 
