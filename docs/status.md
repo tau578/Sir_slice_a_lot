@@ -17,6 +17,7 @@ Updated 2026-12-18.
 - 78 tests for the cut, several cuts, the cheese, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console. With the new cheese only order 2 was played this way, in a copy of the project.
 - The customers are agreed in mock-ups: who they are, how they look, stand and react, see [customers.md](art/customers.md). Only the twins have a model so far.
 - The final screen and the points formula are agreed in mock-ups, see [leaderboard.md](art/leaderboard.md). Neither is in the code yet.
+- The animation is agreed in moving mock-ups with the twins as the example, see [animation.md](art/animation.md). What is still to be drawn is in its list for production. Nothing of it is in the game yet.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next
@@ -29,11 +30,12 @@ Updated 2026-12-18.
 
 | Question | When we decide |
 |---|---|
-| Art style | separate discussion |
-| The new cheese: its colours, the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |
+| The reference frame, in pale or yellow cheese, and the wood colours of the shop, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the pictures |
+| One more order, a tribute to The Neverhood. The order of the customers stays as it is until then | separate discussion |
+| The new cheese, already chosen for the reference frame: its colours, the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |
 | The exact colours of the four palettes, see [palette.md](art/palette.md#switching-in-the-main-menu) | when the main menu is built in Unity |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
-| The turning points: the dragon growing a third head, how to show the fame growing, how the finale and the epilogue are staged, see [story.md](story.md) | after trying `Progression.unity` |
+| The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the aliens is staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early, see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
