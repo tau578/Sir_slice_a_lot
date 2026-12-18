@@ -95,7 +95,7 @@ In the approved mock-ups:
 
 **The knife goes with the mouse** (Sergei, 2026-12-18): the glove with the knife is at the cursor, and the cheese opens during the swipe. Rejected: drawing the whole line first and then pushing the knife through along it.
 
-Frames of the approved mock-up, 12 per second:
+Frames of the approved mock-up, 12 per second, and the [storyboard](animation-4-cut.jpg): the last cut in rows 1 and 2, a cut that is not the last in row 3, a button released inside the cheese in row 4.
 
 | Frames | What happens |
 |---|---|
@@ -109,11 +109,34 @@ Frames of the approved mock-up, 12 per second:
 | 31–33 | **Last cut:** the pieces land, flatten, bounce once; the customers hop from the blow |
 | 21–30 | **Not the last cut:** the pieces open, close again and leave a thin seam, as in [design.md](../design.md#the-whole-game-in-a-row) |
 
+If the button is released inside the cheese **[proposal]**, the knife tugs twice, jerks out upwards and the cheese closes behind it without a mark, 8 frames. The customers breathe out.
+
 What follows from this choice:
 
 - **[proposal]** The hand is on the screen only while the button is held. While the player turns and judges the cheese, nothing covers it.
 - **[proposal]** The hand comes from the lower right and the blade points up and to the left, so the line stays visible next to it.
 - **[proposal]** In the mock-up the mouse itself slows down in the cheese. A real swipe can be faster, so inside the cheese the picture of the knife may lag 1–2 steps behind the cursor. The cut is still computed from the mouse.
+
+## The scale
+
+**Waiting for Sergei's choice** between two ways to hold the tension, shown side by side on the two pans and on the kitchen scales:
+
+- **A. Honest swinging.** The scale swings and dies out at the answer, as in the grey prototype.
+- **B. A false calm [proposal], recommended.** The swinging dies out exactly level, everybody freezes, and then the scale drops to the answer with a knock. On equal shares it only twitches and stays level, so the pause gives nothing away.
+
+| Frames, A | Frames, B | What happens |
+|---|---|---|
+| 3–12 | 3–12 | The pieces drop from above, not together: the left one lands on 8, the right one on 10 as the scale comes back. Each bounces once |
+| 8–34 | 8–27 | Swinging. Both customers turn their heads after the lower pan, like at a tennis match |
+| 34–38 | 27–40 | Freeze: the customers lean in and stare. In B the scale trembles slightly, one gulps, a drop of sweat runs down |
+| 38 | 41–44 | The answer. In B the scale twitches the other way, drops too far and settles in 3 frames |
+| 44 | 47 | The reaction starts, as in [the table above](#customers-waiting-and-reacting) |
+
+- Both last 6 s in the mock-up together with the reaction. B brings the answer 3 frames later than A, 0.25 s.
+- **Kitchen scales:** the same timing, but the needles do not stop together: each next customer gets the answer 2 frames, 0.17 s, after the one before. In B the needles freeze on the green mark.
+- **[proposal]** At the kitchen scales a customer cannot sink behind the counter: their own piece hides them. They duck a little and come back.
+- **[proposal]** The percentages appear together with the reaction, not before it. How they appear is the UI motion topic.
+- The lion and the mouse here are the draft looks from [customers.md](customers.md).
 
 ## Topics
 
