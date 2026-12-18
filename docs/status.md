@@ -2,19 +2,20 @@
 
 Updated 2026-12-18.
 
-**Stage: the first version of the whole game in the agreed look is ready to play:** `Assets/_Project/Stage/Game.unity`, see [design.md](design.md#the-game-in-the-agreed-look). The two grey scenes stay: `Assets/_Project/Scenes/Prototype.unity` is one cut, for the first playtest. `Assets/_Project/Scenes/Progression.unity` is the whole game in a row: ten orders and the epilogue.
+**Stage: the first version of the whole game in the agreed look is ready to play:** `Assets/_Project/Stage/Game.unity`, see [design.md](design.md#the-game-in-the-agreed-look). The two grey scenes stay: `Assets/_Project/Scenes/Prototype.unity` is one cut, for the first playtest. `Assets/_Project/Scenes/Progression.unity` is the whole game in a row: nine orders and the epilogue.
 
 ## Done
 
-- **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the ten orders, the sawing hand, both kinds of scales, the reactions, the customers' lines, the gifts, the Moon and the list of errors. A script played it with simulated mouse events: all ten orders and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures](art/game-1-orders.jpg). The customers other than the twins are first drafts.
+- **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the nine orders, the sawing hand, both kinds of scales, the reactions, the customers' lines, the gifts, the Moon and the list of errors. A script played it with simulated mouse events while there were still ten orders: all of them and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures](art/game-1-orders.jpg). The customers other than the twins are first drafts.
+- **Playtest 1**: Sergei played the whole game three times and likes it. The remarks are done: the paws, the back row, the gold, the beret, the Moon, no aliens, see [playtests.md](playtests.md#playtest-1-of-the-whole-game-2026-12-18).
 - The Unity project and this wiki.
 - Cutting with a swipe, as in Fruit Ninja: a dashed trail, straight or curved. The right button rotates.
 - Uneven cheese, scale, percentages, "Again" with a new shape.
 - The cheese looks like cheese in all three scenes: rind, flesh, eyes, a new mesh each time, see [cheese.md](art/cheese.md). Everything else is still grey.
 - Russian and English, with a switch in the corner.
-- The whole progression in grey: several cuts, unequal shares, eight kinds of items, two pans or a kitchen scale for each customer, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
+- The whole progression in grey: several cuts, unequal shares, seven kinds of items, two pans or a kitchen scale for each customer, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
 - An order is weighed only when every customer has a piece, see [design.md](design.md#when-the-cutting-ends). This came from Sergei's first run.
-- The robbers with a gold nugget replaced the pirates (order 8): Sergei's cut of the pirate ship ended in the gap between the mast and the hull, see [design.md](design.md#what-is-cut). The shape of the nugget waits for his opinion.
+- The robbers with a gold nugget replaced the pirates (order 8): Sergei's cut of the pirate ship ended in the gap between the mast and the hull, see [design.md](design.md#what-is-cut). After playtest 1 it is knobbly and made of metal.
 - 107 tests for the cut, several cuts, the cheese, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console. With the new cheese only order 2 was played this way, in a copy of the project.
 - The customers are agreed in mock-ups: who they are, how they look, stand and react, see [customers.md](art/customers.md). The twins have a model, the others first drafts in `Game.unity`.
 - A tribute to The Neverhood is agreed as the new order 7: the round customer asks to be cut in four, see [neverhood.md](art/neverhood.md). The couple and the dragon with three heads swapped places. The code has the new row and his shape since 2026-12-18, see [design.md](design.md#what-is-cut). Order 7 has been played only by a script, in `Game.unity` and in `Progression.unity`.
@@ -29,7 +30,7 @@ Updated 2026-12-18.
 
 ## Next
 
-1. Sergei plays `Game.unity` and says what is wrong. Then, in the order he chooses: the transition between customers, the points with the receipt, the main menu, the sound, better models of the customers.
+1. Sergei looks at the changes after playtest 1. Then, in the order he chooses: the transition between customers, the points with the receipt, the main menu, the sound, better models of the customers.
 2. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
 3. Sergei looks at [the frame in Unity](art.md#the-frame-in-unity) next to the mock-up and says what is wrong. The grey scenes stay grey until he says otherwise.
 4. Sergei decides on the shares, the number of cuts and the items that do not work.
@@ -38,31 +39,32 @@ Updated 2026-12-18.
 
 | Question | When we decide |
 |---|---|
-| The first drafts of the customers in `Game.unity`, the reactions of three and more customers, the pieces of the round one growing into whole ones, the colours of the Moon, see [design.md](design.md#the-game-in-the-agreed-look) | after Sergei plays `Game.unity` |
+| The first drafts of the customers in `Game.unity`, the reactions of three and more customers, the pieces of the round one growing into whole ones, the new poses of the back row, the gold, the new Moon, see [design.md](design.md#the-game-in-the-agreed-look) | after Sergei plays `Game.unity` |
 | The sawing hand in Unity: is it the one from the mock-up, and is its speed right, see [animation.md](art/animation.md#the-cut) | after Sergei plays `TwinsMotion.unity` |
 | The customers' lines about the result: the English texts and the place on the screen, see [verdicts.md](art/verdicts.md) | before they go into the code |
 | The base of the reference frame in Unity: is it close enough to the mock-up, and do the plank walls stay, see [art.md](art.md#the-frame-in-unity) | after Sergei looks at the picture |
 | The wood colours of the shop in the four palettes, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the picture |
-| Order 7, the round one: the English line, the hint, the reactions and the gift are proposals, and he has no name on the receipt yet, see [neverhood.md](art/neverhood.md) and [leaderboard.md](art/leaderboard.md#texts). The line is in the code as proposed | after Sergei plays the order |
+| Order 7, the round one: the reactions, the gift and his name on the receipt are proposals, see [neverhood.md](art/neverhood.md) and [leaderboard.md](art/leaderboard.md#texts) | after Sergei plays the order |
 | The new cheese, whose look and yellow colour are chosen from the mock-up: the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |
 | The exact colours of the four palettes, see [palette.md](art/palette.md#switching-in-the-main-menu) | when the main menu is built in Unity |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
-| The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the aliens is staged, see [story.md](story.md) | after trying `Progression.unity` |
+| The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the kings is staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | Sound: whether music plays during the cutting, and whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | before the sounds go into the game |
 | The itch.io page: the texts, the cover, the tags, the AI disclosure, see [itch.md](itch.md) | after Sergei looks at the draft |
+| The receipt for the nine present orders and the credit for the music: on the counter or on a paper slip, see [leaderboard.md](art/leaderboard.md#the-receipt-redrawn-proposal) | after Sergei looks at the pictures |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
 | Git LFS for models and textures | before the first large asset |
 
 ## Not verified
 
-- `Game.unity`: how long a frame takes, a browser, a window that is not 16:9, the other three palettes. All runs were scripted at a fixed frame time, so nobody has judged the pace yet.
+- `Game.unity`: how long a frame takes, a browser, a window that is not 16:9, the other three palettes. Sergei has played it at full speed and had no remarks about the pace.
 - One scripted run of `Game.unity` got no answer to the mouse at all: none of its strokes marked a line. It came right after a full test run; five later runs, one of them after a full test run again, were fine. The cause is not found. If the knife ever does not answer to a person, start here.
-- Nobody else has played yet: we do not know what feels good or fair.
+- Nobody but Sergei has played yet: we do not know what feels good or fair.
 - A curved cut may make the game easier, because it can go around a bulge. Watch for this in the playtest.
 - In the editor a crooked cheese is built in about 270 ms, 446 at worst, and one cut of it takes about 41 ms, 133 at worst; the first order's wheel takes 56 and 198. It was 35 and 54 before the eyes. The cheese shader has not been tried in a browser either. In the order with six kings each of the three cuts takes 45–65 ms, 103 at worst, plus about 8 ms for the new meshes; the island itself is built in about 170 ms. Not measured in a browser.
-- The row of orders, then nine, has been played only by a script, with straight cuts near the centre. Whether it is fun, and how long it takes a person, is unknown.
+- Orders 6 to 9 may be too hard: in three runs Sergei never got below 11% in them, see [playtests.md](playtests.md#playtest-1-of-the-whole-game-2026-12-18).
 - The kings' island may be too hard, see [design.md](design.md#what-is-cut).
 - The step of 5 percentage points in the points formula is to be tuned in playtests, see [leaderboard.md](art/leaderboard.md#points).
 - No HTML5 build has been made, so the download size is unknown.

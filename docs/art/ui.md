@@ -16,7 +16,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 |---|---|
 | Inspection, order 1 | The task, a dash for each cut left, two mouse hints: left button "Режьте" / "Cut", right button "Вращайте" / "Turn" |
 | Inspection, later orders | The task and the dashes, no hints |
-| Inspection, order 7 **[proposal]** | Also a hint that the cuts must not cross, for example "Три разреза, четыре куска" / "Three cuts, four pieces" |
+| Inspection, order 7 | Also a hint that the cuts must not cross: "Три разреза, четыре куска" / "Three cuts, four pieces" |
 | Unequal shares | Also the share owed, on the counter in front of each customer: 1/2, 1/3, 1/6 |
 | Cut | The same. A dash disappears after each cut |
 | Planned cuts made, pieces missing | "Не всем хватило" / "Not enough for everyone", one dash, and below it "2 куска из 3" / "2 pieces of 3" |
@@ -42,14 +42,14 @@ Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The
 | 4 | Льву вдвое больше | Twice as much for the lion |
 | 5 | Одеяло. Пополам. | The blanket. In half. |
 | 6 | Теперь нас трое | There are three of us now |
-| 7 | Мне скучно. Порежьте меня на четверых. | I'm bored. Make four of me. **[proposal]** |
-| 8 | На троих, пожалуйста. И без лишних вопросов. | Three ways, please. And no questions asked. **[proposal]** |
+| 7 | Мне скучно. Порежьте меня на четверых. | I'm bored. Make four of me. |
+| 8 | На троих, пожалуйста. И без лишних вопросов. | Three ways, please. And no questions asked. |
 | 9 | Остров. На шестерых. | The island. Six ways. |
 | Moon | Луну. Сколько не жалко. | The Moon. Help yourself. |
 
-Line 8 does not name the shares: the fractions in front of the robbers do. It is too long for one line even at size 30 (an estimate from the number of letters). **[proposal]** The first sentence is the task at full size, the second goes below it in small text, like "2 pieces of 3"; when pieces are missing, that message replaces both.
+Line 8 does not name the shares: the fractions in front of the robbers do. It is too long for one line even at size 30 (an estimate from the number of letters). So it takes two lines (Sergei, 2026-12-18): the first sentence is the task at full size, the second goes below it in small text, like "2 pieces of 3"; when pieces are missing, that message replaces both.
 
-Line 7, measured in Rubik Black in a browser: at size 40 the Russian line is 896 wide (line 3 is 497), so it fits into 700 only at size 31, and then nothing is left for the three dashes. **[proposal]** Two lines, as for line 8, but the other way round: "Мне скучно." small above, "Порежьте меня на четверых." below it at full size. The English line is 559 wide and needs no change.
+Line 7, measured in Rubik Black in a browser: at size 40 the Russian line is 896 wide (line 3 is 497), so it fits into 700 only at size 31, and then nothing is left for the three dashes. So it takes two lines too (Sergei, 2026-12-18), as line 8, but the other way round: "Мне скучно." small above, "Порежьте меня на четверых." below it at full size. The English line is 559 wide and would fit, but it is split in the same way in `Texts.cs`.
 
 ## Shared rules for every screen
 

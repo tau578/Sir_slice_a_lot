@@ -15,7 +15,7 @@
 |---|---|
 | Place | 7, between the dragon with three heads and the robbers |
 | Shares, planned cuts | 1:1:1:1, 3 |
-| The line on the counter | Мне скучно. Порежьте меня на четверых. / I'm bored. Make four of me. The English one is a **[proposal]**. The Russian one is too long for one line together with its dashes, see [ui.md](ui.md#tasks) |
+| The line on the counter | Мне скучно. Порежьте меня на четверых. / I'm bored. Make four of me. Both agreed (Sergei, 2026-12-18). It takes two lines, see [ui.md](ui.md#tasks) |
 | Name on the receipt | Круглый / The round one **[proposal]** |
 | What is new for the player | The customer is the item. Three cuts that must not cross: the musketeers taught the cross, here it makes a piece too many |
 | What it recalls | The creator alone in an empty world who made himself company; a world where everything is clay |
@@ -47,7 +47,7 @@ Four musketeers in order 3 are divided with two crossing cuts. Here three cuts a
 
 **All three cuts are obligatory** (Sergei, 2026-12-18): the player starts from the number of cuts he has to make, otherwise there are too many combinations. So the present rule stays, without an exception for this order.
 
-**[proposal]** The hint at the bottom warns the player, for example "Три разреза, четыре куска" / "Three cuts, four pieces". In the story a fifth piece can grow into a fifth one whom nobody invited.
+The hint at the bottom warns the player: "Три разреза, четыре куска" / "Three cuts, four pieces" (Sergei, 2026-12-18). In the story a fifth piece can grow into a fifth one whom nobody invited.
 
 ## The row of orders
 
@@ -73,7 +73,7 @@ The shape in the game was measured the same way on 2026-12-18, 20 shapes: in hal
 
 ## What has to change
 
-The order is in the code since 2026-12-18: `Order.cs`, `Texts.cs` and the lump in `RoundOne.cs`. In the grey scenes he is grey. The hint and the English line are still proposals. In `Game.unity` he has his colours, his pieces grow into whole ones, and his gift stands on a shelf.
+The order is in the code since 2026-12-18: `Order.cs`, `Texts.cs` and the lump in `RoundOne.cs`. In the grey scenes he is grey. In `Game.unity` he has his colours, his pieces grow into whole ones, and his gift stands on a shelf.
 
 ## Rejected
 

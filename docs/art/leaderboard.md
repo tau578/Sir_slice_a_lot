@@ -1,6 +1,6 @@
 # Leaderboard and results
 
-**Status: approved (Sergei, 2026-12-18): the receipt, the points formula, the screens below and a list of your own games only.** What is still marked **[proposal]** was not part of that approval. Nothing here is in Unity yet. The approved pictures have nine lines, as many as there are [orders](../story.md#orders) now, but from the old row: the aliens, who are out since, are the last line, the round one is missing, and the dragon returns before the married couple.
+**Status: approved (Sergei, 2026-12-18): the receipt, the points formula, the screens below and a list of your own games only.** What is still marked **[proposal]** was not part of that approval. Nothing here is in Unity yet. The approved pictures have nine lines, as many as there are [orders](../story.md#orders) now, but from the old row: the aliens, who are out since, are the last line, the round one is missing, and the dragon returns before the married couple. The receipt for the present row is drawn and waits for Sergei, see [the receipt redrawn](#the-receipt-redrawn-proposal).
 
 ## Agreed
 
@@ -9,6 +9,21 @@
 - **The screens and their texts** (Sergei, 2026-12-18): [the end of the game](leaderboard-1-final-ru.jpg), [the other states](leaderboard-2-states.jpg).
 - **Only your own best games, kept in this browser** (Sergei, 2026-12-18). This confirms [decision 12](../decisions.md): no server, no names, no shared ranking.
 - **The list is called "Доска почёта" in Russian, "Wall of Fame" in English** (Sergei, 2026-12-18), on the board and in the menu link. It is a real board hanging in the shop, and all five places belong to the same person. Not taken: "Таблица лидеров" / "Leaderboard", "Лучшие игры" / "Best games", "Глаз-алмаз" / "A Good Eye", "Лучшие чеки" / "Best Receipts", "Зал славы" / "Hall of Fame".
+
+## The receipt redrawn **[proposal]**
+
+The nine orders of the present row, and the credit for the music. The places and sizes of the receipt and the board did not change. The numbers are placeholders. The clay has no fingerprints, as agreed in [art.md](../art.md#agreed).
+
+| Variant | Picture | The credit |
+|---|---|---|
+| A, on the counter; Claude's recommendation | [ru](leaderboard-3-final-ru.jpg), [en](leaderboard-3-final-en.jpg) | Two more lines under the author and the typeface: the composer, then the title and the licence, both underlined as links |
+| B, a paper slip | [ru](leaderboard-3-slip-ru.jpg), [en](leaderboard-3-slip-en.jpg) | The [full text](sound.md#credit) word for word, with the address of the licence written out |
+
+- A is quieter and leaves the Moon alone. The title has to open the page of the music and "CC BY 4.0" the [licence](https://creativecommons.org/licenses/by/4.0/), so these two words have to be clickable in the game.
+- B needs no links, but it is a third sheet of text next to the receipt and the board.
+- Both stay in the middle 4:3, and no text is smaller than 18.
+- The [other states](leaderboard-2-states.jpg) still show the old row.
+- The column "мимо" / "off by" may change together with the new label on the result screen, which is being discussed.
 
 ## Points
 
@@ -65,7 +80,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | After an order | Мимо на 3,3 % | Off by 3.3% |
 | Credits | Автор: Сергей Воронов, Шрифт: Rubik | Made by Sergei Voronov, Typeface: Rubik |
 
-The music has to join the credits as soon as a scene plays it: its licence requires the [text](sound.md#credit). Where it fits on the screen is not drawn.
+The music has to join the credits as soon as a scene plays it: its licence requires the [text](sound.md#credit). Two variants are [drawn](#the-receipt-redrawn-proposal).
 
 ## Type
 
