@@ -10,6 +10,8 @@
 
 - **The Sir's hands: a plump cream glove** (Sergei, 2026-12-18) with three thick fingers and a thumb, stitching on the back, a rolled white cuff and a sleeve with folds. Rejected: a slimmer hand with four fingers.
 
+- **Customers wait in a big manner, nod quietly at equal shares, and play a mistake big** (Sergei, 2026-12-18): [storyboard](animation-3-reactions.jpg).
+
 ## What this means for the code
 
 - **[proposal]** The mouse is read every frame and only the picture is stepped. The cut follows the real path of the mouse, so stepping does not make the cut less accurate.
@@ -65,24 +67,27 @@ Still to make, by the same rules, once these customers are drawn: the dragon to 
 
 ## Customers waiting and reacting
 
-**Waiting for Sergei's choice** of manner, shown on the twins:
+Chosen by Sergei on 2026-12-18 from two manners shown side by side, a quiet one and a big one. Storyboard, one row per scene: [waiting and reactions](animation-3-reactions.jpg).
 
-- **A. Quiet.** Only the eyes, the brows and the head act.
-- **B. Big [proposal], recommended.** The whole body acts. While the customers wait they are calmer than after the scale. In the main menu no text judges the cut ([main-menu.md](main-menu.md)), so the reaction has to read at a glance.
+| Scene | Manner | Left customer | Right customer |
+|---|---|---|---|
+| Waiting, 72 frames, loops | big | Drums fingers, 8–29; stretches to look over the cheese, 38–53 | Leans in and sniffs the cheese, 14–31; licks lips, 36–41; rubs hands, 44–61 |
+| Equal shares, 36 frames | quiet | Both turn to each other, 9; smile, 11; nod twice, 16–21; look back at their pieces, 27 | the same |
+| A little off, 36 frames | big | Has less: reaches for the other's piece, 10–16; pulls back and tries again, 22–26 | Has more: covers the piece with both hands from 13, slaps the reaching hand, 23–26 |
+| Far off, 36 frames | big | Has much less: clutches at the head, 6–13; sinks behind the counter, 11–15; rises glaring, 23–29 | Has much more: laughs from 10 to the end |
 
-| Scene | A. Quiet | B. Big |
-|---|---|---|
-| Waiting, 72 frames | Glances at the other twin, a tilt of the head, blinking | One drums fingers and stretches to look over the cheese; the other sniffs it, licks lips, rubs hands |
-| Equal shares, 36 frames | They look at each other and nod twice | Two jumps with raised arms, then a high five |
-| A little off, 36 frames | One squints at the other's piece, the other looks away and whistles | One reaches for the other's piece, the other shields it |
-| Far off, 36 frames | One turns away with closed eyes and peeks, the other is smug | One clutches at the head, sinks behind the counter and rises glaring, the other laughs |
+So a good cut gets a calm nod, and a bad cut gets the comedy.
 
-Rules for both manners, **[proposal]**:
+In the approved mock-ups:
 
 - The first 6 frames after the scale stops, 0.5 s, everybody holds still. Then the reaction starts.
-- The two customers never move in step, except when they are happy together.
-- Poses are held for 2 frames or longer; a reaction lasts 3 s and can be interrupted by the "next" button.
-- While the player is drawing the cut, the waiting customers stop fidgeting and follow the knife with their eyes. **[not verified]**, not in the mock-up.
+- The two customers do not move in step, except when they nod together.
+- A happy open mouth is a wide grin with teeth and a tongue. A round mouth reads as fright.
+
+**[proposal]**, not shown yet:
+
+- A reaction can be interrupted by the "next" button.
+- The other customers react by the same four scenes, each with their own gestures.
 
 ## Topics
 
@@ -90,8 +95,8 @@ Rules for both manners, **[proposal]**:
 |---|---|
 | Frame rate | agreed |
 | Transition between customers | agreed |
-| Customers waiting and reacting | under discussion |
-| The cut | not started |
+| Customers waiting and reacting | agreed |
+| The cut | under discussion |
 | The scale | not started |
 | Finale: night and the Moon | not started |
 | UI motion | not started |
