@@ -1,0 +1,5 @@
+{
+    "name": "SliceALot.TwinsMotion",
+    "rootNamespace": "SliceALot.TwinsMotion",
+    "references": ["SliceALot.Core", "SliceALot.Game"]
+}

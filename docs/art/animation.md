@@ -1,6 +1,6 @@
 # Animation
 
-**Status: the motion is agreed (Sergei, 2026-12-18).** All of it was approved from moving mock-ups with the twins as the example. Small details marked **[proposal]** were not confirmed separately. What is still to be drawn is in the [list for production](#list-for-production). Nothing has been checked in the game yet.
+**Status: the motion is agreed (Sergei, 2026-12-18).** All of it was approved from moving mock-ups with the twins as the example. Small details marked **[proposal]** were not confirmed separately. What is still to be drawn is in the [list for production](#list-for-production). Order 1 with the twins is built in Unity as a [test scene](#the-test-scene-in-unity); Sergei has not played it yet.
 
 ## Agreed
 
@@ -26,7 +26,24 @@
 
 - **[proposal]** The mouse is read every frame and only the picture is stepped. The cut follows the real path of the mouse, so stepping does not make the cut less accurate.
 - **[proposal]** All objects share one 12 per second clock, so they change on the same frame.
-- **[not verified]** How turning the cheese at 12 steps per second feels over a whole game. Watch for it in the [playtest](../playtests.md).
+- **[not verified]** How turning the cheese at 12 steps per second feels. The [test scene](#the-test-scene-in-unity) has a button to compare it with 24 and with smooth turning; then watch for it over a whole game in the [playtest](../playtests.md).
+
+## The test scene in Unity
+
+`Assets/_Project/TwinsMotion/TwinsMotion.unity`: order 1 from the falling cheese to "next", all in 12 steps per second. How it is built: [architecture.md](../architecture.md#the-test-scene-of-the-motion).
+
+It was played by a script with simulated mouse events: turning, a release inside the cheese, a slow swipe, one so fast that it crosses the screen in one step, a swipe past the cheese, and all three reactions, with the larger piece on the left and on the right for the strong one. No errors in the console.
+
+What differs from the mock-ups:
+
+- The cheese does not bend around the blade. It is pressed flat as a whole for two steps, then a dark gap follows the knife. A local dent needs a change in the cheese mesh or its shader.
+- The size of the swing is the same, but the final tilt depends on the difference between the pieces.
+- **[proposal]** The limits of the reactions: an error below 2% is even, below 8% a little off, from 8% far off.
+- "Off by 4%" stands where the receipt will be. The font is the one of the prototype.
+- After "next" the same twins get a new cheese: the transition between customers is not in the test.
+- There is no shop, only the counter. The cheese has the colours it has in the game now, not the agreed yellow.
+
+Seen in the pictures: when the knife comes from the left or goes sideways, the sleeve covers the cheese while the player is aiming. From above, as in the mock-up, the line stays visible.
 
 ## Transition between customers
 

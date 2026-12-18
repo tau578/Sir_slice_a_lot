@@ -12,6 +12,7 @@ Assets/_Project/
   Materials/       grey prototype materials
   Prefabs/          KitchenScale, built from primitives
   Cheese/          the cheese shader and its two materials, used by every scene
+  TwinsMotion/     a test of the agreed motion: TwinsMotion.unity and its own assembly, see below
 Assets/Settings/   URP settings from the Unity template
 docs/              the wiki
 ```
@@ -95,9 +96,28 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 - `FairShare` gives one piece to one person. Two small pieces cannot make up one share.
 - The shapes from `ImplicitMesher` have details no smaller than about 0.07, the cheese 0.055: thin parts come out thick and edges slightly jagged.
 
+## The test scene of the motion
+
+`TwinsMotion/TwinsMotion.unity` is order 1 with the motion of [animation.md](art/animation.md). It is a test: `Prototype` and `Progression` do not use it. The assembly `SliceALot.TwinsMotion` takes the input, the cut line, the pieces and `Core` from the game.
+
+| Component | Responsible for |
+|---|---|
+| `TwinsOrder` | The only clock, 12 steps per second, and the order of events: from the falling cheese to "next" |
+| `SwipeBoard` | The cheese and the knife. The mouse and the cut are handled every frame, `Step` changes the picture |
+| `Film` | Keys, easing, and the conversion from mock-up units to Unity: twice as large, z flipped |
+| `TwinPoses`, `TwinPose`, `TwinPuppet` | What a twin does on a step, the pose as numbers, the pose on the model |
+| `SirHand`, `ClayScale`, `ClaySausage` | Gloves, scale, and bending arms, sleeves and cheese threads |
+| `Lettering` | The lines made of clay lumps, the dash, the button |
+
+- The coordinates and frame numbers are the ones of the mock-ups, so a storyboard can be compared with the code.
+- The scene is built by `TwinsMotion.Build` from `Source~/TwinsMotion.cs`, the command is at the top of the file. Manual changes to the scene are lost.
+- The limits of the three reactions are fields on "Stage".
+
 ## Running and checking
 
 - To play: open `Progression.unity` (the whole game) or `Prototype.unity` (one cut) and press Play. In `Progression` the keys 1–9 and 0 jump to an order; `firstOrder` on "Game" sets the one to start with.
+- To try the agreed motion: open `TwinsMotion/TwinsMotion.unity` and press Play. The button in the upper right corner changes how the cheese turns: 12 steps per second, 24, smooth.
+- A script that plays with a fixed frame time: set `Time.captureDeltaTime` to 1/24, then one step of the film is exactly two frames. Set it back to 0.
 - Tests: Window → General → Test Runner → EditMode, or `unity command test run --mode editor` with the editor open. The command refuses to run if the scene has unsaved changes.
 - In Play Mode, each attempt writes a `[Playtest]` line to the console: attempt and shape numbers, shares, error, number of pieces, inspection time.
 - `Progression` writes one `[Playtest]` line per order (order, shape, shares, error, pieces, seconds until the last cut) and one at the end with all the errors.

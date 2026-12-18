@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Lettering.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="task" class="line task" picking-mode="Ignore" />
+        <ui:VisualElement name="dash-tilt" class="dash-tilt" picking-mode="Ignore">
+            <ui:VisualElement name="dash" class="dash" picking-mode="Ignore">
+                <ui:VisualElement name="dash-a" class="dash-part" picking-mode="Ignore" />
+                <ui:VisualElement name="dash-b" class="dash-part" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="hint-cut" class="small hint-cut" picking-mode="Ignore" />
+        <ui:Label name="hint-turn" class="small hint-turn" picking-mode="Ignore" />
+        <ui:VisualElement name="left" class="line left" picking-mode="Ignore" />
+        <ui:VisualElement name="right" class="line right" picking-mode="Ignore" />
+        <ui:Label name="error" class="small error" picking-mode="Ignore" />
+        <ui:Button name="next" class="next blank" />
+        <ui:Button name="turn" class="turn" />
+    </ui:VisualElement>
+</ui:UXML>

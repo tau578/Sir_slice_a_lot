@@ -17,7 +17,8 @@ Updated 2026-12-18.
 - 78 tests for the cut, several cuts, the cheese, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console. With the new cheese only order 2 was played this way, in a copy of the project.
 - The customers are agreed in mock-ups: who they are, how they look, stand and react, see [customers.md](art/customers.md). Only the twins have a model so far.
 - The final screen and the points formula are agreed in mock-ups, see [leaderboard.md](art/leaderboard.md). Neither is in the code yet.
-- The animation is agreed in moving mock-ups with the twins as the example, see [animation.md](art/animation.md). What is still to be drawn is in its list for production. Nothing of it is in the game yet.
+- The animation is agreed in moving mock-ups with the twins as the example, see [animation.md](art/animation.md). What is still to be drawn is in its list for production.
+- A test scene of this motion: order 1 with the twins, `Assets/_Project/TwinsMotion/TwinsMotion.unity`, see [animation.md](art/animation.md#the-test-scene-in-unity). Played only by a script so far. The two grey scenes do not have this motion.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next
@@ -30,6 +31,7 @@ Updated 2026-12-18.
 
 | Question | When we decide |
 |---|---|
+| Turning the cheese at 12 steps per second, 24, or smoothly, and the limits of the three reactions, see [animation.md](art/animation.md#the-test-scene-in-unity) | after Sergei plays `TwinsMotion.unity` |
 | The wood colours of the shop in the four palettes, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the picture |
 | One more order, a tribute to The Neverhood. The order of the customers stays as it is until then | separate discussion |
 | The new cheese, whose look and yellow colour are chosen from the mock-up: the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |

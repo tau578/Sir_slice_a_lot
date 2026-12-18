@@ -1,0 +1,31 @@
+/* Places and sizes from the approved mock-up, 1920 x 1080. The font is a stand-in, see docs/art/ui.md. */
+.screen { flex-grow: 1; color: rgb(243, 223, 180); }
+.line { position: absolute; flex-direction: row; top: 91.6%; transform-origin: 50% 80%; }
+.task { left: 45.5%; font-size: 84px; }
+.left { left: 21.5%; font-size: 94px; }
+.right { left: 78.5%; font-size: 94px; }
+.letter { align-items: center; justify-content: center; }
+/* A label with a lone space has no width. */
+.space { width: 26px; }
+.space > .ball { display: none; }
+.glyph { margin: 0; padding: 0 1px; -unity-font-style: bold; transform-origin: 50% 80%; }
+.ball { position: absolute; width: 44px; height: 44px; border-radius: 22px; background-color: rgb(243, 223, 180); }
+.dash-tilt { position: absolute; left: 66.5%; top: 91.6%; width: 0; height: 0; rotate: 14deg; }
+.dash { position: absolute; width: 16px; height: 76px; }
+.dash-part { flex-grow: 1; border-radius: 8px; background-color: rgb(246, 240, 226); margin: 1px 0; }
+.small { position: absolute; font-size: 42px; -unity-font-style: bold; margin: 0; padding: 0; white-space: nowrap; }
+.hint-cut { left: 20%; top: 91.6%; }
+.hint-turn { left: 80%; top: 91.6%; }
+.error { left: 50%; top: 86%; }
+.next {
+    position: absolute; left: 50%; top: 94.4%; translate: -50% -50%; margin: 0; padding: 10px 44px;
+    font-size: 48px; -unity-font-style: bold; color: rgb(42, 26, 36); background-color: rgb(216, 69, 46); border-width: 0; border-radius: 36px;
+}
+.next:hover { background-color: rgb(236, 98, 72); }
+.next:active { background-color: rgb(184, 52, 34); translate: -50% -44%; scale: 0.97 0.94; }
+.next.blank { color: rgba(0, 0, 0, 0); }
+.turn {
+    position: absolute; right: 24px; top: 24px; margin: 0; padding: 10px 20px; font-size: 24px;
+    color: rgb(243, 223, 180); background-color: rgba(30, 24, 30, 0.75); border-width: 0; border-radius: 10px;
+}
+.turn:hover { background-color: rgba(70, 54, 70, 0.9); }
