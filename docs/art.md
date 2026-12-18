@@ -36,6 +36,7 @@
 
 - **The stall: a timber shop** (Sergei, 2026-12-18), the first of four variants: [day](art/shop-6-day.jpg) and [night](art/shop-6-night.jpg), top left in both. Dark planks, shelves with cheese, jars and bottles at the sides, sausages and garlic from the beam, a red and cream awning outside, a cutting board on the counter. The dark frame leaves the brightest place to the customers and the cheese.
   - The customers take the width from about 160 to 1130 of 1280 pixels, and the lion reaches almost up to the awning. So the shop has only the sides and a narrow strip on top. Six customers fit.
+  - **The shelves tell the day** (Sergei, 2026-12-18): [morning and night](art/shop-6-shelves.jpg). In the morning they are full. Cheese disappears from order to order, and the customers' gifts take its place, so by the epilogue the cheese has run out, as in [story.md](story.md).
   - The front of the counter stays empty: the [lettering](art/ui.md) is there.
   - The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. **[not verified]** in Unity.
   - The colours in the pictures are drafts. The shop has not been drawn in the four [palettes](art/palette.md) yet; they have no roles for the planks and the shelves.
@@ -59,17 +60,16 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 | Palette | [palette.md](art/palette.md) | all four are in, switched in the menu; Blue is the default. Exact colours wait for Unity |
 | Customers | [customers.md](art/customers.md) | layout, looks and reactions approved |
 | In-game UI | [ui.md](art/ui.md) | mock-ups approved |
-| Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt is chosen; points are open |
+| Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt and the points formula are chosen; the redrawn screens wait for approval |
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
 | Animation | [animation.md](art/animation.md) | approved except the motion of the lettering |
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
-| Shop | this page | timber shop chosen; the shelves, the Sir's things and the sign are open |
+| Shop | this page | timber shop and its shelves chosen; the gifts, the Sir's things and the sign are open |
 
 ## Waiting for approval
 
 **Details of the timber shop**
 
-- **[proposal]** **The shelves tell the day**: [morning and night](art/shop-6-shelves.jpg). In the morning they are full. Cheese disappears from order to order, so by the epilogue it has run out, as in [story.md](story.md). In its place stand gifts: a dragon's scale, a musketeer's hat, a crown. Who gives what is still to be decided.
 - **[proposal]** The Sir's helmet and shield from the wagon variant stand on these shelves, so that we learn who he is.
 - There is no sign: it would face the customers. The "fame" idea with "Cheese" and "Cheese and disputes" needs another place, for example a board hung sideways.
 
