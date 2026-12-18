@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="inspect" class="panel" picking-mode="Ignore">
+            <ui:Label name="task" class="task" picking-mode="Ignore" />
+            <ui:Label name="hint" class="hint" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="result" class="panel hidden" picking-mode="Ignore">
+            <ui:VisualElement class="shares" picking-mode="Ignore">
+                <ui:Label name="left" class="share" picking-mode="Ignore" />
+                <ui:Label name="right" class="share" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="footer" picking-mode="Ignore">
+                <ui:Label name="error" class="error" picking-mode="Ignore" />
+                <ui:Button name="again" class="again" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="language" class="language" />
+    </ui:VisualElement>
+</ui:UXML>

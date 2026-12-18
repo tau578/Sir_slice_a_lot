@@ -1,0 +1,5 @@
+{
+    "name": "SliceALot.Game",
+    "rootNamespace": "SliceALot.Game",
+    "references": ["SliceALot.Core", "Unity.InputSystem", "Unity.Cinemachine"]
+}

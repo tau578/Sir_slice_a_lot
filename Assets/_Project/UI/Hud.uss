@@ -1,0 +1,63 @@
+/* Серый черновик. Вид меняем после согласования docs/art.md. */
+.screen {
+    flex-grow: 1;
+    color: rgb(32, 32, 32);
+}
+
+.panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 40px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.task {
+    font-size: 44px;
+}
+
+.hint {
+    font-size: 24px;
+}
+
+.shares {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 1000px;
+}
+
+.share {
+    font-size: 72px;
+    width: 300px;
+    -unity-text-align: middle-center;
+}
+
+.footer {
+    align-items: center;
+}
+
+.error {
+    font-size: 32px;
+    color: rgb(235, 235, 235);
+    margin-bottom: 20px;
+}
+
+.language {
+    position: absolute;
+    right: 24px;
+    top: 24px;
+    font-size: 22px;
+    padding: 8px 16px;
+}
+
+.again {
+    font-size: 32px;
+    padding: 14px 40px;
+}

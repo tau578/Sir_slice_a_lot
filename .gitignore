@@ -136,3 +136,10 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Obsidian: personal workspace settings
+/docs/.obsidian/
+/.obsidian/
+
+# Private page, stays on this computer only
+/docs/quality-bar.md
