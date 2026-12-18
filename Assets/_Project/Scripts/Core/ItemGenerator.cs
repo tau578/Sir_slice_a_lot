@@ -12,7 +12,7 @@ namespace SliceALot.Core
         /// <summary>The largest distance from the centre to a point: any item fits the frame at any rotation.</summary>
         public const float Radius = 1.8f;
 
-        // A ball fills the frame much more than a ship of the same radius: the Moon would cover the text.
+        // A ball fills the frame much more than a flat item of the same radius: the Moon would cover the text.
         const float MoonRadius = 1.45f;
 
         const float Cell = 0.07f;
@@ -36,7 +36,7 @@ namespace SliceALot.Core
                 ItemKind.EvenCheese => CheeseGenerator.Create(seed, EvenCheese),
                 ItemKind.CrookedCheese => CheeseGenerator.Create(seed, CheeseShape.Default),
                 ItemKind.Blanket => Fit(Blanket(random), new Vector3(1.9f, 0.8f, 1.5f)),
-                ItemKind.Ship => Fit(Ship(random), new Vector3(2.1f, 1.5f, 0.8f)),
+                ItemKind.Nugget => Fit(Nugget(random), new Vector3(1.7f, 1.1f, 1.1f)),
                 ItemKind.Island => Fit(Island(random), new Vector3(1.9f, 1.5f, 1.9f)),
                 ItemKind.Galaxy => Fit(Galaxy(random), new Vector3(2.1f, 0.6f, 2.1f)),
                 ItemKind.Moon => Fit(Moon(random), new Vector3(1.1f, 1.1f, 1.1f), MoonRadius),
@@ -73,38 +73,35 @@ namespace SliceALot.Core
             };
         }
 
-        /// <summary>The bow points along x. The stern castle, the masts and the sails make the stern half heavier.</summary>
-        static Func<Vector3, float> Ship(System.Random random)
+        /// <summary>
+        /// A long lump with flat faces and one thick end, so that it does not look like one more cheese.
+        /// The faces make a convex body and the dents are shallow: the knife must not leave the silhouette halfway.
+        /// </summary>
+        static Func<Vector3, float> Nugget(System.Random random)
         {
-            float castle = Range(random, 0.28f, 0.42f), mainMast = Range(random, -0.35f, -0.15f), foreMast = Range(random, 0.5f, 0.7f);
-            float mainHeight = Range(random, 1.05f, 1.2f), foreHeight = Range(random, 0.8f, 0.95f);
+            const int Faces = 24;
+            Vector3 thick = new Vector3(-0.75f, 0f, 0f), thin = new Vector3(1.4f, Range(random, -0.3f, 0.3f), Range(random, -0.3f, 0.3f));
+            float thickRadius = Range(random, 0.8f, 0.9f), thinRadius = Range(random, 0.05f, 0.12f), turn = Angle(random);
+            var faces = new Vector4[Faces];
+            for (int i = 0; i < Faces; i++)
+            {
+                // Spread evenly and then pushed aside: there are no bare sides and no pattern.
+                float y = 1f - (2f * i + 1f) / Faces, around = turn + 2.39996f * i, r = Mathf.Sqrt(1f - y * y);
+                Vector3 normal = (new Vector3(r * Mathf.Cos(around), y, r * Mathf.Sin(around)) + 0.25f * Direction(random)).normalized;
+                float reach = Mathf.Max(Vector3.Dot(normal, thick) + thickRadius, Vector3.Dot(normal, thin) + thinRadius);
+                faces[i] = new Vector4(normal.x, normal.y, normal.z, reach * Range(random, 0.86f, 1f));
+            }
+            float a = Angle(random), b = Angle(random), c = Angle(random);
             return p =>
             {
-                float along = p.x / 1.45f;
-                float bow = along > 0f ? 1f - along * along * along : 1f - 0.25f * along * along;
-                float keel = -0.95f + 0.4f * Mathf.Pow(Mathf.Abs(along), 4f);
-                float deck = -0.35f + 0.15f * along * along
-                    + castle * Mathf.SmoothStep(0f, 1f, (-0.75f - p.x) / 0.08f)
-                    + 0.14f * Mathf.SmoothStep(0f, 1f, (p.x - 0.95f) / 0.08f);
-                float width = 0.1f + 0.4f * Mathf.Max(0f, bow) * Mathf.Sqrt(Mathf.Clamp01((p.y - keel) / 0.5f));
-                float hull = SmoothMax(SmoothMax(Mathf.Abs(p.z) - width, p.y - deck, 0.05f),
-                    SmoothMax(keel - p.y, Mathf.Abs(p.x) - 1.45f, 0.05f), 0.05f) * 0.8f;
-
-                float rig = Mathf.Min(
-                    Capsule(p, new Vector3(mainMast, -0.5f, 0f), new Vector3(mainMast, mainHeight, 0f), 0.085f),
-                    Capsule(p, new Vector3(foreMast, -0.5f, 0f), new Vector3(foreMast, foreHeight, 0f), 0.08f));
-                rig = Mathf.Min(rig, Capsule(p, new Vector3(1.2f, -0.3f, 0f), new Vector3(1.85f, 0f, 0f), 0.08f));
-                rig = SmoothMin(rig, Sail(p, mainMast, mainHeight - 0.52f, 0.42f, 0.58f), 0.04f);
-                rig = SmoothMin(rig, Sail(p, foreMast, foreHeight - 0.44f, 0.34f, 0.46f), 0.04f);
-                return SmoothMin(hull, rig, 0.06f);
+                float nugget = float.NegativeInfinity;
+                foreach (Vector4 face in faces)
+                {
+                    float outside = Vector3.Dot(p, face) - face.w;
+                    nugget = float.IsNegativeInfinity(nugget) ? outside : SmoothMax(nugget, outside, 0.06f);
+                }
+                return nugget + 0.035f * Mathf.Sin(4.1f * p.x + a) * Mathf.Sin(4.7f * p.y + b) * Mathf.Sin(4.4f * p.z + c);
             };
-        }
-
-        static float Sail(Vector3 p, float mast, float middle, float halfHeight, float halfWidth)
-        {
-            float y = p.y - middle;
-            float belly = 0.16f * (1f - y * y / (halfHeight * halfHeight)) * (1f - 0.5f * p.z * p.z / (halfWidth * halfWidth));
-            return Slab(RoundedBox(new Vector2(y, p.z), new Vector2(halfHeight, halfWidth), 0.1f), p.x - mast - belly, 0.085f, 0.07f);
         }
 
         /// <summary>The mountain stands off centre: the flat side needs much more land to be fair.</summary>
@@ -179,12 +176,6 @@ namespace SliceALot.Core
         {
             float x = Mathf.Abs(p.x) - half.x + rounding, y = Mathf.Abs(p.y) - half.y + rounding;
             return new Vector2(Mathf.Max(x, 0f), Mathf.Max(y, 0f)).magnitude + Mathf.Min(Mathf.Max(x, y), 0f) - rounding;
-        }
-
-        static float Capsule(Vector3 p, Vector3 a, Vector3 b, float radius)
-        {
-            float t = Mathf.Clamp01(Vector3.Dot(p - a, b - a) / (b - a).sqrMagnitude);
-            return (p - Vector3.Lerp(a, b, t)).magnitude - radius;
         }
 
         static float SmoothMin(float a, float b, float k)

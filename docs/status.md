@@ -12,7 +12,8 @@ Updated 2026-12-18.
 - Russian and English, with a switch in the corner.
 - The whole progression in grey: several cuts, unequal shares, seven kinds of items, two pans or a kitchen scale for each customer, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
 - An order is weighed only when every customer has a piece, see [design.md](design.md#when-the-cutting-ends). This came from Sergei's first run.
-- 66 tests for the cut, several cuts, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
+- Order 7 is now robbers with a gold nugget: Sergei's cut of the pirate ship ended in the gap between the mast and the hull, see [design.md](design.md#what-is-cut). The shape of the nugget and the line for the counter in [art/ui.md](art/ui.md#tasks) wait for his opinion.
+- 72 tests for the cut, several cuts, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next
@@ -42,7 +43,7 @@ Updated 2026-12-18.
 - A curved cut may make the game easier, because it can go around a bulge. Watch for this in the playtest.
 - Computing a cut of one cheese takes about 35 ms in the editor, 54 at worst. In the order with six kings each of the three cuts takes 45–65 ms, 103 at worst, plus about 8 ms for the new meshes; the island itself is built in about 170 ms. Not measured in a browser.
 - The order of nine has been played only by a script, with straight cuts near the centre. Whether it is fun, and how long it takes a person, is unknown.
-- The pirate ship and the kings' island may be too hard, and the ship can leave loose bits of sail, see [design.md](design.md#what-is-cut).
+- The kings' island may be too hard, see [design.md](design.md#what-is-cut).
 - No HTML5 build has been made, so the download size is unknown.
 - No font of our own is included: Cyrillic has not been checked in a browser.
 - There is no sound.

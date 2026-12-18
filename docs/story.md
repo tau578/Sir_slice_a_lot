@@ -4,7 +4,7 @@
 
 ## Agreed (Sergei, 2026-12-18)
 
-- Customers: twins, a dragon straight after them, musketeers, a lion and a mouse, kings. The divorcing couple, the heirs, the robbers, and the farmer with the tax office are out.
+- Customers: twins, a dragon straight after them, musketeers, a lion and a mouse, robbers, kings. The divorcing couple, the heirs, and the farmer with the tax office are out.
 - Towards the end the Sir cuts more than cheese: people hear about him and bring him their disputes.
 - The game may be a little longer than seven orders.
 - After the kings, aliens fly in and ask the Sir to divide the galaxy. The two generals are out.
@@ -21,10 +21,12 @@ The customers, what is cut and the order are agreed (Sergei, 2026-12-18). The sh
 | 4 | Lion and mouse | Cheese | 2:1 | 1 | shares can differ |
 | 5 | The same dragon, now with three heads | Cheese | 1:1:1 | 2 | the "in half" habit does not work |
 | 6 | Husband and wife | Their blanket | 1:1 | 1 | not cheese: a flat, crumpled shape |
-| 7 | Pirates: captain, boatswain, parrot | Their ship | 3:2:1 | 2 | three different shares |
+| 7 | Robbers: boss, safecracker, lookout | Their gold nugget | 3:2:1 | 2 | three different shares |
 | 8 | Six kings | An island with a mountain | 1:1:1:1:1:1 | 3 | one cut divides several pieces at once |
 | 9 | Two identical aliens | The galaxy | 1:1 | 1 | the first action again, with the highest stakes |
 | – | The mouse | The Moon | any | 1 | no scale and no points |
+
+The robbers are owed by their part in the robbery: the boss made the plan, the safecracker opened the safe, the lookout stood in the street. The joke: thieves bring stolen goods and demand a fair division.
 
 At the brief's 40 seconds per order this is about 6 minutes plus the epilogue **[not verified]**.
 
@@ -39,6 +41,7 @@ Spare order: a polar bear and a penguin with an iceberg.
 
 ## Constraints
 
-- Everything that is cut must be one solid closed shape with no hidden cavities, because shares are measured by volume. The ship and the blanket are solid lumps of clay.
+- Everything that is cut must be one solid closed shape with no hidden cavities, because shares are measured by volume. The blanket is a solid lump of clay.
+- The silhouette must have no large gaps: the cut ends as soon as the knife leaves it, see [design.md](design.md#what-is-cut). Pirates with a ship were in order 7 until Sergei's cut ended between the mast and the hull, see [decision 33](decisions.md).
 - The galaxy is a solid disc with the spiral arms raised on it. With real gaps between the arms, one cut would leave many loose pieces. The disc is lopsided, or the last order would be the easiest. The flag has no volume.
 - Living things are never cut.

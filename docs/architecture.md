@@ -88,7 +88,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 ## Limits of several cuts
 
 - `PanScale` tilts by the difference between the pieces, not by the distance from the goal: an exact 2:1 cut would look completely unbalanced. So only 1:1 orders use it; the others use `KitchenScale`, which shows the distance from the goal.
-- `Silhouette` is built once per swipe from the whole item, and `KnifeStroke` stops at the first silhouette it crosses. An item with a gap in its silhouette (the ship's masts) has to be crossed completely.
+- `Silhouette` is built once per swipe from the whole item, and `KnifeStroke` stops at the first silhouette it crosses. An item with a gap in its silhouette gives a cut that ends in the gap, if at least 2% is cut off by then. This is why the pirate ship is gone.
 - The pieces are children of "Cheese Anchor" only until the last cut; then `Carry` moves them.
 - `FairShare` gives one piece to one person. Two small pieces cannot make up one share.
 - The shapes from `ImplicitMesher` have details no smaller than about 0.07: thin parts come out thick and edges slightly jagged.

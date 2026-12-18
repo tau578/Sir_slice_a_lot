@@ -6,7 +6,7 @@ namespace SliceALot.Core
         EvenCheese,
         CrookedCheese,
         Blanket,
-        Ship,
+        Nugget,
         Island,
         Galaxy,
         Moon

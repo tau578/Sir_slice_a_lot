@@ -10,7 +10,7 @@
 
 ## Screens
 
-Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-screens-en.jpg). The stall, the sky and most customers are stand-ins: the robbers stand for the pirates, and a cheese for the ship.
+Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-screens-en.jpg). The stall, the sky and most customers are stand-ins, and a cheese stands for the nugget.
 
 | Moment | On the screen |
 |---|---|
@@ -31,7 +31,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 
 ## Tasks
 
-Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Orders and shares are in [story.md](../story.md#orders).
+Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Line 7 is new since the robbers replaced the pirates and is not approved yet; the picture still shows the old one. Orders and shares are in [story.md](../story.md#orders).
 
 | No. | Russian | English |
 |---|---|---|
@@ -41,7 +41,7 @@ Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The
 | 4 | Льву вдвое больше | Twice as much for the lion |
 | 5 | Теперь нас трое | There are three of us now |
 | 6 | Одеяло. Пополам. | The blanket. In half. |
-| 7 | Корабль. По рангу. | The ship. By rank. |
+| 7 | Самородок. По заслугам. **[proposal]** | The nugget. As earned. **[proposal]** |
 | 8 | Остров. На шестерых. | The island. Six ways. |
 | 9 | Галактику. Пополам. | The galaxy. In half. |
 | Moon | Луну. Сколько не жалко. | The Moon. Help yourself. |

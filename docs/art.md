@@ -28,11 +28,11 @@
 
 - **One day** (Sergei, 2026-12-18). The game runs from morning with the twins to night with the Moon. The sky and the shadows change colour; the light on the cheese keeps the same direction and strength, so that judging by eye stays fair.
 
-- **The robbers and the generals** were approved as characters from the mock-ups (Sergei, 2026-12-18), but are no longer in the [story](story.md): [robbers](art/clay-4-robbers.jpg), [generals](art/clay-5-moon.jpg). For three and more customers the layout still has to change: the cheese hides the one in the middle.
+- **The robbers and the generals** were approved as characters from the mock-ups (Sergei, 2026-12-18): [robbers](art/clay-4-robbers.jpg), [generals](art/clay-5-moon.jpg). The robbers are order 7 in the [story](story.md); the generals are no longer in it. For three and more customers the layout still has to change: the cheese hides the one in the middle.
 
 - **Lettering** (Sergei, 2026-12-18): Rubik Black with a clay effect, as in the mock-ups. It has both Cyrillic and Latin; every layout must work in Russian and in English.
 
-- **The shop is a street stall** (Sergei, 2026-12-18): no back wall, the sky and the day are behind the customers. The green tiles are out: they looked like a hospital. The look of the stall itself is still being chosen, see below.
+- **The shop is a street stall** (Sergei, 2026-12-18): no back wall, the sky and the day are behind the customers. The green tiles are out: they looked like a hospital. We look from the seller's place, inside the stall, at the customers and the town square behind them. Which stall exactly is still being chosen, see below.
 
 - **Scales** (Sergei, 2026-12-18). The balance with two pans for the 1:1 orders, and kitchen scales, one for each customer, for all the others: [three](art/weigh-1-dials-3.jpg), [six](art/customers-weigh-6.jpg). The green mark at the top of the dial is the share this customer is owed: the needle on it means exactly the fair share, left is too little, right is too much. So 2:1 and 3:2:1 read the same way as equal shares.
 
@@ -48,34 +48,36 @@
 
 Each topic is discussed with Sergei separately and gets its own page. The reference frame is made last, after all the mock-ups are approved.
 
-| Topic | Page |
-|---|---|
-| Palette | `art/palette.md` |
-| Customers | `art/customers.md` |
-| In-game UI | `art/ui.md` |
-| Leaderboard | `art/leaderboard.md` |
-| Main menu | `art/main-menu.md` |
-| Animation | `art/animation.md` |
-| How to make assets | `art/asset-production.md` |
-| Shop | this page |
+| Topic | Page | State |
+|---|---|---|
+| Palette | [palette.md](art/palette.md) | four variants, not chosen |
+| Customers | [customers.md](art/customers.md) | layout and looks approved |
+| In-game UI | [ui.md](art/ui.md) | mock-ups approved |
+| Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt is chosen; points are open |
+| Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
+| Animation | [animation.md](art/animation.md) | topic by topic, partly approved |
+| How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
+| Shop | this page | view from inside chosen, the stall is not |
 
 ## Waiting for approval
 
-**The look of the street stall**, second round: [day](art/shop-5-day.jpg), [night](art/shop-5-night.jpg), [six customers at the scales](art/shop-5-six.jpg), left to right, top to bottom. The fair's town square stays behind the customers, because Sergei liked it best; the stalls differ in how they are built.
+**The stall seen from inside**: [day](art/shop-6-day.jpg), [night](art/shop-6-night.jpg), left to right, top to bottom. The walls run towards the camera, goods stand on shelves at the sides, the town square is outside.
 
 | Variant | Idea | Weak side |
 |---|---|---|
-| 1. From the seller's place | We stand inside: a timber frame, shelves with cheese and jars, sausages and a lantern overhead | The frame takes the sides; there is no sign, it faces the customers |
-| 2. Cheese head **[proposal]** | The stall is cut out of one huge cheese with holes and a red rind | Its flesh has to stay pale, or it competes with the cheese being cut |
-| 3. Little house | Tiles, shutters, flowers, a curtain | The cosiest, but it says nothing about cheese |
-| 4. Table under a tree | No stall at all: a checked tablecloth, a branch with lanterns and a sign | The tree is hard to model well; under the task the checks need to stay quiet |
+| 1. Timber shop **[proposal]** | Dark planks, shelves full of cheese, jars and bottles, sausages, a red and cream awning outside | The most expected of the four |
+| 2. The Sir's wagon | Dark blue walls, a helmet, a shield and crossed knives: we learn who he is | The dark blue merges with the night sky; fewer goods |
+| 3. Inside a cheese | Pale walls, the goods lie in the holes | Little depth; the light walls are close to the faces in brightness |
+| 4. Cellar | Boulders, hanging cheeses | Colder than a street fair asks for |
 
-- Recommended: the cheese head. It explains the shop without a word, works as the game's emblem, and is simple to model: a disc with holes.
-- The yellow stays with the cheese being cut: the stall is cream and red.
-- The sign follows the "fame" idea from [story.md](story.md): "Cheese" now, "Cheese and disputes" later. The longer text has not been tried.
-- Colours are drafts; they are decided in the palette topic.
+- Recommended: the timber shop. The dark frame leaves the brightest place to the customers and the cheese. The Sir's helmet and shield can move in from variant 2.
+- **[proposal]** **The shelves tell the day**: [morning and night](art/shop-6-shelves.jpg). In the morning they are full. Cheese disappears from order to order, so by the epilogue it has run out, as in [story.md](story.md). In its place stand gifts: a dragon's scale, a musketeer's hat, a crown. Who gives what is still to be decided.
+- Limits: the customers take the width from about 160 to 1130 of 1280 pixels, and the lion reaches almost up to the awning. So the shop has only the sides and a narrow strip on top. Six customers fit into all four.
+- The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. **[not verified]** in Unity.
+- There is no sign: it would face the customers. The "fame" idea with "Cheese" and "Cheese and disputes" needs another place, for example a board hung sideways.
+- Colours are drafts; they are decided in the palette topic. The yellow stays with the cheese being cut.
 
-First round, not accepted (Sergei, 2026-12-18: "the fair is not bad", but none of the stalls): [fair, knight's tent, cart, crooked arch](art/shop-4-street-day.jpg), [at night](art/shop-4-street-night.jpg). All four were the same striped awning and bare counter with different decoration. Earlier drafts: [wood](art/shop-1-wood.jpg), [street](art/shop-2-street.jpg), [brick](art/shop-3-brick.jpg).
+Rejected: the [second round](art/shop-5-day.jpg) except its view from the seller's place, and the [first](art/shop-4-street-day.jpg), of which only the town square stays. Earlier drafts: [wood](art/shop-1-wood.jpg), [street](art/shop-2-street.jpg), [brick](art/shop-3-brick.jpg).
 
 **The transition between customers**, a draft in a separate scene, `Assets/_Project/ClayTransition/ClayTransition.unity`: [storyboard](art/clay-6-transition.jpg). The Sir's hands push the twins into one lump, knead it and tear it in two, and a groom and a bride come out. The hat, the veil and the cheese fall from above. The figures change 12 times per second; the cheese falls smoothly. It lasts 4.5 s.
 

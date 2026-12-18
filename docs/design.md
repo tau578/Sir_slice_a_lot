@@ -49,7 +49,7 @@ The item goes to be weighed when both are true **[proposal]**:
 Two cuts that cross give four pieces, two that do not cross give only three. With three pieces for four musketeers the line at the bottom says that there are not enough pieces, and the player cuts on, as many times as it takes.
 
 - A piece under 2% of the item is a crumb and does not count. It is the same 2% as for a graze.
-- If there are enough pieces early, the planned cuts still have to be made. One cut can knock a bit of sail off the ship, and without this rule that bit would end the pirates' order and go to the parrot.
+- If there are enough pieces early, the planned cuts still have to be made. One cut can break a hill or a corner off as a separate bit, and without this rule such a bit would end the order and go to a customer.
 - The epilogue has no customers: one cut ends it.
 
 ### Kitchen scales
@@ -71,15 +71,16 @@ Before the pieces land, the needle shows "nothing received". When the piece land
 | Even cheese | Almost even wheel | 0.7% |
 | Crooked cheese | As [below](#the-shape-of-the-cheese) | 5.4% |
 | Blanket | Thick sheet with folds, one corner turned over | 5.1% |
-| Ship | Solid hull, two masts with sails, bowsprit | 23.6% |
+| Nugget | Long lump with flat faces and one thick end; its pieces are laid on the cut, like cheese | 8.6% |
 | Island | Flat land, a mountain to one side and a hill | 14.3% |
 | Galaxy | Disc with raised spiral arms; one side is wider and thicker | 6.5% |
 | Moon | Ball with craters | 1.9% |
 
-Measured on 2026-12-18 outside the editor: 72 cuts of each item, three random straight cuts per shape. The measuring script is not in the repository. This is a calculation, not player behaviour. The ship and the island are never divided in half in the game, so read their numbers only as "how lopsided it is".
+Measured on 2026-12-18 outside the editor: 72 cuts of each item, three random straight cuts per shape; the nugget, added later, got 240 cuts, six per shape. The measuring script is not in the repository. This is a calculation, not player behaviour. The nugget and the island are never divided in half in the game, so read their numbers only as "how lopsided it is".
 
 - The galaxy was first 3.7%, easier than an ordinary cheese, so it was made more lopsided.
-- 59 of the 72 ship cuts gave extra pieces: a line through a mast and the hull leaves a bit of a sail loose. These were cuts at random angles; the simple vertical cuts in the editor gave none.
+- The nugget was first 5.4%, no harder than crooked cheese, so one end was made thicker. The pirate ship it replaced was 23.6%, and most cuts at random angles left loose bits of sail.
+- **No gaps in the silhouette.** The cut ends as soon as the knife comes out, if at least 2% is cut off by then. Random straight swipes that ended in a gap with more of the item ahead, from the starting view: the ship 73 of 206, the nugget 0 of 223, the island 0 of 202. From random sides: the nugget 0 of 423, the island 3 of 414, the blanket 1 of 395.
 
 ## The shape of the cheese
 

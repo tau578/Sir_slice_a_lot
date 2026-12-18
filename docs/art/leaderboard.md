@@ -23,11 +23,11 @@ The error is already computed in `FairShare.cs`: the part of the item that went 
 | 1% | 960 | 900 | 871 |
 | 3.1%, crooked cheese halved by its outline | 876 | 690 | 651 |
 | 5.6%, crooked cheese cut blind | 776 | 440 | 460 |
+| 8.6%, nugget cut blind | 656 | 140 | 304 |
 | 10% | 600 | 0 | 250 |
 | 14.3%, island cut blind | 428 | 0 | 138 |
-| 23.6%, ship cut blind | 56 | 0 | 38 |
 
-**[proposal]** Every 5 percentage points of error halve the points: `1000 × 0.5^(E / 0.05)`. It is about as strict as 0.10 on the cheese, and it never drops to zero, so a better cut of the ship or the island still earns more. The 5 is to be tuned in playtests. The errors come from simple strategies that divide in half, not from people or the real shares.
+**[proposal]** Every 5 percentage points of error halve the points: `1000 × 0.5^(E / 0.05)`. It is about as strict as 0.10 on the cheese, and it never drops to zero, so a better cut of the nugget or the island still earns more. The 5 is to be tuned in playtests. The errors come from simple strategies that divide in half, not from people or the real shares.
 
 The numbers in the mock-ups are placeholders made with the 0.10 threshold.
 

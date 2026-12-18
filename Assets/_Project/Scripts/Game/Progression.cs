@@ -221,7 +221,7 @@ namespace SliceALot.Game
             }
 
             Vector3 PlaceInRow(int place) => Vector3.right * ((place - (places - 1) * 0.5f) * step);
-            Quaternion Laid(CheesePiece piece) => order.IsCheese ? Carry.CutSideDown(piece) : Quaternion.identity;
+            Quaternion Laid(CheesePiece piece) => order.LiesOnCut ? Carry.CutSideDown(piece) : Quaternion.identity;
         }
 
         // The pieces are numbered from left to right: people owed the same get them in that order.
