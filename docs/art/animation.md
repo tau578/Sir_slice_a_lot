@@ -16,6 +16,8 @@
 
 - **The scale swings honestly** (Sergei, 2026-12-18) and dies out at the answer, with no false stop: [frames](#the-scale).
 
+- **The Sir unscrews the Moon like a bulb** (Sergei, 2026-12-18): it flickers, goes out and lights up again in the hands: [storyboard](animation-5-moon.jpg).
+
 ## What this means for the code
 
 - **[proposal]** The mouse is read every frame and only the picture is stepped. The cut follows the real path of the mouse, so stepping does not make the cut less accurate.
@@ -140,21 +142,23 @@ Frames of the approved mock-up, 12 per second:
 
 ## Finale: the Sir takes the Moon down
 
-The epilogue from [story.md](../story.md#turning-points-proposal): night, everyone has left, the cheese has run out. The mouse looks at the empty counter, then points at the Moon. **Waiting for Sergei's choice** between two ways to take it down, shown side by side:
+The epilogue from [story.md](../story.md#turning-points-proposal): night, everyone has left, the cheese has run out, the mouse points at the Moon.
 
-- **A. Unscrewed like a bulb [proposal], recommended.** Both hands reach into the sky and turn the Moon three times. It flickers, comes off and goes out: for 3 frames, 0.25 s, the whole scene is dark and only the mouse's wide eyes are seen well. Then it lights up again in the hands and is hung where the cheese used to be. An empty bulb holder stays in the sky.
-- **B. Cut off its thread.** The Moon hangs on a thread like stage scenery. The hand with the knife saws the thread through, the Moon falls, bounces off a roof, lands on the counter, flattens and floats up to the place of the cheese.
+**The Sir unscrews the Moon like a bulb** (Sergei, 2026-12-18): [storyboard](animation-5-moon.jpg). Rejected: cutting the thread it hangs on, so that it falls and bounces off a roof.
 
-| Frames, A | Frames, B | What happens |
-|---|---|---|
-| 0–13 | 0–13 | The mouse looks at the player, at the empty counter, then points up |
-| 15–21 | 15–20 | The hands reach the Moon |
-| 22–34 | 21–26 | Three turns with a new grip after each; or six strokes of the knife |
-| 35–37 | 27–34 | Darkness; or the fall and the bounce off the roof |
-| 38–47 | 35–44 | The Moon grows on its way to the counter; or lands, flattens and floats up |
-| 48–71 | 44–71 | The mouse rubs its hands. The player can turn the Moon and cut |
+Frames of the approved mock-up, 12 per second, 6 s:
 
-In both, **[proposal]**:
+| Frames | What happens |
+|---|---|
+| 0–13 | The mouse looks at the player, at the empty counter, then points up |
+| 15–21 | Both hands rise from below, reach into the sky and take the Moon |
+| 22–34 | Three turns, with a new grip after each. The Moon flickers, dimmer each time |
+| 35–37 | It comes off and goes out: the whole scene is dark, the mouse's eyes are wide. An empty bulb holder stays in the sky |
+| 38–47 | The Moon blinks and lights up again in the hands, and grows on its way to the place of the cheese |
+| 48–52 | It sways and stops; the hands leave downwards |
+| 48–71 | The mouse grins and rubs its hands. The player can turn the Moon and cut |
+
+**[proposal]**:
 
 - The Moon is already in the sky during the last orders, in the same place, so the player has seen it before the mouse asks.
 - The glow around it leaves the sky together with it.
@@ -171,5 +175,5 @@ The stall, the town and the mouse in the mock-up are stand-ins: the stall is bei
 | Customers waiting and reacting | agreed |
 | The cut | agreed |
 | The scale | agreed |
-| Finale: night and the Moon | under discussion |
-| UI motion | not started |
+| Finale: night and the Moon | agreed |
+| UI motion | under discussion |
