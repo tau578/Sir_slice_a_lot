@@ -52,6 +52,7 @@
     | 9. Aliens | a piece of the galaxy in a jar |
 
     The gift does not depend on how well the order was cut. That would be a new rule of the game, not a matter of looks.
+  - **No sign and no shield** (Sergei, 2026-12-18), so the joke with "Cheese" turning into "Cheese and disputes" is not shown in the shop.
   - The front of the counter stays empty: the [lettering](art/ui.md) is there.
   - The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. **[not verified]** in Unity.
   - The colours in the pictures are drafts. The shop in the four palettes is below.
@@ -79,7 +80,7 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
 | Animation | [animation.md](art/animation.md) | approved except the motion of the lettering |
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
-| Shop | this page | timber shop, its shelves and the gifts chosen; the wood colours, the Sir's shield and the sign are open |
+| Shop | this page | timber shop, its shelves and the gifts chosen; only the wood colours are a proposal |
 
 ## Waiting for approval
 
@@ -94,8 +95,6 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
   | Shelves | `#BC8350` | `#B98A58` | `#BC8350` | `#A58C76` |
 
   In Quiet the goods are muted too. The gifts keep their colours in every palette.
-- **[proposal]** The Sir's shield from the wagon variant hangs on the wall, so that we learn who he is. No helmet: by the evening the gifts take all the shelves.
-- There is no sign: it would face the customers. The "fame" idea with "Cheese" and "Cheese and disputes" needs another place, for example a board hung sideways.
 
 Not taken, in the same pictures: the Sir's wagon (its dark blue merges with the night sky), inside a cheese (little depth, the walls are as light as the faces), a cellar (too cold for a street fair).
 
