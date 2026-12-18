@@ -1,6 +1,6 @@
 # Art style
 
-**Status: the direction is chosen, the details are under discussion.** Until everything is agreed the scene stays grey and we do not generate assets.
+**Status: the style is agreed in mock-ups (Sergei, 2026-12-18); the [reference frame](#the-reference-frame) shows it whole.** What is still open is in [Waiting for approval](#waiting-for-approval). Nothing is in the game yet: the scene stays grey and no assets are generated until Sergei says to start.
 
 ## What the brief already fixes
 
@@ -9,14 +9,14 @@
 - All holes are visible from outside; there are no hidden cavities.
 - Finale: the Moon, with craters and a chipped area, in the same place where the cheese lay.
 
-## What has to be decided
+## The style in short
 
-1. The style in one phrase, and 2–3 references.
-2. Palette: 5–6 colours with roles, and one accent.
-3. Light and time of day. Do they change towards the finale?
-4. Customers: 3D figures, flat cut-outs, or only hands behind the counter?
-5. Do we see the Sir himself and his knife?
-6. The font and the character of the UI.
+1. A puppet cartoon modelled by hand from matte plasticine. References: The Neverhood, "Plasticine Crow", "Wallace & Gromit".
+2. Four palettes, "Blue" by default. Yellow is the accent and belongs to the cheese: [palette.md](art/palette.md).
+3. One day from morning to night. The light on the cheese is always the same.
+4. The customers are 3D figures, seen to the waist behind the counter: [customers.md](art/customers.md).
+5. Of the Sir we see only the cream gloves and the knife: [animation.md](art/animation.md).
+6. Rubik with a clay effect, letters straight on the front of the counter: [ui.md](art/ui.md).
 
 ## Agreed
 
@@ -69,29 +69,13 @@
 
   The `ClayCheese.mat` row is for the mock-ups only: in the game the cheese is no longer plasticine, see the next point.
 
-- **The cheese looks like real cheese, not like plasticine** (Sergei, 2026-12-18): it has a rind, pale flesh and eyes, and every cheese is a little different. How it is made and what it was compared with: [cheese.md](art/cheese.md). The new cheese goes into the reference frame (Sergei, 2026-12-18); its exact colour is open, see [below](#waiting-for-approval).
+- **The cheese looks like real cheese, not like plasticine** (Sergei, 2026-12-18): it has a rind, pale flesh and eyes, and every cheese is a little different. How it is made and what it was compared with: [cheese.md](art/cheese.md). The new cheese goes into the reference frame, in yellow (Sergei, 2026-12-18), see [the colours](#the-reference-frame).
 
-## Topics in progress
+## The reference frame
 
-Each topic is discussed with Sergei separately and gets its own page. The reference frame is made last, after all the mock-ups are approved.
+[The picture](art/reference-frame-yellow.jpg): all the approved parts together. The scene in Unity is compared with it.
 
-| Topic | Page | State |
-|---|---|---|
-| Palette | [palette.md](art/palette.md) | all four are in, switched in the menu; Blue is the default. Exact colours wait for Unity |
-| Cheese | [cheese.md](art/cheese.md) | made in Unity and taken into the reference frame; the colour is open |
-| Customers | [customers.md](art/customers.md) | layout, looks and reactions approved |
-| In-game UI | [ui.md](art/ui.md) | mock-ups approved |
-| Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt, the points formula and the screens approved |
-| Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
-| Animation | [animation.md](art/animation.md) | all topics approved in mock-ups, not tried in the game |
-| How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
-| Reference frame | this page | a draft for Sergei, in two colours of the cheese |
-| One more order, a tribute to The Neverhood | neverhood.md, not written yet | being discussed |
-| Shop | this page | timber shop, its shelves and the gifts chosen; only the wood colours are a proposal |
-
-## Waiting for approval
-
-**The reference frame [proposal]**: one picture with all the approved parts together. Once approved, it is what the scene in Unity is compared with. It exists in two colours of the cheese: [pale](art/reference-frame-pale.jpg), [yellow](art/reference-frame-yellow.jpg). Everything else in the two pictures is the same.
+Sergei chose the yellow cheese (2026-12-18) over the [pale one](art/reference-frame-pale.jpg). He was told that the frame becomes the reference after this choice, and had no objections to the rest of it.
 
 The moment: order 3, the four musketeers, by day, the cheese is whole and the Sir has raised the knife.
 
@@ -103,9 +87,9 @@ The moment: order 3, the four musketeers, by day, the cheese is whole and the Si
 | Task and two dashes, one for each cut left | [ui.md](art/ui.md) |
 | Cheese, the same formula as in the game | [cheese.md](art/cheese.md) |
 
-The two colours of the cheese. Pale is `Cheese.shader` as it is now. Yellow is a proposal: next to plasticine the pale one is close to the wood of the shelves and the cutting board, and yellow is the colour that belongs to the cheese.
+The colour of the cheese, in the same units as in `Cheese.shader`. The shader still has the pale colours. Next to plasticine they are close to the wood of the shelves and the cutting board, and yellow is the colour that belongs to the cheese.
 
-| Part of the cheese | Pale | Yellow |
+| Part of the cheese | Pale, in the shader now | Yellow, chosen |
 |---|---|---|
 | Flesh | 0.98, 0.89, 0.62 | 1.00, 0.88, 0.43 |
 | Flesh near the rind | 0.95, 0.78, 0.42 | 0.98, 0.77, 0.25 |
@@ -119,6 +103,26 @@ What had to be changed to make the parts work together:
 - The knife passes below the faces and covers the chest of one musketeer.
 
 **[not verified]** All of this is a mock-up, nothing was compared with Unity. The English line was checked only in a draft render; it fits.
+
+## Topics
+
+Each topic was discussed with Sergei separately and has its own page.
+
+| Topic | Page | State |
+|---|---|---|
+| Palette | [palette.md](art/palette.md) | all four are in, switched in the menu; Blue is the default. Exact colours wait for Unity |
+| Cheese | [cheese.md](art/cheese.md) | made in Unity; the yellow chosen for it is not in the shader yet |
+| Customers | [customers.md](art/customers.md) | layout, looks and reactions approved |
+| In-game UI | [ui.md](art/ui.md) | mock-ups approved |
+| Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt, the points formula and the screens approved |
+| Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
+| Animation | [animation.md](art/animation.md) | all topics approved in mock-ups, not tried in the game |
+| How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
+| Reference frame | this page | made, with yellow cheese; not compared with Unity |
+| One more order, a tribute to The Neverhood | [neverhood.md](art/neverhood.md) | being discussed |
+| Shop | this page | timber shop, its shelves and the gifts chosen; only the wood colours are a proposal |
+
+## Waiting for approval
 
 **Details of the timber shop**
 
