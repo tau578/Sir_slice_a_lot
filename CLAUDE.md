@@ -26,7 +26,7 @@ A short comedy game about judging by eye: cut cheese into equal shares, and in t
 ## Rules
 
 - The repository is in English: wiki, comments, test names, scene object names, commits. Russian stays only in the game's own strings in `Texts.cs` and in the working title.
-- No style, palette, lighting or polish until [docs/art.md](docs/art.md) is agreed. Until then the scene stays grey.
+- The style is agreed in [docs/art.md](docs/art.md), but the game scenes `Prototype.unity` and `Progression.unity` stay grey, except for the cheese, until Sergei says to move the style there. Build and compare the style in separate scenes (decision 53).
 - Make an HTML5 build only when asked.
 - `SliceALot.Core` is pure geometry and scoring with no scene; every change there comes with a test.
 - Change scenes and assets through the open editor (`unity command …`), not by editing YAML.
