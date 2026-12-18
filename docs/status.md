@@ -15,6 +15,7 @@ Updated 2026-12-18.
 - Order 7 is now robbers with a gold nugget: Sergei's cut of the pirate ship ended in the gap between the mast and the hull, see [design.md](design.md#what-is-cut). The shape of the nugget waits for his opinion.
 - 72 tests for the cut, several cuts, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
 - The customers are agreed in mock-ups: who they are, how they look, stand and react, see [customers.md](art/customers.md). Only the twins have a model so far.
+- The final screen and the points formula are agreed in mock-ups, see [leaderboard.md](art/leaderboard.md). Neither is in the code yet.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next
@@ -31,11 +32,9 @@ Updated 2026-12-18.
 | The exact colours of the four palettes, see [palette.md](art/palette.md#switching-in-the-main-menu) | when the main menu is built in Unity |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | The turning points: the dragon growing a third head, the shop sign, how the finale and the epilogue are staged, see [story.md](story.md) | after trying `Progression.unity` |
-| Score threshold: 0.25 from the brief or 0.10, see [design.md](design.md) | before the results table |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early, see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
-| What goes in the table before there are customers | before the results table |
 | Title: "Поровну" ("Even Shares") or Sir Slice-a-lot | before publishing |
 | Git LFS for models and textures | before the first large asset |
 
@@ -46,6 +45,7 @@ Updated 2026-12-18.
 - Computing a cut of one cheese takes about 35 ms in the editor, 54 at worst. In the order with six kings each of the three cuts takes 45–65 ms, 103 at worst, plus about 8 ms for the new meshes; the island itself is built in about 170 ms. Not measured in a browser.
 - The order of nine has been played only by a script, with straight cuts near the centre. Whether it is fun, and how long it takes a person, is unknown.
 - The kings' island may be too hard, see [design.md](design.md#what-is-cut).
+- The step of 5 percentage points in the points formula is to be tuned in playtests, see [leaderboard.md](art/leaderboard.md#points).
 - No HTML5 build has been made, so the download size is unknown.
 - No font of our own is included: Cyrillic has not been checked in a browser.
 - There is no sound.
