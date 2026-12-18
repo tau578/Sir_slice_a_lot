@@ -89,6 +89,29 @@ In the approved mock-ups:
 - A reaction can be interrupted by the "next" button.
 - The other customers react by the same four scenes, each with their own gestures.
 
+## The cut
+
+**Waiting for Sergei's choice** between two ways, shown side by side:
+
+- **A. The knife goes with the mouse.** The glove with the knife is at the cursor, and the cheese opens during the swipe.
+- **B. The line first, then the knife [proposal], recommended.** The mouse only draws the dashed line. When the line has crossed the cheese, the Sir comes in with the knife and pushes it through along that line.
+
+| | A | B |
+|---|---|---|
+| View while aiming | The hand covers part of the cheese | The cheese is open, only the line is on it |
+| Button released inside the cheese | The knife is already in: it has to come out and the cheese has to heal | The line disappears, the cheese was not touched |
+| Resistance | Limited by the speed of the mouse | Dent, stuck, push, stuck, through |
+| Time from the end of the swipe to the cut | none | about 1.6 s in the mock-up |
+
+The same in both, **[proposal]**:
+
+- The knife first presses a dent, the whole cheese flattens, and only then the blade goes in. The gap opens behind the blade.
+- After the knife comes out, the pieces hold still for 2 frames, then part slowly. Cheese threads stretch between them and snap one by one. Crumbs fall.
+- **Last cut:** 10 frames after the knife comes out the pieces hit the counter, flatten for a frame and bounce once. The customers hop from the blow.
+- **Not the last cut:** the pieces open, close again and leave a thin seam, as in [design.md](../design.md#the-whole-game-in-a-row); 9 frames.
+- The customers stop fidgeting and follow the knife with their eyes. They strain while it is stuck and gape when it goes through.
+- The counter in the mock-up is a stand-in: in the game the pieces go to the scale. That is the next topic.
+
 ## Topics
 
 | Topic | Status |
