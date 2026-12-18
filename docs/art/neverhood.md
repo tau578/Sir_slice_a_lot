@@ -7,7 +7,7 @@
 - **The customer** is the round one, alone.
 - **What is cut** is the customer himself, in four equal parts with three cuts. The first version was three parts with two cuts. All three cuts have to be made, even if there are four pieces after two.
 - **The background stays ours**: the usual shop and town. The black void and the land of the game are out, so the tribute is in the customer and his joke.
-- **The place: order 7.** Sergei also swapped two of the agreed orders: the husband and wife are now 5, the dragon with three heads is 6. The robbers become 8, the kings 9, the aliens 10.
+- **The place: order 7.** Sergei also swapped two of the agreed orders: the husband and wife are now 5, the dragon with three heads is 6. The robbers become 8, the kings 9, the aliens 10. The aliens are out since (Sergei, 2026-12-18), so the row ends with the kings.
 
 ## The order
 
@@ -59,7 +59,6 @@ Four musketeers in order 3 are divided with two crossing cuts. Here three cuts a
 | **7. The round one** | **1:1:1:1** | **3** |
 | 8. Robbers | 3:2:1 | 2 |
 | 9. Six kings | 1:1:1:1:1:1 | 3 |
-| 10. Aliens | 1:1 | 1 |
 
 Orders 5, 6 and 7 go up evenly: one, two, three cuts for two, three, four parts.
 

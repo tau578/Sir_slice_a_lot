@@ -28,7 +28,7 @@
 
 - **One day** (Sergei, 2026-12-18). The game runs from morning with the twins to night with the Moon. The sky and the shadows change colour; the light on the cheese keeps the same direction and strength, so that judging by eye stays fair.
 
-- **The robbers and the generals** were approved as characters from the mock-ups (Sergei, 2026-12-18): [robbers](art/clay-4-robbers.jpg), [generals](art/clay-5-moon.jpg). The robbers are order 8 in the [story](story.md); the generals are no longer in it. Three and more customers stand in two rows at the sides of the cheese, see [customers.md](art/customers.md#layout).
+- **The robbers and the generals** were approved as characters from the mock-ups (Sergei, 2026-12-18): [robbers](art/clay-4-robbers.jpg), [generals](art/clay-5-moon.jpg). The robbers are order 8 in the [story](story.md), and their boss now wears a red beret instead of the red fez in the pictures, see [customers.md](art/customers.md#who-they-are); the generals are no longer in the story. Three and more customers stand in two rows at the sides of the cheese, see [customers.md](art/customers.md#layout).
 
 - **Lettering** (Sergei, 2026-12-18): Rubik Black with a clay effect, as in the mock-ups. It has both Cyrillic and Latin; every layout must work in Russian and in English.
 
@@ -37,7 +37,7 @@
 - **The stall: a timber shop** (Sergei, 2026-12-18), the first of four variants: [day](art/shop-6-day.jpg) and [night](art/shop-6-night.jpg), top left in both. Dark planks, shelves with cheese, jars and bottles at the sides, sausages and garlic from the beam, a red and cream awning outside, a cutting board on the counter. The dark frame leaves the brightest place to the customers and the cheese.
   - The customers take the width from about 160 to 1130 of 1280 pixels, and the lion reaches almost up to the awning. So the shop has only the sides and a narrow strip on top. Six customers fit.
   - **The shelves tell the day** (Sergei, 2026-12-18): [four times of day](art/shop-7-day.jpg), after 0, 3, 6 and 9 orders of the nine there were then; the twins stand in for the other customers. In the morning they are full. Cheese disappears from order to order, and the customers' gifts take its place, so by the epilogue the cheese has run out, as in [story.md](story.md).
-  - **One gift from each group** (Sergei, 2026-12-18), [the first nine](art/shop-7-gifts.jpg), drawn before order 7 was added. A gift takes the place of a sold cheese, a jar or a bottle after its order:
+  - **One gift from each group** (Sergei, 2026-12-18), [the picture](art/shop-7-gifts.jpg), drawn before order 7 was added. It has the old order and a ninth gift, a piece of the galaxy in a jar, from the aliens, who are out since. A gift takes the place of a sold cheese, a jar or a bottle after its order:
 
     | Order | Gift |
     |---|---|
@@ -50,7 +50,6 @@
     | 7. The round one, the tribute to The Neverhood | **[proposal]** his spare button, purple, see [neverhood.md](art/neverhood.md) |
     | 8. Robbers | a mask, worn by a jar |
     | 9. Kings | the smallest crown, silver: yellow belongs to the cheese |
-    | 10. Aliens | a piece of the galaxy in a jar |
 
     The gift does not depend on how well the order was cut. That would be a new rule of the game, not a matter of looks.
   - **No sign and no shield** (Sergei, 2026-12-18), so the joke with "Cheese" turning into "Cheese and disputes" is not shown in the shop.

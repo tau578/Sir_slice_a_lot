@@ -37,7 +37,7 @@ A lower limit belongs to its step: exactly 10% is "10–20%". The English lines 
 
 ## Rules for new lines
 
-- One set for all ten orders. So no "cheese", because a blanket, a nugget and an island are cut too, and no "equal", because the lion and the robbers are owed unequal shares.
+- One set for all nine orders. So no "cheese", because a blanket, a nugget and an island are cut too, and no "equal", because the lion and the robbers are owed unequal shares.
 - Full stops are fine, exclamation marks are not, as in [ui.md](ui.md#shared-rules-for-every-screen).
 - **[proposal]** A line is not repeated within one game while its step still has an unused one. The first three steps have three lines each because most results are expected there.
 - The epilogue has no line: nobody weighs the Moon.

@@ -32,7 +32,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 
 ## Tasks
 
-Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Two lines are newer than the picture: line 7 came with the [tribute to The Neverhood](neverhood.md), and line 8 Sergei wrote when the robbers replaced the pirates. The picture also has the old order, with the dragon before the blanket. Orders and shares are in [story.md](../story.md#orders).
+Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Two lines are newer than the picture: line 7 came with the [tribute to The Neverhood](neverhood.md), and line 8 Sergei wrote when the robbers replaced the pirates. The picture also has the old order, with the dragon before the blanket, and the line about the galaxy of the aliens, who are out. Orders and shares are in [story.md](../story.md#orders).
 
 | No. | Russian | English |
 |---|---|---|
@@ -45,7 +45,6 @@ Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The
 | 7 | Мне скучно. Порежьте меня на четверых. | I'm bored. Make four of me. **[proposal]** |
 | 8 | На троих, пожалуйста. И без лишних вопросов. | Three ways, please. And no questions asked. **[proposal]** |
 | 9 | Остров. На шестерых. | The island. Six ways. |
-| 10 | Галактику. Пополам. | The galaxy. In half. |
 | Moon | Луну. Сколько не жалко. | The Moon. Help yourself. |
 
 Line 8 does not name the shares: the fractions in front of the robbers do. It is too long for one line even at size 30 (an estimate from the number of letters). **[proposal]** The first sentence is the task at full size, the second goes below it in small text, like "2 pieces of 3"; when pieces are missing, that message replaces both.

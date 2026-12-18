@@ -5,8 +5,9 @@
 ## Agreed
 
 - **The layout: at the sides of the cheese** (Sergei, 2026-12-18), [2, 3, 4 and 6 customers](customers-count-sides.jpg). Details are in [Layout](#layout).
-- The divorcing couple, the heirs, the farmer with the tax office, and the [generals](clay-5-moon.jpg) are out (Sergei, 2026-12-18). The mock-ups on this page still show some of them.
-- **The looks of all the customers** (Sergei, 2026-12-18): [dragon, lion and mouse, musketeers, kings](customers-count-sides.jpg), [husband and wife, aliens](customers-spouses-aliens.jpg), and the [robbers](customers-robbers.jpg) as in the earlier mock-up. Details are in [Who they are](#who-they-are). The pirates are out.
+- The divorcing couple, the heirs, the farmer with the tax office, the [generals](clay-5-moon.jpg), and the [aliens](customers-spouses-aliens.jpg) with the galaxy are out (Sergei, 2026-12-18). The aliens do not fit in, see [decisions.md](../decisions.md). The pictures on this page still show some of them.
+- **The looks of all the customers** (Sergei, 2026-12-18): [dragon, lion and mouse, musketeers, kings](customers-count-sides.jpg), [husband and wife](customers-spouses-aliens.jpg), and the [robbers](customers-robbers.jpg) as in the earlier mock-up. Details are in [Who they are](#who-they-are). The pirates are out.
+- **The robbers' boss wears a red beret** (Sergei, 2026-12-18), not a red fez: the fez could offend people.
 - **The round one** (Sergei, 2026-12-18), order 7, a tribute to The Neverhood: he is alone and is cut himself. Everything about him is in [neverhood.md](neverhood.md).
 - **Reactions by pose** (Sergei, 2026-12-18): one gesture of its own for each group, [pictures](customers-reactions.jpg). Details are in [Reactions by pose](#reactions-by-pose).
 - **The player is the Sir** (Sergei, 2026-12-18). Only his hands and the knife are ever seen, never his face. The look of the hands is in [animation.md](animation.md#agreed).
@@ -39,7 +40,7 @@ Both variants with the new customers: [A, at the sides](customers-count-sides.jp
 
 The numbers are the orders in [story.md](../story.md#orders). All of them are in `Game.unity` as first drafts: newly sculpted heads, hats and bodies with the eyes, mouths and hands of the twins, see [architecture.md](../architecture.md#the-game-scene). Sergei has not judged them yet. [Pictures from the game](game-1-orders.jpg).
 
-Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-sides.jpg); [robbers](customers-robbers.jpg); [husband and wife, aliens](customers-spouses-aliens.jpg); [twins](twins-model-1-inspect.jpg); [the round one](neverhood-1-order.jpg).
+Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-sides.jpg); [robbers](customers-robbers.jpg); [husband and wife](customers-spouses-aliens.jpg); [twins](twins-model-1-inspect.jpg); [the round one](neverhood-1-order.jpg). They were made before two changes: they still show the aliens, who are out, and the boss in a red fez.
 
 | No. | Group | Look | Funny detail | State |
 |---|---|---|---|---|
@@ -49,9 +50,8 @@ Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-s
 | 4 | Lion and mouse | A huge dark mane and a tiny grey mouse with big ears. The lion is red-brown, because yellow belongs to the cheese | Literally the lion's share | approved |
 | 5 | Husband and wife | He: striped pyjamas, big moustache, nightcap with a bobble. She: pink nightdress and hair curlers | Each holds an end of the patchwork blanket | approved |
 | 7 | The round one, alone | Wide cream head, two ball eyes of different sizes, thick red lips, three pegs for hair, an orange vest with a big purple button, see [neverhood.md](neverhood.md#how-he-looks) | He is bored and asks to be made into four | the customer is agreed; details marked there are a **[proposal]** |
-| 8 | Robbers: boss, safecracker, lookout | Black jumpers with white stripes, black masks, from the [mock-up](clay-4-robbers.jpg). **[proposal]** Boss: the long nose and the red fez. Safecracker: the moustache and the blue cap. Lookout: the green beret | Thieves who demand a fair division. **[proposal]** The lookout watches the street, not the scale | approved; who is who and the sizes are a **[proposal]**, shown in the [new picture](customers-robbers.jpg) |
+| 8 | Robbers: boss, safecracker, lookout | Black jumpers with white stripes, black masks, from the [mock-up](clay-4-robbers.jpg). Boss: a red beret. **[proposal]** He also has the long nose. Safecracker: the moustache and the blue cap. Lookout: the green beret | Thieves who demand a fair division. **[proposal]** The lookout watches the street, not the scale | approved; who is who and the sizes are a **[proposal]**, shown in the [new picture](customers-robbers.jpg) |
 | 9 | Kings, 6 | One colour each, white fur collars and one absurd crown each: tall spikes, balls, three crowns stacked, a tiny one, horns, a castle. Invented: no real flags or national dress | All six kingdoms fit on the counter | approved |
-| 10 | Aliens, 2 **[proposal]** | Pale turquoise, one big eye, two antennae with rings | The same plum jumpers and red bow ties as the twins of order 1, and just as alike **[proposal]** | look approved; the number is a **[proposal]** |
 
 ## Reactions by pose
 
@@ -66,7 +66,6 @@ Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-s
 | The round one, now four of him **[proposal]** | The two smallest pout | Looks down at the others and is pleased | The next in size bares his teeth at the biggest; [picture](neverhood-3-bad.jpg) |
 | Robbers | The lookout looks away, whistles and reaches for the next piece | Notices nothing | The boss admires his own gold |
 | Kings | The crown slides over his eyes | Laughs with his head thrown back | Look at the piece of the lucky one |
-| Aliens | As the twins; the antennae droop | As the twins; the antennae stand up | not drawn yet |
 
 Only the moment after a bad cut is drawn; waiting, the nod and the small mistake are still to be drawn for everyone except the twins.
 

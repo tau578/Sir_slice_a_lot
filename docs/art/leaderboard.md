@@ -1,6 +1,6 @@
 # Leaderboard and results
 
-**Status: approved (Sergei, 2026-12-18): the receipt, the points formula, the screens below and a list of your own games only.** What is still marked **[proposal]** was not part of that approval. Nothing here is in Unity yet. The approved pictures were drawn for nine orders; there are ten now, see [story.md](../story.md#orders).
+**Status: approved (Sergei, 2026-12-18): the receipt, the points formula, the screens below and a list of your own games only.** What is still marked **[proposal]** was not part of that approval. Nothing here is in Unity yet. The approved pictures have nine lines, as many as there are [orders](../story.md#orders) now, but from the old row: the aliens, who are out since, are the last line, the round one is missing, and the dragon returns before the married couple.
 
 ## Agreed
 
@@ -12,7 +12,7 @@
 
 ## Points
 
-`points = round(1000 × 0.5^(E / 0.05))`, where `E` is the error from `FairShare.cs`, see [design.md](../design.md). The same rule for all ten orders: 1000 at most for one, 10,000 for a game. The Moon is not weighed and gives nothing. Not in the code yet.
+`points = round(1000 × 0.5^(E / 0.05))`, where `E` is the error from `FairShare.cs`, see [design.md](../design.md). The same rule for all nine orders: 1000 at most for one, 9,000 for a game. The 9,000 follows from the formula and the number of orders; Sergei did not approve it separately. The Moon is not weighed and gives nothing. Not in the code yet.
 
 | Error | Points |
 |---|---|
@@ -54,9 +54,9 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | Receipt, columns | мимо, очки | off by, points |
 | Lines 1–6 | Близнецы, Дракон, Мушкетёры, Лев и мышь, Муж и жена, Снова дракон | Twins, Dragon, Musketeers, Lion and mouse, Married couple, Dragon again |
 | Line 7, the [round one](neverhood.md) | Круглый **[proposal]** | The round one **[proposal]** |
-| Lines 8–10 | Грабители, Короли, Инопланетяне | Robbers, Kings, Aliens |
+| Lines 8–9 | Грабители, Короли | Robbers, Kings |
 | Last line | Луна: даром | The Moon: free |
-| Total | Итого, из 10 000 | Total, of 10,000 |
+| Total | Итого, из 9 000 | Total, of 9,000 |
 | Bottom of the receipt | Луна возврату не подлежит | No refunds on the Moon |
 | Stamp | Рекорд | Record |
 | Board, menu link | Доска почёта | Wall of Fame |
@@ -74,5 +74,4 @@ Rubik for everything, as in [ui.md](ui.md#shared-rules-for-every-screen). Black 
 ## Not verified
 
 - What happens to the points when a cut leaves a lot of crumbs: they count as an error, and nobody has played it yet.
-- The receipt with ten lines: the pictures have nine. By calculation the tenth fits if the lines stand 33 apart instead of 36; not drawn yet.
 - The receipt in UI Toolkit. The paper is a picture, the lines on it are ordinary labels.

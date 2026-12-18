@@ -216,7 +216,7 @@ Frames of the approved mock-up, 12 per second, 6 s:
 - The glow around it leaves the sky together with it.
 - When the Moon stops, its craters and the chipped area face the player, and its own glow almost goes out, or the relief cannot be seen.
 
-The stall, the town and the mouse in the mock-up are stand-ins: the chosen timber stall is in [art.md](../art.md#agreed), the approved look of the mouse in [customers.md](customers.md#who-they-are). The stall with green tiles in the other mock-ups on this page is out too; only the motion counts. The flying saucer with the galaxy, order 9, is not drawn yet.
+The stall, the town and the mouse in the mock-up are stand-ins: the chosen timber stall is in [art.md](../art.md#agreed), the approved look of the mouse in [customers.md](customers.md#who-they-are). The stall with green tiles in the other mock-ups on this page is out too; only the motion counts.
 
 ## UI motion
 
@@ -246,7 +246,7 @@ What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is
 
 ## List for production
 
-Everything that moves, collected from this page and its neighbours. "Approved" means that Sergei has seen it move. "Picture" means an approved still picture without motion. "Not drawn" needs a mock-up or a decision first. Frames are at 12 per second.
+Everything that moves, collected from this page and its neighbours. "Approved" means that Sergei has seen it move. "Picture" means an approved still picture without motion. "Not drawn" needs a mock-up or a decision first. Frames are at 12 per second. Numbers 21 and 28 are free: they were the aliens and their flying saucer, who are out, see [story.md](../story.md#agreed-sergei-2026-12-18).
 
 ### One order
 
@@ -279,7 +279,6 @@ Each scene takes 36 frames and follows the [table above](#customers-waiting-and-
 | 18 | Husband and wife | not drawn | not drawn | not drawn | picture |
 | 19 | Robbers | not drawn | not drawn | not drawn | picture |
 | 20 | Kings | not drawn | not drawn | not drawn | picture |
-| 21 | Aliens | as the twins | as the twins | as the twins | as the twins; the antennae are not drawn |
 
 ### Between orders
 
@@ -291,13 +290,12 @@ Each scene takes 36 frames and follows the [table above](#customers-waiting-and-
 | 25 | Endings for 3, 4 and 6 customers: how many tears, who is pulled out first | about 36 **[proposal]** | Not drawn. Also the dragon with three heads |
 | 26 | The item falls in and bounces | 6, inside 23–24 | Approved for the cheese. Blanket, nugget and island: the same way **[proposal]** |
 | 27 | A gift appears on the shelves in place of something sold, see [art.md](../art.md#agreed) | – | Not drawn |
-| 28 | The flying saucer brings the aliens and lowers the galaxy in a beam | – | Not drawn. Also open: how the kings leave |
 
 ### Finale and screens
 
 | No. | Animation | Frames | State |
 |---|---|---|---|
-| 29 | The aliens and the saucer leave, night, the mouse comes | – | Not drawn |
+| 29 | The kings leave, night, the mouse comes | – | Not drawn |
 | 30 | The Moon is unscrewed and lights up in the hands | 72 | [Approved](#finale-the-sir-takes-the-moon-down) |
 | 31 | The Moon is cut: as 3–8, the pieces stay in the air | 2 s in the prototype | Not drawn |
 | 32 | The task, the dashes and the hints are modelled and squashed | 4 per letter, 9 for a line | [Approved](#ui-motion) |
