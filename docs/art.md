@@ -28,11 +28,17 @@
 
 - **One day** (Sergei, 2026-12-18). The game runs from morning with the twins to night with the Moon. The sky and the shadows change colour; the light on the cheese keeps the same direction and strength, so that judging by eye stays fair.
 
-- **The robbers and the generals** were approved as characters from the mock-ups (Sergei, 2026-12-18): [robbers](art/clay-4-robbers.jpg), [generals](art/clay-5-moon.jpg). The robbers are order 7 in the [story](story.md); the generals are no longer in it. For three and more customers the layout still has to change: the cheese hides the one in the middle.
+- **The robbers and the generals** were approved as characters from the mock-ups (Sergei, 2026-12-18): [robbers](art/clay-4-robbers.jpg), [generals](art/clay-5-moon.jpg). The robbers are order 7 in the [story](story.md); the generals are no longer in it. Three and more customers stand in two rows at the sides of the cheese, see [customers.md](art/customers.md#layout).
 
 - **Lettering** (Sergei, 2026-12-18): Rubik Black with a clay effect, as in the mock-ups. It has both Cyrillic and Latin; every layout must work in Russian and in English.
 
-- **The shop is a street stall** (Sergei, 2026-12-18): no back wall, the sky and the day are behind the customers. The green tiles are out: they looked like a hospital. We look from the seller's place, inside the stall, at the customers and the town square behind them. Which stall exactly is still being chosen, see below.
+- **The shop is a street stall** (Sergei, 2026-12-18): no back wall, the sky and the day are behind the customers. The green tiles are out: they looked like a hospital. We look from the seller's place, inside the stall, at the customers and the town square behind them.
+
+- **The stall: a timber shop** (Sergei, 2026-12-18), the first of four variants: [day](art/shop-6-day.jpg) and [night](art/shop-6-night.jpg), top left in both. Dark planks, shelves with cheese, jars and bottles at the sides, sausages and garlic from the beam, a red and cream awning outside, a cutting board on the counter. The dark frame leaves the brightest place to the customers and the cheese.
+  - The customers take the width from about 160 to 1130 of 1280 pixels, and the lion reaches almost up to the awning. So the shop has only the sides and a narrow strip on top. Six customers fit.
+  - The front of the counter stays empty: the [lettering](art/ui.md) is there.
+  - The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. **[not verified]** in Unity.
+  - The colours in the pictures are drafts. The shop has not been drawn in the four [palettes](art/palette.md) yet; they have no roles for the planks and the shelves.
 
 - **Scales** (Sergei, 2026-12-18). The balance with two pans for the 1:1 orders, and kitchen scales, one for each customer, for all the others: [three](art/weigh-1-dials-3.jpg), [six](art/customers-weigh-6.jpg). The green mark at the top of the dial is the share this customer is owed: the needle on it means exactly the fair share, left is too little, right is too much. So 2:1 and 3:2:1 read the same way as equal shares.
 
@@ -50,32 +56,24 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 
 | Topic | Page | State |
 |---|---|---|
-| Palette | [palette.md](art/palette.md) | four variants, not chosen |
-| Customers | [customers.md](art/customers.md) | layout and looks approved |
+| Palette | [palette.md](art/palette.md) | all four are in, switched in the menu; Blue is the default. Exact colours wait for Unity |
+| Customers | [customers.md](art/customers.md) | layout, looks and reactions approved |
 | In-game UI | [ui.md](art/ui.md) | mock-ups approved |
 | Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt is chosen; points are open |
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
-| Animation | [animation.md](art/animation.md) | topic by topic, partly approved |
+| Animation | [animation.md](art/animation.md) | approved except the motion of the lettering |
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
-| Shop | this page | view from inside chosen, the stall is not |
+| Shop | this page | timber shop chosen; the shelves, the Sir's things and the sign are open |
 
 ## Waiting for approval
 
-**The stall seen from inside**: [day](art/shop-6-day.jpg), [night](art/shop-6-night.jpg), left to right, top to bottom. The walls run towards the camera, goods stand on shelves at the sides, the town square is outside.
+**Details of the timber shop**
 
-| Variant | Idea | Weak side |
-|---|---|---|
-| 1. Timber shop **[proposal]** | Dark planks, shelves full of cheese, jars and bottles, sausages, a red and cream awning outside | The most expected of the four |
-| 2. The Sir's wagon | Dark blue walls, a helmet, a shield and crossed knives: we learn who he is | The dark blue merges with the night sky; fewer goods |
-| 3. Inside a cheese | Pale walls, the goods lie in the holes | Little depth; the light walls are close to the faces in brightness |
-| 4. Cellar | Boulders, hanging cheeses | Colder than a street fair asks for |
-
-- Recommended: the timber shop. The dark frame leaves the brightest place to the customers and the cheese. The Sir's helmet and shield can move in from variant 2.
 - **[proposal]** **The shelves tell the day**: [morning and night](art/shop-6-shelves.jpg). In the morning they are full. Cheese disappears from order to order, so by the epilogue it has run out, as in [story.md](story.md). In its place stand gifts: a dragon's scale, a musketeer's hat, a crown. Who gives what is still to be decided.
-- Limits: the customers take the width from about 160 to 1130 of 1280 pixels, and the lion reaches almost up to the awning. So the shop has only the sides and a narrow strip on top. Six customers fit into all four.
-- The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. **[not verified]** in Unity.
+- **[proposal]** The Sir's helmet and shield from the wagon variant stand on these shelves, so that we learn who he is.
 - There is no sign: it would face the customers. The "fame" idea with "Cheese" and "Cheese and disputes" needs another place, for example a board hung sideways.
-- Colours are drafts; they are decided in the palette topic. The yellow stays with the cheese being cut.
+
+Not taken, in the same pictures: the Sir's wagon (its dark blue merges with the night sky), inside a cheese (little depth, the walls are as light as the faces), a cellar (too cold for a street fair).
 
 Rejected: the [second round](art/shop-5-day.jpg) except its view from the seller's place, and the [first](art/shop-4-street-day.jpg), of which only the town square stays. Earlier drafts: [wood](art/shop-1-wood.jpg), [street](art/shop-2-street.jpg), [brick](art/shop-3-brick.jpg).
 
