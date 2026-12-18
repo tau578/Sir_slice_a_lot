@@ -12,5 +12,11 @@ namespace SliceALot.Tests
         [TestCase(new[] { 1.0 }, new[] { 1.0, 1.0 }, 0.5, TestName = "Not enough pieces")]
         public void Error(double[] volumes, double[] targets, double expected) =>
             Assert.That(FairShare.Error(volumes, targets), Is.EqualTo(expected).Within(1e-9));
+
+        [TestCase(new[] { 1.0, 3.0, 2.0 }, new[] { 3.0, 2.0, 1.0 }, new[] { 1, 2, 0 }, TestName = "Everyone gets a piece by seniority")]
+        [TestCase(new[] { 5.0, 1.0, 4.0 }, new[] { 1.0, 2.0 }, new[] { 2, 0 }, TestName = "The smallest piece is left over")]
+        [TestCase(new[] { 1.0, 2.0 }, new[] { 1.0, 1.0, 1.0 }, new[] { 1, 0, -1 }, TestName = "The last one leaves empty-handed")]
+        public void Assign(double[] volumes, double[] targets, int[] expected) =>
+            Assert.That(FairShare.Assign(volumes, targets), Is.EqualTo(expected));
     }
 }

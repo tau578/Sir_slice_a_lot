@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+    <ui:Style src="Progression.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="tags" class="tags" picking-mode="Ignore" />
+        <ui:VisualElement name="header" class="header" picking-mode="Ignore">
+            <ui:Label name="number" class="number" picking-mode="Ignore" />
+            <ui:Label name="who" class="task" picking-mode="Ignore" />
+            <ui:Label name="ask" class="ask" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="cutting" class="bottom" picking-mode="Ignore">
+            <ui:Label name="cuts" class="ask" picking-mode="Ignore" />
+            <ui:Label name="hint" class="hint" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="result" class="bottom hidden" picking-mode="Ignore">
+            <ui:Label name="error" class="error" picking-mode="Ignore" />
+            <ui:Button name="next" class="again" />
+        </ui:VisualElement>
+        <ui:VisualElement name="summary" class="summary hidden" picking-mode="Ignore">
+            <ui:Label name="summary-title" class="task" picking-mode="Ignore" />
+            <ui:VisualElement name="errors" class="errors" picking-mode="Ignore" />
+            <ui:Button name="again" class="again" />
+        </ui:VisualElement>
+        <ui:Button name="language" class="language" />
+    </ui:VisualElement>
+</ui:UXML>

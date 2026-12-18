@@ -1,10 +1,12 @@
 # How the game behaves now
 
-This describes the first prototype: one cheese, one cut, divided in half. The idea of the whole game is in [brief.md](brief.md).
+There are two grey scenes. `Prototype.unity` is the first prototype: one cheese, one cut, divided in half; it is kept for the first playtest. `Progression.unity` is [the whole game in a row](#the-whole-game-in-a-row). The idea of the whole game is in [brief.md](brief.md).
 
 All the numbers below come from the scene, not from the code. To change them, see [architecture.md](architecture.md#where-to-change-the-numbers).
 
 ## One attempt
+
+This is `Prototype.unity`.
 
 1. The cheese hangs in front of the camera; the scale is below the frame.
 2. The right button rotates the cheese from anywhere on the screen. Dragging the height of the screen turns it by 300°.
@@ -21,7 +23,38 @@ The knife becomes available when the camera has reached the cheese.
 
 The tilt of the scale is exaggerated so that a small difference is visible too: it grows as the square root of the difference in shares and stops at 14° when the difference is 30 percentage points (65:35).
 
-Scoring: `E = 1 − Σ min(share, goal)`. The prototype has no points and no table.
+Scoring: `E = 1 − Σ min(share, goal)`. Neither scene has points.
+
+## The whole game in a row
+
+Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all in grey. Who comes and what is cut is in [story.md](story.md#orders); the code keeps the same table in `Order.cs`. The cut itself works as described above. What is different:
+
+1. The order is written at the top: number, customers, what they ask for. Below are the number of cuts left and a hint.
+2. An order can take 1, 2 or 3 cuts. After a cut that is not the last, the pieces open for a moment, close again and leave a thin seam. They stay in place and rotate together. **[proposal]**
+3. One swipe cuts every piece it passes. It must cross the whole item, not one piece: the seams do not count as outside. Every cut needs a new press of the button.
+4. The 2% for a graze is counted from the whole item, over all pieces. A piece that would lose less than 0.2% of the item stays whole; specks under 0.05% are thrown away.
+5. After the last cut everything goes to be weighed by itself. 1:1 orders use the two pans. The others lie in a row on the table with labels, which is a stand-in for the kitchen scales of [decision 25](decisions.md).
+6. Each label shows who it is, the share received and the share owed. Pieces are handed out in the way that gives the smallest error; equal shares go from left to right. Extra pieces get their own label and count as an error.
+7. "Next" starts the next order. In the epilogue there is no scale, percentage or score: the cut Moon hangs for 2 s, then the nine errors and "Again" appear. "Again" gives new shapes.
+
+In Play Mode the keys 1–9 open an order and 0 opens the epilogue. Orders that were skipped have no error in the list.
+
+### What is cut
+
+| Item | Shape | Blind cut through the centre, divided in half: median error |
+|---|---|---|
+| Even cheese | Almost even wheel | 0.7% |
+| Crooked cheese | As [below](#the-shape-of-the-cheese) | 5.4% |
+| Blanket | Thick sheet with folds, one corner turned over | 5.1% |
+| Ship | Solid hull, two masts with sails, bowsprit | 23.6% |
+| Island | Flat land, a mountain to one side and a hill | 14.3% |
+| Galaxy | Disc with raised spiral arms; one side is wider and thicker | 6.5% |
+| Moon | Ball with craters | 1.9% |
+
+Measured on 2026-12-18 outside the editor: 72 cuts of each item, three random straight cuts per shape. The measuring script is not in the repository. This is a calculation, not player behaviour. The ship and the island are never divided in half in the game, so read their numbers only as "how lopsided it is".
+
+- The galaxy was first 3.7%, easier than an ordinary cheese, so it was made more lopsided.
+- 59 of the 72 ship cuts gave extra pieces: a line through a mast and the hull leaves a bit of a sail loose. These were cuts at random angles; the simple vertical cuts in the editor gave none.
 
 ## The shape of the cheese
 

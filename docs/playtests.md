@@ -14,7 +14,7 @@ Questions from the brief:
 
 ### How to run it
 
-There is no build, so we play in the editor: the `Prototype` scene, Game window maximised, Play.
+There is no build, so we play in the editor: the `Prototype` scene (not `Progression`, which is for checking the order of the customers), Game window maximised, Play.
 
 1. Before Play, set `firstSeed` on the "Game" object: 1 for odd players, 6 for even ones. Shapes 6–10 then come last for some and first for others, so growing skill cannot be confused with easier shapes. At 0 the shapes are random; set it back to 0 after the playtest.
 2. Sit the person down at the game and explain nothing.

@@ -2,7 +2,7 @@
 
 Updated 2026-12-18.
 
-**Stage: the grey prototype is ready for its first playtest.** Scene: `Assets/_Project/Scenes/Prototype.unity`.
+**Stage: two grey scenes are ready to play.** `Assets/_Project/Scenes/Prototype.unity` is one cut, for the first playtest. `Assets/_Project/Scenes/Progression.unity` is the whole game in a row: nine orders and the epilogue.
 
 ## Done
 
@@ -10,13 +10,15 @@ Updated 2026-12-18.
 - Cutting with a swipe, as in Fruit Ninja: a dashed trail, straight or curved. The right button rotates.
 - Uneven cheese, scale, percentages, "Again" with a new shape.
 - Russian and English, with a switch in the corner.
-- 25 tests for the cut, the knife trail, volume and scoring. The full loop was run in the editor with mouse events.
+- The whole progression in grey: several cuts, unequal shares, seven kinds of items, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
+- 58 tests for the cut, several cuts, the items, the knife trail, volume and scoring. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
 
 ## Next
 
 1. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
 2. Discuss [art.md](art.md).
-3. After the playtest: several cuts, unequal shares, the results table. For what this changes in the code, see [architecture.md](architecture.md#what-only-works-for-one-cut-in-half).
+3. Sergei plays `Progression.unity` and decides on the shares, the number of cuts and the items that do not work.
+4. Kitchen scales instead of the row with labels, see decision 25 in [decisions.md](decisions.md).
 
 ## Waiting for a decision
 
@@ -26,7 +28,7 @@ Updated 2026-12-18.
 | Order of the customers, the epilogue and what happens to the Moon, see [story.md](story.md) | under discussion now |
 | Score threshold: 0.25 from the brief or 0.10, see [design.md](design.md) | before the results table |
 | The makeweight | after the playtest |
-| Whether the cheese can be rotated between cuts and whether the pieces stay in place | before several cuts |
+| Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
 | What goes in the table before there are customers | before the results table |
 | Title: "Поровну" ("Even Shares") or Sir Slice-a-lot | before publishing |
 | Git LFS for models and textures | before the first large asset |
@@ -35,7 +37,9 @@ Updated 2026-12-18.
 
 - Nobody else has played yet: we do not know what feels good or fair.
 - A curved cut may make the game easier, because it can go around a bulge. Watch for this in the playtest.
-- Computing a cut takes about 35 ms in the editor, 54 at worst. Not measured in a browser.
+- Computing a cut of one cheese takes about 35 ms in the editor, 54 at worst. In the order with six kings each of the three cuts takes 45–65 ms, 103 at worst, plus about 8 ms for the new meshes; the island itself is built in about 170 ms. Not measured in a browser.
+- The order of nine has been played only by a script, with straight cuts near the centre. Whether it is fun, and how long it takes a person, is unknown.
+- The pirate ship and the kings' island may be too hard, and the ship can leave loose bits of sail, see [design.md](design.md#what-is-cut).
 - No HTML5 build has been made, so the download size is unknown.
 - No font of our own is included: Cyrillic has not been checked in a browser.
 - There is no sound.

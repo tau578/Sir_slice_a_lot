@@ -236,7 +236,7 @@ namespace SliceALot.Tests
         }
 
         // Each edge of a closed solid appears exactly once in each direction.
-        static void AssertWatertight(Solid solid, int seed)
+        internal static void AssertWatertight(Solid solid, int seed)
         {
             var edges = new HashSet<(int, int)>();
             bool doubled = false, open = false;

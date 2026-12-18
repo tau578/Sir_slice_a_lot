@@ -14,12 +14,16 @@ namespace SliceALot.Game
 
         Drag _drag;
         Vector2 _last;
+        bool _waitsForRelease;
 
         public event Action<Vector2> Rotated;
         public event Action<Vector2> StrokeStarted;
         public event Action<Vector2> StrokeMoved;
         /// <summary>The button was released or the knife was taken away.</summary>
         public event Action StrokeEnded;
+
+        /// <summary>The next cut needs a new press: a hand still swinging after a cut must not cut again.</summary>
+        public void WaitForRelease() => _waitsForRelease = true;
 
         void OnDisable() => End();
 
@@ -28,6 +32,8 @@ namespace SliceALot.Game
             Mouse mouse = Mouse.current;
             if (mouse == null) return;
             Vector2 position = mouse.position.ReadValue();
+            if (_waitsForRelease && mouse.leftButton.isPressed) return;
+            _waitsForRelease = false;
 
             if (_drag == Drag.None)
             {

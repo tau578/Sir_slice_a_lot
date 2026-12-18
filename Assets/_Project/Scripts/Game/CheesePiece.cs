@@ -5,13 +5,19 @@ using UnityEngine.Rendering;
 
 namespace SliceALot.Game
 {
-    /// <summary>A piece of cheese in the scene: the whole wheel or what is left after a cut.</summary>
+    /// <summary>A piece in the scene: the whole item or what is left after a cut.</summary>
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public sealed class CheesePiece : MonoBehaviour
     {
         Mesh _mesh;
 
         public Solid Solid { get; private set; }
+
+        /// <summary>The centre of mass in the solid's coordinates; the object's pivot is here.</summary>
+        public Vector3 Center { get; private set; }
+
+        /// <summary>Where to move the piece so that it leaves its neighbours: away from all its cuts.</summary>
+        public Vector3 Away { get; private set; }
 
         public static CheesePiece Create(string name, Solid solid, Material rind, Material flesh)
         {
@@ -25,14 +31,25 @@ namespace SliceALot.Game
         public float DepthBelowPivot(Quaternion rotation)
         {
             float lowest = float.PositiveInfinity;
-            foreach (Vector3 p in Solid.Positions) lowest = Mathf.Min(lowest, (rotation * p).y);
+            foreach (Vector3 p in Solid.Positions) lowest = Mathf.Min(lowest, (rotation * (p - Center)).y);
             return -lowest;
+        }
+
+        /// <summary>How far the piece reaches to either side of its centre at this rotation.</summary>
+        public float HalfWidth(Quaternion rotation)
+        {
+            float farthest = 0f;
+            foreach (Vector3 p in Solid.Positions) farthest = Mathf.Max(farthest, Mathf.Abs((rotation * (p - Center)).x));
+            return farthest;
         }
 
         void Show(Solid solid)
         {
             Solid = solid;
-            var vertices = new List<Vector3>(solid.Positions);
+            Center = solid.Centroid();
+            foreach (Vector3 normal in solid.CutNormals) Away -= normal;
+            var vertices = new List<Vector3>(solid.Positions.Count);
+            foreach (Vector3 p in solid.Positions) vertices.Add(p - Center);
             var normals = new List<Vector3>(solid.RindNormals);
             var rind = new List<int>(solid.Triangles.Count);
             var flesh = new List<int>();
@@ -55,7 +72,7 @@ namespace SliceALot.Game
                     if (!fleshVertices.TryGetValue((vertex, face), out int index))
                     {
                         index = vertices.Count;
-                        vertices.Add(solid.Positions[vertex]);
+                        vertices.Add(vertices[vertex]);
                         normals.Add(Vector3.zero);
                         fleshVertices.Add((vertex, face), index);
                     }

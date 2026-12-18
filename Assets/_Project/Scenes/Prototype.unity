@@ -1282,6 +1282,7 @@ GameObject:
   - component: {fileID: 1810653927}
   - component: {fileID: 1810653926}
   - component: {fileID: 1810653925}
+  - component: {fileID: 1810653928}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -1301,17 +1302,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b54dc6ef7dd928f4c939d0c40b65f228, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SliceALot.Game::SliceALot.Game.CuttingRound
-  view: {fileID: 572661036}
-  cheeseAnchor: {fileID: 1315251256}
+  board: {fileID: 1810653928}
   crumbPlace: {fileID: 176195376}
-  knife: {fileID: 1810653926}
-  cutLine: {fileID: 2093090317}
   scale: {fileID: 968491988}
   hud: {fileID: 511400780}
   inspectCamera: {fileID: 1157750049}
   weighCamera: {fileID: 1270252167}
-  rind: {fileID: 2100000, guid: 29a0841d0b60d834589b9db2d78a6f34, type: 2}
-  flesh: {fileID: 2100000, guid: 02711e5c05d815c4ca381918e057841e, type: 2}
   shape:
     subdivisions: 5
     flattening: 0.75
@@ -1323,14 +1319,8 @@ MonoBehaviour:
     dentDepth: 0.22
     volume: 4.2
   firstSeed: 0
-  degreesPerScreen: 300
-  tailLength: 0.2
-  minimumShare: 0.02
-  splitTime: 0.35
-  splitHold: 0.35
   travelTime: 0.8
   weighTime: 2.4
-  splitDistance: 0.3
 --- !u!114 &1810653926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1358,6 +1348,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1810653928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810653924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f2879c3fd51e794283670ec217847ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SliceALot.Game::SliceALot.Game.CuttingBoard
+  view: {fileID: 572661036}
+  anchor: {fileID: 1315251256}
+  knife: {fileID: 1810653926}
+  cutLine: {fileID: 2093090317}
+  inspectCamera: {fileID: 1157750049}
+  rind: {fileID: 2100000, guid: 29a0841d0b60d834589b9db2d78a6f34, type: 2}
+  flesh: {fileID: 2100000, guid: 02711e5c05d815c4ca381918e057841e, type: 2}
+  degreesPerScreen: 300
+  tailLength: 0.2
+  minimumShare: 0.02
+  splitTime: 0.35
+  splitHold: 0.35
+  splitDistance: 0.3
+  openDistance: 0.12
+  seam: 0.012
 --- !u!1 &1851069869
 GameObject:
   m_ObjectHideFlags: 0
