@@ -13,6 +13,15 @@ A short comedy game about judging by eye: cut cheese into equal shares, and in t
 - Made a decision: add a row to [docs/decisions.md](docs/decisions.md).
 - Added a third-party or generated asset: add a row to [docs/assets.md](docs/assets.md).
 - Update [docs/status.md](docs/status.md).
+- Commit: see below.
+
+## Commits
+
+- Commit after every finished update, without being asked. One update, one commit, together with its wiki changes. Do not push unless asked.
+- Several sessions share this checkout and branch. Commit only the files you changed, by explicit path: `git add <paths>`, then `git commit -m "..." -- <paths>`. Never `git add -A`, `git add .` or `git commit -a`, and do not stash, reset or switch branches.
+- If a shared page such as `docs/status.md` also holds another session's edits, commit it whole and say so in the message.
+- Commit a Unity asset together with its `.meta`.
+- A hook in `.claude/settings.json` checks this at the end of each turn and sends you back once if something is left.
 
 ## Rules
 

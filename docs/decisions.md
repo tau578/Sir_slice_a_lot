@@ -4,6 +4,12 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 
 | No. | Date | Decision | Why | Who |
 |---|---|---|---|---|
+| 26 | 2026-12-18 | Every session commits its own work after each finished update, without pushing. A hook reminds it at the end of a turn; the rules are in [CLAUDE.md](../CLAUDE.md) | Several sessions work in one folder, and a whole day of work had piled up uncommitted | Sergei |
+| 25 | 2026-12-18 | Two pans for the 1:1 orders, kitchen scales for each customer in all the others. The [carousel](art/weigh-3-carousel.jpg) is rejected | A dial can show any share, not only equal ones; the carousel's arms cross the faces. The swinging pans stay where they work, so the finale repeats the first order | Sergei |
+| 24 | 2026-12-18 | The order of the customers in [story.md](story.md) is agreed. Prototype all of it without assets: only the things that are cut | To find out how the whole progression plays | Sergei |
+| 23 | 2026-12-18 | After the kings, aliens ask the Sir to divide the galaxy. The two generals are out; this replaces that part of decision 21 | The generals looked plain after the six kings, and Sergei did not like the finale with them | Sergei |
+| 22 | 2026-12-18 | Towards the end the Sir cuts more than cheese: people bring him their disputes. The game may be a little longer than seven orders | The gameplay is simple, so the variety comes from the customers and what they bring. The order is in [story.md](story.md) | Sergei |
+| 21 | 2026-12-18 | New customers: a dragon, musketeers, a lion and a mouse, kings. The twins and the generals stay (the generals: cancelled by decision 23); the divorcing couple, the heirs, the robbers, and the farmer with the tax office are out | Sergei liked only the twins and the generals from the brief's list | Sergei |
 | 20 | 2026-12-18 | The repository is in English; the game stays in Russian and English | Sergei's request | Sergei |
 | 19 | 2026-12-18 | Taking off less than 2% does not count: it is a graze of the edge | There is one cut and it cannot be undone, so wasting it by accident is frustrating | Claude's proposal |
 | 18 | 2026-12-18 | Rotation is on the right button | The left one now moves the knife everywhere. Right-click to cancel is not needed: releasing inside the cheese is enough | Claude's proposal |
