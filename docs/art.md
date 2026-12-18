@@ -36,10 +36,10 @@
 
 - **The stall: a timber shop** (Sergei, 2026-12-18), the first of four variants: [day](art/shop-6-day.jpg) and [night](art/shop-6-night.jpg), top left in both. Dark planks, shelves with cheese, jars and bottles at the sides, sausages and garlic from the beam, a red and cream awning outside, a cutting board on the counter. The dark frame leaves the brightest place to the customers and the cheese.
   - The customers take the width from about 160 to 1130 of 1280 pixels, and the lion reaches almost up to the awning. So the shop has only the sides and a narrow strip on top. Six customers fit.
-  - **The shelves tell the day** (Sergei, 2026-12-18): [morning and night](art/shop-6-shelves.jpg). In the morning they are full. Cheese disappears from order to order, and the customers' gifts take its place, so by the epilogue the cheese has run out, as in [story.md](story.md).
+  - **The shelves tell the day** (Sergei, 2026-12-18): [four times of day](art/shop-7-day.jpg), after 0, 3, 6 and 9 orders; the twins stand in for the other customers. In the morning they are full. Cheese disappears from order to order, and the customers' gifts take its place, so by the epilogue the cheese has run out, as in [story.md](story.md).
   - The front of the counter stays empty: the [lettering](art/ui.md) is there.
   - The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. **[not verified]** in Unity.
-  - The colours in the pictures are drafts. The shop has not been drawn in the four [palettes](art/palette.md) yet; they have no roles for the planks and the shelves.
+  - The colours in the pictures are drafts. The shop in the four palettes is below.
 
 - **Scales** (Sergei, 2026-12-18). The balance with two pans for the 1:1 orders, and kitchen scales, one for each customer, for all the others: [three](art/weigh-1-dials-3.jpg), [six](art/customers-weigh-6.jpg). The green mark at the top of the dial is the share this customer is owed: the needle on it means exactly the fair share, left is too little, right is too much. So 2:1 and 3:2:1 read the same way as equal shares.
 
@@ -60,7 +60,7 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 | Palette | [palette.md](art/palette.md) | all four are in, switched in the menu; Blue is the default. Exact colours wait for Unity |
 | Customers | [customers.md](art/customers.md) | layout, looks and reactions approved |
 | In-game UI | [ui.md](art/ui.md) | mock-ups approved |
-| Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt and the points formula are chosen; the redrawn screens wait for approval |
+| Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt, the points formula and the screens approved |
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
 | Animation | [animation.md](art/animation.md) | approved except the motion of the lettering |
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
@@ -70,6 +70,30 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 
 **Details of the timber shop**
 
+- **[proposal]** **The shop in the four palettes**: [Blue, Plum, Brick, Quiet](art/shop-7-palettes.jpg). The colours come from [palette.md](art/palette.md), which has no roles for wood. Added here, with the posts darker than there in Blue and Plum, so that they stay wood:
+
+  | Role | Plum | Brick | Blue | Quiet |
+  |---|---|---|---|---|
+  | Planks | `#5E3638` | `#5A3A2A` | `#6B4134` | `#54474E` |
+  | Posts and beam | `#7A4330` | `#2F5F49` | `#8E4630` | `#6E6478` |
+  | Shelves | `#BC8350` | `#B98A58` | `#BC8350` | `#A58C76` |
+
+  In Quiet the goods are muted too. The gifts keep their colours in every palette.
+- **[proposal]** **One gift from each group**, [all nine](art/shop-7-gifts.jpg). A gift takes the place of a sold cheese, a jar or a bottle after its order:
+
+  | Order | Gift |
+  |---|---|
+  | 1. Twins | a red bow tie, one for two |
+  | 2. Dragon with two heads | a scale |
+  | 3. Musketeers | a hat with a feather |
+  | 4. Lion and mouse | a tuft of the mane, tied with a ribbon. Nothing from the mouse: it comes back in the epilogue |
+  | 5. Dragon with three heads | the new head's milk tooth |
+  | 6. Husband and wife | patches left from their blanket |
+  | 7. Robbers | a mask, worn by a jar |
+  | 8. Kings | the smallest crown, silver: yellow belongs to the cheese |
+  | 9. Aliens | a piece of the galaxy in a jar |
+
+  The gift does not depend on how well the order was cut. That would be a new rule of the game, not a matter of looks.
 - **[proposal]** The Sir's helmet and shield from the wagon variant stand on these shelves, so that we learn who he is.
 - There is no sign: it would face the customers. The "fame" idea with "Cheese" and "Cheese and disputes" needs another place, for example a board hung sideways.
 
