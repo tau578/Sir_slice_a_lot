@@ -50,6 +50,22 @@ Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-s
 | 8 | Kings, 6 | One colour each, white fur collars and one absurd crown each: tall spikes, balls, three crowns stacked, a tiny one, horns, a castle. Invented: no real flags or national dress | All six kingdoms fit on the counter | approved |
 | 9 | Aliens, 2 **[proposal]** | Pale turquoise, one big eye, two antennae with rings | The same plum jumpers and red bow ties as the twins of order 1, and just as alike **[proposal]** | look approved; the number is a **[proposal]** |
 
+## Reactions by pose
+
+The four scenes and their manner are agreed for the twins in [animation.md](animation.md#customers-waiting-and-reacting): big waiting, a quiet nod at equal shares, a mistake played big. **[proposal]** The others use the same scenes, and in a bad cut each group has one gesture of its own, readable from the silhouette without the face: [six groups after a bad cut](customers-reactions.jpg).
+
+| Group | Who got too little | Who got too much | The others |
+|---|---|---|---|
+| Dragon | Bites the ear of the lucky head | Howls: the pain is shared, the cheese is not | The third head leans away |
+| Musketeers | Draw their swords | Hands up | all three are against the fourth |
+| Lion and mouse | The lion clutches his mane | The mouse dances on its piece | |
+| Husband and wife | Turns her back | Shrugs | |
+| Robbers | The lookout looks away, whistles and reaches for the next piece | Notices nothing | The boss admires his own gold |
+| Kings | The crown slides over his eyes | Laughs with his head thrown back | Look at the piece of the lucky one |
+| Aliens | As the twins; the antennae droop | As the twins; the antennae stand up | not drawn |
+
+The gesture belongs to the piece, not to the character: whoever gets too little plays the first column, with changes where the size matters.
+
 ## The twins as a model
 
 The first customers modelled for the game, not for a mock-up. **Waiting for Sergei's opinion.** Pictures from Unity: [inspection](twins-model-1-inspect.jpg), [at the scale](twins-model-2-weigh.jpg), [from the side](twins-model-3-side.jpg).
@@ -65,8 +81,6 @@ The first customers modelled for the game, not for a mock-up. **Waiting for Serg
 
 **Known flaws.** During inspection the hands are below the frame, because the prototype's camera looks at the cheese high above the table. The fingerprint on the nose of the right twin is too strong.
 
-## Still to discuss
-
-Emotions by pose.
+## Shared parts
 
 All customers are made from one shared set of parts, as decided in [asset-production.md](asset-production.md#method-for-each-kind).
