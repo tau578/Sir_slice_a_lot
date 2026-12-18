@@ -7,6 +7,7 @@
 - **The layout: at the sides of the cheese** (Sergei, 2026-12-18), [2, 3, 4 and 6 customers](customers-count-sides.jpg). Details are in [Layout](#layout).
 - The divorcing couple, the heirs, the farmer with the tax office, and the [generals](clay-5-moon.jpg) are out (Sergei, 2026-12-18). The mock-ups on this page still show some of them.
 - **The looks of all the customers** (Sergei, 2026-12-18): [dragon, lion and mouse, musketeers, kings](customers-count-sides.jpg), [husband and wife, aliens](customers-spouses-aliens.jpg), and the [robbers](customers-robbers.jpg) as in the earlier mock-up. Details are in [Who they are](#who-they-are). The pirates are out.
+- **The player is the Sir** (Sergei, 2026-12-18). Only his hands and the knife are ever seen, never his face. The look of the hands is in [animation.md](animation.md#agreed).
 - Between orders the Sir crumples the customers into a lump and models the next ones: [storyboard](clay-6-transition.jpg).
 
 ## Layout
@@ -66,4 +67,6 @@ The first customers modelled for the game, not for a mock-up. **Waiting for Serg
 
 ## Still to discuss
 
-Emotions by pose, how much of the Sir we see, one shared set of parts.
+Emotions by pose.
+
+All customers are made from one shared set of parts, as decided in [asset-production.md](asset-production.md#method-for-each-kind).
