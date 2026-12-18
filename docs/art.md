@@ -37,6 +37,21 @@
 - **The stall: a timber shop** (Sergei, 2026-12-18), the first of four variants: [day](art/shop-6-day.jpg) and [night](art/shop-6-night.jpg), top left in both. Dark planks, shelves with cheese, jars and bottles at the sides, sausages and garlic from the beam, a red and cream awning outside, a cutting board on the counter. The dark frame leaves the brightest place to the customers and the cheese.
   - The customers take the width from about 160 to 1130 of 1280 pixels, and the lion reaches almost up to the awning. So the shop has only the sides and a narrow strip on top. Six customers fit.
   - **The shelves tell the day** (Sergei, 2026-12-18): [four times of day](art/shop-7-day.jpg), after 0, 3, 6 and 9 orders; the twins stand in for the other customers. In the morning they are full. Cheese disappears from order to order, and the customers' gifts take its place, so by the epilogue the cheese has run out, as in [story.md](story.md).
+  - **One gift from each group** (Sergei, 2026-12-18), [all nine](art/shop-7-gifts.jpg). A gift takes the place of a sold cheese, a jar or a bottle after its order:
+
+    | Order | Gift |
+    |---|---|
+    | 1. Twins | a red bow tie, one for two |
+    | 2. Dragon with two heads | a scale |
+    | 3. Musketeers | a hat with a feather |
+    | 4. Lion and mouse | a tuft of the mane, tied with a ribbon. Nothing from the mouse: it comes back in the epilogue |
+    | 5. Dragon with three heads | the new head's milk tooth |
+    | 6. Husband and wife | patches left from their blanket |
+    | 7. Robbers | a mask, worn by a jar |
+    | 8. Kings | the smallest crown, silver: yellow belongs to the cheese |
+    | 9. Aliens | a piece of the galaxy in a jar |
+
+    The gift does not depend on how well the order was cut. That would be a new rule of the game, not a matter of looks.
   - The front of the counter stays empty: the [lettering](art/ui.md) is there.
   - The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. **[not verified]** in Unity.
   - The colours in the pictures are drafts. The shop in the four palettes is below.
@@ -64,7 +79,7 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
 | Animation | [animation.md](art/animation.md) | approved except the motion of the lettering |
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
-| Shop | this page | timber shop and its shelves chosen; the gifts, the Sir's things and the sign are open |
+| Shop | this page | timber shop, its shelves and the gifts chosen; the wood colours, the Sir's shield and the sign are open |
 
 ## Waiting for approval
 
@@ -79,22 +94,7 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
   | Shelves | `#BC8350` | `#B98A58` | `#BC8350` | `#A58C76` |
 
   In Quiet the goods are muted too. The gifts keep their colours in every palette.
-- **[proposal]** **One gift from each group**, [all nine](art/shop-7-gifts.jpg). A gift takes the place of a sold cheese, a jar or a bottle after its order:
-
-  | Order | Gift |
-  |---|---|
-  | 1. Twins | a red bow tie, one for two |
-  | 2. Dragon with two heads | a scale |
-  | 3. Musketeers | a hat with a feather |
-  | 4. Lion and mouse | a tuft of the mane, tied with a ribbon. Nothing from the mouse: it comes back in the epilogue |
-  | 5. Dragon with three heads | the new head's milk tooth |
-  | 6. Husband and wife | patches left from their blanket |
-  | 7. Robbers | a mask, worn by a jar |
-  | 8. Kings | the smallest crown, silver: yellow belongs to the cheese |
-  | 9. Aliens | a piece of the galaxy in a jar |
-
-  The gift does not depend on how well the order was cut. That would be a new rule of the game, not a matter of looks.
-- **[proposal]** The Sir's helmet and shield from the wagon variant stand on these shelves, so that we learn who he is.
+- **[proposal]** The Sir's shield from the wagon variant hangs on the wall, so that we learn who he is. No helmet: by the evening the gifts take all the shelves.
 - There is no sign: it would face the customers. The "fame" idea with "Cheese" and "Cheese and disputes" needs another place, for example a board hung sideways.
 
 Not taken, in the same pictures: the Sir's wagon (its dark blue merges with the night sky), inside a cheese (little depth, the walls are as light as the faces), a cellar (too cold for a street fair).
