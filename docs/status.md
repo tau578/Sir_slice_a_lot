@@ -48,7 +48,7 @@ Updated 2026-12-18.
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the aliens is staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
-| Sound: which music and sounds, whether music plays during the cutting, whether the customers have voices, see [sound.md](art/sound.md#open-questions) | after Sergei listens to the candidates |
+| Sound: whether music plays during the cutting, and whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | before the sounds go into the game |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
 | Git LFS for models and textures | before the first large asset |
@@ -65,4 +65,4 @@ Updated 2026-12-18.
 - The step of 5 percentage points in the points formula is to be tuned in playtests, see [leaderboard.md](art/leaderboard.md#points).
 - No HTML5 build has been made, so the download size is unknown.
 - No font of our own is included: Cyrillic has not been checked in a browser.
-- There is no sound in the game. Cartoonish candidates are collected in [sound.md](art/sound.md), picked by description, not by ear.
+- There is no sound in the game. The first set is chosen, see [sound.md](art/sound.md); nothing has been downloaded, and nobody has heard it together with the picture.

@@ -146,7 +146,7 @@ Each topic was discussed with Sergei separately and has its own page.
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
 | Reference frame | this page | made, with yellow cheese; its base is built in Unity, Sergei has not judged it yet |
 | One more order, a tribute to The Neverhood | [neverhood.md](art/neverhood.md) | agreed: order 7, the round one is cut in four; the gift and the English line are proposals |
-| Sound and music | [sound.md](art/sound.md) | cartoonish, agreed; the sounds are being chosen |
+| Sound and music | [sound.md](art/sound.md) | the first set chosen, not in the game |
 | Shop | this page | timber shop, its shelves and the gifts chosen; only the wood colours are a proposal |
 
 ## Waiting for approval

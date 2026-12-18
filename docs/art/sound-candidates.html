@@ -37,7 +37,7 @@ const O = 'https://opengameart.org/sites/default/files/';
 // [title, file, length, what the author's catalogue says, Sergei's verdict]
 const music = [
   ['Music for the day, in the style of Onion Capers', 'Kevin MacLeod, CC BY 4.0: free, but he must be named in the credits.', [
-    ['Onion Capers', 'Onion Capers.mp3', '2:15', 'Piano, tuba, percussion, 105 bpm', 'liked'],
+    ['Onion Capers', 'Onion Capers.mp3', '2:15', 'Piano, tuba, percussion, 105 bpm', 'chosen'],
     ['Mister Exposition', 'Mister Exposition.mp3', '2:21', 'Bubbly ragtime piano with an occasional tuba, 85 bpm'],
     ['Royal Banana', 'Royal Banana.mp3', '2:11', 'Piano, tuba, trumpet, percussion, 90 bpm. Comically voiced'],
     ['Look Busy', 'Look Busy.mp3', '1:47', 'Piano, tuba, clarinet, trumpet, 100 bpm. Almost New Orleans, almost a march'],
@@ -54,19 +54,19 @@ const music = [
 // [Freesound preview path, title, author, length, note, Sergei's verdict]; OpenGameArt files start with "oga:"
 const sounds = [
   ['The cut: sawing', 'One short sound per stroke, 4.5 strokes per second.', [
-    ['541/541507_8472935', 'Cartoon Quick Zip 02', 'se2001', '0.2 s', 'Zip on every stroke, made with the mouth'],
+    ['541/541507_8472935', 'Cartoon Quick Zip 02', 'se2001', '0.2 s', 'Zip on every stroke, made with the mouth', 'chosen'],
     ['447/447923_9159316', 'Zipper Squeal', 'Breviceps', '0.5 s', 'By the author of Plop!'],
     ['235/235535_4258636', 'balloon rub', 'simosco', '1.1 s', 'A squeaky balloon: the cheese squeaks under the knife'],
     ['332/332675_950925', 'plastic squeak7', 'Reitanna', '1 s', 'A hand rubs a bag full of air'],
     ['142/142348_757844', 'Cartoony whooshes', 'BranRainey', '2.3 s', 'Several swishes'],
     ['649/649424_5023651', 'Cartoon Twang Sound', 'SlothPaladin', '36.5 s', 'A metal saw twangs like a musical one']]],
   ['The cut: the cheese opens', 'The pieces part, the threads stretch and snap.', [
-    ['676/676988_2578040', 'Stretch - Short', 'NearTheAtmoshphere', '1.1 s', 'The threads stretch'],
+    ['676/676988_2578040', 'Stretch - Short', 'NearTheAtmoshphere', '1.1 s', 'The threads stretch', 'chosen'],
     ['241/241421_84709', 'elastic band silliness', 'martian', '34.6 s', 'Zips, snaps and boings of a rubber band'],
-    ['882/882279_19512113', 'Rubber Band Twang', 'Qvantor', '0.7 s', 'A thread snaps'],
-    ['444/444493_9159316', 'Cartoon Smooch', 'Breviceps', '0.6 s', 'The pieces come unstuck, like a plunger']]],
+    ['882/882279_19512113', 'Rubber Band Twang', 'Qvantor', '0.7 s', 'A thread snaps', 'chosen'],
+    ['444/444493_9159316', 'Cartoon Smooch', 'Breviceps', '0.6 s', 'The pieces come unstuck, like a plunger', 'chosen']]],
   ['Clay and letters', 'The lump is kneaded and torn between orders; every letter of the task is pressed from a ball.', [
-    ['447/447910_9159316', 'Plop!', 'Breviceps', '0.2 s', 'A letter lands, a head pops out', 'good'],
+    ['447/447910_9159316', 'Plop!', 'Breviceps', '0.2 s', 'A letter lands, a head pops out', 'chosen'],
     ['240/240566_2654360', 'blip-plock-pop', 'onikage22', '11.8 s', 'Different pops, so that the letters do not all sound the same'],
     ['245/245646_1038806', 'Cartoon Pop (Distorted)', 'unfa', '0.2 s', 'Made with the mouth'],
     ['88/88497_1254234', 'Squish', 'davidou', '2.7 s', 'Kneading'],
@@ -74,23 +74,23 @@ const sounds = [
     ['617/617590_5332155', 'Flarp Handling', 'sweet_niche', '19.4 s', 'Toy slime: the lump is pulled and torn. Some of it may sound rude']]],
   ['Landing and the scale', 'The cheese falls in and bounces; later the pieces sink onto the pans and the scale swings for about 2.5 s.', [
     ['383/383240_6512973', 'Bounce', 'Jofae', '0.6 s', 'The cheese bounces'],
-    ['540/540790_11537497', 'Boing 2', 'magnuswaker', '1.1 s', 'A jaw harp: a piece touches the pan'],
+    ['540/540790_11537497', 'Boing 2', 'magnuswaker', '1.1 s', 'A jaw harp: a piece touches the pan', 'chosen'],
     ['161/161122_2750714', 'Cartoon Boing', 'reelworldstudio', '2.3 s', 'A jaw harp, longer'],
-    ['517/517633_8031303', 'SLIDE WHISTLE - 1', 'SamuelGremaud', '6.2 s', 'Up and down: the scale swings'],
+    ['517/517633_8031303', 'SLIDE WHISTLE - 1', 'SamuelGremaud', '6.2 s', 'Up and down: the scale swings', 'chosen'],
     ['433/433567_6336990', 'cartoon slide sound effect', 'reasanka', '16 s', 'The same on a bamboo whistle'],
     ['542/542195_9159316', 'Cartoon Wobble', 'Breviceps', '2 s', 'Jelly: the needles of the kitchen scales']]],
   ['Customers', 'No words, so nothing has to be recorded twice for Russian and English.', [
     ['oga:blah.mp3', 'blah', 'EZduzziteh', 'short', 'A small creature talks'],
     ['oga:booleh.mp3', 'booleh', 'EZduzziteh', 'short', 'The same voice'],
     ['oga:uah.mp3', 'uah', 'EZduzziteh', 'short', 'The same voice, surprised'],
-    ['243/243379_3229685', 'wa-wa effect', 'JohnsonBrandEditing', '15.4 s', 'Talking like a muted trumpet'],
+    ['243/243379_3229685', 'wa-wa effect', 'JohnsonBrandEditing', '15.4 s', 'Talking like a muted trumpet', 'chosen'],
     ['337/337615_1025018', 'intrigued', 'andrutzab', '19 s', 'Several "hm": the nod at equal shares'],
-    ['450/450624_9159316', 'Gulp!', 'Breviceps', '1.1 s', 'Fright before the kneading'],
+    ['450/450624_9159316', 'Gulp!', 'Breviceps', '1.1 s', 'Fright before the kneading', 'chosen'],
     ['173/173933_3229685', 'Cartoon Laugh', 'JohnsonBrandEditing', '19 s', 'The one who got more'],
     ['369/369873_1480854', 'Trumpet sad chromatic wah wah', 'SpliceSound', '25.2 s', 'A bad cut']]],
   ['The receipt and the record', 'A bit of paper after each order, the "Record" stamp at the end.', [
     ['181/181803_84709', 'zip in and out', 'martian', '7.8 s', 'The paper comes out'],
-    ['882/882289_19512113', 'Cartoon Bonk Head Hit', 'Qvantor', '0.6 s', 'The stamp'],
+    ['882/882289_19512113', 'Cartoon Bonk Head Hit', 'Qvantor', '0.6 s', 'The stamp', 'chosen'],
     ['321/321937_4665239', 'Two Kazoo Fanfare', 'pel2na', '3 s', 'A new record']]],
   ['Aliens, night and the Moon', 'The Sir unscrews the Moon like a bulb: three turns, flicker, dark; then it lights up in his hands.', [
     ['454/454595_9159316', 'Flying UFO', 'Breviceps', '6.1 s', 'The saucer'],

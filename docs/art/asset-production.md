@@ -21,7 +21,7 @@ The method is decided; the notes are **[proposal]**.
 | The lump in the transition | Code | A few shared models, no model per frame |
 | Clay material | One for everything: a small repeating height texture that we bake, colour set per part | No unwrapping; the same on a fallback model, so it does not stand out |
 | Lettering | Rubik Black, see [ui.md](ui.md) | |
-| Sound | Ready recordings with a free licence **[proposal]** | Candidates: [sound.md](sound.md) |
+| Sound | Ready recordings with a free licence | The first set is chosen: [sound.md](sound.md) |
 
 ## Steps for one asset
 
@@ -128,4 +128,4 @@ Neither service gives rights to the input picture: it must be our own. The chall
 ## Open questions
 
 1. Is the first trial good enough?
-2. Which sounds and music: [sound.md](sound.md)
+2. The open questions about sound: [sound.md](sound.md#open-questions)
