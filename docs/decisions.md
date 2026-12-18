@@ -4,7 +4,7 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 
 | No. | Date | Decision | Why | Who |
 |---|---|---|---|---|
-| 52 | 2026-12-18 | The new cheese with eyes goes into the reference frame. Its exact colour is still open. See [art.md](art.md#waiting-for-approval) | Sergei was asked which cheese to take and chose the new one | Sergei |
+| 52 | 2026-12-18 | The new cheese with eyes goes into the reference frame, in yellow instead of pale. The numbers are in [art.md](art.md#the-reference-frame); the shader still has the pale colours | Next to plasticine the pale cheese is close to the wood of the shelves and the cutting board; yellow is the colour that belongs to the cheese | Sergei; the reason: Claude |
 | 51 | 2026-12-18 | The list of best games is called "Доска почёта" in Russian and "Wall of Fame" in English. See [art/leaderboard.md](art/leaderboard.md#agreed) | All five places belong to the same person. The names not taken are listed there | Sergei |
 | 50 | 2026-12-18 | The Sir unscrews the Moon like a bulb: it goes out and lights up again in his hands. See [art/animation.md](art/animation.md#finale-the-sir-takes-the-moon-down) | Rejected: cutting the thread it hangs on, so that it falls | Sergei |
 | 49 | 2026-12-18 | The knife follows the mouse and cuts during the swipe. After the last cut the pieces stay in the air and sink calmly onto the scale the Sir puts under them; the scale swings and stops at the answer. See [art/animation.md](art/animation.md#the-cut) | Rejected: the cut played after the line is drawn, the scale banged down, pieces carried by hand, a false stop before the answer | Sergei |

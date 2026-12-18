@@ -1,6 +1,6 @@
 # Cheese
 
-**Status: made, waits for Sergei's opinion.** The request (Sergei, 2026-12-18): the cheese looked like plasticine; study real references, and generate the meshes so that every cheese is a little different.
+**Status: made in Unity; the look and the yellow colour are chosen from a mock-up (Sergei, 2026-12-18).** He has not judged the number and the size of the eyes in the game yet. The request (Sergei, 2026-12-18): the cheese looked like plasticine; study real references, and generate the meshes so that every cheese is a little different.
 
 [Six cheeses](cheese-shapes.jpg) · [the same six cut in half](cheese-cut.jpg) · [the first order's wheel](cheese-even.jpg)
 
@@ -25,6 +25,7 @@ Photos of Emmental on Wikimedia Commons, only looked at, nothing is copied into 
 
 ## Open
 
-- The colours are the first version. They were not compared with the four palettes.
+- The shader still has the first, pale colours. The chosen yellow ones are in [art.md](../art.md#the-reference-frame). They were not compared with the four palettes.
+- The number and the size of the eyes: Sergei has not looked at them in the game yet.
 - **[not verified]** The shader computes its noise for every pixel. It has not been tried in a browser.
 - The Moon still looks grey: is it made of cheese too?

@@ -23,16 +23,16 @@ Updated 2026-12-18.
 ## Next
 
 1. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
-2. Discuss [art.md](art.md).
+2. The style is agreed in mock-ups, see [art.md](art.md). Sergei decides when to move it into Unity; until then the scene stays grey.
 3. Sergei plays `Progression.unity` and decides on the shares, the number of cuts and the items that do not work.
 
 ## Waiting for a decision
 
 | Question | When we decide |
 |---|---|
-| The reference frame, in pale or yellow cheese, and the wood colours of the shop, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the pictures |
+| The wood colours of the shop in the four palettes, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the picture |
 | One more order, a tribute to The Neverhood. The order of the customers stays as it is until then | separate discussion |
-| The new cheese, already chosen for the reference frame: its colours, the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |
+| The new cheese, whose look and yellow colour are chosen from the mock-up: the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |
 | The exact colours of the four palettes, see [palette.md](art/palette.md#switching-in-the-main-menu) | when the main menu is built in Unity |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the aliens is staged, see [story.md](story.md) | after trying `Progression.unity` |
