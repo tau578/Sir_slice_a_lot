@@ -41,7 +41,7 @@ What differs from the mock-ups:
 - **[proposal]** The limits of the reactions: an error below 2% is even, below 8% a little off, from 8% far off.
 - "Off by 4%" stands where the receipt will be. The font is the one of the prototype.
 - After "next" the same twins get a new cheese: the transition between customers is not in the test.
-- There is no shop, only the counter. The cheese has the colours it has in the game now, not the agreed yellow.
+- There is no shop, only the counter. The cheese turned yellow later, together with the whole game; the scene was not looked at again after that.
 
 Seen in the pictures: when the knife comes from the left or goes sideways, the sleeve covers the cheese while the player is aiming. From above, as in the mock-up, the line stays visible.
 

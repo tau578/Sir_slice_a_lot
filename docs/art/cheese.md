@@ -1,8 +1,8 @@
 # Cheese
 
-**Status: made in Unity; the look and the yellow colour are chosen from a mock-up (Sergei, 2026-12-18).** He has not judged the number and the size of the eyes in the game yet. The request (Sergei, 2026-12-18): the cheese looked like plasticine; study real references, and generate the meshes so that every cheese is a little different.
+**Status: made in Unity, in yellow; the look and the colour are chosen from a mock-up (Sergei, 2026-12-18).** He has not judged the number and the size of the eyes in the game yet. The request (Sergei, 2026-12-18): the cheese looked like plasticine; study real references, and generate the meshes so that every cheese is a little different.
 
-[Six cheeses](cheese-shapes.jpg) · [the same six cut in half](cheese-cut.jpg) · [the first order's wheel](cheese-even.jpg)
+[In yellow, whole and cut](cheese-yellow.jpg) · the first, pale version: [six cheeses](cheese-shapes.jpg), [the same six cut in half](cheese-cut.jpg), [the first order's wheel](cheese-even.jpg)
 
 ## What real cheese looks like
 
@@ -11,7 +11,7 @@ Photos of Emmental on Wikimedia Commons, only looked at, nothing is copied into 
 | Seen in the photos | What was wrong before | Now |
 |---|---|---|
 | A chunk of a wheel: flat sliced sides, a round back | A smooth pebble | A wheel with two sides sliced off |
-| Pale, creamy flesh | One lemon yellow all over | Pale flesh, darker next to the rind |
+| Pale, creamy flesh | One lemon yellow all over | Yellow flesh, darker next to the rind. Yellower than the real one on purpose, see [the colours](../art.md#the-reference-frame) |
 | A thin, darker, matte rind; on a cut it is a narrow band | No rind | The same, 0.035 thick |
 | Round and oval eyes of different sizes with a sharp rim | Five soft dents | Up to 30 eyes, cut by the knife like everything else |
 | Inside an eye: amber, smooth, shiny | – | Darker and glossier with depth |
@@ -22,10 +22,12 @@ Photos of Emmental on Wikimedia Commons, only looked at, nothing is copied into 
 - The pattern must not lie about the volume: no painted holes, and the bumps on the flesh are fainter than any dent.
 - The cheese has its own light strength and colour in the shader, the same in every scene and at any time of day, see [palette.md](palette.md#time-of-day). Only the direction and the shadows come from the scene.
 - `ClayTwins.unity` uses variants of the two materials that cast no shadow on the customers.
+- In `ReferenceFrame.unity` the cheese casts a shadow only where it lands on the counter: `CounterShadow.shader`.
 
 ## Open
 
-- The shader still has the first, pale colours. The chosen yellow ones are in [art.md](../art.md#the-reference-frame). They were not compared with the four palettes.
+- **[not verified]** The yellow was compared only with the Blue palette by day, not with the other three. Sergei has not seen it in the game yet.
+- Checked in Unity from three sides and on cuts: the rind, the flesh, the eyes and the cut are still easy to tell apart.
 - The number and the size of the eyes: Sergei has not looked at them in the game yet.
 - **[not verified]** The shader computes its noise for every pixel. It has not been tried in a browser.
 - The Moon still looks grey: is it made of cheese too?

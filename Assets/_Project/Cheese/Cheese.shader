@@ -1,4 +1,4 @@
-// Cheese: a matte rind, pale flesh, amber glossy eyes. Everything is computed from the point inside the cheese,
+// Cheese: a matte rind, yellow flesh, amber glossy eyes. Everything is computed from the point inside the cheese,
 // so the pattern does not move when the cheese is cut, and the rind is a thin band on every cut.
 // The strength of the light is its own, the same in every scene and at any time of day: docs/art/palette.md.
 Shader "Sir Slice-a-lot/Cheese"
@@ -8,15 +8,15 @@ Shader "Sir Slice-a-lot/Cheese"
         [Toggle(_CUT)] _Cut ("This is a cut", Float) = 0
 
         [Header(Flesh)]
-        _Flesh ("Flesh", Color) = (0.98, 0.89, 0.62, 1)
-        _FleshNearRind ("Flesh next to the rind", Color) = (0.95, 0.78, 0.42, 1)
+        _Flesh ("Flesh", Color) = (1.00, 0.88, 0.43, 1)
+        _FleshNearRind ("Flesh next to the rind", Color) = (0.98, 0.77, 0.25, 1)
         _Amber ("Depth of an eye", Color) = (0.80, 0.49, 0.15, 1)
         _FleshGloss ("Flesh gloss", Range(0, 1)) = 0.28
         _EyeGloss ("Eye gloss", Range(0, 1)) = 0.7
 
         [Header(Rind)]
-        _Rind ("Rind", Color) = (0.92, 0.72, 0.36, 1)
-        _RindDark ("Rind, dark patches", Color) = (0.81, 0.55, 0.24, 1)
+        _Rind ("Rind", Color) = (0.97, 0.72, 0.16, 1)
+        _RindDark ("Rind, dark patches", Color) = (0.88, 0.56, 0.10, 1)
         _RindThickness ("Rind thickness", Range(0, 0.1)) = 0.035
         _RindBump ("Rind roughness", Range(0, 2)) = 0.35
 

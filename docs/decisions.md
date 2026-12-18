@@ -4,6 +4,7 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 
 | No. | Date | Decision | Why | Who |
 |---|---|---|---|---|
+| 53 | 2026-12-18 | Start moving the style into Unity: the yellow goes into the cheese shader for every scene, and the base of the reference frame is built in a scene of its own. The game scenes stay grey. This replaces the end of decision 52 | The look can be compared with the mock-up without touching the game before the playtest | Sergei |
 | 52 | 2026-12-18 | The new cheese with eyes goes into the reference frame, in yellow instead of pale. The numbers are in [art.md](art.md#the-reference-frame); the shader still has the pale colours | Next to plasticine the pale cheese is close to the wood of the shelves and the cutting board; yellow is the colour that belongs to the cheese | Sergei; the reason: Claude |
 | 51 | 2026-12-18 | The list of best games is called "Доска почёта" in Russian and "Wall of Fame" in English. See [art/leaderboard.md](art/leaderboard.md#agreed) | All five places belong to the same person. The names not taken are listed there | Sergei |
 | 50 | 2026-12-18 | The Sir unscrews the Moon like a bulb: it goes out and lights up again in his hands. See [art/animation.md](art/animation.md#finale-the-sir-takes-the-moon-down) | Rejected: cutting the thread it hangs on, so that it falls | Sergei |

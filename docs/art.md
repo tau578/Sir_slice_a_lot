@@ -1,6 +1,6 @@
 # Art style
 
-**Status: the style is agreed in mock-ups (Sergei, 2026-12-18); the [reference frame](#the-reference-frame) shows it whole.** What is still open is in [Waiting for approval](#waiting-for-approval). Nothing is in the game yet: the scene stays grey and no assets are generated until Sergei says to start.
+**Status: the style is agreed in mock-ups (Sergei, 2026-12-18); the [reference frame](#the-reference-frame) shows it whole.** What is still open is in [Waiting for approval](#waiting-for-approval). Nothing is in the game yet except the yellow cheese: the game scenes stay grey until Sergei says otherwise. The shop of the reference frame is built in [a separate scene](#the-frame-in-unity).
 
 ## What the brief already fixes
 
@@ -54,7 +54,7 @@
     The gift does not depend on how well the order was cut. That would be a new rule of the game, not a matter of looks.
   - **No sign and no shield** (Sergei, 2026-12-18), so the joke with "Cheese" turning into "Cheese and disputes" is not shown in the shop.
   - The front of the counter stays empty: the [lettering](art/ui.md) is there.
-  - The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. **[not verified]** in Unity.
+  - The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. Checked in [Unity](#the-frame-in-unity).
   - The colours in the pictures are drafts. The shop in the four palettes is below.
 
 - **Scales** (Sergei, 2026-12-18). The balance with two pans for the 1:1 orders, and kitchen scales, one for each customer, for all the others: [three](art/weigh-1-dials-3.jpg), [six](art/customers-weigh-6.jpg). The green mark at the top of the dial is the share this customer is owed: the needle on it means exactly the fair share, left is too little, right is too much. So 2:1 and 3:2:1 read the same way as equal shares.
@@ -87,9 +87,9 @@ The moment: order 3, the four musketeers, by day, the cheese is whole and the Si
 | Task and two dashes, one for each cut left | [ui.md](art/ui.md) |
 | Cheese, the same formula as in the game | [cheese.md](art/cheese.md) |
 
-The colour of the cheese, in the same units as in `Cheese.shader`. The shader still has the pale colours. Next to plasticine they are close to the wood of the shelves and the cutting board, and yellow is the colour that belongs to the cheese.
+The colour of the cheese, in the same units as in `Cheese.shader`. The yellow is in the shader, so the cheese is yellow in every scene. Next to plasticine the pale colours were close to the wood of the shelves and the cutting board, and yellow is the colour that belongs to the cheese.
 
-| Part of the cheese | Pale, in the shader now | Yellow, chosen |
+| Part of the cheese | Pale, the first version | Yellow, in the shader |
 |---|---|---|
 | Flesh | 0.98, 0.89, 0.62 | 1.00, 0.88, 0.43 |
 | Flesh near the rind | 0.95, 0.78, 0.42 | 0.98, 0.77, 0.25 |
@@ -102,7 +102,29 @@ What had to be changed to make the parts work together:
 - The hat brims and the goods on the beam cast no shadow, and the cheese casts one only on the counter. Otherwise the faces are dark.
 - The knife passes below the faces and covers the chest of one musketeer.
 
-**[not verified]** All of this is a mock-up, nothing was compared with Unity. The English line was checked only in a draft render; it fits.
+**[not verified]** The musketeers, the glove and the letters exist only in the mock-up. The English line was checked only in a draft render; it fits.
+
+### The frame in Unity
+
+[The mock-up and Unity, one above the other](art/reference-frame-unity-1.jpg). The scene is `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`; how it is built: [architecture.md](architecture.md#the-scene-of-the-reference-frame). Sergei has not judged it yet.
+
+Checked in Unity, in the editor:
+
+- The shop, the square, the day sky, the goods and the two gifts stand where they do in the mock-up, and so does the camera.
+- The colours of the lit areas differ from the mock-up by about 5–15 out of 255: sky, counter, cutting board, beam, awning, jars. The front of the counter, the road and the hill are up to 50 lighter.
+- The walls, the ceiling, the shelves, the hats and the goods on the beam cast no shadow, and the faces and the cheese are not dark.
+- The cheese has its own light and darkens the counter but not the customers.
+
+Different from the mock-up:
+
+- **Stand-ins.** The musketeers have no faces, arms, crosses or feathers; the glove is a ball; a cream bar stands for the letters. Each is a separate task.
+- **The cheese has another shape.** It comes from the game's generator (shape 15), which draws its random numbers differently from the mock-up. The lit eyes are yellow inside instead of amber, and their rims are a little jagged: the mesh is coarser than the mock-up.
+- **The walls are real planks** with gaps and different shades. In the mock-up they are almost even.
+- The flesh of the half wheels on the shelves shows as a wider patch.
+- The shadow under the edge of the counter is narrower, so its front is lighter.
+- The corners of the picture are not darkened.
+
+**[not verified]** Play Mode, the browser, the other three palettes and the other times of day.
 
 ## Topics
 
@@ -110,15 +132,15 @@ Each topic was discussed with Sergei separately and has its own page.
 
 | Topic | Page | State |
 |---|---|---|
-| Palette | [palette.md](art/palette.md) | all four are in, switched in the menu; Blue is the default. Exact colours wait for Unity |
-| Cheese | [cheese.md](art/cheese.md) | made in Unity; the yellow chosen for it is not in the shader yet |
+| Palette | [palette.md](art/palette.md) | all four are in, switched in the menu; Blue is the default. Blue by day is checked in Unity, the rest is not |
+| Cheese | [cheese.md](art/cheese.md) | made in Unity, in the chosen yellow |
 | Customers | [customers.md](art/customers.md) | layout, looks and reactions approved |
 | In-game UI | [ui.md](art/ui.md) | mock-ups approved |
 | Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt, the points formula and the screens approved |
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
 | Animation | [animation.md](art/animation.md) | all topics approved in mock-ups, not tried in the game |
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
-| Reference frame | this page | made, with yellow cheese; not compared with Unity |
+| Reference frame | this page | made, with yellow cheese; its base is built in Unity, Sergei has not judged it yet |
 | One more order, a tribute to The Neverhood | [neverhood.md](art/neverhood.md) | being discussed |
 | Shop | this page | timber shop, its shelves and the gifts chosen; only the wood colours are a proposal |
 

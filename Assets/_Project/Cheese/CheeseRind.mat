@@ -34,12 +34,12 @@ Material:
     - _Scatter: 0.5
     m_Colors:
     - _Amber: {r: 0.8, g: 0.49, b: 0.14999998, a: 1}
-    - _Flesh: {r: 0.97999996, g: 0.89, b: 0.62, a: 1}
-    - _FleshNearRind: {r: 0.95, g: 0.78, b: 0.41999996, a: 1}
+    - _Flesh: {r: 1, g: 0.88, b: 0.43, a: 1}
+    - _FleshNearRind: {r: 0.98, g: 0.77, b: 0.25, a: 1}
     - _Ground: {r: 0.65999997, g: 0.52, b: 0.35999998, a: 1}
     - _Light: {r: 1, g: 0.965, b: 0.9, a: 1}
-    - _Rind: {r: 0.92, g: 0.72, b: 0.35999998, a: 1}
-    - _RindDark: {r: 0.81, g: 0.54999995, b: 0.23999995, a: 1}
+    - _Rind: {r: 0.97, g: 0.72, b: 0.16, a: 1}
+    - _RindDark: {r: 0.88, g: 0.56, b: 0.1, a: 1}
     - _Sky: {r: 0.8, g: 0.78, b: 0.74, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

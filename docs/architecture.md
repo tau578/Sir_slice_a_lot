@@ -13,6 +13,7 @@ Assets/_Project/
   Prefabs/          KitchenScale, built from primitives
   Cheese/          the cheese shader and its two materials, used by every scene
   TwinsMotion/     a test of the agreed motion: TwinsMotion.unity and its own assembly, see below
+  ReferenceFrame/  the base of the reference frame: a still scene, its meshes and the recipe, see below
 Assets/Settings/   URP settings from the Unity template
 docs/              the wiki
 ```
@@ -122,3 +123,14 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 - In Play Mode, each attempt writes a `[Playtest]` line to the console: attempt and shape numbers, shares, error, number of pieces, inspection time.
 - `Progression` writes one `[Playtest]` line per order (order, shape, shares, error, pieces, seconds until the last cut) and one at the end with all the errors.
 - Checking with simulated mouse events while the editor is in the background: UI Toolkit ignores the mouse until the editor window has focus, so buttons seem dead while the knife works. After the editor has had focus and lost it, the Input System ignores the simulated mouse and keyboard as well: for the run, set `InputSystem.settings` in memory to `IgnoreFocus` and `AllDeviceInputAlwaysGoesToGameView`, then set it back. Press a button with a `NavigationSubmitEvent`.
+
+## The scene of the reference frame
+
+`ReferenceFrame/ReferenceFrame.unity` is a still picture for comparing with [the mock-up](art.md#the-frame-in-unity). No scripts run in it and the game does not use it.
+
+- The scene is made by `Source~/ReferenceFrame.cs`. It repeats the mock-up's recipe: lumps with positions, sizes and colours. Lumps of one colour grow together, different colours are separate surfaces in one mesh.
+- To rebuild: `unity command script run --file "Assets/_Project/ReferenceFrame/Source~/ReferenceFrame.cs" --entry ReferenceFrame.Build --timeout 120`. **It replaces everything in the scene**, so change the recipe, not the scene. `ReferenceFrame.Shoot` takes a picture; right after a shader change the first one may come out without the cheese, take it again.
+- All the clay is one material, `ReferenceClay.mat`, with `ClayTwins/ClayPart.shader`. The colour is in the vertices, so a palette switch needs something more: **[not decided]** how.
+- The soft dark corners are counted once, into the vertices, from the shop and the square only. Stand-ins and goods leave no mark there, so they can be replaced.
+- `CounterShadow.shader` casts the shadow of the cheese only where it lands on the counter. The height and the far edge of the counter are numbers in `CheeseShadow.mat`.
+- The weight: about 83,000 vertices, over the limit of 60,000 in [asset-production.md](art/asset-production.md#target-weight): shop 30,000, cheese 18,000, stand-ins 14,000, goods 11,000, square 10,000. The meshes take 9 MB in the repository as text.

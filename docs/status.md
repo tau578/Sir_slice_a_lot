@@ -19,12 +19,13 @@ Updated 2026-12-18.
 - The final screen and the points formula are agreed in mock-ups, see [leaderboard.md](art/leaderboard.md). Neither is in the code yet.
 - The animation is agreed in moving mock-ups with the twins as the example, see [animation.md](art/animation.md). What is still to be drawn is in its list for production.
 - A test scene of this motion: order 1 with the twins, `Assets/_Project/TwinsMotion/TwinsMotion.unity`, see [animation.md](art/animation.md#the-test-scene-in-unity). Played only by a script so far. The two grey scenes do not have this motion.
+- The cheese is yellow in every scene. The base of the reference frame is built in a separate scene, `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`: the timber shop, the square, the goods, the light. The musketeers, the glove and the letters are stand-ins. [Compared with the mock-up](art.md#the-frame-in-unity); no errors in the console, not run in Play Mode.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next
 
 1. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
-2. The style is agreed in mock-ups, see [art.md](art.md). Sergei decides when to move it into Unity; until then the scene stays grey.
+2. Sergei looks at [the frame in Unity](art.md#the-frame-in-unity) next to the mock-up and says what is wrong. After that: the musketeers, the glove with the knife and the letters instead of the stand-ins. The game scenes stay grey until then.
 3. Sergei plays `Progression.unity` and decides on the shares, the number of cuts and the items that do not work.
 
 ## Waiting for a decision
@@ -32,6 +33,7 @@ Updated 2026-12-18.
 | Question | When we decide |
 |---|---|
 | Turning the cheese at 12 steps per second, 24, or smoothly, and the limits of the three reactions, see [animation.md](art/animation.md#the-test-scene-in-unity) | after Sergei plays `TwinsMotion.unity` |
+| The base of the reference frame in Unity: is it close enough to the mock-up, and do the plank walls stay, see [art.md](art.md#the-frame-in-unity) | after Sergei looks at the picture |
 | The wood colours of the shop in the four palettes, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the picture |
 | One more order, a tribute to The Neverhood. The order of the customers stays as it is until then | separate discussion |
 | The new cheese, whose look and yellow colour are chosen from the mock-up: the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |
