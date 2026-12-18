@@ -1,12 +1,12 @@
 # Animation
 
-**Status: the motion is agreed (Sergei, 2026-12-18).** All of it was approved from moving mock-ups with the twins as the example. Small details marked **[proposal]** were not confirmed separately. What is still to be drawn is in the [list for production](#list-for-production). Order 1 with the twins is built in Unity as a [test scene](#the-test-scene-in-unity); after it Sergei asked for a smooth cheese.
+**Status: the motion is agreed (Sergei, 2026-12-18).** All of it was approved from moving mock-ups with the twins as the example. Small details marked **[proposal]** were not confirmed separately. What is still to be drawn is in the [list for production](#list-for-production). Order 1 with the twins is built in Unity as a [test scene](#the-test-scene-in-unity); after it Sergei asked for a cheese that is smooth until the cut.
 
 ## Agreed
 
-- **Everything except the cheese moves in steps, 12 times per second** (Sergei, 2026-12-18): the customers, the Sir's hands, the knife, the scale and the lettering, as in a puppet film.
+- **Everything except the whole cheese moves in steps, 12 times per second** (Sergei, 2026-12-18): the customers, the Sir's hands, the knife, the cut pieces, the scale and the lettering, as in a puppet film.
 
-- **The cheese moves smoothly, on every frame of the screen** (Sergei, 2026-12-18, on trial): turning, falling in, giving way under the knife, the pieces, the threads and the crumbs. In the mock-ups the cheese was stepped too; in the [test scene](#the-test-scene-in-unity) that looked jerky to Sergei. Everything smooth was tried next and looked too fast.
+- **Until it is cut, the cheese moves smoothly, on every frame of the screen** (Sergei, 2026-12-18): turning and giving way under the knife. Right after the cut it switches to 12 steps per second: the pieces, the threads and the crumbs go in the poses of the mock-ups. **[proposal]** Falling in is smooth too, because it is before the cut. In the mock-ups the cheese was stepped all the time; in the [test scene](#the-test-scene-in-unity) that looked jerky to Sergei. Everything smooth was tried next and looked too fast, then the cheese smooth from beginning to end.
 
 - **The transition: the lump is torn by hand** (Sergei, 2026-12-18), not chopped with a knife. Customers who stand apart are torn apart; a customer with one body is pulled out of the lump in one piece. The motion is approved on two examples: [twins to the dragon](animation-1-dragon.jpg), 5 s, and [tearing in two](animation-2-tear.jpg), 4.8 s. Every change is made by the Sir's hands: nothing grows or lands by itself except the cheese.
 
@@ -27,15 +27,14 @@
 ## What this means for the code
 
 - **[proposal]** The mouse is read every frame and only the picture is stepped. The cut follows the real path of the mouse, so stepping does not make the cut less accurate.
-- **[proposal]** All objects share one 12 per second clock, so they change on the same frame. The cheese goes by the same clock with fractions, so it stays in time with the rest.
-- A piece on a pan moves with the pan, so there it is stepped like the scale: otherwise it would slide on it.
+- **[proposal]** All objects share one 12 per second clock, so they change on the same frame. The whole cheese goes by the same clock with fractions, so it stays in time with the rest. It switches to steps when the knife on the screen comes out, up to three steps after the mouse in a fast swipe.
 - **[not verified]** How the smooth cheese looks next to the stepped knife: the gap opens in steps together with the blade. Watch for it in the [playtest](../playtests.md).
 
 ## The test scene in Unity
 
-`Assets/_Project/TwinsMotion/TwinsMotion.unity`: order 1 from the falling cheese to "next", the cheese smooth and the rest in 12 steps per second. How it is built: [architecture.md](../architecture.md#the-test-scene-of-the-motion).
+`Assets/_Project/TwinsMotion/TwinsMotion.unity`: order 1 from the falling cheese to "next", the cheese smooth until the cut and the rest in 12 steps per second. How it is built: [architecture.md](../architecture.md#the-test-scene-of-the-motion).
 
-It was played by a script with simulated mouse events: turning, a release inside the cheese, a slow swipe, one so fast that it crosses the screen in one step, a swipe past the cheese, and all three reactions, with the larger piece on the left and on the right for the strong one. After the cheese was made smooth, the script played it again at 60 frames per second: turning, a release inside the cheese, a slow and a one-step swipe, the three reactions, "next". The cheese changed on every frame, the rest on every fifth; no errors in the console. Sergei has played the fully stepped version and has not played this one yet.
+It was played by a script with simulated mouse events: turning, a release inside the cheese, a slow swipe, one so fast that it crosses the screen in one step, a swipe past the cheese, and all three reactions, with the larger piece on the left and on the right for the strong one. The present version was played by the script at 60 frames per second: turning, a release inside the cheese, a slow and a one-step swipe, an even and a far off result, "next". The whole cheese changed on every frame, the pieces and the rest on every fifth; no errors in the console. Sergei has not played this version yet.
 
 What differs from the mock-ups:
 

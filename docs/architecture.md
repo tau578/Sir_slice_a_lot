@@ -103,7 +103,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 | Component | Responsible for |
 |---|---|
-| `TwinsOrder` | The only clock, 12 steps per second, and the order of events: from the falling cheese to "next". `Show` poses everything on a step, `ShowCheese` moves the cheese on every frame |
+| `TwinsOrder` | The only clock, 12 steps per second, and the order of events: from the falling cheese to "next". `Show` poses everything on a step, the cut pieces too; `ShowCheese` moves the whole cheese on every frame |
 | `SwipeBoard` | The cheese and the knife. The mouse, the cut and the turning are handled every frame. `Step` changes the picture of the knife, `Show` the shape of the cheese |
 | `Film` | Keys, easing, and the conversion from mock-up units to Unity: twice as large, z flipped |
 | `TwinPoses`, `TwinPose`, `TwinPuppet` | What a twin does on a step, the pose as numbers, the pose on the model |

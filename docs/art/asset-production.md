@@ -70,7 +70,7 @@ So the weight comes from storing a new model for every frame, not from the clay 
 
 ## Animation
 
-Everything except the cheese moves in steps, 12 times per second, see [animation.md](animation.md). The rest is **[proposal]**.
+Everything except the whole cheese moves in steps, 12 times per second, see [animation.md](animation.md). The rest is **[proposal]**.
 
 - A figure is a set of rigid parts that jump to a new pose. No skeleton and no blend shapes: Unity's manual does not say how they run on WebGL2, and the style does not need them.
 - A mouth or a brow changes by swapping the part.

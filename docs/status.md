@@ -18,7 +18,7 @@ Updated 2026-12-18.
 - The customers are agreed in mock-ups: who they are, how they look, stand and react, see [customers.md](art/customers.md). Only the twins have a model so far.
 - The final screen and the points formula are agreed in mock-ups, see [leaderboard.md](art/leaderboard.md). Neither is in the code yet.
 - The animation is agreed in moving mock-ups with the twins as the example, see [animation.md](art/animation.md). What is still to be drawn is in its list for production.
-- A test scene of this motion: order 1 with the twins, `Assets/_Project/TwinsMotion/TwinsMotion.unity`, see [animation.md](art/animation.md#the-test-scene-in-unity). The cheese moves smoothly, the rest in 12 steps per second. This version was played only by a script so far. The two grey scenes do not have this motion.
+- A test scene of this motion: order 1 with the twins, `Assets/_Project/TwinsMotion/TwinsMotion.unity`, see [animation.md](art/animation.md#the-test-scene-in-unity). The cheese moves smoothly until the cut, the pieces and the rest in 12 steps per second. This version was played only by a script so far. The two grey scenes do not have this motion.
 - The cheese is yellow in every scene. The base of the reference frame is built in a separate scene, `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`: the timber shop, the square, the goods, the light. The musketeers, the glove and the letters are stand-ins. [Compared with the mock-up](art.md#the-frame-in-unity); no errors in the console, not run in Play Mode.
 - The clay has no fingerprints any more, in every scene that uses it, see [art.md](art.md#agreed). Looked at only in the reference frame.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
@@ -33,7 +33,7 @@ Updated 2026-12-18.
 
 | Question | When we decide |
 |---|---|
-| Does the smooth cheese stay while the rest moves in steps, and the limits of the three reactions, see [animation.md](art/animation.md#the-test-scene-in-unity) | after Sergei plays `TwinsMotion.unity` |
+| Does the switch from a smooth cheese to stepped pieces look right, and the limits of the three reactions, see [animation.md](art/animation.md#the-test-scene-in-unity) | after Sergei plays `TwinsMotion.unity` |
 | The base of the reference frame in Unity: is it close enough to the mock-up, and do the plank walls stay, see [art.md](art.md#the-frame-in-unity) | after Sergei looks at the picture |
 | The wood colours of the shop in the four palettes, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the picture |
 | One more order, a tribute to The Neverhood. The order of the customers stays as it is until then | separate discussion |
