@@ -16,6 +16,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 |---|---|
 | Inspection, order 1 | The task, a dash for each cut left, two mouse hints: left button "Режьте" / "Cut", right button "Вращайте" / "Turn" |
 | Inspection, later orders | The task and the dashes, no hints |
+| Inspection, order 7 **[proposal]** | Also a hint that the cuts must not cross, for example "Три разреза, четыре куска" / "Three cuts, four pieces" |
 | Unequal shares | Also the share owed, on the counter in front of each customer: 1/2, 1/3, 1/6 |
 | Cut | The same. A dash disappears after each cut |
 | Planned cuts made, pieces missing | "Не всем хватило" / "Not enough for everyone", one dash, and below it "2 куска из 3" / "2 pieces of 3" |
@@ -31,7 +32,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 
 ## Tasks
 
-Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Line 7 is newer: Sergei wrote it when the robbers replaced the pirates, and the picture still shows the old one. Orders and shares are in [story.md](../story.md#orders).
+Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Two lines are newer than the picture: line 7 came with the [tribute to The Neverhood](neverhood.md), and line 8 Sergei wrote when the robbers replaced the pirates. The picture also has the old order, with the dragon before the blanket. Orders and shares are in [story.md](../story.md#orders).
 
 | No. | Russian | English |
 |---|---|---|
@@ -39,14 +40,17 @@ Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The
 | 2 | Каждой голове поровну | The same for each head |
 | 3 | Один на всех. Поровну. | One for all. Equal shares. |
 | 4 | Льву вдвое больше | Twice as much for the lion |
-| 5 | Теперь нас трое | There are three of us now |
-| 6 | Одеяло. Пополам. | The blanket. In half. |
-| 7 | На троих, пожалуйста. И без лишних вопросов. | Three ways, please. And no questions asked. **[proposal]** |
-| 8 | Остров. На шестерых. | The island. Six ways. |
-| 9 | Галактику. Пополам. | The galaxy. In half. |
+| 5 | Одеяло. Пополам. | The blanket. In half. |
+| 6 | Теперь нас трое | There are three of us now |
+| 7 | Мне скучно. Порежьте меня на четверых. | I'm bored. Make four of me. **[proposal]** |
+| 8 | На троих, пожалуйста. И без лишних вопросов. | Three ways, please. And no questions asked. **[proposal]** |
+| 9 | Остров. На шестерых. | The island. Six ways. |
+| 10 | Галактику. Пополам. | The galaxy. In half. |
 | Moon | Луну. Сколько не жалко. | The Moon. Help yourself. |
 
-Line 7 does not name the shares: the fractions in front of the robbers do. It is too long for one line even at size 30 (an estimate from the number of letters). **[proposal]** The first sentence is the task at full size, the second goes below it in small text, like "2 pieces of 3"; when pieces are missing, that message replaces both.
+Line 8 does not name the shares: the fractions in front of the robbers do. It is too long for one line even at size 30 (an estimate from the number of letters). **[proposal]** The first sentence is the task at full size, the second goes below it in small text, like "2 pieces of 3"; when pieces are missing, that message replaces both.
+
+Whether line 7 fits on one line has not been measured **[not verified]**.
 
 ## Shared rules for every screen
 
@@ -61,7 +65,7 @@ Taken from the approved mock-ups. Sizes are given for a window height of 720.
 
 ## Languages and long strings
 
-- The longest task takes 540 of the 700 free on the counter at size 39-44; none of the tasks above goes lower, except line 7, which takes two lines. A longer one shrinks to 30 at most, then it is rewritten.
+- The longest task takes 540 of the 700 free on the counter at size 39-44; none of the tasks above goes lower, except line 8, which takes two lines, and line 7, which has not been measured. A longer one shrinks to 30 at most, then it is rewritten.
 - The task and its dashes are centred together, so both languages stay in the middle.
 - The button is wide enough for both languages and does not change size.
 

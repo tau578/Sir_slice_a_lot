@@ -27,7 +27,7 @@ Scoring: `E = 1 − Σ min(share, goal)`. Neither scene has points.
 
 ## The whole game in a row
 
-Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all in grey. Who comes and what is cut is in [story.md](story.md#orders); the code keeps the same table in `Order.cs`. The cut itself works as described above. What is different:
+Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all in grey. The code keeps the table of orders in `Order.cs`. The agreed row in [story.md](story.md#orders) already has ten: the new order 7 and the swap of the couple and the dragon with three heads are not in the code yet. The cut itself works as described above. What is different:
 
 1. The order is written at the top: number, customers, what they ask for. Below are the planned cuts left, the pieces made and needed, and a hint.
 2. An order has 1, 2 or 3 planned cuts, and [more if there are not enough pieces](#when-the-cutting-ends). After a cut that is not the last, the pieces open for a moment, close again and leave a thin seam. They stay in place and rotate together. **[proposal]**
@@ -37,7 +37,7 @@ Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all
 6. Each label shows who it is, the share received and the share owed. Pieces are handed out in the way that gives the smallest error; equal shares go from left to right. Extra pieces lie on the table with their own label and count as an error.
 7. "Next" starts the next order. In the epilogue there is no scale, percentage or score: the cut Moon hangs for 2 s, then the nine errors and "Again" appear. "Again" gives new shapes.
 
-In Play Mode the keys 1–9 open an order and 0 opens the epilogue. Orders that were skipped have no error in the list.
+In Play Mode the keys 1–9 open an order and 0 opens the epilogue. Orders that were skipped have no error in the list. The tenth order will need a key of its own.
 
 ### When the cutting ends
 
@@ -51,6 +51,7 @@ Two cuts that cross give four pieces, two that do not cross give only three. Wit
 - A piece under 2% of the item is a crumb and does not count. It is the same 2% as for a graze.
 - If there are enough pieces early, the planned cuts still have to be made. One cut can break a hill or a corner off as a separate bit, and without this rule such a bit would end the order and go to a customer.
 - The epilogue has no customers: one cut ends it.
+- In the new [order 7](art/neverhood.md#why-three-cuts-and-not-two), not in the code yet, all three cuts are obligatory (Sergei, 2026-12-18), so this rule needs no exception. Three cuts that do not cross give exactly four pieces. Two that cross give four already, and the third makes at least a fifth, which goes to nobody and counts as an error. **[proposal]** A hint at the bottom warns the player.
 
 ### Kitchen scales
 
@@ -71,12 +72,13 @@ Before the pieces land, the needle shows "nothing received". When the piece land
 | Even cheese | Almost even wheel with eyes | 0.6% |
 | Crooked cheese | A chunk of a wheel, as [below](#the-shape-of-the-cheese) | 5.1% |
 | Blanket | Thick sheet with folds, one corner turned over | 5.1% |
+| The round one, not in the code yet | One solid lump: no neck, arms pressed to the sides, no gaps | 4.5%, on a simplified mock-up |
 | Nugget | Long lump with flat faces and one thick end; its pieces are laid on the cut, like cheese | 8.6% |
 | Island | Flat land, a mountain to one side and a hill | 14.3% |
 | Galaxy | Disc with raised spiral arms; one side is wider and thicker | 6.5% |
 | Moon | Ball with craters | 1.9% |
 
-Measured on 2026-12-18 outside the editor: 72 cuts of each item, three random straight cuts per shape; the nugget, added later, got 240 cuts, six per shape, and the two cheeses, remade later, 200 cuts each, one per shape. The measuring script is not in the repository. This is a calculation, not player behaviour. The nugget and the island are never divided in half in the game, so read their numbers only as "how lopsided it is".
+Measured on 2026-12-18 outside the editor: 72 cuts of each item, three random straight cuts per shape; the nugget, added later, got 240 cuts, six per shape, and the two cheeses, remade later, 200 cuts each, one per shape. The measuring script is not in the repository. This is a calculation, not player behaviour. The nugget and the island are never divided in half in the game, so read their numbers only as "how lopsided it is". The round one was calculated separately, 300 random angles; he is divided in four, not in half, see [neverhood.md](art/neverhood.md#the-row-of-orders). His shape in the game has to be measured again **[not verified]**.
 
 - The galaxy was first 3.7%, easier than an ordinary cheese, so it was made more lopsided.
 - The nugget was first 5.4%, no harder than crooked cheese, so one end was made thicker. The pirate ship it replaced was 23.6%, and most cuts at random angles left loose bits of sail.
