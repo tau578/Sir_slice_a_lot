@@ -124,25 +124,27 @@ What follows from this choice:
 - **[proposal]** The hand comes from the lower right and the blade points up and to the left, so the line stays visible next to it.
 - **[proposal]** In the mock-up the mouse itself slows down in the cheese. A real swipe can be faster, so inside the cheese the picture of the knife may lag 1–2 steps behind the cursor. The cut is still computed from the mouse.
 
-## From the counter to the scale
+## From the cut to the scale
 
-After the last cut the pieces lie on the counter; the weighing starts with them above the pans. Sergei asked what happens in between (2026-12-18). **Waiting for Sergei's choice** between two ways, shown side by side. Frames are counted from 4 frames before the pieces land.
+Sergei asked what happens between the last cut and the weighing (2026-12-18). The first two answers are rejected as too aggressive (Sergei, 2026-12-18): the scale banged down so that the pieces and the customers were thrown to their places; and hands that grabbed the pieces while frowning customers hauled the scale up. So: no blows, no jerks, no frightened or angry faces here.
 
-| | A. The blow **[proposal]**, recommended | B. Carried |
+**Waiting for Sergei's choice** between two calm ways, shown side by side. Frames are counted from the moment the knife comes out.
+
+| | C. Sinking **[proposal]**, recommended | D. On open palms |
 |---|---|---|
-| 4–10 | The pieces land; the customers hop and look at them | the same |
-| Next | 11–13: the Sir's hands hold the scale above the counter, the customers look up and gape | 11–14: the Sir's hands take the pieces from the sides; the customers duck behind the counter |
-| Next | 14–16: the hands let go, the scale falls and hits the counter | 15–19: the pieces are lifted and held at the sides |
-| Next | 16–23: from the blow the pieces fly up, turn over once and fall on the pans; the customers are thrown up and land side by side in the middle | 17–24: the customers come up in the middle with the scale in their hands and put it down |
-| Next | | 26–33: the hands lower the pieces, let go above the pans and leave |
-| First piece on a pan | 23, 1.6 s after the pieces landed | 33, 2.4 s |
+| 0–10 | The pieces part slowly, the threads stretch and snap. **The pieces do not fall**, they stay in the air, where the cheese hung before | The pieces fall on the counter, as in the approved cut |
+| Next | 8–20: the Sir's hands bring the scale from under the counter and put it down quietly; the pieces drift to the sides; the customers walk to the middle in small steps | 16–21: open palms slide under the pieces; the customers nod to each other and go under the counter |
+| Next | 20–27: the hands leave, the pieces sink onto the pans | 21–37: the palms lift the pieces; the customers come up in the middle, smiling, and put the scale down |
+| Next | | 36–44: the palms lower the pieces onto the pans and leave |
+| Pieces on the pans | 27, 2.3 s after the knife | 44, 3.7 s |
 
-From the first piece on a pan both continue as in [The scale](#the-scale), from its frame 8.
+After that both continue as in [The scale](#the-scale) from its frame 8, but the first swing starts softer, because nothing drops on the pans.
 
-- For A: one blow moves everybody to their places, and it works the same for two and for six.
-- For B: the joke that the customers do not trust the Sir and bring their own scale. Its weak side: the Sir has two hands, and six pieces need three trips.
-- **[proposal]** With kitchen scales in A the whole row falls in one blow. Not drawn.
-- In the prototype the pieces hang in the air and travel down to a scale below the frame, and the camera follows them, see [design.md](../design.md#one-attempt). In the approved mock-ups the camera does not move.
+- C changes the end of the approved [cut](#the-cut): frames 31–33, where the pieces land and the customers hop, are gone, and the task is squashed when the pieces start to part.
+- In C the pieces pass in front of the customers' faces for about 4 frames.
+- D needs more time, and with two hands six pieces take three trips.
+- **[proposal]** In C the kitchen scales come the same way, the whole row at once, and each piece sinks onto its own scale. Not drawn.
+- In the prototype the pieces also hang after the cut and then travel to the scale, see [design.md](../design.md#one-attempt); there the camera follows them, here it stands still.
 
 ## The scale
 
@@ -223,7 +225,7 @@ What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is
 | Transition between customers | agreed |
 | Customers waiting and reacting | agreed |
 | The cut | agreed |
-| From the counter to the scale | under discussion |
+| From the cut to the scale | under discussion |
 | The scale | agreed |
 | Finale: night and the Moon | agreed |
 | UI motion | agreed |
