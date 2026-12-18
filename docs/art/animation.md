@@ -71,7 +71,7 @@ What changed from the [first draft](clay-6-transition.jpg):
 | 42–46 | The heads notice each other and are startled |
 | 46–51 | The cheese falls, both heads look at it |
 
-Still to make, by the same rules, once these customers are drawn: the dragon to four musketeers, the musketeers to a huge lion and a tiny mouse. The order is in [story.md](../story.md).
+Still to make, by the same rules, now that the looks are approved in [customers.md](customers.md#who-they-are): the dragon to four musketeers, the musketeers to a huge lion and a tiny mouse. The order is in [story.md](../story.md).
 
 ## Customers waiting and reacting
 
@@ -92,10 +92,11 @@ In the approved mock-ups:
 - The two customers do not move in step, except when they nod together.
 - A happy open mouth is a wide grin with teeth and a tongue. A round mouth reads as fright.
 
+**The other customers react by the same four scenes** (Sergei, 2026-12-18, [decision 37](../decisions.md)). After a bad cut each group has one gesture of its own: [customers.md](customers.md#reactions-by-pose). These gestures are drawn as still pictures, not as motion. Waiting, the nod and the small mistake are drawn only for the twins.
+
 **[proposal]**, not shown yet:
 
 - A reaction can be interrupted by the "next" button.
-- The other customers react by the same four scenes, each with their own gestures.
 
 ## The cut
 
@@ -160,7 +161,7 @@ Frames of the approved mock-up, 12 per second, and the [storyboard](animation-6-
 - Two pans and kitchen scales have the same timing. On the kitchen scales the needles start and stop together, the pieces land 2 frames apart.
 - **[proposal]** At the kitchen scales a customer cannot sink behind the counter: their own piece hides them. They duck a little and come back.
 - **[proposal]** The percentages appear together with the reaction, not before it. How they appear: [UI motion](#ui-motion).
-- The lion and the mouse in the mock-up are the draft looks from [customers.md](customers.md).
+- The lion and the mouse in the mock-up are drawn after the drafts; the approved looks are in [customers.md](customers.md#who-they-are).
 
 ## Finale: the Sir takes the Moon down
 
@@ -186,7 +187,7 @@ Frames of the approved mock-up, 12 per second, 6 s:
 - The glow around it leaves the sky together with it.
 - When the Moon stops, its craters and the chipped area face the player, and its own glow almost goes out, or the relief cannot be seen.
 
-The stall, the town and the mouse in the mock-up are stand-ins: the stall is being chosen in [art.md](../art.md), the mouse is a draft look from [customers.md](customers.md). The flying saucer with the galaxy, order 9, is not drawn yet.
+The stall, the town and the mouse in the mock-up are stand-ins: the chosen timber stall is in [art.md](../art.md#agreed), the approved look of the mouse in [customers.md](customers.md#who-they-are). The stall with green tiles in the other mock-ups on this page is out too; only the motion counts. The flying saucer with the galaxy, order 9, is not drawn yet.
 
 ## UI motion
 
