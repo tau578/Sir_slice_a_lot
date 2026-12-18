@@ -13,8 +13,10 @@ namespace SliceALot.Game
             new("musketeers", ItemKind.CrookedCheese, 2, Cheese,
                 ("musketeer", 1), ("musketeer", 1), ("musketeer", 1), ("musketeer", 1)),
             new("lion", ItemKind.CrookedCheese, 1, Cheese, ("lion", 2), ("mouse", 1)),
-            new("dragon3", ItemKind.CrookedCheese, 2, Cheese, ("head", 1), ("head", 1), ("head", 1)),
             new("couple", ItemKind.Blanket, 1, Tilted(-50f, 0f), ("husband", 1), ("wife", 1)),
+            new("dragon3", ItemKind.CrookedCheese, 2, Cheese, ("head", 1), ("head", 1), ("head", 1)),
+            // The cuts must not cross: three of them give exactly four pieces.
+            new("round", ItemKind.RoundOne, 3, Tilted(0f, 0f), ("round", 1), ("round", 1), ("round", 1), ("round", 1)),
             new("robbers", ItemKind.Nugget, 2, Tilted(-15f, 20f), ("boss", 3), ("safecracker", 2), ("lookout", 1)),
             new("kings", ItemKind.Island, 3, Tilted(-40f, 0f),
                 ("king", 1), ("king", 1), ("king", 1), ("king", 1), ("king", 1), ("king", 1)),

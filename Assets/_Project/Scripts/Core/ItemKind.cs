@@ -9,6 +9,7 @@ namespace SliceALot.Core
         Nugget,
         Island,
         Galaxy,
-        Moon
+        Moon,
+        RoundOne
     }
 }

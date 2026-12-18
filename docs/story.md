@@ -14,7 +14,7 @@
 
 The customers, what is cut and the order are agreed (Sergei, 2026-12-18), and so are the shares and the cuts of order 7. The other shares and numbers of cuts and the number of aliens are a **[proposal]** to be tried in the prototype.
 
-**The code still has nine orders:** `Order.cs` has no order 7, the dragon with three heads is 5, the couple 6, the robbers 7, the kings 8, the aliens 9.
+The code has this row in `Order.cs`.
 
 | No. | Customers | What is cut | Shares | Planned cuts | What is new |
 |---|---|---|---|---|---|

@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 
 namespace SliceALot.Game
 {
-    /// <summary>The whole game in a row: nine orders, the epilogue, the list of errors.</summary>
+    /// <summary>The whole game in a row: ten orders, the epilogue, the list of errors.</summary>
     public sealed class Progression : MonoBehaviour
     {
         const double NotPlayed = -1;
@@ -25,7 +25,7 @@ namespace SliceALot.Game
         [SerializeField] CinemachineCamera rowCamera;
 
         [Header("Start")]
-        [Tooltip("Order to begin with: 1 to 9, 10 is the epilogue. In Play Mode press 1 to 9 or 0"), Range(1, 10), SerializeField] int firstOrder = 1;
+        [Tooltip("Order to begin with: 1 to 10, 11 is the epilogue. In Play Mode press 1 to 9, 0 or minus"), Range(1, 11), SerializeField] int firstOrder = 1;
         [Tooltip("Number of the first set of shapes; 0 is random"), SerializeField] int firstSeed;
 
         [Header("Time, seconds")]
@@ -79,7 +79,7 @@ namespace SliceALot.Game
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null) return;
             for (int i = 0; i < Order.All.Length; i++)
-                if (keyboard[Key.Digit1 + i].wasPressedThisFrame) Begin(i);
+                if (keyboard[i < 10 ? Key.Digit1 + i : Key.Minus].wasPressedThisFrame) Begin(i);
         }
 
         void Next() => Begin(_index + 1);

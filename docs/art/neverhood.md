@@ -68,11 +68,13 @@ Calculated on 2026-12-18 on a simplified lump of 14 ellipsoids with the proporti
 - **In half, blind through the centre**, as in [design.md](../design.md#what-is-cut): median error 4.5%, from 11.6% for the worst tenth. That is close to the crooked cheese and the blanket (5.1%).
 - **In quarters, at equal widths of the silhouette**: median error 21.8%. A plain ellipsoid gives 18.8%, so he is a little harder than an even lump.
 
-This is a calculation, not player behaviour, and the script is not in the repository. The shape in the game has to be measured again **[not verified]**.
+This is a calculation, not player behaviour, and the script is not in the repository.
+
+The shape in the game was measured the same way on 2026-12-18, 20 shapes: in half 9.3%, the worst tenth from 13.1% (120 cuts); in quarters at equal widths 17.3% at random angles (60 cuts) and 24.5% from head to foot (20 cuts). Three parallel cuts gave four pieces every time. So he is harder to halve than the mock-up promised, and about as hard to quarter.
 
 ## What has to change
 
-The wiki has this order since 2026-12-18. The game still has nine orders. It needs: `Order.cs`, `Texts.cs`, a new solid for the lump, a place for the gift on the shelves.
+The order is in the code since 2026-12-18: `Order.cs`, `Texts.cs` and the lump in `RoundOne.cs`. In the grey scenes he is grey. The hint and the English line are still proposals. Not done: a place for the gift on the shelves.
 
 ## Rejected
 

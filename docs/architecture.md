@@ -35,6 +35,7 @@ docs/              the wiki
 | `CheeseBody` | The formula of one cheese: wheel, sliced sides, eyes. All its pieces keep it, so any point of a cut knows how deep under the rind it lies |
 | `Carving` | One item and all its pieces in the same coordinates: one line cuts them all. Counts the pieces without crumbs |
 | `ItemKind`, `ItemGenerator` | Everything that is cut, by kind and number |
+| `RoundOne` | The customer of order 7 as one lump, and which part of him a point belongs to, for the colours |
 | `ImplicitMesher` | A closed mesh from a formula of the shape (marching tetrahedra) |
 | `FairShare` | Who gets which piece, and the error, using the formula from the brief |
 | `Dial` | The angle of the needle on a kitchen scale |
@@ -121,7 +122,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 ## Running and checking
 
-- To play: open `Progression.unity` (the whole game) or `Prototype.unity` (one cut) and press Play. In `Progression` the keys 1–9 and 0 jump to an order; `firstOrder` on "Game" sets the one to start with.
+- To play: open `Progression.unity` (the whole game) or `Prototype.unity` (one cut) and press Play. In `Progression` the keys 1–9 and 0 jump to an order, the minus to the epilogue; `firstOrder` on "Game" sets the one to start with.
 - To try the agreed motion: open `TwinsMotion/TwinsMotion.unity` and press Play.
 - A script that plays with a fixed frame time: set `Time.captureDeltaTime` to 1/60, then one step of the film is exactly five frames. Set it back to 0. Such a run goes faster or slower than real time, so the speed of the motion cannot be judged from it.
 - Tests: Window → General → Test Runner → EditMode, or `unity command test run --mode editor` with the editor open. The command refuses to run if the scene has unsaved changes.

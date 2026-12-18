@@ -25,6 +25,7 @@ namespace SliceALot.Core
                 ItemKind.EvenCheese => CheeseGenerator.Create(seed, CheeseShape.Even),
                 ItemKind.CrookedCheese => CheeseGenerator.Create(seed, CheeseShape.Default),
                 ItemKind.Blanket => Fit(Blanket(random), new Vector3(1.9f, 0.8f, 1.5f)),
+                ItemKind.RoundOne => RoundOne.Create(seed),
                 ItemKind.Nugget => Fit(Nugget(random), new Vector3(1.7f, 1.1f, 1.1f)),
                 ItemKind.Island => Fit(Island(random), new Vector3(1.9f, 1.5f, 1.9f)),
                 ItemKind.Galaxy => Fit(Galaxy(random), new Vector3(2.1f, 0.6f, 2.1f)),

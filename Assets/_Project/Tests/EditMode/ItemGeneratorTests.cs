@@ -20,7 +20,7 @@ namespace SliceALot.Tests
         }
 
         [Test]
-        public void ItemFitsTheFrame([Values(ItemKind.Blanket, ItemKind.Nugget, ItemKind.Island, ItemKind.Galaxy, ItemKind.Moon)] ItemKind kind)
+        public void ItemFitsTheFrame([Values(ItemKind.Blanket, ItemKind.RoundOne, ItemKind.Nugget, ItemKind.Island, ItemKind.Galaxy, ItemKind.Moon)] ItemKind kind)
         {
             float farthest = 0f;
             foreach (Vector3 p in ItemGenerator.Create(kind, 1).Positions) farthest = Mathf.Max(farthest, p.magnitude);
@@ -51,6 +51,39 @@ namespace SliceALot.Tests
                     Assert.That(entries, Is.EqualTo(1), $"side {side}, angle {angle}");
                 }
             }
+        }
+
+        // His cuts go from head to foot: the lines that make four equal parts lie at about -0.06, 0 and 0.06. Nearer to the edge
+        // a line may pass the cheek and the arm with air between them.
+        [Test]
+        public void SwipeDownTheRoundOneMeetsNoGap([Values(1, 2, 3, 4, 5, 6)] int seed)
+        {
+            var silhouette = new Silhouette(ItemGenerator.Create(ItemKind.RoundOne, seed), new Viewpoint(Vector3.back * 8f, Quaternion.identity));
+            for (float x = -0.08f; x <= 0.08f; x += 0.01f)
+            {
+                int entries = 0;
+                bool wasInside = false;
+                for (float y = 0.4f; y > -0.4f; y -= KnifeStroke.Step)
+                {
+                    bool inside = silhouette.Contains(new Vector2(x, y));
+                    if (inside && !wasInside) entries++;
+                    wasInside = inside;
+                }
+                Assert.That(entries, Is.EqualTo(1), $"line at {x}");
+            }
+        }
+
+        [Test]
+        public void RoundOneHasAFaceTowardsThePlayer([Values(1, 2, 3)] int seed)
+        {
+            var found = new System.Collections.Generic.HashSet<RoundOne.Part>();
+            foreach (Vector3 p in ItemGenerator.Create(ItemKind.RoundOne, seed).Positions)
+            {
+                RoundOne.Part part = RoundOne.PartAt(seed, p);
+                found.Add(part);
+                if (part is RoundOne.Part.Eye or RoundOne.Part.Pupil or RoundOne.Part.Lips or RoundOne.Part.Button) Assert.That(p.z, Is.LessThan(0f));
+            }
+            Assert.That(found, Is.EquivalentTo(System.Enum.GetValues(typeof(RoundOne.Part))));
         }
 
         [Test]
