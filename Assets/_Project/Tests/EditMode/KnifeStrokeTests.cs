@@ -84,8 +84,7 @@ namespace SliceALot.Tests
         [Test]
         public void SilhouetteMatchesTheBall()
         {
-            var ball = new CheeseShape { subdivisions = 5, flattening = 1f, volume = 4f / 3f * Mathf.PI };
-            Solid solid = CheeseGenerator.Create(1, ball);
+            Solid solid = Ball.Create(5, 4.0 / 3 * System.Math.PI);
             var silhouette = new Silhouette(solid, new Viewpoint(Vector3.back * 8f, Quaternion.identity));
             // The tangent from a point at distance 8 to a ball of radius 1.
             float edge = 1f / Mathf.Sqrt(63f);

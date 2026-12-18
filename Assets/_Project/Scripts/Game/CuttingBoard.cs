@@ -21,6 +21,8 @@ namespace SliceALot.Game
         [SerializeField] CinemachineCamera inspectCamera;
         [SerializeField] Material rind;
         [SerializeField] Material flesh;
+        [Tooltip("The outside of a cheese: rind and the walls of the eyes"), SerializeField] Material cheeseRind;
+        [Tooltip("The cut of a cheese"), SerializeField] Material cheeseFlesh;
 
         [Header("Inspection")]
         [Tooltip("Rotation in degrees when the mouse is dragged by the height of the screen"), SerializeField] float degreesPerScreen = 300f;
@@ -163,7 +165,8 @@ namespace SliceALot.Game
             }
             foreach (Solid solid in solids)
             {
-                CheesePiece piece = CheesePiece.Create("Piece", solid, rind, flesh);
+                bool cheese = solid.Body != null;
+                CheesePiece piece = CheesePiece.Create("Piece", solid, cheese ? cheeseRind : rind, cheese ? cheeseFlesh : flesh);
                 piece.transform.SetParent(anchor, false);
                 _pieces.Add(piece);
             }

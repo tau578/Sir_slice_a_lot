@@ -1446,14 +1446,17 @@ MonoBehaviour:
   inspectCamera: {fileID: 1157750049}
   weighCamera: {fileID: 1270252167}
   shape:
-    subdivisions: 5
-    flattening: 0.75
-    lobes: 3
-    lobeHeight: 1.1
-    taper: 0.6
-    lumpiness: 0.2
-    dents: 5
-    dentDepth: 0.22
+    cell: 0.055
+    flattening: 0.4
+    unevenness: 0.1
+    slope: 0.7
+    swelling: 0.12
+    sides: 2
+    nearestSide: 0.2
+    farthestSide: 0.6
+    eyes: 30
+    smallestEye: 0.09
+    largestEye: 0.24
     volume: 4.2
   firstSeed: 0
   travelTime: 0.8
@@ -1504,6 +1507,8 @@ MonoBehaviour:
   inspectCamera: {fileID: 1157750049}
   rind: {fileID: 2100000, guid: 813852a1d237a78419c7006211b7ac01, type: 2}
   flesh: {fileID: 2100000, guid: 4bfabe5e3f5ff6749bfa82e3b30721d6, type: 2}
+  cheeseRind: {fileID: 2100000, guid: 7d2895edb3e5ebb46a894cb95aa2f4a1, type: 2}
+  cheeseFlesh: {fileID: 2100000, guid: 2481f9f29b401644da94e6bd2428c4b9, type: 2}
   degreesPerScreen: 300
   tailLength: 0.2
   minimumShare: 0.02

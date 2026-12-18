@@ -8,12 +8,12 @@ namespace SliceALot.Game
     {
         public static readonly Order[] All =
         {
-            new("twins", ItemKind.EvenCheese, 1, Tilted(0f, 0f), ("twin", 1), ("twin", 1)),
-            new("dragon2", ItemKind.CrookedCheese, 1, Tilted(0f, 0f), ("head", 1), ("head", 1)),
-            new("musketeers", ItemKind.CrookedCheese, 2, Tilted(0f, 0f),
+            new("twins", ItemKind.EvenCheese, 1, Cheese, ("twin", 1), ("twin", 1)),
+            new("dragon2", ItemKind.CrookedCheese, 1, Cheese, ("head", 1), ("head", 1)),
+            new("musketeers", ItemKind.CrookedCheese, 2, Cheese,
                 ("musketeer", 1), ("musketeer", 1), ("musketeer", 1), ("musketeer", 1)),
-            new("lion", ItemKind.CrookedCheese, 1, Tilted(0f, 0f), ("lion", 2), ("mouse", 1)),
-            new("dragon3", ItemKind.CrookedCheese, 2, Tilted(0f, 0f), ("head", 1), ("head", 1), ("head", 1)),
+            new("lion", ItemKind.CrookedCheese, 1, Cheese, ("lion", 2), ("mouse", 1)),
+            new("dragon3", ItemKind.CrookedCheese, 2, Cheese, ("head", 1), ("head", 1), ("head", 1)),
             new("couple", ItemKind.Blanket, 1, Tilted(-50f, 0f), ("husband", 1), ("wife", 1)),
             new("robbers", ItemKind.Nugget, 2, Tilted(-15f, 20f), ("boss", 3), ("safecracker", 2), ("lookout", 1)),
             new("kings", ItemKind.Island, 3, Tilted(-40f, 0f),
@@ -51,6 +51,9 @@ namespace SliceALot.Game
 
         /// <summary>A lump is laid on its cut; an island or a blanket must stay the right way up.</summary>
         public bool LiesOnCut => Item is ItemKind.EvenCheese or ItemKind.CrookedCheese or ItemKind.Nugget;
+
+        /// <summary>From a little above: both the rind and the cut side are seen.</summary>
+        public static Quaternion Cheese => Tilted(-35f, 0f);
 
         static Quaternion Tilted(float pitch, float yaw) => Quaternion.Euler(pitch, 0f, 0f) * Quaternion.Euler(0f, yaw, 0f);
     }

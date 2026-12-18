@@ -86,9 +86,26 @@ namespace SliceALot.Game
             _mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32, subMeshCount = 2 };
             _mesh.SetVertices(vertices);
             _mesh.SetNormals(normals);
+            if (solid.Body != null) DescribeCheese(solid, vertices);
             _mesh.SetTriangles(rind, 0);
             _mesh.SetTriangles(flesh, 1);
             GetComponent<MeshFilter>().sharedMesh = _mesh;
+        }
+
+        // For the cheese shader: the pattern stays in place when the cheese is cut, and the rind shows on the cut.
+        void DescribeCheese(Solid solid, List<Vector3> vertices)
+        {
+            var inside = new List<Vector4>(vertices.Count);
+            var open = new List<Vector2>(vertices.Count);
+            for (int i = 0; i < vertices.Count; i++)
+            {
+                Vector3 p = vertices[i] + Center;
+                inside.Add(new Vector4(p.x, p.y, p.z, solid.Body.Depth(p)));
+                // A cut is open to the light; only the outside has eyes to look into.
+                open.Add(new Vector2(i < solid.Positions.Count ? solid.Openness[i] : 1f, 0f));
+            }
+            _mesh.SetUVs(0, inside);
+            _mesh.SetUVs(1, open);
         }
 
         void OnDestroy()

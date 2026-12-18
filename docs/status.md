@@ -9,11 +9,12 @@ Updated 2026-12-18.
 - The Unity project and this wiki.
 - Cutting with a swipe, as in Fruit Ninja: a dashed trail, straight or curved. The right button rotates.
 - Uneven cheese, scale, percentages, "Again" with a new shape.
+- The cheese looks like cheese in all three scenes: rind, flesh, eyes, a new mesh each time, see [cheese.md](art/cheese.md). Everything else is still grey.
 - Russian and English, with a switch in the corner.
 - The whole progression in grey: several cuts, unequal shares, seven kinds of items, two pans or a kitchen scale for each customer, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
 - An order is weighed only when every customer has a piece, see [design.md](design.md#when-the-cutting-ends). This came from Sergei's first run.
 - Order 7 is now robbers with a gold nugget: Sergei's cut of the pirate ship ended in the gap between the mast and the hull, see [design.md](design.md#what-is-cut). The shape of the nugget waits for his opinion.
-- 72 tests for the cut, several cuts, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
+- 78 tests for the cut, several cuts, the cheese, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console. With the new cheese only order 2 was played this way, in a copy of the project.
 - The customers are agreed in mock-ups: who they are, how they look, stand and react, see [customers.md](art/customers.md). Only the twins have a model so far.
 - The final screen and the points formula are agreed in mock-ups, see [leaderboard.md](art/leaderboard.md). Neither is in the code yet.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
@@ -29,6 +30,7 @@ Updated 2026-12-18.
 | Question | When we decide |
 |---|---|
 | Art style | separate discussion |
+| The new cheese: its colours, the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |
 | The exact colours of the four palettes, see [palette.md](art/palette.md#switching-in-the-main-menu) | when the main menu is built in Unity |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | The turning points: the dragon growing a third head, how to show the fame growing, how the finale and the epilogue are staged, see [story.md](story.md) | after trying `Progression.unity` |
@@ -42,7 +44,7 @@ Updated 2026-12-18.
 
 - Nobody else has played yet: we do not know what feels good or fair.
 - A curved cut may make the game easier, because it can go around a bulge. Watch for this in the playtest.
-- Computing a cut of one cheese takes about 35 ms in the editor, 54 at worst. In the order with six kings each of the three cuts takes 45–65 ms, 103 at worst, plus about 8 ms for the new meshes; the island itself is built in about 170 ms. Not measured in a browser.
+- In the editor a crooked cheese is built in about 270 ms, 446 at worst, and one cut of it takes about 41 ms, 133 at worst; the first order's wheel takes 56 and 198. It was 35 and 54 before the eyes. The cheese shader has not been tried in a browser either. In the order with six kings each of the three cuts takes 45–65 ms, 103 at worst, plus about 8 ms for the new meshes; the island itself is built in about 170 ms. Not measured in a browser.
 - The order of nine has been played only by a script, with straight cuts near the centre. Whether it is fun, and how long it takes a person, is unknown.
 - The kings' island may be too hard, see [design.md](design.md#what-is-cut).
 - The step of 5 percentage points in the points formula is to be tuned in playtests, see [leaderboard.md](art/leaderboard.md#points).

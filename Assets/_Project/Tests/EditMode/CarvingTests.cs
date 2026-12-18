@@ -14,7 +14,7 @@ namespace SliceALot.Tests
         [Test]
         public void ThreeCutsThroughTheMiddleGiveSixEqualPieces()
         {
-            var carving = new Carving(Ball());
+            var carving = new Carving(Ball.Create(5, 4.0 / 3 * Math.PI));
             foreach (float angle in new[] { 0f, 60f, 120f }) Assert.That(carving.Cut(Front, Line(angle, 0f), MinimumShare), Is.True);
             Assert.That(carving.Pieces, Has.Count.EqualTo(6));
             foreach (Solid piece in carving.Pieces)
@@ -24,7 +24,7 @@ namespace SliceALot.Tests
         [Test]
         public void LinesThatDoNotMeetGiveAnExtraPiece()
         {
-            var carving = new Carving(Ball());
+            var carving = new Carving(Ball.Create(5, 4.0 / 3 * Math.PI));
             foreach (float angle in new[] { 0f, 60f, 120f }) carving.Cut(Front, Line(angle, 0.03f), MinimumShare);
             Assert.That(carving.Pieces, Has.Count.EqualTo(7));
         }
@@ -32,7 +32,7 @@ namespace SliceALot.Tests
         [Test]
         public void PieceAsideOfTheLineStaysTheSame()
         {
-            var carving = new Carving(Ball());
+            var carving = new Carving(Ball.Create(5, 4.0 / 3 * Math.PI));
             carving.Cut(Front, Line(90f, 0f), MinimumShare);
             carving.Cut(Front, Line(90f, 0.06f), MinimumShare);
             Solid[] before = { carving.Pieces[0], carving.Pieces[1], carving.Pieces[2] };
@@ -46,7 +46,7 @@ namespace SliceALot.Tests
         [Test]
         public void GrazeAndRepeatedLineChangeNothing()
         {
-            var carving = new Carving(Ball());
+            var carving = new Carving(Ball.Create(5, 4.0 / 3 * Math.PI));
             Assert.That(carving.Cut(Front, Line(0f, 0.118f), MinimumShare), Is.False);
             Assert.That(carving.Pieces, Is.EqualTo(new[] { carving.Whole }));
             Assert.That(carving.Cut(Front, Line(0f, 0f), MinimumShare), Is.True);
@@ -57,12 +57,12 @@ namespace SliceALot.Tests
         [Test]
         public void TwoCutsGiveFourPiecesOnlyIfTheyCross()
         {
-            var crossing = new Carving(Ball());
+            var crossing = new Carving(Ball.Create(5, 4.0 / 3 * Math.PI));
             crossing.Cut(Front, Line(0f, 0f), MinimumShare);
             crossing.Cut(Front, Line(90f, 0f), MinimumShare);
             Assert.That(crossing.CountPieces(MinimumShare), Is.EqualTo(4));
 
-            var apart = new Carving(Ball());
+            var apart = new Carving(Ball.Create(5, 4.0 / 3 * Math.PI));
             Assert.That(apart.CountPieces(MinimumShare), Is.EqualTo(1));
             apart.Cut(Front, Line(0f, 0.04f), MinimumShare);
             apart.Cut(Front, Line(0f, -0.04f), MinimumShare);
@@ -74,7 +74,7 @@ namespace SliceALot.Tests
         [Test]
         public void CrumbsDoNotCountAsPieces()
         {
-            var carving = new Carving(Ball());
+            var carving = new Carving(Ball.Create(5, 4.0 / 3 * Math.PI));
             carving.Cut(Front, Line(0f, 0f), MinimumShare);
             // Takes 3% off the side: half of it from each piece, so each bit is under 2%.
             Assert.That(carving.Cut(Front, Line(90f, 0.1f), MinimumShare), Is.True);
@@ -113,9 +113,6 @@ namespace SliceALot.Tests
                 Assert.That(carving.Pieces.Count, Is.GreaterThanOrEqualTo(4), $"shape {seed}");
             }
         }
-
-        static Solid Ball() =>
-            CheeseGenerator.Create(1, new CheeseShape { subdivisions = 5, flattening = 1f, volume = 4f / 3f * Mathf.PI });
 
         // A straight line at an angle to the horizon, shifted sideways. The ball's edge is at 0.126.
         static Vector2[] Line(float degrees, float shift)

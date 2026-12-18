@@ -47,6 +47,8 @@ public static class ClayTwins
                 if (data.FindProperty("rind") == null) continue;
                 data.FindProperty("rind").objectReferenceValue = cheese;
                 data.FindProperty("flesh").objectReferenceValue = flesh;
+                data.FindProperty("cheeseRind").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>(Folder + "TwinsCheeseRind.mat");
+                data.FindProperty("cheeseFlesh").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>(Folder + "TwinsCheeseFlesh.mat");
                 data.ApplyModifiedPropertiesWithoutUndo();
             }
 

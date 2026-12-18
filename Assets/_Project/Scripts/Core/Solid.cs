@@ -14,18 +14,23 @@ namespace SliceALot.Core
         public readonly List<Vector3> Positions = new();
         /// <summary>Smoothed normals of the rind. Not used on cuts.</summary>
         public readonly List<Vector3> RindNormals = new();
+        /// <summary>How much light reaches each vertex of the outside: 1 in the open, less in a hole. Not used on cuts.</summary>
+        public readonly List<float> Openness = new();
         public readonly List<int> Triangles = new();
         /// <summary>One value per triangle: Rind or the number of the cut in CutNormals.</summary>
         public readonly List<int> Faces = new();
         /// <summary>The average normal of each cut: the cut itself may be curved.</summary>
         public readonly List<Vector3> CutNormals = new();
+        /// <summary>What is inside, if it is cheese; null for everything else. All the pieces share it.</summary>
+        public CheeseBody Body;
 
         public int TriangleCount => Faces.Count;
 
-        public int AddVertex(Vector3 position, Vector3 rindNormal)
+        public int AddVertex(Vector3 position, Vector3 rindNormal, float openness = 1f)
         {
             Positions.Add(position);
             RindNormals.Add(rindNormal);
+            Openness.Add(openness);
             return Positions.Count - 1;
         }
 
@@ -108,14 +113,14 @@ namespace SliceALot.Core
                 int root = Find(Triangles[t * 3]);
                 if (!parts.TryGetValue(root, out Solid part))
                 {
-                    part = new Solid();
+                    part = new Solid { Body = Body };
                     part.CutNormals.AddRange(CutNormals);
                     parts.Add(root, part);
                 }
                 for (int k = 0; k < 3; k++)
                 {
                     int v = Triangles[t * 3 + k];
-                    if (remap[v] < 0) remap[v] = part.AddVertex(Positions[v], RindNormals[v]);
+                    if (remap[v] < 0) remap[v] = part.AddVertex(Positions[v], RindNormals[v], Openness[v]);
                     part.Triangles.Add(remap[v]);
                 }
                 part.Faces.Add(Faces[t]);

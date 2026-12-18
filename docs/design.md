@@ -68,33 +68,41 @@ Before the pieces land, the needle shows "nothing received". When the piece land
 
 | Item | Shape | Blind cut through the centre, divided in half: median error |
 |---|---|---|
-| Even cheese | Almost even wheel | 0.7% |
-| Crooked cheese | As [below](#the-shape-of-the-cheese) | 5.4% |
+| Even cheese | Almost even wheel with eyes | 0.6% |
+| Crooked cheese | A chunk of a wheel, as [below](#the-shape-of-the-cheese) | 5.1% |
 | Blanket | Thick sheet with folds, one corner turned over | 5.1% |
 | Nugget | Long lump with flat faces and one thick end; its pieces are laid on the cut, like cheese | 8.6% |
 | Island | Flat land, a mountain to one side and a hill | 14.3% |
 | Galaxy | Disc with raised spiral arms; one side is wider and thicker | 6.5% |
 | Moon | Ball with craters | 1.9% |
 
-Measured on 2026-12-18 outside the editor: 72 cuts of each item, three random straight cuts per shape; the nugget, added later, got 240 cuts, six per shape. The measuring script is not in the repository. This is a calculation, not player behaviour. The nugget and the island are never divided in half in the game, so read their numbers only as "how lopsided it is".
+Measured on 2026-12-18 outside the editor: 72 cuts of each item, three random straight cuts per shape; the nugget, added later, got 240 cuts, six per shape, and the two cheeses, remade later, 200 cuts each, one per shape. The measuring script is not in the repository. This is a calculation, not player behaviour. The nugget and the island are never divided in half in the game, so read their numbers only as "how lopsided it is".
 
 - The galaxy was first 3.7%, easier than an ordinary cheese, so it was made more lopsided.
 - The nugget was first 5.4%, no harder than crooked cheese, so one end was made thicker. The pirate ship it replaced was 23.6%, and most cuts at random angles left loose bits of sail.
-- **No gaps in the silhouette.** The cut ends as soon as the knife comes out, if at least 2% is cut off by then. Random straight swipes that ended in a gap with more of the item ahead, from the starting view: the ship 73 of 206, the nugget 0 of 223, the island 0 of 202. From random sides: the nugget 0 of 423, the island 3 of 414, the blanket 1 of 395.
+- **No gaps in the silhouette.** The cut ends as soon as the knife comes out, if at least 2% is cut off by then. Random straight swipes that ended in a gap with more of the item ahead, from the starting view: the ship 73 of 206, the nugget 0 of 223, the island 0 of 202. From random sides: the nugget 0 of 423, the island 3 of 414, the blanket 1 of 395. The crooked cheese: 1 of 470 from the starting view, with a tiny edge ahead, and 0 of 470 from random sides.
 
 ## The shape of the cheese
 
 | Setting | Value | What it does |
 |---|---|---|
-| `lobes`, `lobeHeight` | 3 and 1.1 | Wide bulges in random directions |
-| `taper` | 0.6 | One end is thinner than the other |
-| `lumpiness` | 0.2 | Large bumps |
-| `dents`, `dentDepth` | 5 and 0.22 | Dents |
-| `flattening` | 0.75 | Squash in height |
+| `flattening` | 0.4 | Height relative to width |
+| `unevenness` | 0.1 | How far the outline is from a circle |
+| `slope` | 0.7 | One side is thicker than the other |
+| `swelling` | 0.12 | Swellings of the top and the bottom |
+| `sides` | 2 | Sides sliced off with a knife: there the flesh is seen |
+| `nearestSide`, `farthestSide` | 0.2 and 0.6 | How far from the middle a side is sliced |
+| `eyes` | 30 | Round holes |
+| `smallestEye`, `largestEye` | 0.09 and 0.24 | Their radius |
 | `volume` | 4.2 | All shapes have the same volume |
-| `subdivisions` | 5 | Mesh detail: 20,480 triangles |
+| `cell` | 0.055 | Mesh detail: 20,000 to 45,000 triangles |
 
-The surface is defined by its radius from the centre, so there can be no hidden cavities.
+Lengths are relative to the radius of the wheel. The first order uses `CheeseShape.Even`: a whole wheel, no sliced sides, almost no slope.
+
+- **Every cheese is different.** The shape is built from a number while the game runs; the first number is random at every start. The outline, the thick side, the sliced sides and every eye come from it. The same number gives the same cheese.
+- **No hidden cavities.** Every eye opens to the outside, so the volume can be judged by eye. The eyes on a cut are the real holes the knife went through, not a picture.
+- **The cheese is convex**, apart from the eyes. A wheel with a missing wedge looked good too, but its gap stopped the knife halfway, like the ship's masts.
+- The first sliced side looks towards the player, up to 35° to the left or right. The cheese is tilted by 35°, so the rind and the flesh are both seen.
 
 ## Why the shape is so crooked
 
@@ -102,19 +110,20 @@ Measured on 2026-12-18: 200 shapes, a random viewing angle, one vertical cut. Er
 
 | Shape | Blind, through the centre of the screen: median / worst 10% | Equal halves of the silhouette: median / worst 10% |
 |---|---|---|
-| Almost even wheel | 1.4 / from 3.8 | 1.1 / from 2.8 |
-| **Chosen** | **5.6 / from 14.8** | **3.1 / from 7.4** |
+| Almost even wheel | 0.6 / from 1.6 | 1.6 / from 5.3 |
+| **Chosen** | **5.1 / from 13.5** | **3.6 / from 8.6** |
+| The smooth lump before it | 5.6 / from 14.8 | 3.1 / from 7.4 |
 
 - With an even wheel you can ignore the cheese and still get it almost right. There is no room for skill.
 - With the chosen shape, looking carefully is clearly better than cutting blind. Rotating should be better still **[not verified on people]**.
 - The cheese rotates around the centre of its bounds, not its centre of mass; otherwise the centre of the screen would be a hint.
 
-The measurement covers straight cuts. A curved cut can go around a bulge, and its effect on accuracy is **[not verified]**.
+The measurement covers straight cuts. A curved cut can go around a thick place, and its effect on accuracy is **[not verified]**.
 
 This is a calculation of simple strategies, not player behaviour. The [playtest](playtests.md) checks that.
 
 ## What this changes in the brief
 
-- **The 0.25 score threshold is too soft.** A blind cut with a 5.6% error scores about 780 points out of 1000. **[proposal]** A threshold of 0.10: then a blind cut scores about 440 and a silhouette cut about 690.
+- **The 0.25 score threshold is too soft.** A blind cut with a 5.1% error scores about 800 points out of 1000. **[proposal]** A threshold of 0.10: then a blind cut scores about 490 and a silhouette cut about 640.
 - **Order 1 (the almost even wheel)** will be very easy. That is good for learning, but nothing to boast about.
 - **Extra pieces** did not appear once in 400 single straight cuts. This has not been counted for curved ones. They will matter once there are repeated cuts.

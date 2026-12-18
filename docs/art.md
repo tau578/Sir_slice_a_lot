@@ -67,6 +67,10 @@
   | `ClayCheese.mat` | 0.16 | 0.48 | 1 | 0.35 | 0.06 |
   | Eyes, set in `Clay.mat` | 0.9 | 0.215 | – | as in the first draft | – |
 
+  The `ClayCheese.mat` row is for the mock-ups only: in the game the cheese is no longer plasticine, see the next point.
+
+- **The cheese looks like real cheese, not like plasticine** (Sergei, 2026-12-18): it has a rind, pale flesh and eyes, and every cheese is a little different. How it is made and what it was compared with: [cheese.md](art/cheese.md). The result itself waits for his opinion.
+
 ## Topics in progress
 
 Each topic is discussed with Sergei separately and gets its own page. The reference frame is made last, after all the mock-ups are approved.
@@ -74,6 +78,7 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 | Topic | Page | State |
 |---|---|---|
 | Palette | [palette.md](art/palette.md) | all four are in, switched in the menu; Blue is the default. Exact colours wait for Unity |
+| Cheese | [cheese.md](art/cheese.md) | made in Unity, waits for Sergei's opinion |
 | Customers | [customers.md](art/customers.md) | layout, looks and reactions approved |
 | In-game UI | [ui.md](art/ui.md) | mock-ups approved |
 | Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt, the points formula and the screens approved |

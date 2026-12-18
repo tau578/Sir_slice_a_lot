@@ -76,12 +76,13 @@ namespace SliceALot.Core
                 float y = Mathf.Lerp(depth[a], depth[b], t);
                 Vector3 position = Vector3.Lerp(solid.Positions[a], solid.Positions[b], t);
                 Vector3 normal = Vector3.Lerp(solid.RindNormals[a], solid.RindNormals[b], t).normalized;
+                float openness = Mathf.Lerp(solid.Openness[a], solid.Openness[b], t);
                 index = rim.Count;
                 rim.Add(new CapPoint
                 {
                     Flat = new Vector2(surface.Along(crossing.Segment, part), mirrored ? -y : y),
-                    Left = leftSide.Solid.AddVertex(position, normal),
-                    Right = rightSide.Solid.AddVertex(position, normal)
+                    Left = leftSide.Solid.AddVertex(position, normal, openness),
+                    Right = rightSide.Solid.AddVertex(position, normal, openness)
                 });
                 cutPoints.Add(key, index);
                 return index;
@@ -286,12 +287,13 @@ namespace SliceALot.Core
                 _map = new int[source.Positions.Count];
                 for (int i = 0; i < _map.Length; i++) _map[i] = -1;
                 Solid.CutNormals.AddRange(source.CutNormals);
+                Solid.Body = source.Body;
             }
 
             public int Map(int vertex)
             {
                 if (_map[vertex] < 0)
-                    _map[vertex] = Solid.AddVertex(_source.Positions[vertex], _source.RindNormals[vertex]);
+                    _map[vertex] = Solid.AddVertex(_source.Positions[vertex], _source.RindNormals[vertex], _source.Openness[vertex]);
                 return _map[vertex];
             }
 

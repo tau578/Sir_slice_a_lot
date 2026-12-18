@@ -21,7 +21,8 @@ namespace SliceALot.Core
         const float EdgeMargin = 0.1f;
 
         /// <param name="halfSize">The field must be positive outside this box.</param>
-        public static Solid Create(Func<Vector3, float> field, Vector3 halfSize, float cell)
+        /// <param name="normals">Pass false if the caller computes the normals itself: it is half the work.</param>
+        public static Solid Create(Func<Vector3, float> field, Vector3 halfSize, float cell, bool normals = true)
         {
             var count = new Vector3Int(
                 Mathf.CeilToInt(2f * halfSize.x / cell) + 1,
@@ -31,14 +32,15 @@ namespace SliceALot.Core
             Vector3 origin = -halfSize;
 
             var values = new float[rowZ * count.z];
-            for (int z = 0, i = 0; z < count.z; z++)
-                for (int y = 0; y < count.y; y++)
-                    for (int x = 0; x < count.x; x++, i++)
+            // Column by column: the cheese remembers everything that does not depend on the height.
+            for (int z = 0; z < count.z; z++)
+                for (int x = 0; x < count.x; x++)
+                    for (int y = 0; y < count.y; y++)
                     {
                         float value = field(origin + new Vector3(x, y, z) * cell);
                         bool border = x == 0 || y == 0 || z == 0 || x == count.x - 1 || y == count.y - 1 || z == count.z - 1;
                         // A shape that does not fit is closed at the border instead of being left open.
-                        values[i] = border ? Mathf.Max(value, cell) : value;
+                        values[x + y * rowY + z * rowZ] = border ? Mathf.Max(value, cell) : value;
                     }
 
             var offset = new int[8];
@@ -74,7 +76,7 @@ namespace SliceALot.Core
                             float a = values[start + offset[from]], b = values[start + offset[to]];
                             float t = Mathf.Clamp(a / (a - b), EdgeMargin, 1f - EdgeMargin);
                             Vector3 position = low + Vector3.Lerp(corner[from], corner[to], t) * cell;
-                            index = solid.AddVertex(position, Gradient(field, position, cell * 0.5f));
+                            index = solid.AddVertex(position, normals ? Gradient(field, position, cell * 0.5f) : Vector3.zero);
                             vertices.Add(key, index);
                             return index;
                         }

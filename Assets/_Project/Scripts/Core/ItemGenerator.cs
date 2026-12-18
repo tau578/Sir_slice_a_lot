@@ -17,23 +17,12 @@ namespace SliceALot.Core
 
         const float Cell = 0.07f;
 
-        static CheeseShape EvenCheese => new()
-        {
-            subdivisions = 5,
-            flattening = 0.75f,
-            taper = 0.1f,
-            lumpiness = 0.06f,
-            dents = 3,
-            dentDepth = 0.06f,
-            volume = 4.2f
-        };
-
         public static Solid Create(ItemKind kind, int seed)
         {
             var random = new System.Random(seed);
             return kind switch
             {
-                ItemKind.EvenCheese => CheeseGenerator.Create(seed, EvenCheese),
+                ItemKind.EvenCheese => CheeseGenerator.Create(seed, CheeseShape.Even),
                 ItemKind.CrookedCheese => CheeseGenerator.Create(seed, CheeseShape.Default),
                 ItemKind.Blanket => Fit(Blanket(random), new Vector3(1.9f, 0.8f, 1.5f)),
                 ItemKind.Nugget => Fit(Nugget(random), new Vector3(1.7f, 1.1f, 1.1f)),

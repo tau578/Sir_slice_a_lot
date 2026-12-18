@@ -59,7 +59,7 @@ namespace SliceALot.Game
         {
             _attempt++;
             _startedAt = Time.time;
-            board.Place(CheeseGenerator.Create(_seed, shape), Quaternion.identity, 1);
+            board.Place(CheeseGenerator.Create(_seed, shape), Order.Cheese, 1);
             scale.Clear();
             inspectCamera.Priority = 10;
             weighCamera.Priority = 0;

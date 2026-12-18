@@ -11,6 +11,7 @@ Assets/_Project/
   Scenes/          Prototype.unity (one cut), Progression.unity (the whole game)
   Materials/       grey prototype materials
   Prefabs/          KitchenScale, built from primitives
+  Cheese/          the cheese shader and its two materials, used by every scene
 Assets/Settings/   URP settings from the Unity template
 docs/              the wiki
 ```
@@ -29,6 +30,7 @@ docs/              the wiki
 | `KnifeStroke` | The knife trail: tail, smoothing, the moment of the cut |
 | `PolygonTriangulator` | Filling the cut: several outlines, holes |
 | `CheeseGenerator`, `CheeseShape` | Shape by number: the same number always gives the same cheese |
+| `CheeseBody` | The formula of one cheese: wheel, sliced sides, eyes. All its pieces keep it, so any point of a cut knows how deep under the rind it lies |
 | `Carving` | One item and all its pieces in the same coordinates: one line cuts them all. Counts the pieces without crumbs |
 | `ItemKind`, `ItemGenerator` | Everything that is cut, by kind and number |
 | `ImplicitMesher` | A closed mesh from a formula of the shape (marching tetrahedra) |
@@ -48,7 +50,7 @@ Pieces stay closed solids, so they can be cut again.
 | `Carry`, `Tween` | Moving a piece to its place |
 | `KnifeInput` | Mouse: the right button rotates, the left one moves the knife. After a cut it waits for the button to be released. Reads `Mouse.current`; `InputSystem_Actions` is left over from the template and is not used |
 | `CutLine` | The dashed knife trail: a `LineRenderer` with the `Dash.png` texture |
-| `CheesePiece` | The mesh of a piece: rind and flesh are two materials |
+| `CheesePiece` | The mesh of a piece: rind and flesh are two materials. For cheese it also gives the shader the point inside the whole cheese, the depth under the rind and how open the point is to light |
 | `PanScale`, `KitchenScale` | The two pans, and a dial for one customer |
 | `Swing` | The damped swing of both |
 | `Hud`, `ProgressionHud` | Labels and buttons of each scene |
@@ -71,7 +73,7 @@ Pieces stay closed solids, so they can be cut again.
 
 ### Where to change the numbers
 
-The shape, timing and scale values are saved in the scene: change them in the inspector on "Game" and "Scale". `CheeseShape.Default` is used only by tests and by a newly added component; it does not affect the game. So change the shape in two places at once: the scene and `Default`.
+The shape, timing and scale values are saved in the scene: change them in the inspector on "Game" and "Scale". `CheeseShape.Default` is used only by tests and by a newly added component; it does not affect the game. So change the shape in three places at once: `Prototype.unity`, `ClayTwins.unity` and `Default`.
 
 `Progression` takes nothing from that: its crooked cheese is `CheeseShape.Default`, the other items are in `ItemGenerator`, and the shares and cuts are in `Order`. Its timing and layout are on "Game".
 
@@ -91,7 +93,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 - `Silhouette` is built once per swipe from the whole item, and `KnifeStroke` stops at the first silhouette it crosses. An item with a gap in its silhouette gives a cut that ends in the gap, if at least 2% is cut off by then. This is why the pirate ship is gone.
 - The pieces are children of "Cheese Anchor" only until the last cut; then `Carry` moves them.
 - `FairShare` gives one piece to one person. Two small pieces cannot make up one share.
-- The shapes from `ImplicitMesher` have details no smaller than about 0.07: thin parts come out thick and edges slightly jagged.
+- The shapes from `ImplicitMesher` have details no smaller than about 0.07, the cheese 0.055: thin parts come out thick and edges slightly jagged.
 
 ## Running and checking
 

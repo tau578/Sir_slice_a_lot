@@ -12,8 +12,7 @@ namespace SliceALot.Tests
         [Test]
         public void HalvesOfSymmetricBallAreEqual()
         {
-            var ball = new CheeseShape { subdivisions = 5, flattening = 1f, volume = 4.2f };
-            Solid solid = CheeseGenerator.Create(1, ball);
+            Solid solid = Ball.Create(5, 4.2);
             (List<Solid> front, List<Solid> back) = Cut(solid, Vector3.zero, Vector3.right);
             Assert.That(front, Has.Count.EqualTo(1));
             Assert.That(back, Has.Count.EqualTo(1));
@@ -23,8 +22,7 @@ namespace SliceALot.Tests
         [Test]
         public void BallCapVolumeMatchesFormula()
         {
-            var ball = new CheeseShape { subdivisions = 6, flattening = 1f, volume = 4f / 3f * Mathf.PI };
-            Solid solid = CheeseGenerator.Create(1, ball);
+            Solid solid = Ball.Create(6, 4.0 / 3 * System.Math.PI);
             (List<Solid> front, _) = Cut(solid, new Vector3(0, 0.5f, 0), Vector3.up);
             double h = 0.5, expected = System.Math.PI * h * h * (3 - h) / 3;
             Assert.That(front[0].Volume(), Is.EqualTo(expected).Within(expected * 0.005));
