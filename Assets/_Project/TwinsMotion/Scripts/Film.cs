@@ -73,6 +73,34 @@ namespace SliceALot.TwinsMotion
         public static float Soft(float frame, float from, float to) =>
             (1f - Mathf.Cos(Mathf.Clamp01((frame - from) / (to - from)) * Mathf.PI)) / 2f;
 
+        /// <summary>A damped spring. The step must be short, up to 1/200 s.</summary>
+        public static void Spring(ref float value, ref float speed, float goal, float hertz, float damping, float dt)
+        {
+            float w = hertz * 2f * Mathf.PI;
+            speed += ((goal - value) * w * w - 2f * damping * w * speed) * dt;
+            value += speed * dt;
+        }
+
+        public static void Spring(ref Vector3 value, ref Vector3 speed, Vector3 goal, float hertz, float damping, float dt)
+        {
+            float w = hertz * 2f * Mathf.PI;
+            speed += ((goal - value) * (w * w) - speed * (2f * damping * w)) * dt;
+            value += speed * dt;
+        }
+
+        /// <summary>Every value becomes closer to its neighbours, several times over.</summary>
+        public static float[] Smooth(float[] values, int passes)
+        {
+            int last = values.Length - 1;
+            for (int pass = 0; pass < passes; pass++)
+            {
+                var next = new float[values.Length];
+                for (int i = 0; i <= last; i++) next[i] = (values[Mathf.Max(0, i - 1)] + 2f * values[i] + values[Mathf.Min(last, i + 1)]) / 4f;
+                values = next;
+            }
+            return values;
+        }
+
         static float Between(float frame, (float at, float value)[] keys, bool soft)
         {
             if (frame <= keys[0].at) return keys[0].value;

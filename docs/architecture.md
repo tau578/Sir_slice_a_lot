@@ -103,8 +103,11 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 | Component | Responsible for |
 |---|---|
-| `TwinsOrder` | The only clock, 12 steps per second, and the order of events: from the falling cheese to "next". `Show` poses everything on a step, the cut pieces too; `ShowCheese` moves the whole cheese on every frame |
-| `SwipeBoard` | The cheese and the knife. The mouse, the cut and the turning are handled every frame. `Step` changes the picture of the knife, `Show` the shape of the cheese |
+| `TwinsOrder` | The only clock, 12 steps per second, and the order of events: from the falling cheese to "next". `Show` poses everything on a step, the cut pieces too; `ShowSmooth` moves the whole cheese and the hand that saws it on every frame |
+| `SwipeBoard` | The cheese: turning, marking the line with the rules of the prototype, cutting the geometry the moment the line is ready. The old cheese stays on the screen until the knife is out, then `Step` opens it |
+| `SawCut` | Where the knife is at every moment of one cut, planned from the whole line. No scene, only numbers |
+| `KnifeHand` | The knife from `SawCut` and the arm behind it: the glove round the handle, the wrist, the elbow |
+| `Relief` | How far the rind is under any point of the line, so that the knife, the dashes and the gap lie on it |
 | `Film` | Keys, easing, and the conversion from mock-up units to Unity: twice as large, z flipped |
 | `TwinPoses`, `TwinPose`, `TwinPuppet` | What a twin does on a step, the pose as numbers, the pose on the model |
 | `SirHand`, `ClayScale`, `ClaySausage` | Gloves, scale, and bending arms, sleeves and cheese threads |
@@ -113,6 +116,8 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 - The coordinates and frame numbers are the ones of the mock-ups, so a storyboard can be compared with the code.
 - The scene is built by `TwinsMotion.Build` from `Source~/TwinsMotion.cs`, the command is at the top of the file. Manual changes to the scene are lost.
 - The limits of the three reactions are fields on "Stage".
+- The shares cannot depend on the hand: `Carving.Cut` gets the marked line before `SawCut` exists.
+- In the editor the frame in which the line is ready takes 50–80 ms, most of it `Carving.Cut`, which the prototype has too; `Relief` is about 17 ms of it. The frame in which the cheese opens takes about 30 ms. Not measured in a browser.
 
 ## Running and checking
 

@@ -6,8 +6,8 @@ using UnityEngine;
 namespace SliceALot.TwinsMotion
 {
     /// <summary>
-    /// The cheese in front of the player. The mouse is read every frame and the cut follows its real path.
-    /// The cheese moves smoothly, the knife in steps: its picture may lag one or two steps behind a fast swipe.
+    /// The cheese in front of the player. First the line is marked, with the rules of the grey prototype; the moment it leaves
+    /// the cheese, the geometry is cut and the Sir saws along it. The cheese opens when his knife is out.
     /// </summary>
     [DefaultExecutionOrder(50)]
     public sealed class SwipeBoard : MonoBehaviour
@@ -16,25 +16,23 @@ namespace SliceALot.TwinsMotion
         {
             /// <summary>The button is not held.</summary>
             Away,
-            /// <summary>The knife is at the cursor, outside the cheese.</summary>
-            Ready,
-            /// <summary>It presses on the cheese and has not gone in yet.</summary>
-            Touching,
-            Inside,
-            /// <summary>The button was released inside: the cheese closes behind the knife.</summary>
-            Cancelled,
-            /// <summary>The cheese is cut.</summary>
+            /// <summary>The player is marking the line. There is no hand yet.</summary>
+            Marking,
+            /// <summary>The line is ready and the hand follows it.</summary>
+            Cutting,
+            /// <summary>The knife is out and the cheese is open.</summary>
             Through
         }
 
-        const float PathStep = 0.004f;
+        static readonly Vector3 Centre = new(0f, 1.9f, 1f);
 
         [Header("Scene")]
         [SerializeField] Camera view;
         [Tooltip("Mock-up units: 2 m each"), SerializeField] Transform stage;
-        [Tooltip("Flattens under the knife; the anchor is inside"), SerializeField] Transform squash;
+        [Tooltip("Flattens when the cheese falls; the anchor is inside"), SerializeField] Transform squash;
         [SerializeField] Transform anchor;
         [SerializeField] KnifeInput knife;
+        [SerializeField] KnifeHand hand;
         [SerializeField] CutLine cutLine;
         [Tooltip("The gap behind the blade"), SerializeField] LineRenderer gap;
         [SerializeField] Material rind;
@@ -43,39 +41,35 @@ namespace SliceALot.TwinsMotion
         [Header("Numbers")]
         [Tooltip("Size of the cheese in mock-up units"), SerializeField] float size = 0.85f;
         [Tooltip("Rotation in degrees when the mouse is dragged by the height of the screen"), SerializeField] float degreesPerScreen = 300f;
-        [Tooltip("Tail of the trail until the knife enters the cheese; the screen height is 0.5"), SerializeField] float tailLength = 0.16f;
+        [Tooltip("Tail of the trail until the line enters the cheese; the screen height is 0.5"), SerializeField] float tailLength = 0.16f;
         [SerializeField] float minimumShare = 0.02f;
 
         readonly List<CheesePiece> _pieces = new();
-        readonly List<Vector2> _path = new();
+        // The marked line, every KnifeStroke.Step: view points, and the same points a little in front of the cheese.
+        readonly List<Vector2> _line = new();
+        readonly List<Vector3> _above = new();
         Carving _carving;
         KnifeStroke _stroke;
-        Silhouette _silhouette;
         Viewpoint _viewpoint;
         Quaternion _aim = Quaternion.identity;
-        // Indexes in the path: where the knife went in, what the picture shows, where the mouse was a step ago.
-        int _entry = -1, _shown, _before;
-        int _touched, _sinceCut, _sinceCancel;
-        float _front;
-        // How flat the cheese is, and the frames since the knife touched it or the button was released inside.
-        float _flat = 1f, _sinceTouch;
-        bool _held, _isCut;
+        Vector2 _mouse;
+        float _front, _dashesBefore;
+        // Steps until the knife is out; zero until the film has given the cut its first frame.
+        int _stepsLeft;
 
         public Blade State { get; private set; }
         /// <summary>Steps since the button was pressed or released.</summary>
         public int Steps { get; private set; }
         public IReadOnlyList<CheesePiece> Pieces => _pieces;
         public float Size => size;
-        public bool HasPath => _path.Count > 0;
+        /// <summary>The hand at work; null until a line is ready.</summary>
+        public SawCut Cut { get; private set; }
 
-        /// <summary>Where the picture of the blade is, in mock-up units.</summary>
-        public Vector3 Knife => HasPath ? At(_path[Mathf.Min(_shown, _path.Count - 1)], KnifeDepth) : Vector3.zero;
-        public Vector3 Entry => _entry < 0 ? Knife : At(_path[_entry], KnifeDepth);
-        float KnifeDepth => Mathf.Lerp(1f, _front, 0.8f);
+        /// <summary>The knife, or the end of the line while it is being marked. Mock-up units.</summary>
+        public Vector3 Knife => Cut?.Point(Cut.Way) ?? At(_mouse, Mathf.Lerp(Centre.z, _front, 0.8f));
 
         /// <summary>A point on the line of the cut, 0 is where the knife went in.</summary>
-        public Vector3 OnCut(float way) =>
-            At(_path[Mathf.RoundToInt(Mathf.Lerp(Mathf.Max(0, _entry), _path.Count - 1, way))], Mathf.Lerp(1f, _front, 0.55f));
+        public Vector3 OnCut(float way) => At(_line[Mathf.RoundToInt(way * (_line.Count - 1))], Mathf.Lerp(Centre.z, _front, 0.55f));
 
         void OnEnable()
         {
@@ -96,13 +90,11 @@ namespace SliceALot.TwinsMotion
         public void Place(Solid solid, Quaternion rotation)
         {
             knife.enabled = false;
+            hand.Hide();
             RemovePieces();
-            _path.Clear();
-            _held = _isCut = false;
-            _entry = -1;
+            Cut = null;
             State = Blade.Away;
             Steps = 1000;
-            _flat = 1f;
             gap.enabled = false;
 
             _carving = new Carving(solid);
@@ -119,154 +111,131 @@ namespace SliceALot.TwinsMotion
         /// <param name="height">Of the centre of the cheese, in mock-up units.</param>
         public void Lift(float height, float flat)
         {
-            squash.localPosition = Film.Place(new Vector3(0f, height, 1f));
+            squash.localPosition = Film.Place(new Vector3(Centre.x, height, Centre.z));
             squash.localScale = new Vector3(1f, flat, 1f);
         }
 
-        /// <summary>The smooth part, for every frame of the screen: the cheese gives way under the knife.</summary>
-        /// <param name="frames">How much time has passed, in frames of 1/12 of a second.</param>
-        public void Show(float frames)
-        {
-            _sinceTouch += frames;
-            float flat = State switch
-            {
-                // While the line is being aimed the cheese is not flattened any more: what is seen is what is cut.
-                Blade.Touching or Blade.Inside => Film.Swing(_sinceTouch, (0, 1f), (0.8f, 0.86f), (1.2f, 0.86f), (2, 1f)),
-                Blade.Cancelled => Film.Swing(_sinceTouch, (0, 1f), (1, 0.96f), (2.5f, 1.08f), (4, 0.94f), (5.2f, 1.04f), (6.2f, 0.985f), (7, 1f)),
-                _ => 1f
-            };
-            _flat = Mathf.MoveTowards(_flat, flat, 0.3f * frames);
-            Lift(1.9f, _flat);
-        }
+        // ---------- marking: the rules of the grey prototype ----------
 
         void Rotate(Vector2 pixels)
         {
+            if (State != Blade.Away) return;
             Vector2 degrees = pixels * (degreesPerScreen / Screen.height);
             _aim = Quaternion.AngleAxis(degrees.y, view.transform.right) * Quaternion.AngleAxis(-degrees.x, view.transform.up) * _aim;
-            if (!_held && !_isCut) anchor.localRotation = _aim;
+            anchor.localRotation = _aim;
         }
 
         void StartStroke(Vector2 screen)
         {
             Quaternion toCheese = Quaternion.Inverse(_aim);
-            Vector3 centre = stage.TransformPoint(Film.Place(new Vector3(0f, 1.9f, 1f)));
+            Vector3 centre = stage.TransformPoint(Film.Place(Centre));
             _viewpoint = new Viewpoint(toCheese * (view.transform.position - centre) / (size * stage.lossyScale.x), toCheese * view.transform.rotation);
-            _silhouette = new Silhouette(_carving.Whole, _viewpoint);
-            _stroke = new KnifeStroke(ViewPoint(screen), tailLength, _silhouette.Contains);
+            _mouse = ViewPoint(screen);
+            _stroke = new KnifeStroke(_mouse, tailLength, new Silhouette(_carving.Whole, _viewpoint).Contains);
             float nearest = 0f;
             foreach (Vector3 p in _carving.Whole.Positions) nearest = Mathf.Max(nearest, -(_aim * p).z);
-            _front = 1f + nearest * size;
-
-            _path.Clear();
-            _path.Add(ViewPoint(screen));
-            _held = true;
-            _entry = -1;
-            _shown = _before = _touched = Steps = 0;
-            State = Blade.Ready;
+            _front = Centre.z + nearest * size;
+            Steps = 0;
+            State = Blade.Marking;
         }
 
         void MoveStroke(Vector2 screen)
         {
             if (_stroke == null) return;
-            Vector2 target = ViewPoint(screen);
-            while (_stroke.MoveTo(target, out List<Vector2> line))
+            _mouse = ViewPoint(screen);
+            while (_stroke.MoveTo(_mouse, out List<Vector2> line))
             {
                 if (!_carving.Cut(_viewpoint, line, minimumShare)) continue;
-                Follow(line[^1]);
-                _isCut = true;
-                _sinceCut = 0;
-                knife.WaitForRelease();
-                knife.enabled = false;
+                StartCut(line);
                 return;
             }
-            Follow(target);
-        }
-
-        // The path of the mouse in equal steps, for the picture.
-        void Follow(Vector2 target)
-        {
-            while (true)
-            {
-                Vector2 last = _path[^1], way = target - last;
-                if (way.magnitude < PathStep) return;
-                Vector2 next = last + way.normalized * PathStep;
-                bool was = _silhouette.Contains(last), inside = _silhouette.Contains(next);
-                _path.Add(next);
-                if (inside && !was && _entry < 0) (_entry, _touched) = (_path.Count - 1, 0);
-            }
+            cutLine.Show(_stroke.Trail(), _stroke.TrimmedLength);
         }
 
         void EndStroke()
         {
             _stroke = null;
+            if (State != Blade.Marking) return;
             cutLine.Hide();
-            if (_isCut || !_held) return;
-            _held = false;
             Steps = 0;
-            State = _entry >= 0 && _silhouette.Contains(_path[^1]) ? Blade.Cancelled : Blade.Away;
-            _sinceCancel = 0;
-            _sinceTouch = 0f;
-            if (State == Blade.Away) gap.enabled = false;
+            State = Blade.Away;
+        }
+
+        // ---------- cutting: the shares are already decided, the rest is a picture ----------
+
+        void StartCut(List<Vector2> line)
+        {
+            float marked = _stroke.TrimmedLength + (_stroke.Trail().Count - 1) * KnifeStroke.Step;
+            Resample(line);
+            _dashesBefore = marked - (_line.Count - 1) * KnifeStroke.Step;
+
+            var relief = new Relief(_carving.Whole, _viewpoint);
+            float[] real = _line.ConvertAll(relief.Depth).ToArray();
+            // The ends are outside the silhouette: there the depth of the nearest point of the cheese is taken.
+            int first = System.Array.FindIndex(real, float.IsFinite);
+            for (int i = 0; i < real.Length; i++)
+                if (!float.IsFinite(real[i])) real[i] = real[i < first ? first : i - 1];
+            // Without falling into the eyes of the cheese.
+            float[] even = Film.Smooth(real, 60);
+            var surface = new Vector3[real.Length];
+            _above.Clear();
+            for (int i = 0; i < real.Length; i++)
+            {
+                surface[i] = OnStage(_line[i], even[i]);
+                _above.Add(stage.TransformPoint(Film.Place(OnStage(_line[i], Mathf.Min(even[i], real[i]) - 0.13f / size))));
+            }
+            Cut = new SawCut(surface, Film.Place(stage.InverseTransformPoint(view.transform.position)));
+            _stepsLeft = 0;
+            State = Blade.Cutting;
+            knife.WaitForRelease();
+            knife.enabled = false;
+            ShowDashes();
+        }
+
+        // Equal steps, as in the trail: the hand and the dashes count on them.
+        void Resample(List<Vector2> line)
+        {
+            _line.Clear();
+            _line.Add(line[0]);
+            for (int i = 1; i < line.Count;)
+            {
+                Vector2 way = line[i] - _line[^1];
+                if (way.magnitude < KnifeStroke.Step) i++;
+                else _line.Add(_line[^1] + way.normalized * KnifeStroke.Step);
+            }
         }
 
         /// <summary>One step of the film.</summary>
         public void Step()
         {
             Steps++;
-            if (State == Blade.Through) return;
-            if (State == Blade.Cancelled) StepBack();
-            else if (_held || _isCut) StepKnife();
+            if (State == Blade.Cutting && _stepsLeft > 0 && --_stepsLeft == 0) Open();
         }
 
-        // The button was released inside the cheese.
-        void StepBack()
+        /// <summary>The hand and the cheese under it, on every frame of the screen.</summary>
+        /// <param name="frames">How much time has passed, in frames of 1/12 of a second.</param>
+        /// <param name="clock">The fraction of the present step.</param>
+        public void Show(float frames, float clock)
         {
-            int c = _sinceCancel++;
-            ShowGap(Film.Key(c, (0, 1f), (3, 0.6f), (4, 0f)));
-            if (c >= 7) State = Blade.Away;
+            if (Cut == null) return;
+            if (State == Blade.Cutting && _stepsLeft == 0)
+            {
+                _stepsLeft = Cut.FitSteps(clock);
+                return;
+            }
+            hand.Follow(Cut, frames / Film.FramesPerSecond);
+            if (State != Blade.Cutting) return;
+            squash.localPosition = Film.Place(Centre + Cut.CheeseShift);
+            ShowDashes();
+            ShowGap();
         }
 
-        void StepKnife()
-        {
-            int mouse = _before;
-            _before = _path.Count - 1;
-            // It has only grazed the edge and is outside again.
-            if (!_isCut && _entry >= 0 && !_silhouette.Contains(_path[^1])) _entry = -1;
-            if (_entry < 0 && !_isCut)
-            {
-                State = Blade.Ready;
-                _shown = _path.Count - 1;
-                gap.enabled = false;
-            }
-            else if (++_touched <= (_isCut ? 1 : 2))
-            {
-                State = Blade.Touching;
-                _shown = _entry;
-                if (_touched == 1) _sinceTouch = 0f;
-            }
-            else
-            {
-                State = Blade.Inside;
-                if (!_isCut) _shown = Mathf.Max(_shown, mouse, _entry);
-                else if (_sinceCut++ == 0) _shown = (Mathf.Max(_shown, _entry) + _path.Count - 1) / 2;
-                else
-                {
-                    Open();
-                    return;
-                }
-                ShowGap(1f);
-            }
-            if (_stroke != null) cutLine.Show(_stroke.Trail(), _stroke.TrimmedLength);
-        }
-
-        // The geometry was cut when the mouse left the cheese; now the knife on the screen is out too.
         void Open()
         {
-            _shown = _path.Count - 1;
-            _held = false;
             State = Blade.Through;
             Steps = 0;
             gap.enabled = false;
+            cutLine.Hide();
             RemovePieces();
             foreach (Solid solid in _carving.Pieces)
             {
@@ -275,7 +244,7 @@ namespace SliceALot.TwinsMotion
                 t.SetParent(stage, false);
                 t.localRotation = _aim;
                 t.localScale = Vector3.one * size;
-                t.localPosition = squash.localPosition + _aim * piece.Center * size;
+                t.localPosition = Film.Place(Centre) + _aim * piece.Center * size;
                 _pieces.Add(piece);
             }
         }
@@ -286,17 +255,32 @@ namespace SliceALot.TwinsMotion
             _pieces.Clear();
         }
 
-        void ShowGap(float open)
+        // Only what is still ahead of the knife.
+        void ShowDashes()
+        {
+            int from = Cut.IndexAt(Cut.Way), left = _line.Count - from;
+            cutLine.Show(_line.GetRange(from, left), _dashesBefore + from * KnifeStroke.Step, _above.GetRange(from, left));
+        }
+
+        void ShowGap()
         {
             const int points = 24;
-            int count = _shown - _entry;
-            gap.enabled = open > 0f && count > 2;
+            gap.enabled = Cut.Way > 0.03f;
             if (!gap.enabled) return;
             gap.positionCount = points;
-            gap.widthMultiplier = 0.17f * open;
-            for (int i = 0; i < points; i++)
-                gap.SetPosition(i, stage.TransformPoint(Film.Place(At(_path[_entry + count * i / (points - 1)], _front + 0.04f))));
+            for (int i = 0; i < points; i++) gap.SetPosition(i, Cut.Point(_above, Cut.Way * i / (points - 1)));
+            // As wide as the pieces stand apart when it opens, and it takes half a unit behind the blade to get there.
+            gap.widthMultiplier = 0.12f;
+            var width = new Keyframe[7];
+            for (int i = 0; i < width.Length; i++)
+            {
+                float at = i / (width.Length - 1f);
+                width[i] = new Keyframe(at, Mathf.Pow(Mathf.Clamp01((1f - at) * Cut.Way / 0.5f), 0.6f));
+            }
+            gap.widthCurve = new AnimationCurve(width);
         }
+
+        // ---------- coordinates ----------
 
         Vector2 ViewPoint(Vector2 screen)
         {
@@ -304,12 +288,15 @@ namespace SliceALot.TwinsMotion
             return new Vector2(d.x, d.y) / d.z;
         }
 
-        // A view point at a given depth, in mock-up units.
-        Vector3 At(Vector2 point, float depth)
+        // A view point at a depth counted in the cheese's own units, as Viewpoint counts it.
+        Vector3 OnStage(Vector2 point, float depth) => Centre + Film.Place(_aim * _viewpoint.PointAt(point, depth) * size);
+
+        // A view point at a given z. Both in mock-up units.
+        Vector3 At(Vector2 point, float z)
         {
             Vector3 eye = Film.Place(stage.InverseTransformPoint(view.transform.position));
             Vector3 way = Film.Place(stage.InverseTransformDirection(view.transform.TransformDirection(new Vector3(point.x, point.y, 1f))));
-            return eye + way * ((depth - eye.z) / way.z);
+            return eye + way * ((z - eye.z) / way.z);
         }
     }
 }

@@ -8,8 +8,8 @@ namespace SliceALot.TwinsMotion
 {
     /// <summary>
     /// A test of the agreed motion: order 1 from the falling cheese to the "next" button. One clock, 12 steps per second,
-    /// moves the twins, the knife, the scale, the lettering and the cut pieces. Only the whole cheese moves smoothly, by the same
-    /// clock with fractions: until the cut it is in the player's hands.
+    /// moves the twins, the scale, the lettering and the cut pieces. The whole cheese and the hand that saws it move smoothly, by the
+    /// same clock with fractions, and the knife comes out exactly on a step.
     /// </summary>
     [DefaultExecutionOrder(100)]
     public sealed class TwinsOrder : MonoBehaviour
@@ -20,17 +20,14 @@ namespace SliceALot.TwinsMotion
         // the scale stands on the counter on its frame 18, and from there the frames of the scale are counted.
         const int KnifeOut = 2, ScaleDown = 18, Stopped = 38, Silence = 6, LeaveTime = 12;
         const float FallTime = 2.6f;
-        const float KnifeSize = 0.82f, GloveSize = 0.8f, OnPan = 0.92f;
+        const float GloveSize = 0.8f, OnPan = 0.92f;
 
         static readonly double[] Halves = { 1, 1 };
         static readonly float[] CrumbSpeed = { -0.5f, 0.42f, -0.16f, 0.75f }, CrumbJump = { 1.5f, 1.9f, 1.1f, 1.2f };
-        static readonly Quaternion CutGrip = Film.Basis(new(0.93f, 0.1f, -0.36f), new(-0.36f, 0.56f, -0.75f));
-        static readonly Quaternion ShowGrip = Film.Basis(new(0.9f, -0.2f, 0.42f), new(0.2f, 0.95f, 0.1f));
 
         [SerializeField] SwipeBoard board;
         [SerializeField] Lettering lettering;
         [SerializeField] TwinPuppet[] twins;
-        [SerializeField] SirHand knifeHand;
         [Tooltip("Left and right; poses: holds, open"), SerializeField] SirHand[] scaleHands;
         [SerializeField] ClayScale scale;
         [SerializeField] ClaySausage[] threads;
@@ -40,9 +37,9 @@ namespace SliceALot.TwinsMotion
         [SerializeField] CheeseShape shape = CheeseShape.Default;
         [Tooltip("Number of the first cheese; 0 is random"), SerializeField] int firstSeed;
 
-        [Header("Reaction: nobody has agreed on these limits yet")]
-        [Tooltip("Below this error the twins nod"), SerializeField] float evenBelow = 0.02f;
-        [Tooltip("Below this error they quarrel over the piece, above it one despairs"), SerializeField] float slightBelow = 0.08f;
+        [Header("Reaction: the numbers are a proposal, decision 58")]
+        [Tooltip("Below this error the twins nod"), SerializeField] float evenBelow = 0.05f;
+        [Tooltip("Below this error they quarrel over the piece, above it one despairs"), SerializeField] float slightBelow = 0.15f;
 
         readonly List<CheesePiece> _loose = new();
         readonly Vector3[] _threadLeft = new Vector3[3], _threadRight = new Vector3[3];
@@ -91,7 +88,7 @@ namespace SliceALot.TwinsMotion
                 Show();
                 lettering.Step();
             }
-            ShowCheese(_frame + _clock, frames);
+            ShowSmooth(_frame + _clock, frames);
         }
 
         void Next()
@@ -125,14 +122,15 @@ namespace SliceALot.TwinsMotion
             }
         }
 
-        // ---------- the whole cheese: on every frame of the screen ----------
+        // ---------- the whole cheese and the sawing hand: on every frame of the screen ----------
 
         /// <param name="frame">As _frame, with a fraction.</param>
         /// <param name="passed">Frames since the last call.</param>
-        void ShowCheese(float frame, float passed)
+        void ShowSmooth(float frame, float passed)
         {
             if (_part == Part.Landing) Fall(frame);
-            else if (_part == Part.Inspection) board.Show(passed);
+            // After the cut the hand still has to leave.
+            else board.Show(passed, _clock);
         }
 
         void Fall(float frame)
@@ -157,7 +155,6 @@ namespace SliceALot.TwinsMotion
             board.Place(CheeseGenerator.Create(_seed, shape), Order.Cheese);
             lettering.ShowTask(5);
             scale.Hide();
-            knifeHand.Hide();
             foreach (SirHand hand in scaleHands) hand.Hide();
             foreach (ClaySausage thread in threads) thread.Hide();
             foreach (Transform crumb in crumbs) crumb.gameObject.SetActive(false);
@@ -168,60 +165,28 @@ namespace SliceALot.TwinsMotion
             foreach (TwinPuppet twin in twins) twin.Show(TwinPoses.Waiting(twin.Side, _waiting));
         }
 
-        // ---------- turning, aiming, cutting ----------
+        // ---------- turning, marking, cutting ----------
 
         void ShowInspection()
         {
-            SwipeBoard.Blade state = board.State;
             int steps = board.Steps;
             Vector3 knife = board.Knife;
-            if (state != SwipeBoard.Blade.Away) lettering.HideHints();
+            if (board.State != SwipeBoard.Blade.Away) lettering.HideHints();
             foreach (TwinPuppet twin in twins)
-                twin.Show(state switch
+                twin.Show(board.State switch
                 {
-                    SwipeBoard.Blade.Ready => TwinPoses.WatchKnife(twin.Side, knife),
-                    SwipeBoard.Blade.Touching or SwipeBoard.Blade.Inside => TwinPoses.Strain(twin.Side, knife, _frame),
-                    SwipeBoard.Blade.Cancelled => steps < 4 ? TwinPoses.Strain(twin.Side, knife, _frame) : TwinPoses.Relief(twin.Side, 0),
+                    SwipeBoard.Blade.Marking => TwinPoses.WatchKnife(twin.Side, knife),
+                    SwipeBoard.Blade.Cutting => TwinPoses.Strain(twin.Side, knife, _frame),
                     _ => steps < 14 ? TwinPoses.Relief(twin.Side, steps) : TwinPoses.Waiting(twin.Side, _waiting)
                 });
-
-            switch (state)
-            {
-                case SwipeBoard.Blade.Ready:
-                    HoldKnife(Vector3.Lerp(new(5.6f, 2.6f, 3f), GripAt(knife), Film.Key(steps, (0, 0.3f), (1, 0.5f), (2, 0.8f), (4, 1f))),
-                        Film.Key(steps, (0, 0.15f), (1, 0.6f), (2, 1f)));
-                    break;
-                case SwipeBoard.Blade.Touching or SwipeBoard.Blade.Inside:
-                    HoldKnife(GripAt(knife), 1f);
-                    break;
-                case SwipeBoard.Blade.Cancelled when steps < 7:
-                    // Two tugs, then the knife jerks out the way it came in.
-                    Vector3 back = (board.Entry - knife).normalized;
-                    if (back == Vector3.zero) back = Vector3.up;
-                    Vector3 tugged = GripAt(knife + back * Film.Key(steps, (0, 0f), (1, 0.08f), (2, 0.02f), (3, 0.18f), (4, 0.5f), (5, 1.4f)));
-                    HoldKnife(Vector3.Lerp(tugged, new(5.8f, 3.4f, 3.2f), Film.Key(steps, (4, 0f), (5, 0.3f), (6, 0.8f))), 1f);
-                    break;
-                case SwipeBoard.Blade.Away when steps < 3 && board.HasPath:
-                    HoldKnife(Vector3.Lerp(GripAt(knife), new(5.8f, 1.4f, 3.2f), Film.Key(steps, (0, 0.1f), (1, 0.4f), (2, 0.8f))), 1f);
-                    break;
-                default:
-                    knifeHand.Hide();
-                    break;
-            }
         }
-
-        // The middle of the blade's edge is at the point; the glove is lower and to the right.
-        static Vector3 GripAt(Vector3 edge) => edge - CutGrip * new Vector3(-0.36f, 1.75f, -0.52f) * KnifeSize;
-
-        void HoldKnife(Vector3 position, float turned) => knifeHand.Show(position, Quaternion.Slerp(ShowGrip, CutGrip, turned), KnifeSize, 0,
-            new(Mathf.Max(6.4f, position.x + 3.2f), position.y * 0.45f - 3.4f, 5.4f));
 
         // ---------- from the cut to the reaction ----------
 
         void CutThrough()
         {
             (_part, _frame) = (Part.Weighing, 0);
-            _exit = board.Knife;
+            _exit = board.Cut.Point(board.Cut.Length);
 
             // The two largest pieces go to the pans, as in the prototype.
             var bySize = new List<CheesePiece>(board.Pieces);
@@ -292,9 +257,6 @@ namespace SliceALot.TwinsMotion
             foreach (CheesePiece piece in _loose) Drop(piece, _frame);
             ShowThreads(_frame);
             ShowCrumbs(_frame);
-
-            if (_frame < 5) HoldKnife(Vector3.Lerp(GripAt(_exit), new(3.6f, -2.9f, 3.4f), Film.Key(_frame, (2, 0f), (3, 0.3f), (4, 0.75f))), 1f);
-            else knifeHand.Hide();
 
             foreach (TwinPuppet twin in twins)
             {

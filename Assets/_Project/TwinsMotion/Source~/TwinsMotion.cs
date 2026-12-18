@@ -14,7 +14,7 @@ using Object = UnityEngine.Object;
 /// <summary>
 /// Builds the test scene of the agreed motion from the twins' model and the extra parts. Runs in the open editor:
 /// unity command script run --file "Assets/_Project/TwinsMotion/Source~/TwinsMotion.cs" --entry TwinsMotion.Build
-/// The scene that is open in the editor stays open. Manual changes in TwinsMotion.unity are lost.
+/// The scene that is open in the editor stays open; if it is TwinsMotion.unity, the new one takes its place. Manual changes in it are lost.
 /// </summary>
 public static class TwinsMotion
 {
@@ -37,6 +37,8 @@ public static class TwinsMotion
         Material clayA = Load(Twins + "ClayTwinA.mat"), clayB = Load(Twins + "ClayTwinB.mat"), wood = Load(Twins + "ClayCounter.mat");
 
         Scene opened = SceneManager.GetActiveScene();
+        bool replaces = opened.path == ScenePath;
+        if (replaces && opened.isDirty) return "TwinsMotion.unity is open with unsaved changes";
         _scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
         try
         {
@@ -54,7 +56,7 @@ public static class TwinsMotion
             var twins = new[] { Twin("Twin Left", stage, -1, clayA, jumper), Twin("Twin Right", stage, 1, clayB, jumper) };
 
             Transform squash = New("Cheese Squash", stage), anchor = New("Cheese Anchor", squash);
-            SirHand knifeHand = Hand("Knife Hand", stage, 1, clayA, sleeve, new[] { "Glove Grip", "Knife Handle", "Knife Blade" });
+            KnifeHand knifeHand = HandWithKnife(stage, clayA, sleeve);
             var scaleHands = new[] { -1, 1 }.Select(side => Hand(side < 0 ? "Scale Hand Left" : "Scale Hand Right", stage, side, clayA, sleeve, new[] { "Glove Hold" }, new[] { "Glove Open" })).ToArray();
             ClayScale scale = Scale(stage, clayA, metal);
             Transform extras = New("Threads And Crumbs", stage);
@@ -76,7 +78,6 @@ public static class TwinsMotion
 
             var gap = New("Gap Behind The Blade", null).gameObject.AddComponent<LineRenderer>();
             gap.sharedMaterial = Unlit("MotionGap", new Color(0.23f, 0.12f, 0.03f));
-            gap.widthCurve = new AnimationCurve(new Keyframe(0f, 0.75f), new Keyframe(0.75f, 0.9f), new Keyframe(1f, 0.15f));
             gap.shadowCastingMode = ShadowCastingMode.Off;
             gap.receiveShadows = false;
             gap.enabled = false;
@@ -86,7 +87,7 @@ public static class TwinsMotion
             knife.enabled = false;
             var board = input.AddComponent<SwipeBoard>();
             // These two materials cast no shadow: the cheese must not darken the customers.
-            Set(board, ("view", camera), ("stage", stage), ("squash", squash), ("anchor", anchor), ("knife", knife), ("cutLine", cutLine), ("gap", gap),
+            Set(board, ("view", camera), ("stage", stage), ("squash", squash), ("anchor", anchor), ("knife", knife), ("hand", knifeHand), ("cutLine", cutLine), ("gap", gap),
                 ("rind", Load(Twins + "TwinsCheeseRind.mat")), ("flesh", Load(Twins + "TwinsCheeseFlesh.mat")));
 
             var document = New("UI", null).gameObject.AddComponent<UIDocument>();
@@ -94,11 +95,13 @@ public static class TwinsMotion
             document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(Folder + "UI/Lettering.uxml");
             var lettering = document.gameObject.AddComponent<Lettering>();
 
-            Set(stage.gameObject.AddComponent<TwinsOrder>(), ("board", board), ("lettering", lettering), ("twins", twins), ("knifeHand", knifeHand), ("scaleHands", scaleHands),
+            Set(stage.gameObject.AddComponent<TwinsOrder>(), ("board", board), ("lettering", lettering), ("twins", twins), ("scaleHands", scaleHands),
                 ("scale", scale), ("threads", threads), ("crumbs", crumbs));
-            EditorSceneManager.SaveScene(_scene, ScenePath);
+            // A scene cannot be saved over an open one.
+            if (replaces) EditorSceneManager.CloseScene(opened, true);
+            if (!EditorSceneManager.SaveScene(_scene, ScenePath)) throw new Exception("The scene was not saved");
         }
-        finally { EditorSceneManager.CloseScene(_scene, true); }
+        finally { if (SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(_scene, true); }
         AssetDatabase.SaveAssets();
         return "Built " + ScenePath;
     }
@@ -165,6 +168,18 @@ public static class TwinsMotion
         var hand = root.gameObject.AddComponent<SirHand>();
         Set(hand, ("side", side), ("glove", glove), ("poses", poses.Select(parts => Joint(parts[0], glove, Vector3.zero, clay, parts).gameObject).ToArray()),
             ("sleeve", Sausage("Sleeve", root, sleeve)));
+        return hand;
+    }
+
+    static KnifeHand HandWithKnife(Transform stage, Material clay, Material sleeve)
+    {
+        Transform root = New("Knife Hand", stage), knife = Joint("Knife", root, Vector3.zero, clay, "Knife Handle", "Knife Blade");
+        // The glove turns round the handle, so its pivot is there.
+        Transform glove = New("Glove", knife);
+        glove.localPosition = At(KnifeHand.Grip);
+        Joint("Glove Grip", glove, -KnifeHand.Grip, clay, "Glove Grip");
+        var hand = root.gameObject.AddComponent<KnifeHand>();
+        Set(hand, ("knife", knife), ("glove", glove), ("sleeve", Sausage("Sleeve", root, sleeve)));
         return hand;
     }
 

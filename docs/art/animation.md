@@ -1,10 +1,10 @@
 # Animation
 
-**Status: the motion is agreed (Sergei, 2026-12-18).** All of it was approved from moving mock-ups with the twins as the example. Small details marked **[proposal]** were not confirmed separately. What is still to be drawn is in the [list for production](#list-for-production). Order 1 with the twins is built in Unity as a [test scene](#the-test-scene-in-unity); after it Sergei asked for a cheese that is smooth until the cut.
+**Status: the motion is agreed (Sergei, 2026-12-18).** All of it was approved from moving mock-ups with the twins as the example. Small details marked **[proposal]** were not confirmed separately. What is still to be drawn is in the [list for production](#list-for-production). Order 1 with the twins is built in Unity as a [test scene](#the-test-scene-in-unity); after it Sergei asked for a cheese that is smooth until the cut, and for a new cut: first the line, then a hand that saws along it.
 
 ## Agreed
 
-- **Everything except the whole cheese moves in steps, 12 times per second** (Sergei, 2026-12-18): the customers, the Sir's hands, the knife, the cut pieces, the scale and the lettering, as in a puppet film.
+- **Everything except the whole cheese moves in steps, 12 times per second** (Sergei, 2026-12-18): the customers, the Sir's hands, the cut pieces, the scale and the lettering, as in a puppet film. The one exception among the hands is the hand with the knife: it saws smoothly, see [the cut](#the-cut).
 
 - **Until it is cut, the cheese moves smoothly, on every frame of the screen** (Sergei, 2026-12-18): turning and giving way under the knife. Right after the cut it switches to 12 steps per second: the pieces, the threads and the crumbs go in the poses of the mock-ups. **[proposal]** Falling in is smooth too, because it is before the cut. In the mock-ups the cheese was stepped all the time; in the [test scene](#the-test-scene-in-unity) that looked jerky to Sergei. Everything smooth was tried next and looked too fast, then the cheese smooth from beginning to end.
 
@@ -14,7 +14,7 @@
 
 - **Customers wait in a big manner, nod quietly at equal shares, and play a mistake big** (Sergei, 2026-12-18): [storyboard](animation-3-reactions.jpg).
 
-- **The knife goes with the mouse** (Sergei, 2026-12-18) and cuts the cheese during the swipe, with a dent, a gap behind the blade and threads between the pieces: [frames](#the-cut).
+- **First the player marks the line, then the Sir saws along it** (Sergei, 2026-12-18). The blade turns with the line, and the glove, the wrist and the elbow follow it: [the cut](#the-cut). This replaces the knife that went with the mouse.
 
 - **After the last cut the pieces do not fall: they sink onto the scale the Sir puts under them** (Sergei, 2026-12-18), calmly, without blows or jerks: [storyboard](animation-8-to-scale.jpg).
 
@@ -26,26 +26,25 @@
 
 ## What this means for the code
 
-- **[proposal]** The mouse is read every frame and only the picture is stepped. The cut follows the real path of the mouse, so stepping does not make the cut less accurate.
-- **[proposal]** All objects share one 12 per second clock, so they change on the same frame. The whole cheese goes by the same clock with fractions, so it stays in time with the rest. It switches to steps when the knife on the screen comes out, up to three steps after the mouse in a fast swipe.
-- **[not verified]** How the smooth cheese looks next to the stepped knife: the gap opens in steps together with the blade. Watch for it in the [playtest](../playtests.md).
+- The line is cut exactly as it was marked, before the hand appears. The motion of the hand is only a picture and cannot change the shares.
+- **[proposal]** All objects share one 12 per second clock, so they change on the same frame. The whole cheese goes by the same clock with fractions, so it stays in time with the rest. The speed of the saw is stretched a little, by at most 1/24 of a second, so that the knife comes out exactly on a step; there the cheese switches to steps.
 
 ## The test scene in Unity
 
-`Assets/_Project/TwinsMotion/TwinsMotion.unity`: order 1 from the falling cheese to "next", the cheese smooth until the cut and the rest in 12 steps per second. How it is built: [architecture.md](../architecture.md#the-test-scene-of-the-motion).
+`Assets/_Project/TwinsMotion/TwinsMotion.unity`: order 1 from the falling cheese to "next", the cheese and the sawing hand smooth, the rest in 12 steps per second. How it is built: [architecture.md](../architecture.md#the-test-scene-of-the-motion).
 
-It was played by a script with simulated mouse events: turning, a release inside the cheese, a slow swipe, one so fast that it crosses the screen in one step, a swipe past the cheese, and all three reactions, with the larger piece on the left and on the right for the strong one. The present version was played by the script at 60 frames per second: turning, a release inside the cheese, a slow and a one-step swipe, an even and a far off result, "next". The whole cheese changed on every frame, the pieces and the rest on every fifth; no errors in the console. Sergei decided to keep the switch from the smooth cheese to the stepped pieces (2026-12-18).
+The present version was played by a script with simulated mouse events, at 60 and at 20 frames per second: straight lines from above, from below, from both sides and across, an arc, a sharp corner, a zigzag, cuts after turning the cheese, a release inside the cheese, a press inside it, a swipe past it, the three reactions and "next". The blade stayed on the line, at most 5° off its direction; no errors in the console. Sergei has seen this hand in the mock-up, not yet in Unity. He decided to keep the switch from the smooth cheese to the stepped pieces (2026-12-18).
 
 What differs from the mock-ups:
 
-- The cheese does not bend around the blade. It is pressed flat as a whole for 1/6 of a second, then a dark gap follows the knife. A local dent needs a change in the cheese mesh or its shader.
+- The cheese does not bend around the blade. It gives way a little as a whole, and a dark gap follows the knife. A local dent needs a change in the cheese mesh or its shader.
 - The size of the swing is the same, but the final tilt depends on the difference between the pieces.
-- The limits of the reactions are wider than the first proposal of 2% and 8% (Sergei, 2026-12-18). **[proposal]** The new numbers: an error below 5% is even (up to 45:55), below 15% a little off (up to 35:65), from 15% far off. They go into the scene together with the new cut; until then it has 2% and 8%. Moving 15% to 10% is proposed in [verdicts.md](verdicts.md#together-with-the-reactions-proposal), so that the gesture changes together with the customers' line.
+- The limits of the reactions are wider than the first proposal of 2% and 8% (Sergei, 2026-12-18). **[proposal]** The new numbers: an error below 5% is even (up to 45:55), below 15% a little off (up to 35:65), from 15% far off. The scene has them since the new cut. Moving 15% to 10% is proposed in [verdicts.md](verdicts.md#together-with-the-reactions-proposal), so that the gesture changes together with the customers' line.
 - "Off by 4%" stands where the receipt will be. The font is the one of the prototype.
 - After "next" the same twins get a new cheese: the transition between customers is not in the test.
 - There is no shop, only the counter. The cheese is yellow, as in the whole game.
 
-Seen in the pictures: when the knife comes from the left or goes sideways, the sleeve covers the cheese while the player is aiming. From above, as in the mock-up, the line stays visible.
+Seen in the pictures: on some cheeses the sleeve cuts into the rind for up to 0.13 s, mostly when the line is level and the hand is just flying in.
 
 ## Transition between customers
 
@@ -121,28 +120,37 @@ In the approved mock-ups:
 
 ## The cut
 
-**The knife goes with the mouse** (Sergei, 2026-12-18): the glove with the knife is at the cursor, and the cheese opens during the swipe. Rejected: drawing the whole line first and then pushing the knife through along it.
+**First the line, then the cut** (Sergei, 2026-12-18): the player marks the line, the Sir's hand saws along it. Sergei kept the prototype's way of marking and found the hand in the test scene dead: the blade and the glove did not turn, least of all when the line changed direction inside the cheese. He chose the sawing hand from moving variants: [frames of the test scene](animation-9-saw.jpg), a sharp corner. Rejected: the knife at the cursor that cuts during the swipe (the first version), a single slash, a push with pressure, a hand that draws the line with the tip of the knife.
 
-Frames of the approved mock-up, 12 per second, and the [storyboard](animation-4-cut.jpg): the last cut in rows 1 and 2, a cut that is not the last in row 3, a button released inside the cheese in row 4.
+What happens:
+
+| When | What happens |
+|---|---|
+| The button is pressed | Only the dashed line, by the rules of the prototype. There is no hand, so nothing covers the cheese. The customers look at the end of the line |
+| The button is released before the line leaves the cheese, or the line misses it | The line disappears, nothing is cut. The customers breathe out |
+| The line leaves the cheese | The cut starts at once, without waiting for the release |
+| 0–0.19 s | The hand flies in from the right, with a little wind-up |
+| 0.19–0.27 s | The blade is pressed in |
+| then about 0.8–1.5 s | The hand saws, 4.5 strokes per second, longer for a long or winding line and slower in its turns. The dashes disappear under the knife, a dark gap opens behind it. The customers strain |
+| The knife is out, on a step of the film | The cheese opens, crumbs fly, the customers gape. The hand overshoots, stays 0.13 s and leaves in 0.3 s |
+
+How the hand moves:
+
+- The blade lies along the line all the time. Corners become quick turns: the direction is taken from a short piece of the line, not from a point.
+- The line is known before the cut, so one grip is chosen for the whole of it, the one that bends the hand least: the hand pulls the knife, or pushes it tip first.
+- The glove turns round the handle to face the arm, the wrist bends up to 62°, the elbow trails behind. The shoulder stays out of the frame, almost still.
+- Where the rind falls away, the blade dives more steeply, to keep its tip inside. On sharp turns and over the eyes of the cheese the tip still shows now and then.
+- **The hand with the knife moves smoothly** (Sergei, 2026-12-18): at 12 steps per second the turn of the wrist is lost.
+
+The frames after the knife is out are the ones of the approved mock-up, 12 per second, with its numbers; the [storyboard](animation-4-cut.jpg) shows the old cut up to frame 21:
 
 | Frames | What happens |
 |---|---|
-| 3–8 | The button is pressed: the hand with the knife comes to the cursor. The customers stop fidgeting and look at the knife |
-| 9–11 | The knife touches the cheese: a dent, the whole cheese flattens to 86% of its height |
-| 12 | The blade goes in, the cheese springs back |
-| 12–20 | The blade moves with the mouse, the gap opens behind it. The customers strain |
-| 21 | The knife is through: the cheese jumps up, crumbs fall, the customers gape |
-| 21–23 | The pieces hold still, with only a gap between them |
+| 21–23 | The cheese jumps up, then the pieces hold still, with only a gap between them |
 | from 24 | **Last cut:** the pieces part slowly and stay in the air, see [From the cut to the scale](#from-the-cut-to-the-scale). In rows 1 and 2 of the storyboard they still fall on the counter: that end is replaced |
 | 21–30 | **Not the last cut:** the pieces open, close again and leave a thin seam, as in [design.md](../design.md#the-whole-game-in-a-row) |
 
-If the button is released inside the cheese **[proposal]**, the knife tugs twice, jerks out upwards and the cheese closes behind it without a mark, 8 frames. The customers breathe out.
-
-What follows from this choice:
-
-- **[proposal]** The hand is on the screen only while the button is held. While the player turns and judges the cheese, nothing covers it.
-- **[proposal]** The hand comes from the lower right and the blade points up and to the left, so the line stays visible next to it.
-- **[proposal]** In the mock-up the mouse itself slows down in the cheese. A real swipe can be faster, so inside the cheese the picture of the knife may lag 1–2 steps behind the cursor. The cut is still computed from the mouse.
+**[not verified]** Whether the wait of 1.1–1.8 s from the line to the open cheese is still pleasant when three cuts follow each other. The test scene has one cut.
 
 ## From the cut to the scale
 
@@ -246,11 +254,11 @@ Everything that moves, collected from this page and its neighbours. "Approved" m
 |---|---|---|---|
 | 1 | Waiting: one loop for each customer, not in step with the others | 72, loops | Twins approved, the others not drawn |
 | 2 | The player turns the item | while the button is held | Smooth, in the test scene |
-| 3 | The hand with the knife comes to the cursor | 4 | [Approved](#the-cut) |
-| 4 | Dent, the blade goes in, the gap opens behind it | as long as the swipe | Approved |
+| 3 | The line is marked, the hand with the knife flies in | 3 | [Approved](#the-cut), in the test scene |
+| 4 | The hand saws along the line, the gap opens behind it | 0.8–1.5 s, smooth | Approved, in the test scene |
 | 5 | The customers while cutting: watch, strain, gape | with 3–4 | Twins approved |
 | 6 | A cut that is not the last: the pieces open and close, a seam stays | 10 | Approved |
-| 7 | Cancelled cut: the knife jerks out, the cheese closes | 8 | In the mock-up, **[proposal]** |
+| 7 | Cancelled cut | – | Not needed: there is no knife until the line is ready |
 | 8 | The last cut: the pieces part, threads snap | 10 | [Approved](#from-the-cut-to-the-scale) |
 | 9 | The Sir puts the two pans on the counter, the pieces sink, the customers walk to the middle | 26, starts with 8 | Approved |
 | 10 | The same with two, three, four and six kitchen scales | about the same | Not drawn |
