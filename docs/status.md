@@ -60,4 +60,4 @@ Updated 2026-12-18.
 - The step of 5 percentage points in the points formula is to be tuned in playtests, see [leaderboard.md](art/leaderboard.md#points).
 - No HTML5 build has been made, so the download size is unknown.
 - No font of our own is included: Cyrillic has not been checked in a browser.
-- There is no sound in the game. Candidates are collected in [sound.md](art/sound.md), picked by description, not by ear.
+- There is no sound in the game. Cartoonish candidates are collected in [sound.md](art/sound.md), picked by description, not by ear.

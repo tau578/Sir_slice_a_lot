@@ -15,6 +15,7 @@
   .row label { font-weight: 600; }
   .row small { display: block; color: #5c5470; font-size: 14px; }
   .row a { color: #7a3b12; }
+  .row b { color: #7a3b12; font-size: 14px; margin-left: 8px; }
   audio { width: 100%; height: 36px; }
   footer { position: fixed; inset: auto 0 0 0; background: #2b2440; color: #f6f1e7; }
   footer div { max-width: 860px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 12px; align-items: center; }
@@ -25,83 +26,108 @@
 </head>
 <body>
 <main>
-  <h1>Sound candidates</h1>
-  <p>Everything streams from the authors' sites, so this page needs the internet. The sounds are low-quality previews; the originals are better. Tick what you like and send the list to Claude.</p>
+  <h1>Sound candidates, round 2: cartoonish</h1>
+  <p>Everything streams from the authors' sites, so this page needs the internet. The sounds are previews; long files hold several takes, and only one would be used. Tick what you like and send the list to Claude.</p>
   <div id="list"></div>
 </main>
 <footer><div><textarea id="picks" readonly placeholder="Nothing ticked yet" aria-label="Ticked sounds"></textarea><button id="copy" type="button">Copy</button></div></footer>
 <script>
-// Music: [title, file, length, what the author's catalogue says]
 const M = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/';
-// Sounds: [Freesound id, preview path, title, author, length, note]
+const O = 'https://opengameart.org/sites/default/files/';
+// [title, file, length, what the author's catalogue says, Sergei's verdict]
 const music = [
-  ['Music for the day', 'Kevin MacLeod, CC BY 4.0: free, but he must be named in the credits.', [
-    ['March of the Spoons', 'March of the Spoons.mp3', '3:06', 'Pizzicato strings, bass clarinet, staccato winds. The longest, so it repeats least'],
-    ['Sneaky Adventure', 'Sneaky Adventure.mp3', '1:13', 'Pizzicato strings and a lone bassoon'],
-    ['Investigations', 'Investigations.mp3', '1:34', 'Pizzicato, bassoon, marimba, cowbells. Unhurried'],
-    ['Marty Gots a Plan', 'Marty Gots a Plan.mp3', '2:48', 'Semi-random pizzicato, marimba'],
-    ['Goblin Tinker Soldier Spy', 'Goblin_Tinker_Soldier_Spy.mp3', '2:16', 'Tuba, melodica, marimba. A workshop'],
-    ['Onion Capers', 'Onion Capers.mp3', '2:15', 'Piano, tuba, percussion. Calm']]],
-  ['Music for the aliens and the Moon', 'Kevin MacLeod, CC BY 4.0.', [
+  ['Music for the day, in the style of Onion Capers', 'Kevin MacLeod, CC BY 4.0: free, but he must be named in the credits.', [
+    ['Onion Capers', 'Onion Capers.mp3', '2:15', 'Piano, tuba, percussion, 105 bpm', 'liked'],
+    ['Mister Exposition', 'Mister Exposition.mp3', '2:21', 'Bubbly ragtime piano with an occasional tuba, 85 bpm'],
+    ['Royal Banana', 'Royal Banana.mp3', '2:11', 'Piano, tuba, trumpet, percussion, 90 bpm. Comically voiced'],
+    ['Look Busy', 'Look Busy.mp3', '1:47', 'Piano, tuba, clarinet, trumpet, 100 bpm. Almost New Orleans, almost a march'],
+    ['Breaktime', 'Breaktime.mp3', '2:06', 'The same tune as Look Busy, slower, piano alone. The two can take turns'],
+    ['Olde Timey', 'Olde Timey.mp3', '3:15', 'Ragtime piano made not to attract attention, 107 bpm'],
+    ['Merry Go Slower', 'Merry Go Slower.mp3', '2:11', 'Playful ragtime piano with heavy bass chords, 119 bpm'],
+    ['Cheery Monday', 'Cheery Monday.mp3', '1:20', 'Piano, bass, glockenspiel, claps, 102 bpm'],
+    ['Long Stroll', 'Long Stroll.mp3', '4:15', 'Piano, bass, trumpet, brushes, 98 bpm. An old film']]],
+  ['Music for the aliens and the Moon', 'Kevin MacLeod, CC BY 4.0. The same as in round 1.', [
     ['Graveyard Shift', 'Graveyard Shift.mp3', '3:17', 'Aliens: theremin, choir, organ, comically spooky'],
     ['Enchanted Valley', 'Enchanted Valley.mp3', '3:10', 'Moon: celesta, clarinet, flutes'],
     ['Music Box Theme', 'Music Box Theme.mp3', '1:04', 'Moon: glockenspiel, celesta, bassoon']]]
 ];
+// [Freesound preview path, title, author, length, note, Sergei's verdict]; OpenGameArt files start with "oga:"
 const sounds = [
-  ['The cut', 'The hand saws for 0.8–1.5 s, 4.5 strokes per second.', [
-    [87507, '87/87507_71257', 'cuttingMozarella', 'qubodup', '15.6 s', 'Real cheese'],
-    [429493, '429/429493_8682680', 'Cutting Bread (Studio)', 'Cabelin_Brabo', '21 s', 'A serrated knife, recorded in a studio'],
-    [272223, '272/272223_220835', 'bread slice serrated knife cut and rip', 'spanrucker', '20 s', 'Sawing, then a rip'],
-    [476275, '476/476275_10159507', 'cutting bread', 'thomas_tamica', '14 s', 'A dry recording']]],
-  ['Clay and the threads of cheese', 'The lump is kneaded and torn between orders; letters are pressed; threads snap after the cut.', [
-    [403915, '403/403915_7678439', 'Squishing Sound', 'Radio-Brain', '19.3 s', 'Kneading pizza dough'],
-    [216882, '216/216882_2103700', 'squishes', 'Eneasz', '83.6 s', 'Wet and slimy, maybe too much'],
-    [355041, '355/355041_3907739', 'Plucking an Elastic Band', 'dsebeste', '28.6 s', 'Threads, the neck of the lump'],
-    [447910, '447/447910_9159316', 'Plop!', 'Breviceps', '0.2 s', 'A letter, a head popping out'],
-    [202230, '202/202230_3725006', 'Pop sound', 'deraj', '0.7 s', 'Made with lips']]],
-  ['Landing and the scale', 'The pieces sink onto the pans calmly, then the scale swings for about 2.5 s.', [
-    [427973, '427/427973_4687265', 'soft impact', 'lipalearning', '41.4 s', 'A knotted hoody dropped on a couch, carpet and pillow'],
-    [405705, '405/405705_2469791', 'found matress hit', 'apinasaundi', '1 s', 'Low and soft'],
-    [387896, '387/387896_2341984', 'sfx_swing_hojdacka', 'bajko', '16.6 s', 'A metal swing squeaks'],
-    [168640, '168/168640_853134', 'Swing', 'karlis.stigis', '80.8 s', 'An old playground swing'],
-    [219268, '219/219268_4073933', 'squeaky', 'servicedesign', '32.6 s', 'Made for swinging things in an animation'],
-    [702997, '702/702997_14953219', 'TOONTwang door stopper', 'Funky_Audio', '30.3 s', 'The needle of a kitchen scale']]],
+  ['The cut: sawing', 'One short sound per stroke, 4.5 strokes per second.', [
+    ['541/541507_8472935', 'Cartoon Quick Zip 02', 'se2001', '0.2 s', 'Zip on every stroke, made with the mouth'],
+    ['447/447923_9159316', 'Zipper Squeal', 'Breviceps', '0.5 s', 'By the author of Plop!'],
+    ['235/235535_4258636', 'balloon rub', 'simosco', '1.1 s', 'A squeaky balloon: the cheese squeaks under the knife'],
+    ['332/332675_950925', 'plastic squeak7', 'Reitanna', '1 s', 'A hand rubs a bag full of air'],
+    ['142/142348_757844', 'Cartoony whooshes', 'BranRainey', '2.3 s', 'Several swishes'],
+    ['649/649424_5023651', 'Cartoon Twang Sound', 'SlothPaladin', '36.5 s', 'A metal saw twangs like a musical one']]],
+  ['The cut: the cheese opens', 'The pieces part, the threads stretch and snap.', [
+    ['676/676988_2578040', 'Stretch - Short', 'NearTheAtmoshphere', '1.1 s', 'The threads stretch'],
+    ['241/241421_84709', 'elastic band silliness', 'martian', '34.6 s', 'Zips, snaps and boings of a rubber band'],
+    ['882/882279_19512113', 'Rubber Band Twang', 'Qvantor', '0.7 s', 'A thread snaps'],
+    ['444/444493_9159316', 'Cartoon Smooch', 'Breviceps', '0.6 s', 'The pieces come unstuck, like a plunger']]],
+  ['Clay and letters', 'The lump is kneaded and torn between orders; every letter of the task is pressed from a ball.', [
+    ['447/447910_9159316', 'Plop!', 'Breviceps', '0.2 s', 'A letter lands, a head pops out', 'good'],
+    ['240/240566_2654360', 'blip-plock-pop', 'onikage22', '11.8 s', 'Different pops, so that the letters do not all sound the same'],
+    ['245/245646_1038806', 'Cartoon Pop (Distorted)', 'unfa', '0.2 s', 'Made with the mouth'],
+    ['88/88497_1254234', 'Squish', 'davidou', '2.7 s', 'Kneading'],
+    ['578/578806_10522382', 'Squish 5', 'nomiqbomi', '0.7 s', 'One squeeze'],
+    ['617/617590_5332155', 'Flarp Handling', 'sweet_niche', '19.4 s', 'Toy slime: the lump is pulled and torn. Some of it may sound rude']]],
+  ['Landing and the scale', 'The cheese falls in and bounces; later the pieces sink onto the pans and the scale swings for about 2.5 s.', [
+    ['383/383240_6512973', 'Bounce', 'Jofae', '0.6 s', 'The cheese bounces'],
+    ['540/540790_11537497', 'Boing 2', 'magnuswaker', '1.1 s', 'A jaw harp: a piece touches the pan'],
+    ['161/161122_2750714', 'Cartoon Boing', 'reelworldstudio', '2.3 s', 'A jaw harp, longer'],
+    ['517/517633_8031303', 'SLIDE WHISTLE - 1', 'SamuelGremaud', '6.2 s', 'Up and down: the scale swings'],
+    ['433/433567_6336990', 'cartoon slide sound effect', 'reasanka', '16 s', 'The same on a bamboo whistle'],
+    ['542/542195_9159316', 'Cartoon Wobble', 'Breviceps', '2 s', 'Jelly: the needles of the kitchen scales']]],
   ['Customers', 'No words, so nothing has to be recorded twice for Russian and English.', [
-    [70758, '70/70758_880842', 'Comical Grunts And Mumbles', 'kayasavas87', '42.8 s', 'Many short pieces in one file'],
-    [536967, '536/536967_456862', 'Indistinct deep male mumble', 'dynamique', '31.6 s', 'The lion, the robbers'],
-    [255375, '255/255375_1030385', 'Babble / bla bla bla', 'Netpunk', '27.5 s', 'A quarrel'],
-    [242606, '242/242606_950925', 'gasp HOH!', 'Reitanna', '0.8 s', 'Fright before the kneading']]],
-  ['The receipt', 'A bit of paper after each order, a long one at the end, the "Record" stamp.', [
-    [217181, '217/217181_544580', 'Old Till Printer Feeding Receipt Paper', 'lolamadeus', '12.2 s', 'An old till'],
-    [470710, '470/470710_9906084', 'traditional stamp', 'I.fekry', '1.6 s', 'The "Record" stamp']]],
-  ['Aliens, night and the Moon', 'The Sir unscrews the Moon like a bulb: three turns, flicker, dark.', [
-    [883864, '883/883864_19512113', 'Retro Flying Saucer Theremin Loop', 'Qvantor', '10 s', 'A seamless loop'],
-    [347353, '347/347353_2247456', 'Squeaky cork pull', 'Kinoton', '3.6 s', 'Unscrewing, then the Moon comes off'],
-    [143915, '143/143915_2585184', 'Flickeringlight', 'scotchio', '9.9 s', 'The Moon flickers'],
-    [167304, '167/167304_1605388', 'Night_crickets_Loopable', '2887679652', '30 s', 'Night'],
-    [633196, '633/633196_8711646', 'Crickets chirping loop', 'Patrick_Corra', '4 s', 'Night, a short loop']]]
+    ['oga:blah.mp3', 'blah', 'EZduzziteh', 'short', 'A small creature talks'],
+    ['oga:booleh.mp3', 'booleh', 'EZduzziteh', 'short', 'The same voice'],
+    ['oga:uah.mp3', 'uah', 'EZduzziteh', 'short', 'The same voice, surprised'],
+    ['243/243379_3229685', 'wa-wa effect', 'JohnsonBrandEditing', '15.4 s', 'Talking like a muted trumpet'],
+    ['337/337615_1025018', 'intrigued', 'andrutzab', '19 s', 'Several "hm": the nod at equal shares'],
+    ['450/450624_9159316', 'Gulp!', 'Breviceps', '1.1 s', 'Fright before the kneading'],
+    ['173/173933_3229685', 'Cartoon Laugh', 'JohnsonBrandEditing', '19 s', 'The one who got more'],
+    ['369/369873_1480854', 'Trumpet sad chromatic wah wah', 'SpliceSound', '25.2 s', 'A bad cut']]],
+  ['The receipt and the record', 'A bit of paper after each order, the "Record" stamp at the end.', [
+    ['181/181803_84709', 'zip in and out', 'martian', '7.8 s', 'The paper comes out'],
+    ['882/882289_19512113', 'Cartoon Bonk Head Hit', 'Qvantor', '0.6 s', 'The stamp'],
+    ['321/321937_4665239', 'Two Kazoo Fanfare', 'pel2na', '3 s', 'A new record']]],
+  ['Aliens, night and the Moon', 'The Sir unscrews the Moon like a bulb: three turns, flicker, dark; then it lights up in his hands.', [
+    ['454/454595_9159316', 'Flying UFO', 'Breviceps', '6.1 s', 'The saucer'],
+    ['883/883864_19512113', 'Retro Flying Saucer Theremin Loop', 'Qvantor', '10 s', 'The saucer, a seamless loop'],
+    ['447/447921_9159316', 'Alien cackle', 'Breviceps', '2 s', 'The aliens'],
+    ['468/468443_9159316', 'Squeaky Toy #1', 'Breviceps', '0.4 s', 'One turn of the Moon'],
+    ['497/497093_942821', 'swanee whistle down', 'v0idation', '1.2 s', 'The Moon goes out'],
+    ['497/497092_942821', 'swanee whistle up', 'v0idation', '1.2 s', 'The Moon lights up'],
+    ['167/167304_1605388', 'Night_crickets_Loopable', '2887679652', '30 s', 'Night. Real crickets, from round 1']]]
 ];
 
 const list = document.getElementById('list'), picks = document.getElementById('picks');
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 let n = 0;
-function row(name, author, length, note, src, page) {
+function row(name, author, length, note, verdict, src, page) {
   const id = 'c' + n++;
   const box = el('input', { type: 'checkbox', id });
   box.dataset.pick = name + ' (' + author + ')';
   const link = el('a', { href: page, textContent: 'page', target: '_blank', rel: 'noreferrer' });
-  const text = el('div', {}, el('label', { htmlFor: id, textContent: name }), el('small', {}, author + ', ' + length + ', ', link), el('small', { textContent: note }));
+  const text = el('div', {}, el('label', { htmlFor: id, textContent: name }));
+  if (verdict) text.append(el('b', { textContent: 'Sergei: ' + verdict }));
+  text.append(el('small', {}, author + ', ' + length + ', ', link), el('small', { textContent: note }));
   return el('div', { className: 'row' }, box, text, el('audio', { controls: true, preload: 'none', src }));
 }
 for (const [title, about, items] of music) {
   list.append(el('h2', { textContent: title }), el('p', { textContent: about }));
-  for (const [name, file, length, note] of items)
-    list.append(row(name, 'Kevin MacLeod', length, note, M + encodeURIComponent(file), 'https://incompetech.com/music/royalty-free/music.html'));
+  for (const [name, file, length, note, verdict] of items)
+    list.append(row(name, 'Kevin MacLeod', length, note, verdict, M + encodeURIComponent(file), 'https://incompetech.com/music/royalty-free/music.html'));
 }
 for (const [title, about, items] of sounds) {
-  list.append(el('h2', { textContent: title }), el('p', { textContent: about + ' Freesound, CC0.' }));
-  for (const [id, path, name, author, length, note] of items)
-    list.append(row(name, author, length, note, 'https://cdn.freesound.org/previews/' + path + '-lq.mp3', 'https://freesound.org/s/' + id + '/'));
+  list.append(el('h2', { textContent: title }), el('p', { textContent: about + ' CC0.' }));
+  for (const [path, name, author, length, note, verdict] of items) {
+    const oga = path.startsWith('oga:');
+    const src = oga ? O + path.slice(4) : 'https://cdn.freesound.org/previews/' + path + '-lq.mp3';
+    const page = oga ? 'https://opengameart.org/node/183321' : 'https://freesound.org/s/' + path.split('/')[1].split('_')[0] + '/';
+    list.append(row(name, author, length, note, verdict, src, page));
+  }
 }
 // One player at a time.
 document.addEventListener('play', e => { for (const a of document.querySelectorAll('audio')) if (a !== e.target) a.pause(); }, true);
