@@ -4,6 +4,7 @@
 
 ## Agreed
 
+- **The layout: at the sides of the cheese** (Sergei, 2026-12-18), [2, 3, 4 and 6 customers](customers-count-sides.jpg). Details are in [Layout](#layout).
 - The divorcing couple, the heirs, the robbers, the farmer with the tax office, and the [generals](clay-5-moon.jpg) are out (Sergei, 2026-12-18). The mock-ups on this page still show some of them.
 - Between orders the Sir crumples the customers into a lump and models the next ones: [storyboard](clay-6-transition.jpg).
 
@@ -15,8 +16,8 @@ Both variants with the new customers: [A, at the sides](customers-count-sides.jp
 
 | Variant | Idea | Weak side |
 |---|---|---|
-| A. At the sides **[proposal]** | The middle belongs to the cheese. Up to two customers stand at the counter; from three on there is a second, higher row behind them. Three: one and two. Four: two and two. Six: three and three | The back row is darker, in the shade of the stall; to be fixed with light |
-| B. In a row | Everyone looks over a wall above the cheese. The easiest to count | The cheese is 27% smaller, the wall hides the bodies and the background, and a cut can pass over a face |
+| A. At the sides, **chosen** | The middle belongs to the cheese. Up to two customers stand at the counter; from three on there is a second, higher row behind them. Three: one and two. Four: two and two. Six: three and three | The back row is darker, in the shade of the stall; to be fixed with light |
+| B. In a row, rejected | Everyone looks over a wall above the cheese. The easiest to count | The cheese is 27% smaller, the wall hides the bodies and the background, and a cut can pass over a face |
 
 - The dragon has one body behind the cheese and its necks go round it, so its heads are placed like separate customers.
 - **[proposal]** Size shows the share when the shares differ: the lion is about twice the mouse, and the captain, the boatswain and the parrot go down in size as 3:2:1 does.
