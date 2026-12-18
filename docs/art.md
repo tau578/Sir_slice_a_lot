@@ -140,6 +140,7 @@ Each topic was discussed with Sergei separately and has its own page.
 | Customers | [customers.md](art/customers.md) | layout, looks and reactions approved |
 | In-game UI | [ui.md](art/ui.md) | mock-ups approved |
 | Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt, the points formula and the screens approved |
+| Customers' lines about the result | [verdicts.md](art/verdicts.md) | the steps and the Russian lines agreed |
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
 | Animation | [animation.md](art/animation.md) | all topics approved in mock-ups, not tried in the game |
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |

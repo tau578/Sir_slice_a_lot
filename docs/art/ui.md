@@ -90,4 +90,5 @@ Checked against the API reference shipped with the 6000.3.11f1 editor, not tried
 ## Still open
 
 - How letters appear and leave: "UI motion" in [animation.md](animation.md#topics).
-- What is shown for an exact cut, where "Off by 0.0%" would look silly.
+- What is shown for an exact cut, where "Off by 0.0%" would look silly. **[proposal]** Only the customers' line, without the number, see [verdicts.md](verdicts.md#on-the-screen-proposal).
+- Where the customers' line about the result stands: the [lines](verdicts.md) are agreed, their place is not drawn yet.
