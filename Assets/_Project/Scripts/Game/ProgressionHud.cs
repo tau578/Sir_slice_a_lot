@@ -18,7 +18,7 @@ namespace SliceALot.Game
         Button _next, _again, _language;
 
         Order _order;
-        int _index, _cutsLeft;
+        int _index, _cutsLeft, _pieces;
         double _errorShare;
         IReadOnlyList<ShareTag> _shareTags = Array.Empty<ShareTag>();
         IReadOnlyList<double> _allErrors = Array.Empty<double>();
@@ -59,19 +59,23 @@ namespace SliceALot.Game
             Texts.Changed -= Refresh;
         }
 
-        public void ShowOrder(Order order, int index, int cuts)
+        public void ShowOrder(Order order, int index)
         {
             _order = order;
             _index = index;
             _shareTags = Array.Empty<ShareTag>();
-            ShowCutsLeft(cuts);
         }
 
-        public void ShowCutsLeft(int cuts)
+        /// <param name="cutsLeft">Zero means that the planned cuts are made, but there are not enough pieces.</param>
+        /// <param name="pieces">Without crumbs.</param>
+        public void ShowCutting(int cutsLeft, int pieces)
         {
-            _cutsLeft = cuts;
-            Show(cuts > 0 ? _cutting : null);
+            _cutsLeft = cutsLeft;
+            _pieces = pieces;
+            Show(_cutting);
         }
+
+        public void ShowNothing() => Show(null);
 
         public void ShowResult(IReadOnlyList<ShareTag> tags, double error)
         {
@@ -102,7 +106,8 @@ namespace SliceALot.Game
                 : Texts.Get("epilogue");
             _who.text = Texts.Get(_order.Id + ".who");
             _ask.text = Texts.Get(_order.Id + ".ask");
-            _cuts.text = string.Format(Texts.Get("cuts"), _cutsLeft);
+            string progress = !_order.IsWeighed ? "cuts" : _cutsLeft > 0 ? "cutsAndPieces" : "fewPieces";
+            _cuts.text = string.Format(Texts.Get(progress), _cutsLeft, _pieces, _order.Shares.Length);
             _hint.text = Texts.Get("swipe");
             _error.text = string.Format(Texts.Get("error"), Texts.Percent(_errorShare));
             _next.text = Texts.Get("next");

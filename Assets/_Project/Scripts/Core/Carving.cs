@@ -59,6 +59,15 @@ namespace SliceALot.Core
             return true;
         }
 
+        /// <summary>How many pieces are at least this share of the item. Smaller ones are crumbs: nobody can be served with them.</summary>
+        public int CountPieces(double smallestShare)
+        {
+            int count = 0;
+            foreach (Solid piece in _pieces)
+                if (piece.Volume() >= smallestShare * _volume) count++;
+            return count;
+        }
+
         static double Volume(List<Solid> solids)
         {
             double sum = 0;

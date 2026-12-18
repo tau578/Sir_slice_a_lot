@@ -96,14 +96,15 @@ namespace SliceALot.Game
             StopAllCoroutines();
             _index = index;
             _startedAt = Time.time;
-            board.Place(ItemGenerator.Create(Current.Item, Shape), Current.View, Current.Cuts);
+            board.Place(ItemGenerator.Create(Current.Item, Shape), Current.View, Current.Cuts, Current.Shares.Length);
             // After Place: it removes the pieces that lie on the plates.
             foreach (KitchenScale each in _kitchenScales) Destroy(each.gameObject);
             _kitchenScales.Clear();
             scale.gameObject.SetActive(Current.IsHalves);
             scale.Clear();
             LookThrough(inspectCamera);
-            hud.ShowOrder(Current, index, Current.Cuts);
+            hud.ShowOrder(Current, index);
+            hud.ShowCutting(board.CutsLeft, board.PieceCount);
         }
 
         void LookThrough(CinemachineCamera chosen)
@@ -112,10 +113,11 @@ namespace SliceALot.Game
                 each.Priority = each == chosen ? 10 : 0;
         }
 
-        void OnCut(int cutsLeft)
+        void OnCut()
         {
             _cutTime = Time.time - _startedAt;
-            hud.ShowCutsLeft(cutsLeft);
+            if (board.IsDone) hud.ShowNothing();
+            else hud.ShowCutting(board.CutsLeft, board.PieceCount);
         }
 
         void OnFinished() => StartCoroutine(Current.IsWeighed ? Weigh() : EndGame());

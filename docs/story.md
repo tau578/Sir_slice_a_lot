@@ -13,7 +13,7 @@
 
 The customers, what is cut and the order are agreed (Sergei, 2026-12-18). The shares, the number of cuts and the number of aliens are a **[proposal]** to be tried in the prototype.
 
-| No. | Customers | What is cut | Shares | Cuts | What is new |
+| No. | Customers | What is cut | Shares | Planned cuts | What is new |
 |---|---|---|---|---|---|
 | 1 | Twins | Even cheese | 1:1 | 1 | the basic action |
 | 2 | Dragon with two heads | Crooked cheese | 1:1 | 1 | you have to turn and inspect |

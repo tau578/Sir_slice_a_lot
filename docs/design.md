@@ -29,8 +29,8 @@ Scoring: `E = 1 − Σ min(share, goal)`. Neither scene has points.
 
 Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all in grey. Who comes and what is cut is in [story.md](story.md#orders); the code keeps the same table in `Order.cs`. The cut itself works as described above. What is different:
 
-1. The order is written at the top: number, customers, what they ask for. Below are the number of cuts left and a hint.
-2. An order can take 1, 2 or 3 cuts. After a cut that is not the last, the pieces open for a moment, close again and leave a thin seam. They stay in place and rotate together. **[proposal]**
+1. The order is written at the top: number, customers, what they ask for. Below are the planned cuts left, the pieces made and needed, and a hint.
+2. An order has 1, 2 or 3 planned cuts, and [more if there are not enough pieces](#when-the-cutting-ends). After a cut that is not the last, the pieces open for a moment, close again and leave a thin seam. They stay in place and rotate together. **[proposal]**
 3. One swipe cuts every piece it passes. It must cross the whole item, not one piece: the seams do not count as outside. Every cut needs a new press of the button.
 4. The 2% for a graze is counted from the whole item, over all pieces. A piece that would lose less than 0.2% of the item stays whole; specks under 0.05% are thrown away.
 5. After the last cut everything goes to be weighed by itself. 1:1 orders use the two pans. In the others every customer has their own [kitchen scale](#kitchen-scales).
@@ -38,6 +38,19 @@ Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all
 7. "Next" starts the next order. In the epilogue there is no scale, percentage or score: the cut Moon hangs for 2 s, then the nine errors and "Again" appear. "Again" gives new shapes.
 
 In Play Mode the keys 1–9 open an order and 0 opens the epilogue. Orders that were skipped have no error in the list.
+
+### When the cutting ends
+
+The item goes to be weighed when both are true **[proposal]**:
+
+- the planned cuts are made;
+- there is a piece for every customer.
+
+Two cuts that cross give four pieces, two that do not cross give only three. With three pieces for four musketeers the line at the bottom says that there are not enough pieces, and the player cuts on, as many times as it takes.
+
+- A piece under 2% of the item is a crumb and does not count. It is the same 2% as for a graze.
+- If there are enough pieces early, the planned cuts still have to be made. One cut can knock a bit of sail off the ship, and without this rule that bit would end the pirates' order and go to the parrot.
+- The epilogue has no customers: one cut ends it.
 
 ### Kitchen scales
 
@@ -49,7 +62,7 @@ The angle is `150° × d / (|d| + 15)`, where `d` is the difference from the fai
 |---|---|---|---|---|---|
 | Needle | 9° | 38° | 60° | 75° | 100° |
 
-An empty scale shows "nothing received". When the piece lands, the needle swings with a random push, and the shares appear after the same 2.4 s as with the pans. The numbers are in `Dial.cs`, the swing is on the `KitchenScale` prefab.
+Before the pieces land, the needle shows "nothing received". When the piece lands, the needle swings with a random push, and the shares appear after the same 2.4 s as with the pans. The numbers are in `Dial.cs`, the swing is on the `KitchenScale` prefab.
 
 ### What is cut
 

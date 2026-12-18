@@ -27,7 +27,7 @@ namespace SliceALot.Game
 
         [Header("Knife")]
         [Tooltip("Tail of the trail until the knife enters the item; the screen height is 0.63"), SerializeField] float tailLength = 0.2f;
-        [Tooltip("If less than this share would be cut off, the knife only grazed the edge and there is no cut"), SerializeField] float minimumShare = 0.02f;
+        [Tooltip("If less than this share would be cut off, the knife only grazed the edge and there is no cut. A smaller piece is a crumb and does not count as a piece for a customer"), SerializeField] float minimumShare = 0.02f;
 
         [Header("Pieces moving apart")]
         [Tooltip("Seconds"), SerializeField] float splitTime = 0.35f;
@@ -41,15 +41,21 @@ namespace SliceALot.Game
         Carving _carving;
         KnifeStroke _stroke;
         Viewpoint _viewpoint;
-        int _cutsLeft;
+        int _customers;
         float _spread;
 
-        /// <summary>The argument is how many cuts are left.</summary>
-        public event Action<int> CutMade;
+        public event Action CutMade;
         /// <summary>The last cut is made and the pieces have moved apart.</summary>
         public event Action Finished;
 
         public IReadOnlyList<CheesePiece> Pieces => _pieces;
+
+        /// <summary>Planned cuts still to be made. At zero the cutting goes on if somebody would get no piece.</summary>
+        public int CutsLeft { get; private set; }
+        /// <summary>Pieces that can be given to a customer: crumbs do not count.</summary>
+        public int PieceCount { get; private set; }
+        /// <summary>The planned cuts are made and there is a piece for every customer.</summary>
+        public bool IsDone => CutsLeft == 0 && PieceCount >= _customers;
 
         void Awake() => _brain = view.GetComponent<CinemachineBrain>();
 
@@ -70,7 +76,9 @@ namespace SliceALot.Game
         }
 
         /// <summary>Replaces the previous item and all its pieces, wherever they are now.</summary>
-        public void Place(Solid solid, Quaternion rotation, int cuts)
+        /// <param name="cuts">How many cuts are planned: fewer are never enough.</param>
+        /// <param name="customers">After the planned cuts the cutting goes on until each of them has a piece.</param>
+        public void Place(Solid solid, Quaternion rotation, int cuts, int customers = 0)
         {
             StopAllCoroutines();
             knife.enabled = false;
@@ -79,7 +87,9 @@ namespace SliceALot.Game
 
             anchor.rotation = rotation;
             _carving = new Carving(solid);
-            _cutsLeft = cuts;
+            CutsLeft = cuts;
+            PieceCount = 1;
+            _customers = customers;
             _spread = 0f;
             ShowPieces();
             StartCoroutine(GiveKnife());
@@ -132,12 +142,13 @@ namespace SliceALot.Game
         bool TryCut(List<Vector2> line)
         {
             if (!_carving.Cut(_viewpoint, line, minimumShare)) return false;
-            _cutsLeft--;
+            CutsLeft = Mathf.Max(0, CutsLeft - 1);
+            PieceCount = _carving.CountPieces(minimumShare);
             knife.enabled = false;
             knife.WaitForRelease();
             ShowPieces();
-            StartCoroutine(_cutsLeft > 0 ? Open() : MoveApart());
-            CutMade?.Invoke(_cutsLeft);
+            StartCoroutine(IsDone ? MoveApart() : Open());
+            CutMade?.Invoke();
             return true;
         }
 

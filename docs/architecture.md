@@ -29,7 +29,7 @@ docs/              the wiki
 | `KnifeStroke` | The knife trail: tail, smoothing, the moment of the cut |
 | `PolygonTriangulator` | Filling the cut: several outlines, holes |
 | `CheeseGenerator`, `CheeseShape` | Shape by number: the same number always gives the same cheese |
-| `Carving` | One item and all its pieces in the same coordinates: one line cuts them all |
+| `Carving` | One item and all its pieces in the same coordinates: one line cuts them all. Counts the pieces without crumbs |
 | `ItemKind`, `ItemGenerator` | Everything that is cut, by kind and number |
 | `ImplicitMesher` | A closed mesh from a formula of the shape (marching tetrahedra) |
 | `FairShare` | Who gets which piece, and the error, using the formula from the brief |
@@ -41,10 +41,10 @@ Pieces stay closed solids, so they can be cut again.
 
 | Component | Responsible for |
 |---|---|
-| `CuttingBoard` | The item in front of the player: rotation, the knife, several cuts, the seams. Used by both scenes |
+| `CuttingBoard` | The item in front of the player: rotation, the knife, several cuts, the seams, whether the cutting is over. Used by both scenes |
 | `CuttingRound` | `Prototype` only: one attempt, the scale, the result, a new shape |
 | `Progression` | `Progression` only: the orders in a row, weighing, the epilogue, the list of errors, the number keys |
-| `Order` | The table of orders: who, what, shares, number of cuts, initial tilt |
+| `Order` | The table of orders: who, what, shares, planned cuts, initial tilt |
 | `Carry`, `Tween` | Moving a piece to its place |
 | `KnifeInput` | Mouse: the right button rotates, the left one moves the knife. After a cut it waits for the button to be released. Reads `Mouse.current`; `InputSystem_Actions` is left over from the template and is not used |
 | `CutLine` | The dashed knife trail: a `LineRenderer` with the `Dash.png` texture |
@@ -99,4 +99,4 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 - Tests: Window → General → Test Runner → EditMode, or `unity command test run --mode editor` with the editor open. The command refuses to run if the scene has unsaved changes.
 - In Play Mode, each attempt writes a `[Playtest]` line to the console: attempt and shape numbers, shares, error, number of pieces, inspection time.
 - `Progression` writes one `[Playtest]` line per order (order, shape, shares, error, pieces, seconds until the last cut) and one at the end with all the errors.
-- Checking with simulated mouse events while the editor is in the background: UI Toolkit ignores the mouse until the editor window has focus, so buttons seem dead while the knife works.
+- Checking with simulated mouse events while the editor is in the background: UI Toolkit ignores the mouse until the editor window has focus, so buttons seem dead while the knife works. After the editor has had focus and lost it, the Input System ignores the simulated mouse and keyboard as well: for the run, set `InputSystem.settings` in memory to `IgnoreFocus` and `AllDeviceInputAlwaysGoesToGameView`, then set it back. Press a button with a `NavigationSubmitEvent`.

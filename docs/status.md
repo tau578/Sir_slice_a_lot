@@ -11,7 +11,8 @@ Updated 2026-12-18.
 - Uneven cheese, scale, percentages, "Again" with a new shape.
 - Russian and English, with a switch in the corner.
 - The whole progression in grey: several cuts, unequal shares, seven kinds of items, two pans or a kitchen scale for each customer, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
-- 64 tests for the cut, several cuts, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
+- An order is weighed only when every customer has a piece, see [design.md](design.md#when-the-cutting-ends). This came from Sergei's first run.
+- 66 tests for the cut, several cuts, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next
@@ -28,6 +29,7 @@ Updated 2026-12-18.
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | The turning points: the dragon growing a third head, the shop sign, how the finale and the epilogue are staged, see [story.md](story.md) | after trying `Progression.unity` |
 | Score threshold: 0.25 from the brief or 0.10, see [design.md](design.md) | before the results table |
+| What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early, see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
 | What goes in the table before there are customers | before the results table |

@@ -66,7 +66,7 @@ namespace SliceALot.Game
             hud.ShowInspect();
         }
 
-        void OnCut(int cutsLeft)
+        void OnCut()
         {
             _inspectTime = Time.time - _startedAt;
             hud.ShowNothing();
