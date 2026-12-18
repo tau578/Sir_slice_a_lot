@@ -7,13 +7,13 @@ using UnityEngine.UIElements;
 
 namespace SliceALot.Stage
 {
-    /// <summary>The words on the front of the counter: the task, the cuts left, the shares, the result. See docs/art/ui.md.</summary>
+    /// <summary>The words on the front of the counter: the task, the cuts left, the shares; and the result label in the middle of the screen. See docs/art/ui.md.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class CounterText : MonoBehaviour
     {
         const int MostCuts = 3, MostPeople = 6;
         // The task with its dashes must fit between the marks of the approved layout, in points of a 1920 x 1080 screen.
-        const float TaskWidth = 1050f, LargestTask = 84f, TaskWithSmallWords = 62f, SmallestTask = 45f, LetterWidth = 0.6f, DashWidth = 34f;
+        const float TaskWidth = 1050f, LargestTask = 84f, TaskWithSmallWords = 62f, SmallestTask = 45f, LetterWidth = 0.66f, DashWidth = 34f;
 
         [SerializeField] Camera view;
 
@@ -25,7 +25,7 @@ namespace SliceALot.Stage
         Label _finalTitle;
         Button _nextButton, _again, _language;
         ClayLine _task;
-        ClayLump _above, _below, _cutHint, _turnHint, _error, _verdict;
+        ClayLump _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict;
         ClayLump[] _lumps;
         ClayButton _next;
         // Say the same words again in the other language.
@@ -46,9 +46,10 @@ namespace SliceALot.Stage
             _below = new ClayLump(root.Q<Label>("below"));
             _cutHint = new ClayLump(root.Q<Label>("hint-cut"));
             _turnHint = new ClayLump(root.Q<Label>("hint-turn"));
-            _error = new ClayLump(root.Q<Label>("error"));
+            _accuracy = new ClayLump(root.Q<Label>("accuracy"));
+            _exact = new ClayLump(root.Q<Label>("exact"));
             _verdict = new ClayLump(root.Q<Label>("verdict"));
-            _lumps = new[] { _above, _below, _cutHint, _turnHint, _error, _verdict };
+            _lumps = new[] { _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict };
             _nextButton = root.Q<Button>("next");
             _next = new ClayButton(_nextButton);
             _final = root.Q("final");
@@ -218,7 +219,7 @@ namespace SliceALot.Stage
         {
             int people = shares.Count, last = 0;
             _screen.EnableInClassList("many", !onPans);
-            float size = onPans ? 94f : people switch { <= 3 => 72f, 4 => 66f, _ => 46f };
+            float size = onPans ? 72f : people switch { <= 3 => 72f, 4 => 66f, _ => 46f };
             for (int i = 0; i < people; i++)
             {
                 Stand(_results[i], places[i]);
@@ -226,14 +227,15 @@ namespace SliceALot.Stage
                 last = people > 2 ? i : 3 * i;
                 _results[i].Write("", _frame + last);
             }
-            // Below 1% the number would look silly: the line says it all.
-            if (step > 0) _error.Show("", _frame + last + 4);
-            _verdict.Show("", _frame + last + 5);
-            _next.Show("", _frame + last + 8);
+            _accuracy.Show("", _frame + last + 4);
+            _exact.Show("", _frame + last + 6);
+            _verdict.Show("", _frame + last + 9);
+            _next.Show("", _frame + last + 12);
             _sayResult = () =>
             {
                 for (int i = 0; i < people; i++) _results[i].Replace(Texts.Percent(shares[i]));
-                _error.Text = string.Format(Texts.Get("off"), Texts.Percent(error));
+                _accuracy.Text = Texts.Accuracy(error);
+                _exact.Text = Texts.Get("exact");
                 _verdict.Text = Texts.Verdict(step, line);
                 _next.Text = Texts.Get("nextPlease");
             };
@@ -243,7 +245,8 @@ namespace SliceALot.Stage
         public void SquashResult()
         {
             foreach (ClayLine line in _results) line.Squash(_frame);
-            _error.Squash(_frame);
+            _accuracy.Squash(_frame);
+            _exact.Squash(_frame);
             _verdict.Squash(_frame);
             _next.Squash(_frame);
         }

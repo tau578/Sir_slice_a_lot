@@ -11,7 +11,8 @@
         <ui:Label name="hint-cut" class="small hint-cut" picking-mode="Ignore" />
         <ui:Label name="hint-turn" class="small hint-turn" picking-mode="Ignore" />
         <ui:VisualElement name="labels" class="labels" picking-mode="Ignore" />
-        <ui:Label name="error" class="small error" picking-mode="Ignore" />
+        <ui:Label name="accuracy" class="label accuracy" picking-mode="Ignore" />
+        <ui:Label name="exact" class="label exact" picking-mode="Ignore" />
         <ui:Label name="verdict" class="small verdict" picking-mode="Ignore" />
         <ui:Button name="next" class="next blank">
             <ui:VisualElement class="ring" picking-mode="Ignore" />

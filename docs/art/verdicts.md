@@ -48,7 +48,7 @@ Agreed (Sergei, 2026-12-19): [Russian](result-1-centre-ru.jpg), [English](result
 
 - The line stands on the counter, in small text, size 22, while the [big label](ui.md#the-result-label) is in the centre of the screen. With two percentages the line is above the button, with three or more to its left, in two lines if it is long.
 - The label is shown on every step, below 1% of error too. Before this the line was to stand there alone.
-- `Game.unity` still has the old layout: "Off by" together with the line, and only the line below 1%.
+- In `Game.unity` since 2026-12-19. The line beside the button may take 495 of 1920 before it breaks into two.
 - Not drawn together with the [bit of receipt](leaderboard.md#screens).
 
 ## Together with the reactions

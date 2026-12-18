@@ -109,10 +109,9 @@ In `Game.unity`, measured the same way in the four times of day at 1920 x 1080:
 | Task | 6.4-7.0 |
 | Hints | 6.8-7.6 |
 | Percentages, two shares / four shares | 5.3-5.8 / 3.7-4.3 |
-| "Off by", two shares / four shares | 4.3-4.8 / 9.5-10.4 |
-| The customers' line, two shares / four shares | **4.0-4.4** / 9.4-10.4 |
+| The customers' line, two shares / three and more | 4.5-4.9 / 9.1-9.6 |
 
-With two shares "Off by" and the customers' line stand on the lit edge of the counter, which is lighter in Unity than in the mock-up, and miss the aim of 4.5. Both places change with the [result label](ui.md#the-result-label), so measure the line again then.
+The customers' line was measured again after the [result label](ui.md#the-result-label) came, in orders 1, 2, 8 and 9 at 1280 x 720. With two shares it stands on the lit edge of the counter and only just reaches the aim of 4.5; before, in the stand-in font, it had 4.0-4.4. The result label does not depend on what is behind it: it has a dark outline.
 
 - On the lightest 5% of the wood the percentages drop to 2.7; the shadow of the letters helps there.
 - One red for all palettes: in Quiet the muted accent is half as far from the counter (28 against 53 in Lab). In Brick a green button is just as readable; red is kept so that the one action on the screen always looks the same.

@@ -21,8 +21,9 @@ The row is added in the same change as the file itself. An asset without a licen
 | "wa-wa effect" | `Assets/_Project/Audio/SFX_WaWaVoice.mp3` | [Freesound 243379](https://freesound.org/s/243379/), JohnsonBrandEditing | CC0 | — | yes |
 | "Gulp!" | `Assets/_Project/Audio/SFX_Gulp.mp3` | [Freesound 450624](https://freesound.org/s/450624/), Breviceps | CC0 | — | yes |
 | "Cartoon Bonk Head Hit" | `Assets/_Project/Audio/SFX_Bonk.mp3` | [Freesound 882289](https://freesound.org/s/882289/), Qvantor | CC0 | — | yes |
+| Font Rubik 2.300: Medium, SemiBold, Black | `Assets/_Project/Fonts/` | [Google Fonts](https://fonts.google.com/specimen/Rubik), The Rubik Project Authors, downloaded 2026-12-19 | [SIL OFL 1.1](https://openfontlicense.org/), the text is next to the files: `OFL.txt` | — | yes |
 
-Only the music and the sounds are third-party. The game plays the music as it is, and the sounds as cuts in `Assets/_Project/Audio/Cut/`: trimmed, mono, equally loud, made by `Audio/Source~/Sounds.cs`; "Cartoon Bonk Head Hit" is not used yet. The sounds from Freesound are its MP3 previews, 128 kbps, downloaded on 2026-12-18; the originals need a sign-in there. The cheese and the scale are built from code and Unity primitives.
+Only the music, the sounds and the font are third-party. The game plays the music as it is, and the sounds as cuts in `Assets/_Project/Audio/Cut/`: trimmed, mono, equally loud, made by `Audio/Source~/Sounds.cs`; "Cartoon Bonk Head Hit" is not used yet. The sounds from Freesound are its MP3 previews, 128 kbps, downloaded on 2026-12-18; the originals need a sign-in there. The cheese and the scale are built from code and Unity primitives.
 
 ## Shared library
 

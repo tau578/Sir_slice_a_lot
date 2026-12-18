@@ -16,7 +16,11 @@ namespace SliceALot.TwinsMotion
         int _in = Never, _out = Never;
 
         /// <param name="flows">Placed by its parent; otherwise the middle of the line is at its left and top.</param>
-        public ClayLine(VisualElement root, int lettersPerStep, bool flows = false) => (_root, _lettersPerStep, _flows) = (root, lettersPerStep, flows);
+        public ClayLine(VisualElement root, int lettersPerStep, bool flows = false)
+        {
+            (_root, _lettersPerStep, _flows) = (root, lettersPerStep, flows);
+            if (!flows) ClayPose.KeepCentred(root);
+        }
 
         public VisualElement Root => _root;
 

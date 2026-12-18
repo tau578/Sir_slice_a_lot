@@ -10,7 +10,11 @@ namespace SliceALot.TwinsMotion
         readonly bool _flows;
         int _in = ClayLine.Never, _out = ClayLine.Never;
 
-        public ClayLump(Label root, bool flows = false) => (_root, _flows) = (root, flows);
+        public ClayLump(Label root, bool flows = false)
+        {
+            (_root, _flows) = (root, flows);
+            if (!flows) ClayPose.KeepCentred(root);
+        }
 
         public string Text { set => _root.text = value; }
 

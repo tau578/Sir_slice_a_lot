@@ -63,6 +63,7 @@ namespace SliceALot.Game
             ["hint.cut"] = ("Режьте", "Cut"),
             ["hint.turn"] = ("Вращайте", "Turn"),
             ["off"] = ("Мимо на {0}", "Off by {0}"),
+            ["exact"] = ("точно", "fair"),
             ["nextPlease"] = ("Следующие", "Next, please"),
 
             ["twins.who"] = ("Близнецы", "Twins"),
@@ -102,7 +103,7 @@ namespace SliceALot.Game
             ["king"] = ("Король", "King"),
         };
 
-        // By ErrorStep, docs/art/verdicts.md. The English lines are a proposal.
+        // By ErrorStep, docs/art/verdicts.md.
         static readonly (string ru, string en)[][] Verdicts =
         {
             new[]
@@ -165,10 +166,16 @@ namespace SliceALot.Game
             return string.Format(Get("piecesOf"), made, word, needed);
         }
 
-        public static string Percent(double share)
+        public static string Percent(double share) => Percent(share, "0.0");
+
+        /// <summary>The number of the result label: how much went to the right one. A full hundred has no decimal.</summary>
+        public static string Accuracy(double error) => Percent(1 - error, error < 0.0005 ? "0" : "0.0");
+
+        // A no-break space before the sign in Russian, none in English.
+        static string Percent(double share, string format)
         {
-            string number = (share * 100).ToString("0.0", CultureInfo.InvariantCulture);
-            return (Russian ? number.Replace('.', ',') : number) + "%";
+            string number = (share * 100).ToString(format, CultureInfo.InvariantCulture);
+            return Russian ? number.Replace('.', ',') + "\u00a0%" : number + "%";
         }
 
         // Play Mode may start without reloading the code, while static subscriptions remain.

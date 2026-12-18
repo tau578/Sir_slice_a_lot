@@ -139,7 +139,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 | `CustomerGroup`, `Customer` | Who comes with an order. A customer has two places, at the item and behind the scale, a size, a neck and a stance for the hands that do not reach the counter; the pose itself is put on by `TwinPuppet` |
 | `Stances` | The idle poses of the back row: hands on hips, crossed arms |
 | `ClayDial` | A kitchen scale: the body, the plate that sinks, the needle |
-| `CounterText` | All the words on the counter and the final list, from `UI/Counter.uxml`; the colours and sizes are in `UI/Counter.uss`. The buttons have a fixed size, because a button with the focus ring inside does not measure its own text |
+| `CounterText` | All the words on the counter, the result label in the centre and the final list, from `UI/Counter.uxml`; the colours and sizes are in `UI/Counter.uss`. The buttons have a fixed size, because a button with the focus ring inside does not measure its own text |
 | `DaySounds` | Everything that can be heard: the music and its level, twelve voices for short sounds, the whistle of the scale. `Day` tells it what happens. The clips and the main volumes are on "Stage" |
 | `Shelves` | The gifts of the customers who have left; the garlic and sausages that hide the six kings |
 | `TimeOfDay` | Morning, day, evening, night: the light, the sky and copies of the materials, so that the assets do not change |

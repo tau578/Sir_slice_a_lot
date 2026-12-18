@@ -1,4 +1,15 @@
-/* Over Lettering.uss. Sizes are for 1920 x 1080, see docs/art/ui.md. The font is a stand-in. */
+/* Over Lettering.uss. Sizes are for 1920 x 1080, see docs/art/ui.md. Rubik is agreed there; the clay effect on the letters is still missing. */
+.screen { -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); }
+/* The files are the weights: a bold style would thicken them once more. */
+.glyph, .next, .label { -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); -unity-font-style: normal; }
+.small { -unity-font-style: normal; }
+/* The result label stands over the sky and the customers, so it has an outline. */
+.label {
+    position: absolute; left: 50%; margin: 0; padding: 0; white-space: nowrap; -unity-text-align: middle-center;
+    -unity-text-outline-color: rgb(42, 26, 36); text-shadow: 4px 10px 8px rgba(26, 13, 22, 0.6);
+}
+.accuracy { top: 53%; font-size: 186px; -unity-text-outline-width: 10px; }
+.exact { top: 66.1%; font-size: 96px; -unity-text-outline-width: 8px; }
 /* The agreed colours, the same in all four palettes: docs/art/palette.md, "Letters and the button". */
 .small { color: rgb(248, 235, 203); }
 .dash-part { background-color: rgb(243, 223, 180); }
@@ -8,7 +19,7 @@
     /* A button with something inside does not measure its own text, and the size is the same in both languages. */
     width: 400px; height: 76px; padding: 0;
 }
-.next { top: 94.8%; }
+.next { top: 95.2%; width: 366px; height: 69px; font-size: 42px; }
 .next:hover, .again:hover { background-color: rgb(216, 69, 46); }
 .next:active, .again:active { background-color: rgb(161, 44, 27); }
 .next.blank { text-shadow: 0 0 0 rgba(0, 0, 0, 0); }
@@ -25,15 +36,13 @@ Button:hover > .ring, .blank > .ring { display: none; }
 .above { left: 50%; top: 86.6%; font-size: 36px; }
 .below { left: 50%; top: 97.6%; font-size: 36px; }
 .labels { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.share { top: 85.4%; font-size: 52px; }
-.result { top: 90.5%; }
-.error { top: 85.1%; }
-.verdict { left: 50%; top: 89%; font-size: 32px; }
-/* Three and more percentages take the whole counter: the error and the line stand beside the button. */
-.many .result { top: 89%; }
-.many .error { left: 23%; top: 96%; font-size: 36px; }
-.many .verdict { left: 77%; top: 96%; font-size: 32px; }
-.many .next { top: 96%; width: 340px; height: 66px; font-size: 40px; }
+.share { top: 84.6%; font-size: 46px; }
+.result { top: 91.7%; }
+.result .space { width: 12px; }
+.verdict { left: 50%; top: 89.2%; font-size: 33px; }
+/* Three and more percentages take the whole counter: the line stands beside the button, in two lines if it is long. */
+.many .result { top: 88.2%; }
+.many .verdict { left: 26.2%; top: 95.2%; max-width: 495px; white-space: normal; -unity-text-align: middle-center; }
 .final {
     position: absolute; left: 50%; top: 47%; translate: -50% -50%; width: 860px; padding: 34px 56px; align-items: stretch;
     background-color: rgb(243, 231, 204); border-radius: 22px; color: rgb(42, 26, 36);
