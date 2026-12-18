@@ -35,7 +35,7 @@ Spare order: a polar bear and a penguin with an iceberg.
 ## Turning points **[proposal]**
 
 - **The dragon returns.** In order 2 it has two heads, so one cut is enough. By order 5 it has grown a third.
-- **The shop sign** shows the fame growing: "Cheese", then "Cheese and disputes" from order 6.
+- **The fame grows** from order to order. How to show it is open: there is no sign in the shop, see [decision 43](decisions.md).
 - **The finale.** A flying saucer covers the night sky and lowers the galaxy onto the counter in a beam. The aliens are as alike as the twins of order 1. A small "You are here" flag is stuck in the galaxy: the cut decides which alien gets the Earth.
 - **The epilogue.** Everyone has left and the cheese has run out. The mouse, who got the smaller share in order 4, comes back and points at the Moon. The Sir takes it down, and the player cuts off as much as they like: the only cut in the game that nobody weighs.
 

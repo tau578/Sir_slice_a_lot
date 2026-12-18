@@ -31,7 +31,7 @@ Updated 2026-12-18.
 | Art style | separate discussion |
 | The exact colours of the four palettes, see [palette.md](art/palette.md#switching-in-the-main-menu) | when the main menu is built in Unity |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
-| The turning points: the dragon growing a third head, the shop sign, how the finale and the epilogue are staged, see [story.md](story.md) | after trying `Progression.unity` |
+| The turning points: the dragon growing a third head, how to show the fame growing, how the finale and the epilogue are staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early, see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
