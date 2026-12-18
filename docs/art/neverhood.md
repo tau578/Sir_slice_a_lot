@@ -1,10 +1,11 @@
 # One more order: a tribute to The Neverhood
 
-**Status: under discussion.** Sergei asked for one more order that pays tribute to The Neverhood (2026-12-18). He has not chosen the idea, the characters or the place in the order yet. Everything below is a **[proposal]** unless it says otherwise. The nine agreed orders are in [story.md](../story.md#orders).
+**Status: under discussion.** Sergei asked for one more order that pays tribute to The Neverhood (2026-12-18). He likes one character, the round one. The second character, the item and the place in the order are open. Everything below is a **[proposal]** unless it says otherwise. The nine agreed orders are in [story.md](../story.md#orders).
 
 ## Asked by Sergei
 
 - The order must look like The Neverhood, as an homage (2026-12-18). The first drafts, our usual town and customers with only a joke from the game, did not look like it even roughly. They are rejected and not kept here.
+- In the second round he likes the character on the right, the round one. The long one on the left and the hole they wanted cut need another idea (2026-12-18).
 
 ## The look
 
@@ -16,42 +17,45 @@ Compared with screenshots of the game. In this one order the picture leaves our 
 | Green ground on brown cliffs | The green hills behind the customers; in the second variant, the counter itself |
 | Cream houses like bottles, with an arched door and pegs | Our own house of the same kind |
 | Rust-red arches with holes, purple spirals | A tree bent into an arch, curls at the edges |
-| Post-like heads on thin necks, thick lips, ball eyes, big buttons, puffed sleeves, large hands | Two characters of our own, see below |
+| Post-like heads on thin necks, thick lips, ball eyes, big buttons, puffed sleeves, large hands | Characters of our own, see below |
 | Rough clay, dark shadows, one warm light | Deeper marks on the clay and less fill light than in the other orders |
 
-Two variants of the place:
+Two variants of the place, both drawn with the old pair:
 
 - [The void comes to the shop](neverhood-1-shop.jpg): the timber stall stays, only the view outside changes. Cheaper, and the shelves with the gifts stay.
 - [The shop is in their land](neverhood-2-land.jpg), recommended: a scrap of land stands where the counter was, with the line on its cliff. Closer to the game. The shelves are gone for one order.
 
-## The order
+## The round one
 
-| | |
-|---|---|
-| Who comes | Two residents of a very empty place. The long one: a post for a head, a teal vest, a purple curl. The round one: a wide head, eyes of different sizes, an orange vest |
-| What is cut | Their hole: a solid crooked funnel with turf around its edge and a spiral inside |
-| Shares, planned cuts | 1:1, 1 |
-| The joke | They come to a cheese shop for a hole. After the scale each puts down his half and jumps in, past the signs "Не прыгать" and "Серьёзно" ("Do not jump", "Seriously") |
-| What it recalls | The drain with the signs that warn against jumping |
-| What is new for the player | The shape narrows, so the middle of its length is far from half of its volume |
-| The line on the counter | Сыр не нужен. Только дырку. Пополам. / Keep the cheese. Just the hole. In half. |
-| After a good cut | Both vanish at the same moment. Not drawn |
-| After a bad cut | [One falls through, the other is stuck](neverhood-3-stuck.jpg) |
-| Gift | The sign "Не прыгать", stuck into a shelf |
+Sergei likes him (2026-12-18), so he stays as drawn. A wide cream head, two ball eyes of different sizes, one eyelid half down, thick red lips, three pegs for hair, an orange vest with a big purple button, puffed sleeves. He stands on the right and speaks for both.
 
-The percentages in the picture are examples.
+## Who comes with him, and what they cut
 
-**[not verified]** The funnel must be bent enough, or a cut along its length is too easy. Its shape has not been measured like the other items in [design.md](../design.md#what-is-cut).
+Three variants. In each the item is a solid lump without gaps, the shares are 1:1 and the cut is one.
+
+| | Beast (recommended) | Author | Headless |
+|---|---|---|---|
+| Picture | [Order](neverhood-3-beast.jpg), [after a bad cut](neverhood-4-eaten.jpg) | [Order](neverhood-5-author.jpg) | [Order](neverhood-6-headless.jpg) |
+| On the left | A big purple beast with the same thick lips, a bib and a fork | A huge human hand with a modelling tool; nobody sees the rest | A body in a teal vest that holds its hat where the head should be |
+| What is cut | A crooked fruit: a heavy bottom, a thin bent top | A lump of leftover clay in six colours | A spare head with a big nose |
+| The line | Обычно он ест меня. Сегодня пополам. / He usually eats me. Today we share. | Это автор. Остатки делим пополам. / This is the author. We split the leftovers. | Ему нужна голова. Мне запасная. Пополам. / He needs a head. I need a spare. In half. |
+| What it recalls | The beast that chases the hero, the fruit and the very long burp | The creator of that world, and the hands that modelled it | The head that comes off |
+| What is new for the player | Half of the length is far from half of the volume | Colours pull the eye away from the volume | A familiar face pulls the cut to its middle, but the nose and the hair weigh too |
+| After a good cut | Both eat, then one long burp together | The hand models a small crown for the round one | Each puts on his half; the hat fits at last |
+| After a bad cut | The beast eats the round one too: his eyes look out of its mouth, his button shows on its belly | The hand pinches the missing clay off the round one | The half is too big or too small and falls off |
+| Gift | The bib | A clay figure of the player's knife | The hat |
+
+The beast is recommended because the line and the bad cut are funny without knowing the game, and it recalls three things from it. Only the orders and one bad cut are drawn; the percentages in the picture are examples.
+
+**[not verified]** None of the items has been measured like those in [design.md](../design.md#what-is-cut), so how hard they are to cut is a guess.
 
 ## Other ideas
 
-Drawn only in the rejected look; any of them can be drawn in the new one.
-
-| Idea | What is cut | The joke | What it recalls |
+| Idea | What is cut | The joke | Why it is not above |
 |---|---|---|---|
-| Lonely one | A lump of clay, 1:1 | One comes, two leave: the second half becomes his friend, tiny or huge after a bad cut | The lonely creator who grew himself a companion |
-| Head and body | A big fruit, 1:3 | The head eats, the body owns the stomach; at the end a very long burp | The endless burp after the third fruit; the head that comes off |
-| Chronicle | A slab covered with writing, 1:1 | Nobody wants the bigger share: it has to be read | The very long hall with the history of the world on its walls |
+| Hole | A funnel with turf around its edge, 1:1 | They come to a cheese shop for a hole and jump into their halves | Drawn; Sergei asked for another item |
+| Lonely one | A lump of clay, 1:1 | One comes, two leave: the second half becomes his friend | Close to the author, with a weaker character |
+| Chronicle | A slab covered with writing, 1:1 | Nobody wants the bigger share: it has to be read | The joke needs the text to be read |
 
 ## Place in the order
 
