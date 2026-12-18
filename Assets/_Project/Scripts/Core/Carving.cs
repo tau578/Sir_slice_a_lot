@@ -16,6 +16,7 @@ namespace SliceALot.Core
         const double SpeckShare = 0.0005;
 
         readonly List<Solid> _pieces = new();
+        readonly HashSet<Solid> _left = new();
         readonly double _volume;
 
         public Carving(Solid whole)
@@ -38,6 +39,7 @@ namespace SliceALot.Core
         public bool Cut(Viewpoint viewpoint, IReadOnlyList<Vector2> line, double minimumShare)
         {
             var after = new List<Solid>();
+            var onLeft = new HashSet<Solid>();
             List<Solid> left = new(), right = new();
             double cutOff = 0;
             foreach (Solid piece in _pieces)
@@ -50,14 +52,24 @@ namespace SliceALot.Core
                     after.Add(piece);
                     continue;
                 }
-                foreach (Solid part in left) if (part.Volume() >= SpeckShare * _volume) after.Add(part);
+                foreach (Solid part in left)
+                    if (part.Volume() >= SpeckShare * _volume)
+                    {
+                        after.Add(part);
+                        onLeft.Add(part);
+                    }
                 foreach (Solid part in right) if (part.Volume() >= SpeckShare * _volume) after.Add(part);
             }
             if (cutOff < minimumShare * _volume) return false;
             _pieces.Clear();
             _pieces.AddRange(after);
+            _left.Clear();
+            _left.UnionWith(onLeft);
             return true;
         }
+
+        /// <summary>Whether the last cut left this piece to the left of its line.</summary>
+        public bool IsLeft(Solid piece) => _left.Contains(piece);
 
         /// <summary>How many pieces are at least this share of the item. Smaller ones are crumbs: nobody can be served with them.</summary>
         public int CountPieces(double smallestShare)

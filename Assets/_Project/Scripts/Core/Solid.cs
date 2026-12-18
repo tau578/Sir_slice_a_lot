@@ -22,9 +22,21 @@ namespace SliceALot.Core
         /// <summary>The average normal of each cut: the cut itself may be curved.</summary>
         public readonly List<Vector3> CutNormals = new();
         /// <summary>What is inside, if it is cheese; null for everything else. All the pieces share it.</summary>
-        public CheeseBody Body;
+        public IRind Body;
 
         public int TriangleCount => Faces.Count;
+
+        /// <summary>Adds a loose part: the two share no vertices, and one line cuts both.</summary>
+        public void Append(Solid part)
+        {
+            int first = Positions.Count, cuts = CutNormals.Count;
+            Positions.AddRange(part.Positions);
+            RindNormals.AddRange(part.RindNormals);
+            Openness.AddRange(part.Openness);
+            foreach (int vertex in part.Triangles) Triangles.Add(first + vertex);
+            foreach (int face in part.Faces) Faces.Add(face == Rind ? Rind : cuts + face);
+            CutNormals.AddRange(part.CutNormals);
+        }
 
         public int AddVertex(Vector3 position, Vector3 rindNormal, float openness = 1f)
         {

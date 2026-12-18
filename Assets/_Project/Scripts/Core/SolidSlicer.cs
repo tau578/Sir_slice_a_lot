@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// A cut along the view by a line on the screen, straight or curved. The side of each vertex
+    /// A cut along the view by a line on the screen, straight or curved. The solid may have loose parts. The side of each vertex
     /// is set by parity: a mesh edge crossed by the line joins different sides.
     /// So only what the line passed over is cut, and the pieces are always closed.
     /// </summary>
@@ -19,7 +19,7 @@ namespace SliceALot.Core
 
         /// <summary>
         /// The ends of the line must be outside the silhouette. Returns connected pieces; a concave solid
-        /// can give more than two. If the line did not divide the solid, both lists are empty.
+        /// can give more than two. If everything is on one side of the line, both lists are empty.
         /// </summary>
         public static void Cut(Solid solid, Viewpoint viewpoint, IReadOnlyList<Vector2> line, List<Solid> left, List<Solid> right)
         {
@@ -47,7 +47,7 @@ namespace SliceALot.Core
                     for (int i = 0; i < knife.Count; i++) knife[i] += new Vector2(1.3e-5f, 0.7e-5f);
                 isLeft = FindSides(solid, view, knife, crossings);
             }
-            if (isLeft == null || crossings.Count == 0) return;
+            if (isLeft == null || Array.TrueForAll(isLeft, side => side == isLeft[0])) return;
 
             var surface = new CutSurface(viewpoint, knife, (nearest + farthest) * 0.5f);
             var leftSide = new Side(solid);
@@ -179,17 +179,43 @@ namespace SliceALot.Core
                     flipped[rootA] = differ;
                 }
 
+            // Every loose part takes its side from its own first crossing, or from where it lies if the line passed it by.
             var sides = new bool[view.Length];
-            for (int i = 0; i < sides.Length; i++) sides[i] = Find(i).flip;
+            var turned = new Dictionary<int, bool>();
             foreach (Crossing first in crossings.Values)
             {
+                (int root, bool flip) = Find(first.A);
+                if (turned.ContainsKey(root)) continue;
                 Vector2 p = knife[first.Segment], q = knife[first.Segment + 1];
-                bool aIsLeft = Plane2D.Side(p, q, view[first.A]) > Plane2D.Side(p, q, view[first.B]);
-                if (sides[first.A] != aIsLeft)
-                    for (int i = 0; i < sides.Length; i++) sides[i] = !sides[i];
-                break;
+                turned.Add(root, flip != Plane2D.Side(p, q, view[first.A]) > Plane2D.Side(p, q, view[first.B]));
+            }
+            for (int i = 0; i < sides.Length; i++)
+            {
+                (int root, bool flip) = Find(i);
+                if (!turned.TryGetValue(root, out bool turn)) turned.Add(root, turn = flip != IsLeft(knife, view[i]));
+                sides[i] = flip != turn;
             }
             return sides;
+        }
+
+        /// <summary>Which side of the line a point lies on; the ends of the line go on straight.</summary>
+        static bool IsLeft(List<Vector2> knife, Vector2 p)
+        {
+            float nearest = float.PositiveInfinity, sharpest = 0f;
+            bool left = false;
+            for (int i = 0; i + 1 < knife.Count; i++)
+            {
+                Vector2 a = knife[i], way = knife[i + 1] - a;
+                float length = way.magnitude;
+                if (length == 0f) continue;
+                float along = Vector2.Dot(p - a, way) / length, side = (float)Plane2D.Side(a, knife[i + 1], p) / length;
+                float beyond = Mathf.Max(i == 0 ? 0f : -along, i + 2 == knife.Count ? 0f : along - length, 0f);
+                float distance = new Vector2(beyond, side).magnitude;
+                // Two segments share a corner: the one that looks at the point more squarely knows the side.
+                if (distance > nearest + 1e-6f || (distance > nearest - 1e-6f && Mathf.Abs(side) <= sharpest)) continue;
+                (nearest, sharpest, left) = (distance, Mathf.Abs(side), side > 0f);
+            }
+            return left;
         }
 
         /// <summary>Whether the line crossed the edge an odd number of times.</summary>

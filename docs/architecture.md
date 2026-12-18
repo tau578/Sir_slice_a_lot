@@ -36,11 +36,15 @@ docs/              the wiki
 | `PolygonTriangulator` | Filling the cut: several outlines, holes |
 | `CheeseGenerator`, `CheeseShape` | Shape by number: the same number always gives the same cheese |
 | `CheeseBody` | The formula of one cheese: wheel, sliced sides, eyes. All its pieces keep it, so any point of a cut knows how deep under the rind it lies |
+| `IRind` | What the rind asks of a body: how deep a point lies. `CheeseBody` and the letters of the title have it |
+| `TitleWord`, `TitleGlyphs` | The title of the game as letters of cheese: a solid of several loose parts, and a box round it for the knife. The outlines of the letters are data, made from Rubik Black by a script |
 | `Carving` | One item and all its pieces in the same coordinates: one line cuts them all. Counts the pieces without crumbs |
 | `ItemKind`, `ItemGenerator` | Everything that is cut, by kind and number |
 | `RoundOne` | The customer of order 7 as one lump, which part of him a point belongs to, for the colours, and where his eyes are, for the pupils |
 | `ImplicitMesher` | A closed mesh from a formula of the shape (marching tetrahedra) |
 | `FairShare` | Who gets which piece, and the error, using the formula from the brief. `SortEqualShares`: people owed the same get their pieces from left to right |
+| `Points` | The points for an error, see [leaderboard.md](art/leaderboard.md#points) |
+| `BestGames` | The five best games with their dates, and how they are written into one line of text |
 | `ErrorStep` | Which step of the [customers' lines](art/verdicts.md) an error belongs to |
 | `Dial` | The angle of the needle on a kitchen scale |
 
@@ -88,7 +92,7 @@ The shape, timing and scale values are saved in the scene: change them in the in
 
 1. On press, `CuttingBoard` stores a `Viewpoint` and builds a `Silhouette` of the whole item. The cheese and the camera do not move during a swipe.
 2. `KnifeStroke` moves the knife in steps of 0.003 (about 5 pixels), so a fast swipe cannot jump over the cheese. Once the silhouette has been crossed, it returns a line with both ends outside.
-3. `Carving` passes every piece to `SolidSlicer`, which splits the vertices into two sides by parity: a mesh edge crossed by the line joins different sides. The line does not have to be extended past the cheese, and the pieces are closed whatever its shape. A concave cheese can give more than two pieces.
+3. `Carving` passes every piece to `SolidSlicer`, which splits the vertices into two sides by parity: a mesh edge crossed by the line joins different sides. The line does not have to be extended past the cheese, and the pieces are closed whatever its shape. A concave cheese can give more than two pieces. A part that the line does not touch, such as a letter of the title, goes to the side it lies on.
 4. `Prototype`: the two largest go to the pans. `Progression`: `FairShare.Assign` chooses the pieces. The rest count as crumbs.
 5. `FairShare` computes the error, and the labels show it after `weighTime`.
 

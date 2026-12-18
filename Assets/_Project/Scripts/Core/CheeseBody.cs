@@ -7,7 +7,7 @@ namespace SliceALot.Core
     /// What a cheese is made of, as a formula: a wheel with a rind, sides sliced off with a knife and round eyes. The pieces keep it
     /// after a cut, so any point of a new cut knows how deep under the rind it lies.
     /// </summary>
-    public sealed class CheeseBody
+    public sealed class CheeseBody : IRind
     {
         // Blunted edges: a razor-sharp one would come out jagged on the mesh.
         const float EdgeSoftness = 0.035f;

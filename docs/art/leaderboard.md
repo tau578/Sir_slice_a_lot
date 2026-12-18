@@ -24,7 +24,7 @@ The pictures show the nine orders of the present row. The places and sizes of th
 
 ## Points
 
-`points = round(1000 × 0.5^(E / 0.05))`, where `E` is the error from `FairShare.cs`, see [design.md](../design.md). The same rule for all nine orders: 1000 at most for one, 9,000 for a game. The 9,000 follows from the formula and the number of orders; Sergei did not approve it separately. The Moon is not weighed and gives nothing. Not in the code yet.
+`points = round(1000 × 0.5^(E / 0.05))`, where `E` is the error from `FairShare.cs`, see [design.md](../design.md). The same rule for all nine orders: 1000 at most for one, 9,000 for a game. The 9,000 follows from the formula and the number of orders; Sergei did not approve it separately. The Moon is not weighed and gives nothing. In the code: `Points.cs` in `SliceALot.Core`.
 
 | Error | Points |
 |---|---|
