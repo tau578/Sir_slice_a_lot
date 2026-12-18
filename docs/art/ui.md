@@ -31,7 +31,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 
 ## Tasks
 
-Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Line 7 is new since the robbers replaced the pirates and is not approved yet; the picture still shows the old one. Orders and shares are in [story.md](../story.md#orders).
+Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Line 7 is newer: Sergei wrote it when the robbers replaced the pirates, and the picture still shows the old one. Orders and shares are in [story.md](../story.md#orders).
 
 | No. | Russian | English |
 |---|---|---|
@@ -41,10 +41,12 @@ Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The
 | 4 | Льву вдвое больше | Twice as much for the lion |
 | 5 | Теперь нас трое | There are three of us now |
 | 6 | Одеяло. Пополам. | The blanket. In half. |
-| 7 | Самородок. По заслугам. **[proposal]** | The nugget. As earned. **[proposal]** |
+| 7 | На троих, пожалуйста. И без лишних вопросов. | Three ways, please. And no questions asked. **[proposal]** |
 | 8 | Остров. На шестерых. | The island. Six ways. |
 | 9 | Галактику. Пополам. | The galaxy. In half. |
 | Moon | Луну. Сколько не жалко. | The Moon. Help yourself. |
+
+Line 7 does not name the shares: the fractions in front of the robbers do. It is too long for one line even at size 30 (an estimate from the number of letters). **[proposal]** The first sentence is the task at full size, the second goes below it in small text, like "2 pieces of 3"; when pieces are missing, that message replaces both.
 
 ## Shared rules for every screen
 
@@ -59,7 +61,7 @@ Taken from the approved mock-ups. Sizes are given for a window height of 720.
 
 ## Languages and long strings
 
-- The longest task takes 540 of the 700 free on the counter at size 39-44; none of the tasks above goes lower. A longer one shrinks to 30 at most, then it is rewritten.
+- The longest task takes 540 of the 700 free on the counter at size 39-44; none of the tasks above goes lower, except line 7, which takes two lines. A longer one shrinks to 30 at most, then it is rewritten.
 - The task and its dashes are centred together, so both languages stay in the middle.
 - The button is wide enough for both languages and does not change size.
 
