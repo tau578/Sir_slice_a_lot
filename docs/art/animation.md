@@ -63,6 +63,27 @@ What changed from the [first draft](clay-6-transition.jpg):
 
 Still to make, by the same rules, once these customers are drawn: the dragon to four musketeers, the musketeers to a huge lion and a tiny mouse. The order is in [story.md](../story.md).
 
+## Customers waiting and reacting
+
+**Waiting for Sergei's choice** of manner, shown on the twins:
+
+- **A. Quiet.** Only the eyes, the brows and the head act.
+- **B. Big [proposal], recommended.** The whole body acts. While the customers wait they are calmer than after the scale. In the main menu no text judges the cut ([main-menu.md](main-menu.md)), so the reaction has to read at a glance.
+
+| Scene | A. Quiet | B. Big |
+|---|---|---|
+| Waiting, 72 frames | Glances at the other twin, a tilt of the head, blinking | One drums fingers and stretches to look over the cheese; the other sniffs it, licks lips, rubs hands |
+| Equal shares, 36 frames | They look at each other and nod twice | Two jumps with raised arms, then a high five |
+| A little off, 36 frames | One squints at the other's piece, the other looks away and whistles | One reaches for the other's piece, the other shields it |
+| Far off, 36 frames | One turns away with closed eyes and peeks, the other is smug | One clutches at the head, sinks behind the counter and rises glaring, the other laughs |
+
+Rules for both manners, **[proposal]**:
+
+- The first 6 frames after the scale stops, 0.5 s, everybody holds still. Then the reaction starts.
+- The two customers never move in step, except when they are happy together.
+- Poses are held for 2 frames or longer; a reaction lasts 3 s and can be interrupted by the "next" button.
+- While the player is drawing the cut, the waiting customers stop fidgeting and follow the knife with their eyes. **[not verified]**, not in the mock-up.
+
 ## Topics
 
 | Topic | Status |
