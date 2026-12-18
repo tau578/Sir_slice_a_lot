@@ -27,7 +27,7 @@ Scoring: `E = 1 − Σ min(share, goal)`. Neither scene has points.
 
 ## The whole game in a row
 
-Scene `Progression.unity`: ten orders, the epilogue and the list of errors, all in grey. The code keeps the table of orders in `Order.cs`; the row is the one in [story.md](story.md#orders). The cut itself works as described above. What is different:
+Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all in grey. The code keeps the table of orders in `Order.cs`; the row is the one in [story.md](story.md#orders). The cut itself works as described above. What is different:
 
 1. The order is written at the top: number, customers, what they ask for. Below are the planned cuts left, the pieces made and needed, and a hint.
 2. An order has 1, 2 or 3 planned cuts, and [more if there are not enough pieces](#when-the-cutting-ends). After a cut that is not the last, the pieces open for a moment, close again and leave a thin seam. They stay in place and rotate together. **[proposal]**
@@ -35,9 +35,9 @@ Scene `Progression.unity`: ten orders, the epilogue and the list of errors, all 
 4. The 2% for a graze is counted from the whole item, over all pieces. A piece that would lose less than 0.2% of the item stays whole; specks under 0.05% are thrown away.
 5. After the last cut everything goes to be weighed by itself. 1:1 orders use the two pans. In the others every customer has their own [kitchen scale](#kitchen-scales).
 6. Each label shows who it is, the share received and the share owed. Pieces are handed out in the way that gives the smallest error; equal shares go from left to right. Extra pieces lie on the table with their own label and count as an error.
-7. "Next" starts the next order. In the epilogue there is no scale, percentage or score: the cut Moon hangs for 2 s, then the ten errors and "Again" appear. "Again" gives new shapes.
+7. "Next" starts the next order. In the epilogue there is no scale, percentage or score: the cut Moon hangs for 2 s, then the nine errors and "Again" appear. "Again" gives new shapes.
 
-In Play Mode the keys 1–9 and 0 open an order, 0 is the tenth, and the minus opens the epilogue. Orders that were skipped have no error in the list.
+In Play Mode, here and in `Game.unity`, the keys 1–9 open an order and 0 opens the epilogue; the minus does nothing any more. Orders that were skipped have no error in the list.
 
 ### When the cutting ends
 
@@ -73,30 +73,31 @@ Before the pieces land, the needle shows "nothing received". When the piece land
 | Crooked cheese | A chunk of a wheel, as [below](#the-shape-of-the-cheese) | 5.1% |
 | Blanket | Thick sheet with folds, one corner turned over | 5.1% |
 | The round one | One solid lump: no neck, shoulders up to the cheeks, arms pressed to the sides | 9.3% |
-| Nugget | Long lump with flat faces and one thick end; its pieces are laid on the cut, like cheese | 8.6% |
+| Nugget | Long lump with flat faces, one thick end and low knobs all over; its pieces are laid on the cut, like cheese | 8.2% |
 | Island | Flat land, a mountain to one side and a hill | 14.3% |
-| Galaxy | Disc with raised spiral arms; one side is wider and thicker | 6.5% |
-| Moon | Ball with craters | 1.9% |
+| Moon | Ball covered with craters of three sizes with raised rims, and one chipped place | 1.1% |
 
-Measured on 2026-12-18 outside the editor: 72 cuts of each item, three random straight cuts per shape; the nugget, added later, got 240 cuts, six per shape, and the two cheeses, remade later, 200 cuts each, one per shape. The measuring script is not in the repository. This is a calculation, not player behaviour. The nugget and the island are never divided in half in the game, so read their numbers only as "how lopsided it is". The round one was measured separately in the editor, 120 cuts, six per shape; he is divided in four, not in half, see [neverhood.md](art/neverhood.md#the-row-of-orders).
+Measured on 2026-12-18 outside the editor: 72 cuts of the blanket and of the island, three random straight cuts per shape, and 200 cuts of each cheese, one per shape. The nugget and the Moon were remade after playtest 1 and measured again the same day, six cuts per shape: 4800 cuts of the nugget and 1200 of the Moon. As a check, 1200 cuts of the island gave 14.6%. The measuring script is not in the repository. This is a calculation, not player behaviour. The nugget and the island are never divided in half in the game, so read their numbers only as "how lopsided it is". The round one was measured separately in the editor, 120 cuts, six per shape; he is divided in four, not in half, see [neverhood.md](art/neverhood.md#the-row-of-orders).
 
-- The galaxy was first 3.7%, easier than an ordinary cheese, so it was made more lopsided.
-- The nugget was first 5.4%, no harder than crooked cheese, so one end was made thicker. The pirate ship it replaced was 23.6%, and most cuts at random angles left loose bits of sail.
-- **No gaps in the silhouette.** The cut ends as soon as the knife comes out, if at least 2% is cut off by then. Random straight swipes that ended in a gap with more of the item ahead, from the starting view: the ship 73 of 206, the nugget 0 of 223, the island 0 of 202. From random sides: the nugget 0 of 423, the island 3 of 414, the blanket 1 of 395. The crooked cheese: 1 of 470 from the starting view, with a tiny edge ahead, and 0 of 470 from random sides. The round one, random straight lines from the starting view: 5 of 800. Every line from head to foot within 0.08 of his middle is clear, and the lines that make four equal parts lie at about 0.06, 0 and 0.06; a test checks this.
+- The nugget was first 5.4%, no harder than crooked cheese, so one end was made thicker: 8.6%. The knobs, added to make it look like gold, changed almost nothing: measured again in the same way, the nugget without them has 8.4%.
+- The first Moon, with twelve craters without rims in random places, was 1.9%. Now there are 26, spread evenly over the whole ball. The Moon is not weighed, so this changes nothing for the player.
+- The pirate ship, which the nugget replaced, was 23.6%, and most cuts at random angles left loose bits of sail.
+- **No gaps in the silhouette.** The cut ends as soon as the knife comes out, if at least 2% is cut off by then. Random straight swipes that ended in a gap with more of the item ahead, from the starting view: the ship 73 of 206, the nugget with knobs 0 of 800 (without them 0 of 223), the island 0 of 202. From random sides: the nugget with knobs 1 of 800 (without them 0 of 423), the island 3 of 414, the blanket 1 of 395. The crooked cheese: 1 of 470 from the starting view, with a tiny edge ahead, and 0 of 470 from random sides. The round one, random straight lines from the starting view: 5 of 800. Every line from head to foot within 0.08 of his middle is clear, and the lines that make four equal parts lie at about 0.06, 0 and 0.06; a test checks this.
 
 ## The game in the agreed look
 
 Scene `Assets/_Project/Stage/Game.unity`, put together from the test scenes. The orders, shares, cuts, items and the rule for [when the cutting ends](#when-the-cutting-ends) are the same as in `Progression.unity`. What is different:
 
 1. **The motion** is the one of [animation.md](art/animation.md): the item falls on the counter, the player marks the line, the Sir saws along it, the hands bring the scale, the customers react. 1:1 orders for two use the pans, the others kitchen scales.
-2. **The customers** stand on both sides of the item, and behind their own scale when it is weighed. While they wait they blink and look at the item, while the knife moves they watch it.
+2. **The customers** stand on both sides of the item, and behind their own scale when it is weighed. While they wait they blink and look at the item, while the knife moves they watch it. Those in the back row cannot reach the counter, so they wait with their hands on their hips and twirl the moustache, or with crossed arms and touch the hat: two of the musketeers, the safecracker and two of the kings. The poses are in `Assets/_Project/Stage/Scripts/Stances.cs`.
 3. **The words** stand on the front of the counter: the task, a dash for every planned cut, the fractions for unequal shares. If somebody has nothing, "Not enough for everyone" says how many pieces there are.
 4. **The result**: the percentages, "Off by", the [customers' line](art/verdicts.md), the button. Below 1% only the line.
 5. **The reactions** have the limits of decision 58. With more than two customers each reacts to their own share: whoever is owed more looks for the one who got the most too much, and whoever has about the right share looks on. **[proposal]**
 6. **Order 7**: every piece of the round one grows into a whole one, as large as the piece. **[proposal]** for the moment when it happens: when the scale has begun to swing.
 7. Extra pieces fall on the cutting board and leave with it. They still count as an error.
-8. The time of day changes every three orders, the galaxy and the Moon come at night. The [gifts](story.md) of everybody who has left stand on the shelves.
+8. The time of day changes every three orders: 1–3 are in the morning, 4–6 in the day, 7–9 in the evening. The night comes only with the Moon. The [gifts](story.md) of everybody who has left stand on the shelves.
 9. The same customers' line does not come back until all the others of its step have been said.
+10. The nugget has its own metal material, `StageGold.mat`; everything else that is not cheese is plain clay.
 
 Not there yet: the [transition](art/animation.md#transition-between-customers), instead of which the customers sink behind the counter; the [points and the receipt](art/leaderboard.md); the [main menu](art/main-menu.md) with the palettes; sound.
 
