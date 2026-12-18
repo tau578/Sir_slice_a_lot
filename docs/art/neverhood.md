@@ -5,7 +5,7 @@
 ## Agreed
 
 - **The customer** is the round one, alone.
-- **What is cut** is the customer himself, in four equal parts with three cuts. The first version was three parts with two cuts.
+- **What is cut** is the customer himself, in four equal parts with three cuts. The first version was three parts with two cuts. All three cuts have to be made, even if there are four pieces after two.
 - **The background stays ours**: the usual shop and town. The black void and the land of the game are out, so the tribute is in the customer and his joke.
 - **The place: order 7.** Sergei also swapped two of the agreed orders: the husband and wife are now 5, the dragon with three heads is 6. The robbers become 8, the kings 9, the aliens 10.
 
@@ -44,7 +44,9 @@ Four musketeers in order 3 are divided with two crossing cuts. Here three cuts a
 - three cuts that do not cross give exactly four pieces;
 - two crossing cuts give four, and the third then makes at least a fifth. Extra pieces go to nobody and count as an error.
 
-**[proposal]** Keep the rule: it is what is new in this order. The hint at the bottom has to warn the player, for example "Три разреза, четыре куска" / "Three cuts, four pieces". In the story a fifth piece can grow into a fifth one whom nobody invited.
+**All three cuts are obligatory** (Sergei, 2026-12-18): the player starts from the number of cuts he has to make, otherwise there are too many combinations. So the present rule stays, without an exception for this order.
+
+**[proposal]** The hint at the bottom warns the player, for example "Три разреза, четыре куска" / "Three cuts, four pieces". In the story a fifth piece can grow into a fifth one whom nobody invited.
 
 ## The row of orders
 
@@ -77,7 +79,7 @@ This is a calculation, not player behaviour, and the script is not in the reposi
 | [ui.md](ui.md) | The line in both languages |
 | [art.md](../art.md) | The gift in the list, ten gifts, the spouses' and the dragon's in the new order; the four times of day are counted from 0, 3, 6 and 9 orders |
 | [leaderboard.md](leaderboard.md) | One more line in the receipt, the spouses before the dragon, 10,000 points at most instead of 9,000 |
-| [decisions.md](../decisions.md) | A row for this order and the swap; decisions 24, 41 and 42 speak of nine |
+| [decisions.md](../decisions.md) | A row for this order, the swap and the three obligatory cuts; decisions 24, 41 and 42 speak of nine |
 | [status.md](../status.md) | The discussion is closed |
 
 In the game: `Order.cs`, `Texts.cs`, a new solid for the lump, a place on the shelves.
