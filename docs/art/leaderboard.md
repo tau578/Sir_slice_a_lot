@@ -1,15 +1,13 @@
 # Leaderboard and results
 
-**Status: the receipt and the points formula are chosen (Sergei, 2026-12-18).** The screens redrawn for nine orders wait for his approval; everything marked **[proposal]** is not approved yet.
+**Status: approved (Sergei, 2026-12-18): the receipt, the points formula, the screens below and a list of your own games only.** What is still marked **[proposal]** was not part of that approval. Nothing here is in Unity yet.
 
 ## Agreed
 
 - **The final screen is a shop receipt** (Sergei, 2026-12-18): every order is a line, the total is at the bottom, the best games hang beside it. Chosen out of three first drafts: [B](leaderboard-b-receipt.jpg). Not taken: [A, a board](leaderboard-a-board.jpg), [C, the cut cheeses on the counter](leaderboard-c-counter.jpg) ([en](leaderboard-c-counter-en.jpg)). The drafts show the old seven orders.
 - **Points: every 5 percentage points of error halve them** (Sergei, 2026-12-18), see below.
-
-## Open question
-
-Does "leaderboard" mean your own best games in this browser ([decision 12](../decisions.md)) or a ranking shared by all players? A shared one needs a server, protection against cheating and names. The screens below show your own games, as decision 12 says; for a shared ranking the date becomes a name.
+- **The screens and their texts** (Sergei, 2026-12-18): [the end of the game](leaderboard-1-final-ru.jpg), [the other states](leaderboard-2-states.jpg).
+- **Only your own best games, kept in this browser** (Sergei, 2026-12-18). This confirms [decision 12](../decisions.md): no server, no names, no shared ranking.
 
 ## Points
 
@@ -29,7 +27,7 @@ Does "leaderboard" mean your own best games in this browser ([decision 12](../de
 - The 5 is to be tuned in playtests. The errors come from simple strategies that divide in half, not from people or the real shares.
 - **[proposal]** The points are computed from the exact error, not from the rounded one on the screen, and the total is the sum of the rounded points, so that the receipt adds up.
 
-## Screens **[proposal]**
+## Screens
 
 The numbers are placeholders, but the points and the total follow the formula. The palette is "Blue" from [palette.md](palette.md), the night and the mouse are from the approved [finale](animation.md#finale-the-sir-takes-the-moon-down), the rules for letters and buttons are from [ui.md](ui.md#shared-rules-for-every-screen). The stall is a stand-in: the [timber shop](../art.md#agreed) was chosen while these were being drawn.
 
@@ -64,7 +62,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | After an order | Мимо на 3,3 % | Off by 3.3% |
 | Credits | Автор: Сергей Воронов, Шрифт: Rubik | Made by Sergei Voronov, Typeface: Rubik |
 
-The sounds join the credits when there are any. The [main menu](main-menu.md) calls its link "Таблица лидеров" / "Leaderboard"; if the list stays your own, "Лучшие игры" / "Best games" is the more exact name.
+The sounds join the credits when there are any. **[proposal]** The [main menu](main-menu.md) calls its link "Таблица лидеров" / "Leaderboard"; since the list is your own, "Лучшие игры" / "Best games" is the more exact name.
 
 ## Type
 
