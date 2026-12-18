@@ -5,7 +5,8 @@
 ## Agreed
 
 - **The layout: at the sides of the cheese** (Sergei, 2026-12-18), [2, 3, 4 and 6 customers](customers-count-sides.jpg). Details are in [Layout](#layout).
-- The divorcing couple, the heirs, the robbers, the farmer with the tax office, and the [generals](clay-5-moon.jpg) are out (Sergei, 2026-12-18). The mock-ups on this page still show some of them.
+- The divorcing couple, the heirs, the farmer with the tax office, and the [generals](clay-5-moon.jpg) are out (Sergei, 2026-12-18). The mock-ups on this page still show some of them.
+- **The looks of all the customers** (Sergei, 2026-12-18): [dragon, lion and mouse, musketeers, kings](customers-count-sides.jpg), [husband and wife, aliens](customers-spouses-aliens.jpg), and the [robbers](customers-robbers.jpg) as in the earlier mock-up. Details are in [Who they are](#who-they-are). The pirates are out.
 - Between orders the Sir crumples the customers into a lump and models the next ones: [storyboard](clay-6-transition.jpg).
 
 ## Layout
@@ -20,9 +21,9 @@ Both variants with the new customers: [A, at the sides](customers-count-sides.jp
 | B. In a row, rejected | Everyone looks over a wall above the cheese. The easiest to count | The cheese is 27% smaller, the wall hides the bodies and the background, and a cut can pass over a face |
 
 - The dragon has one body behind the cheese and its necks go round it, so its heads are placed like separate customers.
-- **[proposal]** Size shows the share when the shares differ: the lion is about twice the mouse, and the captain, the boatswain and the parrot go down in size as 3:2:1 does.
+- **[proposal]** Size shows the share when the shares differ: the lion is about twice the mouse, and the boss, the safecracker and the lookout go down in size as 3:2:1 does.
 - **[proposal]** Feathers and hats of the front row lean towards the cheese, or they cover the faces behind.
-- The stall is one of the drafts in [art.md](../art.md), and cheese stands in for the ship and the island.
+- The stall is one of the drafts in [art.md](../art.md), and cheese stands in for the island. The second picture still shows the pirates, who are out.
 - Earlier pictures with customers who are now out: [3](customers-layout-3.jpg), [4](customers-layout-4.jpg), [6 at the sides](customers-layout-6-sides.jpg), [6 in a row](customers-layout-6-row.jpg).
 
 **At the scales [proposal].** The cheese is gone and the middle is free, so the customers step into one row, each behind their own piece, in the same order from left to right. [Six at the kitchen scales](customers-weigh-6.jpg). Which scales are used in which order: [art.md](../art.md#agreed).
@@ -35,18 +36,18 @@ Both variants with the new customers: [A, at the sides](customers-count-sides.jp
 
 The numbers are the orders in [story.md](../story.md); the order itself is a proposal.
 
-Pictures: [dragon, lion and mouse, pirates, musketeers, kings](customers-count-sides.jpg); [husband and wife, aliens](customers-spouses-aliens.jpg); [twins](twins-model-1-inspect.jpg).
+Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-sides.jpg); [robbers](customers-robbers.jpg); [husband and wife, aliens](customers-spouses-aliens.jpg); [twins](twins-model-1-inspect.jpg).
 
 | No. | Group | Look | Funny detail | State |
 |---|---|---|---|---|
 | 1 | Twins | Curls, plum jumpers, red bow ties | to discuss | from the accepted mock-ups; [first model](#the-twins-as-a-model) waits for Sergei |
-| 2, 5 | Dragon | Green, cream belly, red spikes, horns. One body, long necks, so that the cheese hides no head | Two heads at first, three when it returns; one stomach for all | chosen; draft look **[proposal]** |
-| 3 | Musketeers, 4 | Blue tabards with a white cross, big hats with feathers; four builds and four different moustaches | "One for all", but each wants his own cheese | chosen; draft look **[proposal]** |
-| 4 | Lion and mouse | A huge dark mane and a tiny grey mouse with big ears. The lion is red-brown, because yellow belongs to the cheese | Literally the lion's share | chosen; draft look **[proposal]** |
-| 6 | Husband and wife | He: striped pyjamas, big moustache, nightcap with a bobble. She: pink nightdress and hair curlers | Each holds an end of the patchwork blanket | chosen; draft look **[proposal]** |
-| 7 | Pirates: captain, boatswain, parrot | Captain: black beard, eyepatch, hat with a skull. Boatswain: thin, striped shirt, bandana. Parrot: red and blue, with angry brows | The parrot gets a share too | draft look **[proposal]** |
-| 8 | Kings, 6 | One colour each, white fur collars and one absurd crown each: tall spikes, balls, three crowns stacked, a tiny one, horns, a castle. Invented: no real flags or national dress | All six kingdoms fit on the counter | chosen; draft look **[proposal]** |
-| 9 | Aliens, 2 **[proposal]** | Pale turquoise, one big eye, two antennae with rings | The same plum jumpers and red bow ties as the twins of order 1, and just as alike **[proposal]** | chosen; draft look and number are a **[proposal]** |
+| 2, 5 | Dragon | Green, cream belly, red spikes, horns. One body, long necks, so that the cheese hides no head | Two heads at first, three when it returns; one stomach for all | approved |
+| 3 | Musketeers, 4 | Blue tabards with a white cross, big hats with feathers; four builds and four different moustaches | "One for all", but each wants his own cheese | approved |
+| 4 | Lion and mouse | A huge dark mane and a tiny grey mouse with big ears. The lion is red-brown, because yellow belongs to the cheese | Literally the lion's share | approved |
+| 6 | Husband and wife | He: striped pyjamas, big moustache, nightcap with a bobble. She: pink nightdress and hair curlers | Each holds an end of the patchwork blanket | approved |
+| 7 | Robbers: boss, safecracker, lookout | Black jumpers with white stripes, black masks, from the [mock-up](clay-4-robbers.jpg). **[proposal]** Boss: the long nose and the red fez. Safecracker: the moustache and the blue cap. Lookout: the green beret | Thieves who demand a fair division. **[proposal]** The lookout watches the street, not the scale | approved; who is who and the sizes are a **[proposal]**, shown in the [new picture](customers-robbers.jpg) |
+| 8 | Kings, 6 | One colour each, white fur collars and one absurd crown each: tall spikes, balls, three crowns stacked, a tiny one, horns, a castle. Invented: no real flags or national dress | All six kingdoms fit on the counter | approved |
+| 9 | Aliens, 2 **[proposal]** | Pale turquoise, one big eye, two antennae with rings | The same plum jumpers and red bow ties as the twins of order 1, and just as alike **[proposal]** | look approved; the number is a **[proposal]** |
 
 ## The twins as a model
 
