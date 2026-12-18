@@ -1,29 +1,37 @@
-# Арт-стайл
+# Art style
 
-**Статус: направление выбрано, детали обсуждаем.** До полного согласования сцена серая, ассеты не генерируем.
+**Status: the direction is chosen, the details are under discussion.** Until everything is agreed the scene stays grey and we do not generate assets.
 
-## Что уже задано брифом
+## What the brief already fixes
 
-- Один экран и один прилавок на всю игру; клиенты растут от близнецов до сверхдержав.
-- Объём сыра должен читаться на глаз. Свет и фактура не имеют права обманывать.
-- Все дырки видны снаружи, скрытых полостей нет.
-- Финал: Луна с кратерами и сколом на том же месте, где лежал сыр.
+- One screen and one counter for the whole game; the customers grow from twins to superpowers.
+- The volume of the cheese must be readable by eye. Light and texture have no right to deceive.
+- All holes are visible from outside; there are no hidden cavities.
+- Finale: the Moon, with craters and a chipped area, in the same place where the cheese lay.
 
-## Что нужно решить
+## What has to be decided
 
-1. Стиль одной фразой и 2–3 референса.
-2. Палитра: 5–6 цветов с ролями и один акцент.
-3. Свет и время суток. Меняются ли они к финалу?
-4. Клиенты: 3D-фигуры, плоские вырезки или только руки за прилавком?
-5. Видно ли самого Сэра и его нож?
-6. Шрифт и характер интерфейса.
+1. The style in one phrase, and 2–3 references.
+2. Palette: 5–6 colours with roles, and one accent.
+3. Light and time of day. Do they change towards the finale?
+4. Customers: 3D figures, flat cut-outs, or only hands behind the counter?
+5. Do we see the Sir himself and his knife?
+6. The font and the character of the UI.
 
-## Согласовано
+## Agreed
 
-- **Направление: пластилин** (Сергей, 18.12.2026). Кукольный мультфильм, слепленный руками. Выбран из трёх, черновики: [заказ](art/b-clay-order.jpg), [Луна](art/b-clay-moon.jpg).
+- **Direction: plasticine** (Sergei, 2026-12-18). A puppet cartoon modelled by hand. Chosen out of three; drafts: [order](art/b-clay-order.jpg), [Moon](art/b-clay-moon.jpg).
 
-- **Референсы** (назвал Сергей, 18.12.2026): The Neverhood, «Пластилиновая ворона», «Падал прошлогодний снег», «Уоллес и Громит», «Побег из курятника».
+- **References** (named by Sergei, 2026-12-18): The Neverhood, "Plasticine Crow", "Last Year's Snow Was Falling", "Wallace & Gromit", "Chicken Run".
 
-- **Общий вид** принят по макетам (Сергей, 18.12.2026): [осмотр](art/clay-1-inspect.jpg), [весы](art/clay-2-weigh.jpg), [превращение клиентов](art/clay-3-morph.jpg), [грабители](art/clay-4-robbers.jpg), [Луна](art/clay-5-moon.jpg). Грубая лепка как в The Neverhood и у Татарского, глаза и брови как у Aardman, лавка в чёрной пустоте.
+- **The overall look** was accepted from mock-ups (Sergei, 2026-12-18): [inspection](art/clay-1-inspect.jpg), [scale](art/clay-2-weigh.jpg), [customers transforming](art/clay-3-morph.jpg), [robbers](art/clay-4-robbers.jpg), [Moon](art/clay-5-moon.jpg). Rough modelling as in The Neverhood and in Tatarsky's films, eyes and eyebrows as in Aardman's, a shop in a black void.
 
-Точная палитра, свет, анимация, интерфейс, способ делать ассеты и эталонный кадр ещё обсуждаются.
+## Waiting for approval
+
+**The transition between customers**, a draft in a separate scene, `Assets/_Project/ClayTransition/ClayTransition.unity`: [storyboard](art/clay-6-transition.jpg). The Sir's hands push the twins into one lump, knead it and tear it in two, and a groom and a bride come out. The hat, the veil and the cheese fall from above. The figures change 12 times per second; the cheese falls smoothly. It lasts 4.5 s.
+
+- Each frame is a separate model: 40 models, a 71 MB file. This will not do for a browser: it is a test of the motion, not a way to make assets.
+- The figures are modelled from `Editor/transition.json`. After editing it: Tools → Sir Slice-a-lot → "Перелепить переход между клиентами" ("Remodel the transition between customers"), about a minute.
+- The transition is not connected to the game (`Prototype.unity`).
+
+The exact palette, light, animation, UI, the way to make assets and the reference frame are still under discussion.

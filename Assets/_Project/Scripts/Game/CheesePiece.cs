@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 
 namespace SliceALot.Game
 {
-    /// <summary>Кусок сыра на сцене: целая головка или то, что осталось после разреза.</summary>
+    /// <summary>A piece of cheese in the scene: the whole wheel or what is left after a cut.</summary>
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public sealed class CheesePiece : MonoBehaviour
     {
@@ -21,7 +21,7 @@ namespace SliceALot.Game
             return piece;
         }
 
-        /// <summary>Насколько кусок опускается ниже своего центра при таком повороте.</summary>
+        /// <summary>How far the piece reaches below its centre at this rotation.</summary>
         public float DepthBelowPivot(Quaternion rotation)
         {
             float lowest = float.PositiveInfinity;
@@ -36,7 +36,7 @@ namespace SliceALot.Game
             var normals = new List<Vector3>(solid.RindNormals);
             var rind = new List<int>(solid.Triangles.Count);
             var flesh = new List<int>();
-            // Вершины среза отдельные: на кромке с коркой остаётся резкая грань, а сам срез гладкий.
+            // The cut has its own vertices: the edge with the rind stays sharp while the cut itself is smooth.
             var fleshVertices = new Dictionary<(int vertex, int face), int>();
 
             for (int t = 0; t < solid.TriangleCount; t++)

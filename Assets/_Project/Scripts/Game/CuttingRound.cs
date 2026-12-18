@@ -7,12 +7,12 @@ using UnityEngine;
 
 namespace SliceALot.Game
 {
-    /// <summary>Одна попытка: осмотр, разрез, весы, результат, новая форма.</summary>
+    /// <summary>One attempt: inspection, cut, scale, result, new shape.</summary>
     public sealed class CuttingRound : MonoBehaviour
     {
         static readonly double[] Halves = { 1, 1 };
 
-        [Header("Сцена")]
+        [Header("Scene")]
         [SerializeField] Camera view;
         [SerializeField] Transform cheeseAnchor;
         [SerializeField] Transform crumbPlace;
@@ -25,18 +25,18 @@ namespace SliceALot.Game
         [SerializeField] Material rind;
         [SerializeField] Material flesh;
 
-        [Header("Форма")]
+        [Header("Shape")]
         [SerializeField] CheeseShape shape = CheeseShape.Default;
-        [Tooltip("Номер первой формы; 0 — случайный"), SerializeField] int firstSeed;
+        [Tooltip("Number of the first shape; 0 is random"), SerializeField] int firstSeed;
 
-        [Header("Осмотр")]
-        [Tooltip("Поворот в градусах, если протянуть мышь на высоту экрана"), SerializeField] float degreesPerScreen = 300f;
+        [Header("Inspection")]
+        [Tooltip("Rotation in degrees when the mouse is dragged by the height of the screen"), SerializeField] float degreesPerScreen = 300f;
 
-        [Header("Нож")]
-        [Tooltip("Хвост следа, пока нож не вошёл в сыр; высота экрана равна 0,63"), SerializeField] float tailLength = 0.2f;
-        [Tooltip("Меньший кусок меньше этой доли: нож только задел край, разреза нет"), SerializeField] float minimumShare = 0.02f;
+        [Header("Knife")]
+        [Tooltip("Tail of the trail until the knife enters the cheese; the screen height is 0.63"), SerializeField] float tailLength = 0.2f;
+        [Tooltip("If the smaller piece is below this share, the knife only grazed the edge and there is no cut"), SerializeField] float minimumShare = 0.02f;
 
-        [Header("Время, секунды")]
+        [Header("Time, seconds")]
         [SerializeField] float splitTime = 0.35f;
         [SerializeField] float splitHold = 0.35f;
         [SerializeField] float travelTime = 0.8f;
@@ -91,7 +91,7 @@ namespace SliceALot.Game
             _attempt++;
             _startedAt = Time.time;
             cheeseAnchor.rotation = Quaternion.identity;
-            _cheese = CheesePiece.Create("Сыр", CheeseGenerator.Create(_seed, shape), rind, flesh);
+            _cheese = CheesePiece.Create("Cheese", CheeseGenerator.Create(_seed, shape), rind, flesh);
             _cheese.transform.SetParent(cheeseAnchor, false);
 
             scale.Clear();
@@ -101,11 +101,11 @@ namespace SliceALot.Game
             StartCoroutine(GiveKnife());
         }
 
-        // Силуэт сыра считается в начале взмаха, поэтому камера к этому моменту должна стоять.
+        // The silhouette is computed at the start of a swipe, so the camera must have stopped by then.
         IEnumerator GiveKnife()
         {
             knife.enabled = false;
-            // Переезд начинается не сразу, поэтому одной проверки IsBlending мало.
+            // The camera move does not start at once, so checking IsBlending alone is not enough.
             while (!ReferenceEquals(_brain.ActiveVirtualCamera, inspectCamera) || _brain.IsBlending) yield return null;
             knife.enabled = true;
         }
@@ -156,7 +156,7 @@ namespace SliceALot.Game
             knife.enabled = false;
             hud.ShowNothing();
             Transform t = _cheese.transform;
-            // Срез левого куска смотрит от него, поэтому сам кусок уходит в обратную сторону.
+            // The left piece's cut faces away from it, so the piece itself moves the opposite way.
             Vector3 toLeft = t.rotation * -left[0].CutNormals[^1];
             foreach (Solid solid in left) _pieces.Add(Separate(solid, t));
             foreach (Solid solid in right) _pieces.Add(Separate(solid, t));
@@ -177,7 +177,7 @@ namespace SliceALot.Game
         {
             Vector3 center = solid.Centroid();
             solid.Transform(-center, 1f);
-            CheesePiece piece = CheesePiece.Create("Кусок", solid, rind, flesh);
+            CheesePiece piece = CheesePiece.Create("Piece", solid, rind, flesh);
             piece.transform.SetPositionAndRotation(source.TransformPoint(center), source.rotation);
             return piece;
         }
@@ -193,7 +193,7 @@ namespace SliceALot.Game
             });
             yield return new WaitForSeconds(splitHold);
 
-            // Два самых больших куска — на чаши, остальное крошки.
+            // The two largest pieces go to the pans; the rest are crumbs.
             var bySize = new List<CheesePiece>(_pieces);
             bySize.Sort((a, b) => b.Solid.Volume().CompareTo(a.Solid.Volume()));
             CheesePiece left = bySize[0], right = bySize[1];
@@ -223,8 +223,8 @@ namespace SliceALot.Game
             yield return new WaitForSeconds(weighTime);
 
             hud.ShowResult(leftShare, rightShare, error);
-            Debug.Log($"[Playtest] попытка={_attempt} форма={_seed} доли={Texts.Percent(leftShare)}/{Texts.Percent(rightShare)} " +
-                      $"ошибка={Texts.Percent(error)} кусков={_pieces.Count} осмотр={inspectTime:0.0}с");
+            Debug.Log($"[Playtest] attempt={_attempt} shape={_seed} shares={Texts.Percent(leftShare)}/{Texts.Percent(rightShare)} " +
+                      $"error={Texts.Percent(error)} pieces={_pieces.Count} inspection={inspectTime:0.0}s");
         }
 
         static IEnumerator Animate(float duration, Action<float> apply)
@@ -237,7 +237,7 @@ namespace SliceALot.Game
             apply(1f);
         }
 
-        /// <summary>Перенос куска на опору срезом вниз.</summary>
+        /// <summary>Moves a piece onto its support, cut side down.</summary>
         sealed class Move
         {
             readonly Transform _piece, _support;

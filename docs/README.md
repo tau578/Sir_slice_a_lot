@@ -1,24 +1,25 @@
-# Вики проекта
+# Project wiki
 
-Одна страница отвечает на один вопрос. Факт записан в одном месте, остальные страницы на него ссылаются.
+One page answers one question. Each fact is written down in one place, and the other pages link to it.
 
-| Страница | На какой вопрос отвечает |
+| Page | Question it answers |
 |---|---|
-| [status.md](status.md) | Что готово, что дальше, что ждёт решения |
-| [brief.md](brief.md) | Что за игра и зачем (исходный бриф, не правим) |
-| [decisions.md](decisions.md) | Что решили после брифа и почему |
-| [design.md](design.md) | Как игра ведёт себя сейчас, все числа |
-| [architecture.md](architecture.md) | Как устроен код и сцена |
-| [art.md](art.md) | Как игра выглядит (ждёт обсуждения) |
-| [quality-bar.md](quality-bar.md) | По каким критериям считаем работу хорошей. Закрытая: есть только на компьютере Сергея, в git не попадает |
-| [assets.md](assets.md) | Откуда взят каждый ассет и какая у него лицензия |
-| [playtests.md](playtests.md) | Что проверяем на людях и что узнали |
+| [status.md](status.md) | What is done, what is next, what is waiting for a decision |
+| [brief.md](brief.md) | What the game is and why (the original brief, not edited) |
+| [decisions.md](decisions.md) | What was decided after the brief, and why |
+| [design.md](design.md) | How the game behaves now, with all the numbers |
+| [architecture.md](architecture.md) | How the code and the scene are organised |
+| [art.md](art.md) | How the game looks (under discussion) |
+| [quality-bar.md](quality-bar.md) | The criteria for good work. Private: exists only on Sergei's computer and is not in git |
+| [assets.md](assets.md) | Where each asset came from and its licence |
+| [playtests.md](playtests.md) | What we test on people and what we learned |
 
-## Правила
+## Rules
 
-- Если бриф и `decisions.md` расходятся, прав `decisions.md`.
-- Предположение помечаем **[предложение]**, непроверенное — **[не проверено]**.
-- Страница разрослась за два экрана — делим её.
-- Новая страница сразу получает строку в таблице выше.
-- Страницы можно читать в Obsidian: открыть папку `docs/` как хранилище. Ссылки пишем обычным Markdown, не `[[так]]`, иначе они не работают на GitHub.
-- Закрытую информацию пишем только в `quality-bar.md`, на остальных страницах её не пересказываем.
+- The wiki is in English.
+- If the brief and `decisions.md` disagree, `decisions.md` is right.
+- Mark an assumption **[proposal]** and anything unchecked **[not verified]**.
+- If a page grows past two screens, split it.
+- A new page gets a row in the table above straight away.
+- The pages can be read in Obsidian: open the `docs/` folder as a vault. Write links as plain Markdown, not `[[like this]]`, or they will not work on GitHub.
+- Private information goes only in `quality-bar.md`; do not repeat it on other pages.

@@ -1,13 +1,13 @@
-# Реестр ассетов
+# Asset register
 
-Строка появляется в том же изменении, что и сам файл. Без лицензии ассет в проект не попадает.
+The row is added in the same change as the file itself. An asset without a licence does not go into the project.
 
-| Ассет | Путь | Источник или инструмент | Лицензия | Что правили | Годится для других проектов |
+| Asset | Path | Source or tool | Licence | What we changed | Suitable for other projects |
 |---|---|---|---|---|---|
-| Штрих следа ножа | `Assets/_Project/Materials/Dash.png` | Сделан скриптом: белая полоса 64×4, 60% непрозрачные | Своё | — | нет |
+| Dash of the knife trail | `Assets/_Project/Materials/Dash.png` | Made by a script: a white 64×4 strip, 60% opaque | Our own | — | no |
 
-Чужих ассетов пока нет: сыр и весы строятся из кода и примитивов Unity.
+There are no third-party assets yet: the cheese and the scale are built from code and Unity primitives.
 
-## Общая база
+## Shared library
 
-Ассеты для разных проектов лежат в `C:\Dev\asset_library`, каталог и правила в её `README.md`. Нужное копируем в игру и добавляем строку сюда: проект должен открываться без базы. Если в последнем столбце «да», после проверки в игре кладём ассет и в базу.
+Assets for different projects are in `C:\Dev\asset_library`; the catalogue and rules are in its `README.md`. Copy what is needed into the game and add a row here: the project must open without the library. If the last column says "yes", add the asset to the library too once it has been checked in the game.

@@ -3,17 +3,17 @@ using UnityEngine;
 
 namespace SliceALot.Game
 {
-    /// <summary>Штриховой след ножа. Точки приходят в координатах вида: наклон луча на единицу глубины.</summary>
+    /// <summary>The dashed knife trail. Points come in view coordinates: the slope of a ray per unit of depth.</summary>
     [RequireComponent(typeof(LineRenderer))]
     public sealed class CutLine : MonoBehaviour
     {
         static readonly int DashTiling = Shader.PropertyToID("_BaseMap_ST");
-        // LineRenderer молча выбрасывает точки, которые стоят слишком близко: без прореживания следа не видно.
+        // LineRenderer silently drops points that are too close together: without thinning, the trail is invisible.
         const int Stride = 3;
 
         [SerializeField] Camera view;
-        [Tooltip("Расстояние от камеры: линия должна быть ближе сыра."), SerializeField] float depth = 1f;
-        [Tooltip("Штрих вместе с промежутком; высота экрана равна 0,63"), SerializeField] float dashPeriod = 0.022f;
+        [Tooltip("Distance from the camera: the line must be closer than the cheese."), SerializeField] float depth = 1f;
+        [Tooltip("A dash together with its gap; the screen height is 0.63"), SerializeField] float dashPeriod = 0.022f;
 
         LineRenderer _line;
         MaterialPropertyBlock _properties;
@@ -26,7 +26,7 @@ namespace SliceALot.Game
             Hide();
         }
 
-        /// <param name="trimmed">Длина исчезнувшего хвоста: без неё штрихи ползли бы вслед за ножом.</param>
+        /// <param name="trimmed">Length of the tail that has gone: without it the dashes would crawl after the knife.</param>
         public void Show(IReadOnlyList<Vector2> points, float trimmed)
         {
             float length = 0f, start = 0f;
@@ -35,7 +35,7 @@ namespace SliceALot.Game
             _line.positionCount = count;
             for (int i = 0; i < count; i++)
             {
-                // Отсчёт от ножа: конец следа всегда под курсором.
+                // Counted from the knife: the end of the trail is always under the cursor.
                 Vector2 p = points[points.Count - 1 - (count - 1 - i) * Stride];
                 if (i > 0) length += (p - previous).magnitude;
                 else start = (p - points[0]).magnitude;

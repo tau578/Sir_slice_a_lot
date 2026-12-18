@@ -5,9 +5,9 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// Триангуляция среза: несколько контуров, в них могут быть отверстия.
-    /// Внешние контуры идут против часовой стрелки, отверстия по часовой.
-    /// Каждое ребро контура входит ровно в один треугольник, поэтому крышка всегда герметична.
+    /// Triangulation of the cut: several outlines, possibly with holes.
+    /// Outer outlines go counter-clockwise, holes go clockwise.
+    /// Each outline edge belongs to exactly one triangle, so the cap is always watertight.
     /// </summary>
     public static class PolygonTriangulator
     {
@@ -92,7 +92,7 @@ namespace SliceALot.Core
             }
             if (best < 0) return -1;
 
-            // Вершина, которая загораживает мост, сама становится концом моста.
+            // A vertex that blocks the bridge becomes the end of the bridge itself.
             var hit = new Vector2((float)hitX, m.y);
             Vector2 corner = points[polygon[best]];
             double bestSlope = Math.Abs((double)corner.y - m.y) / Math.Max(1e-12, (double)corner.x - m.x);
@@ -129,7 +129,7 @@ namespace SliceALot.Core
                 if (IsEar(points, polygon, previous, following, current)) clip = current;
                 else if (++sinceLastEar >= remaining)
                 {
-                    // Остались только вырожденные вершины: снимаем самую плоскую.
+                    // Only degenerate vertices are left: remove the flattest one.
                     double flattest = double.PositiveInfinity;
                     for (int k = 0, i = current; k < remaining; k++, i = following[i])
                     {
@@ -193,7 +193,7 @@ namespace SliceALot.Core
             return best;
         }
 
-        // Запасной путь: картинка может быть неточной, но знаковая площадь и герметичность верны.
+        // Fallback: it may look inexact, but the signed area is right and the cap is watertight.
         static void AddFan(List<int> loop, List<int> result)
         {
             for (int i = 1; i + 1 < loop.Count; i++) Add(loop[0], loop[i], loop[i + 1], result);

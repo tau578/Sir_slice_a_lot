@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace SliceALot.Game
 {
-    /// <summary>Все тексты игры на двух языках. Выбор запоминается в браузере.</summary>
+    /// <summary>All the game's texts in two languages. The choice is remembered in the browser.</summary>
     public static class Texts
     {
         const string SavedLanguage = "language";
@@ -45,7 +45,7 @@ namespace SliceALot.Game
             return (Russian ? number.Replace('.', ',') : number) + "%";
         }
 
-        // Play Mode может стартовать без перезагрузки кода, а подписки остаются статическими.
+        // Play Mode may start without reloading the code, while static subscriptions remain.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()
         {

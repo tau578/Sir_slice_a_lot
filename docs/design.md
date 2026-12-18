@@ -1,61 +1,61 @@
-# Как игра ведёт себя сейчас
+# How the game behaves now
 
-Описан первый прототип: один сыр, один разрез, делим пополам. Замысел всей игры лежит в [brief.md](brief.md).
+This describes the first prototype: one cheese, one cut, divided in half. The idea of the whole game is in [brief.md](brief.md).
 
-Все числа ниже берутся из сцены, а не из кода: как их менять, см. [architecture.md](architecture.md#где-менять-числа).
+All the numbers below come from the scene, not from the code. To change them, see [architecture.md](architecture.md#where-to-change-the-numbers).
 
-## Одна попытка
+## One attempt
 
-1. Сыр висит перед камерой, весы ниже кадра.
-2. Правая кнопка вращает сыр из любого места экрана. Высота экрана равна повороту на 300°.
-3. Левая кнопка — нож, тоже из любого места. Пока она зажата, за мышью тянется штриховой след. Снаружи сыра от него остаётся хвост в треть высоты экрана, внутри след виден целиком.
-4. Разрез происходит сам, как только нож вошёл в сыр снаружи и вышел с другой стороны. Отпускать кнопку не нужно. Линия может быть прямой или кривой.
-5. Разреза нет, если отпустить кнопку внутри сыра, начать взмах внутри или срезать меньше 2%: это случайное касание края. После него можно вести дальше.
-6. Разрез идёт вдоль взгляда ровно по следу и необратим. Куски расходятся (0,35 с), висят (0,35 с) и едут на весы (0,8 с) срезом вниз: у кривого среза берётся среднее направление. Камера опускается к весам вместе с ними.
-7. Весы качаются. Первый толчок случайный и не выдаёт, что тяжелее.
-8. Через 2,4 с появляются доли, ошибка и кнопка «Ещё раз», которая даёт следующую форму. Весы в этот момент ещё слегка покачиваются.
+1. The cheese hangs in front of the camera; the scale is below the frame.
+2. The right button rotates the cheese from anywhere on the screen. Dragging the height of the screen turns it by 300°.
+3. The left button is the knife, also from anywhere. While it is held, a dashed trail follows the mouse. Outside the cheese only a tail a third of the screen height long remains; inside, the whole trail is visible.
+4. The cut happens by itself as soon as the knife has entered the cheese from outside and come out on the other side. There is no need to release the button. The line can be straight or curved.
+5. There is no cut if the button is released inside the cheese, if the swipe starts inside, or if it would take off less than 2%: that is an accidental graze of the edge. After a graze the swipe can continue.
+6. The cut follows the trail exactly, along the line of sight, and cannot be undone. The pieces move apart (0.35 s), hang (0.35 s) and travel to the scale (0.8 s) cut side down; for a curved cut, its average direction is used. The camera moves down to the scale with them.
+7. The scale swings. The first push is random and does not give away which piece is heavier.
+8. After 2.4 s the shares, the error and the "Again" button appear; the button gives the next shape. The scale is still swaying slightly at this point.
 
-След слегка сглажен, чтобы не было видно дрожи руки; режем именно по сглаженной линии, которую видит игрок. Если линия пересекла сама себя, петля отбрасывается: вырезать пробку из середины нельзя.
+The trail is smoothed a little to hide a shaky hand, and the cut uses the same smoothed line the player sees. If the line crosses itself, the loop is dropped: a plug cannot be cut out of the middle.
 
-Нож выдаётся, когда камера доехала до сыра.
+The knife becomes available when the camera has reached the cheese.
 
-Наклон весов преувеличен, чтобы была видна и маленькая разница: он растёт как корень из разницы долей и упирается в 14° при разнице 30 процентных пунктов (65:35).
+The tilt of the scale is exaggerated so that a small difference is visible too: it grows as the square root of the difference in shares and stops at 14° when the difference is 30 percentage points (65:35).
 
-Счёт: `E = 1 − Σ min(доля, цель)`. Очков и таблицы в прототипе нет.
+Scoring: `E = 1 − Σ min(share, goal)`. The prototype has no points and no table.
 
-## Форма сыра
+## The shape of the cheese
 
-| Настройка | Значение | Что делает |
+| Setting | Value | What it does |
 |---|---|---|
-| `lobes`, `lobeHeight` | 3 и 1,1 | Широкие выступы в случайные стороны |
-| `taper` | 0,6 | Один конец тоньше другого |
-| `lumpiness` | 0,2 | Крупные бугры |
-| `dents`, `dentDepth` | 5 и 0,22 | Вмятины |
-| `flattening` | 0,75 | Сжатие по высоте |
-| `volume` | 4,2 | Объём одинаков у всех форм |
-| `subdivisions` | 5 | Подробность сетки: 20 480 треугольников |
+| `lobes`, `lobeHeight` | 3 and 1.1 | Wide bulges in random directions |
+| `taper` | 0.6 | One end is thinner than the other |
+| `lumpiness` | 0.2 | Large bumps |
+| `dents`, `dentDepth` | 5 and 0.22 | Dents |
+| `flattening` | 0.75 | Squash in height |
+| `volume` | 4.2 | All shapes have the same volume |
+| `subdivisions` | 5 | Mesh detail: 20,480 triangles |
 
-Поверхность задана радиусом из центра, поэтому скрытых полостей быть не может.
+The surface is defined by its radius from the centre, so there can be no hidden cavities.
 
-## Почему форма такая кривая
+## Why the shape is so crooked
 
-Замер 18.12.2026: 200 форм, случайный ракурс, один вертикальный разрез. Ошибка в процентах сыра. Скрипта замера в репозитории нет: если форма меняется, замер нужно написать заново.
+Measured on 2026-12-18: 200 shapes, a random viewing angle, one vertical cut. Error in percent of the cheese. The measuring script is not in the repository: if the shape changes, the measurement has to be written again.
 
-| Форма | Вслепую через центр экрана: медиана / худшие 10% | Поровну по силуэту: медиана / худшие 10% |
+| Shape | Blind, through the centre of the screen: median / worst 10% | Equal halves of the silhouette: median / worst 10% |
 |---|---|---|
-| Почти ровная головка | 1,4 / от 3,8 | 1,1 / от 2,8 |
-| **Выбранная** | **5,6 / от 14,8** | **3,1 / от 7,4** |
+| Almost even wheel | 1.4 / from 3.8 | 1.1 / from 2.8 |
+| **Chosen** | **5.6 / from 14.8** | **3.1 / from 7.4** |
 
-- На ровной головке можно не смотреть на сыр, и всё равно почти угадать. Навыку там нет места.
-- На выбранной форме внимательный взгляд заметно выгоднее разреза вслепую. Ещё выгоднее должно быть вращение **[не проверено на людях]**.
-- Сыр вращается вокруг центра габаритов, а не центра масс: иначе центр экрана был бы подсказкой.
+- With an even wheel you can ignore the cheese and still get it almost right. There is no room for skill.
+- With the chosen shape, looking carefully is clearly better than cutting blind. Rotating should be better still **[not verified on people]**.
+- The cheese rotates around the centre of its bounds, not its centre of mass; otherwise the centre of the screen would be a hint.
 
-Замер сделан для прямых разрезов. Кривым разрезом можно обойти выступ, и как это влияет на точность, **[не проверено]**.
+The measurement covers straight cuts. A curved cut can go around a bulge, and its effect on accuracy is **[not verified]**.
 
-Это расчёт простых стратегий, а не поведение игроков. Его проверяет [плейтест](playtests.md).
+This is a calculation of simple strategies, not player behaviour. The [playtest](playtests.md) checks that.
 
-## Что это меняет в брифе
+## What this changes in the brief
 
-- **Порог очков 0,25 слишком мягкий.** Разрез вслепую с ошибкой 5,6% даёт около 780 очков из 1000. **[предложение]** Порог 0,10: тогда вслепую около 440, по силуэту около 690.
-- **Заказ 1 (почти ровная головка)** будет очень лёгким. Для обучения это хорошо, но хвастаться там нечем.
-- **Лишние куски** при одном прямом разрезе не встретились ни разу на 400 разрезов. Для кривых это не считали. Они станут важны, когда появятся повторные разрезы.
+- **The 0.25 score threshold is too soft.** A blind cut with a 5.6% error scores about 780 points out of 1000. **[proposal]** A threshold of 0.10: then a blind cut scores about 440 and a silhouette cut about 690.
+- **Order 1 (the almost even wheel)** will be very easy. That is good for learning, but nothing to boast about.
+- **Extra pieces** did not appear once in 400 single straight cuts. This has not been counted for curved ones. They will matter once there are repeated cuts.

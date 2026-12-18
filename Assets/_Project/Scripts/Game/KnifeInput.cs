@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 namespace SliceALot.Game
 {
     /// <summary>
-    /// Мышь: левая кнопка ведёт нож, правая вращает сыр. Пока зажата одна, другая не действует.
-    /// Координаты экранные, в пикселях.
+    /// Mouse: the left button moves the knife, the right one rotates the cheese. While one is held, the other does nothing.
+    /// Coordinates are screen pixels.
     /// </summary>
     public sealed class KnifeInput : MonoBehaviour
     {
@@ -18,7 +18,7 @@ namespace SliceALot.Game
         public event Action<Vector2> Rotated;
         public event Action<Vector2> StrokeStarted;
         public event Action<Vector2> StrokeMoved;
-        /// <summary>Кнопку отпустили или нож убрали.</summary>
+        /// <summary>The button was released or the knife was taken away.</summary>
         public event Action StrokeEnded;
 
         void OnDisable() => End();
@@ -31,7 +31,7 @@ namespace SliceALot.Game
 
             if (_drag == Drag.None)
             {
-                // Не ждём нового нажатия: кнопку могли зажать, пока камера ещё ехала.
+                // Do not wait for a new press: the button may have been held down while the camera was still moving.
                 if (mouse.leftButton.isPressed) _drag = Drag.Knife;
                 else if (mouse.rightButton.isPressed) _drag = Drag.Rotate;
                 else return;

@@ -1,41 +1,41 @@
-# Где мы сейчас
+# Where we are now
 
-Обновлено 18.12.2026.
+Updated 2026-12-18.
 
-**Этап: серый прототип готов к первому плейтесту.** Сцена `Assets/_Project/Scenes/Prototype.unity`.
+**Stage: the grey prototype is ready for its first playtest.** Scene: `Assets/_Project/Scenes/Prototype.unity`.
 
-## Готово
+## Done
 
-- Проект Unity и эта вики.
-- Разрез взмахом, как во Fruit Ninja: штриховой след, прямо или по кривой. Вращение на правой кнопке.
-- Неровный сыр, весы, проценты, «Ещё раз» с новой формой.
-- Русский и английский, переключатель в углу.
-- 25 тестов на разрез, след ножа, объём и счёт. Цикл прогнан в редакторе событиями мыши.
+- The Unity project and this wiki.
+- Cutting with a swipe, as in Fruit Ninja: a dashed trail, straight or curved. The right button rotates.
+- Uneven cheese, scale, percentages, "Again" with a new shape.
+- Russian and English, with a switch in the corner.
+- 25 tests for the cut, the knife trail, volume and scoring. The full loop was run in the editor with mouse events.
 
-## Дальше
+## Next
 
-1. Первый плейтест по [playtests.md](playtests.md): приятно ли резать, есть ли место навыку, хочется ли ещё.
-2. Обсудить [art.md](art.md).
-3. После плейтеста: несколько разрезов, неравные доли, таблица. Что для этого менять в коде, см. [architecture.md](architecture.md#что-рассчитано-только-на-один-разрез-пополам).
+1. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
+2. Discuss [art.md](art.md).
+3. After the playtest: several cuts, unequal shares, the results table. For what this changes in the code, see [architecture.md](architecture.md#what-only-works-for-one-cut-in-half).
 
-## Ждёт решения
+## Waiting for a decision
 
-| Вопрос | Когда решаем |
+| Question | When we decide |
 |---|---|
-| Арт-стайл | отдельное обсуждение |
-| Порог очков: 0,25 из брифа или 0,10, см. [design.md](design.md) | до таблицы результатов |
-| Довесок | после плейтеста |
-| Как весы показывают 3, 4 и 6 кусков и доли 2:1: сейчас две чаши и равновесие только при 50:50 | до нескольких разрезов |
-| Можно ли вращать сыр между разрезами и стоят ли куски на месте | до нескольких разрезов |
-| Что входит в таблицу до появления клиентов | до таблицы результатов |
-| Название: «Поровну» или Sir Slice-a-lot | до публикации |
-| Git LFS для моделей и текстур | до первого крупного ассета |
+| Art style | separate discussion |
+| Score threshold: 0.25 from the brief or 0.10, see [design.md](design.md) | before the results table |
+| The makeweight | after the playtest |
+| How the scale shows 3, 4 and 6 pieces and 2:1 shares: now there are two pans, balanced only at 50:50 | before several cuts |
+| Whether the cheese can be rotated between cuts and whether the pieces stay in place | before several cuts |
+| What goes in the table before there are customers | before the results table |
+| Title: "Поровну" ("Even Shares") or Sir Slice-a-lot | before publishing |
+| Git LFS for models and textures | before the first large asset |
 
-## Не проверено
+## Not verified
 
-- Люди ещё не играли: что приятно и что честно, пока неизвестно.
-- Кривой разрез может сделать игру легче: им можно обойти выступ. Смотрим на плейтесте.
-- Расчёт разреза в редакторе занимает около 35 мс, в худшем случае 54. В браузере не мерили.
-- HTML5-билд не собирали, размер загрузки неизвестен.
-- Свой шрифт не подключён: русские буквы в браузере не проверены.
-- Звука нет.
+- Nobody else has played yet: we do not know what feels good or fair.
+- A curved cut may make the game easier, because it can go around a bulge. Watch for this in the playtest.
+- Computing a cut takes about 35 ms in the editor, 54 at worst. Not measured in a browser.
+- No HTML5 build has been made, so the download size is unknown.
+- No font of our own is included: Cyrillic has not been checked in a browser.
+- There is no sound.

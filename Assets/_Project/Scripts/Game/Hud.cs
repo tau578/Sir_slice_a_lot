@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace SliceALot.Game
 {
-    /// <summary>Подписи поверх сцены. Разметка в Hud.uxml, вид в Hud.uss, слова в Texts.</summary>
+    /// <summary>Labels over the scene. Layout is in Hud.uxml, the look in Hud.uss, the wording in Texts.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class Hud : MonoBehaviour
     {

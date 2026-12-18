@@ -4,8 +4,8 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// Поверхность разреза: линия на экране, протянутая вдоль взгляда. Развёрнута на плоскость:
-    /// x — путь вдоль линии, y — глубина. Масштаб x выбран так, чтобы расстояния были похожи на настоящие.
+    /// The surface of the cut: the line on the screen extended along the view. Unrolled onto a plane:
+    /// x is the distance along the line, y is the depth. The x scale is chosen to keep distances close to real ones.
     /// </summary>
     sealed class CutSurface
     {

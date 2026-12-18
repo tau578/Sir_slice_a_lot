@@ -49,7 +49,7 @@ namespace SliceALot.Tests
         [Test]
         public void CurveKeepsItsShape()
         {
-            // Дуга радиусом 0,3: сглаживание не должно заметно её спрямлять.
+            // An arc with a radius of 0.3: smoothing must not flatten it noticeably.
             KnifeStroke stroke = From(-0.3f, 0);
             List<Vector2> cut = null;
             for (int i = 1; i <= 60 && cut == null; i++)
@@ -87,7 +87,7 @@ namespace SliceALot.Tests
             var ball = new CheeseShape { subdivisions = 5, flattening = 1f, volume = 4f / 3f * Mathf.PI };
             Solid solid = CheeseGenerator.Create(1, ball);
             var silhouette = new Silhouette(solid, new Viewpoint(Vector3.back * 8f, Quaternion.identity));
-            // Касательная из точки на расстоянии 8 к шару радиуса 1.
+            // The tangent from a point at distance 8 to a ball of radius 1.
             float edge = 1f / Mathf.Sqrt(63f);
             for (int i = 0; i < 360; i++)
             {

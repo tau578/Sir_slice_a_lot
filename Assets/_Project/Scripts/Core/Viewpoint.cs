@@ -3,9 +3,9 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// Глаз игрока в координатах тела. Точка вида — наклон луча: (вправо, вверх) на единицу глубины.
-    /// Прямая на экране остаётся прямой в этих координатах, а в пространстве это плоскость через глаз.
-    /// Всё тело должно быть перед глазом.
+    /// The player's eye in the solid's coordinates. A view point is the slope of a ray: (right, up) per unit of depth.
+    /// A straight line on the screen stays straight in these coordinates; in space it is a plane through the eye.
+    /// The whole solid must be in front of the eye.
     /// </summary>
     public readonly struct Viewpoint
     {

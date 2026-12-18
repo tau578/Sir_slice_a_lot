@@ -4,8 +4,8 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// Силуэт тела с данной точки взгляда. Собирается один раз, после этого проверка точки
-    /// почти бесплатна: нож проверяет след через каждые несколько пикселей.
+    /// The silhouette of a solid from a given viewpoint. Built once; after that, checking a point
+    /// is almost free: the knife checks its trail every few pixels.
     /// </summary>
     public sealed class Silhouette
     {

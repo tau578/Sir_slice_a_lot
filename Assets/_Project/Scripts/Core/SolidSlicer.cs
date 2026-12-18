@@ -5,21 +5,21 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// Разрез вдоль взгляда по линии на экране, прямой или кривой. Сторону каждой вершины
-    /// определяет чётность: ребро сетки, которое линия пересекла, соединяет разные стороны.
-    /// Поэтому режется только то, по чему провели, и куски всегда замкнуты.
+    /// A cut along the view by a line on the screen, straight or curved. The side of each vertex
+    /// is set by parity: a mesh edge crossed by the line joins different sides.
+    /// So only what the line passed over is cut, and the pieces are always closed.
     /// </summary>
     public static class SolidSlicer
     {
-        // Шаг точек внутри среза: без них кривой срез был бы гранёным.
+        // Spacing of the points inside the cut: without them a curved cut would be faceted.
         const float CapSpacing = 0.07f;
         const int Attempts = 3;
-        // Отрезки линии проверяем группами с общими границами: почти все рёбра сетки далеко от ножа.
+        // Line segments are checked in groups with shared bounds: almost all mesh edges are far from the knife.
         const int GroupSize = 8;
 
         /// <summary>
-        /// Концы линии должны быть вне силуэта. Куски отдаёт связными; вогнутое тело может дать
-        /// больше двух. Если линия тело не разделила, оба списка пусты.
+        /// The ends of the line must be outside the silhouette. Returns connected pieces; a concave solid
+        /// can give more than two. If the line did not divide the solid, both lists are empty.
         /// </summary>
         public static void Cut(Solid solid, Viewpoint viewpoint, IReadOnlyList<Vector2> line, List<Solid> left, List<Solid> right)
         {
@@ -42,7 +42,7 @@ namespace SliceALot.Core
             bool[] isLeft = null;
             for (int attempt = 0; attempt < Attempts && isLeft == null; attempt++)
             {
-                // Линия прошла ровно через вершину сетки: сдвигаем её на долю пикселя.
+                // The line went exactly through a mesh vertex: shift it by a fraction of a pixel.
                 if (attempt > 0)
                     for (int i = 0; i < knife.Count; i++) knife[i] += new Vector2(1.3e-5f, 0.7e-5f);
                 isLeft = FindSides(solid, view, knife, crossings);
@@ -54,7 +54,7 @@ namespace SliceALot.Core
             var rightSide = new Side(solid);
             var cutPoints = new Dictionary<long, int>();
             var rim = new List<CapPoint>();
-            // Рёбра крышки левой половины; у правой крышки обход обратный.
+            // Edges of the left half's cap; the right cap goes round the other way.
             var next = new Dictionary<int, int>();
 
             int PointOn(int a, int b)
@@ -65,13 +65,13 @@ namespace SliceALot.Core
                 Crossing crossing = crossings[key];
                 Vector2 p = knife[crossing.Segment], q = knife[crossing.Segment + 1];
 
-                // Плоскость через глаз и отрезок линии: расстояние до неё пропорционально глубине.
+                // The plane through the eye and a line segment: the distance to it is proportional to depth.
                 double da = Plane2D.Side(p, q, view[a]) * depth[a], db = Plane2D.Side(p, q, view[b]) * depth[b];
                 float t = da == db ? 0.5f : Mathf.Clamp01((float)(da / (da - db)));
                 double dp = Plane2D.Side(view[a], view[b], p), dq = Plane2D.Side(view[a], view[b], q);
                 float part = dp == dq ? 0.5f : Mathf.Clamp01((float)(dp / (dp - dq)));
 
-                // Если линия вернулась и идёт с другой стороны, срез зеркальный: переворачиваем развёртку.
+                // If the line has come back from the other side, the cut is mirrored: flip the unrolled surface.
                 bool mirrored = isLeft[a] != da > db;
                 float y = Mathf.Lerp(depth[a], depth[b], t);
                 Vector3 position = Vector3.Lerp(solid.Positions[a], solid.Positions[b], t);
@@ -98,7 +98,7 @@ namespace SliceALot.Core
                     continue;
                 }
 
-                // Поворачиваем треугольник так, чтобы одинокая вершина была первой.
+                // Rotate the triangle so that the lone vertex comes first.
                 if (la == lc) (a, b, c) = (b, c, a);
                 else if (la == lb) (a, b, c) = (c, a, b);
 
@@ -122,8 +122,8 @@ namespace SliceALot.Core
         }
 
         /// <summary>
-        /// Стороны вершин; слева — сторона слева от линии в первом найденном пересечении.
-        /// null, если линия не делит тело: оборвалась внутри или прошла точно через вершину.
+        /// Sides of the vertices; "left" is the side to the left of the line at the first crossing found.
+        /// null if the line does not divide the solid: it stopped inside or went exactly through a vertex.
         /// </summary>
         static bool[] FindSides(Solid solid, Vector2[] view, List<Vector2> knife, Dictionary<long, Crossing> crossings)
         {
@@ -162,7 +162,7 @@ namespace SliceALot.Core
                 for (int k = 0; k < 3; k++)
                 {
                     int a = solid.Triangles[t + k], b = solid.Triangles[t + (k + 1) % 3];
-                    // В замкнутом теле каждое ребро встречается дважды, в обе стороны.
+                    // In a closed solid each edge appears twice, once in each direction.
                     if (a > b) continue;
                     bool crossed = Crosses(view[a], view[b], knife, groups, out int segment);
                     if (crossed) crossings[Key(a, b)] = new Crossing { A = a, B = b, Segment = segment };
@@ -191,7 +191,7 @@ namespace SliceALot.Core
             return sides;
         }
 
-        /// <summary>Пересекла ли линия ребро нечётное число раз.</summary>
+        /// <summary>Whether the line crossed the edge an odd number of times.</summary>
         static bool Crosses(Vector2 a, Vector2 b, List<Vector2> knife, List<Rect> groups, out int segment)
         {
             segment = -1;

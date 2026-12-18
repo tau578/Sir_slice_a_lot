@@ -5,24 +5,24 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// След ножа в координатах вида. Разрез готов, когда нож вошёл в силуэт снаружи и вышел
-    /// с другой стороны. Пока нож снаружи, за ним остаётся только короткий хвост.
+    /// The knife trail in view coordinates. A cut is ready when the knife has entered the silhouette
+    /// from outside and left it on the other side. While the knife is outside, only a short tail remains.
     /// </summary>
     public sealed class KnifeStroke
     {
-        /// <summary>Расстояние между точками следа.</summary>
+        /// <summary>Distance between trail points.</summary>
         public const float Step = 0.003f;
 
-        // Сглаживание прячет дрожь руки и углы между кадрами быстрого взмаха.
+        // Smoothing hides a shaky hand and the corners between frames of a fast swipe.
         const int SmoothingPasses = 40;
-        // Для разреза хватает каждой третьей точки: сетка сыра всё равно крупнее.
+        // Every third point is enough for the cut: the cheese mesh is coarser anyway.
         const int CutStride = 3;
 
         readonly Func<Vector2, bool> _inside;
         readonly int _tailCount;
         readonly List<Vector2> _points = new();
         bool _wasInside;
-        // Первая точка внутри силуэта; меньше нуля, пока нож не вошёл снаружи.
+        // First point inside the silhouette; below zero until the knife has entered from outside.
         int _entry = -1;
 
         public KnifeStroke(Vector2 start, float tailLength, Func<Vector2, bool> inside)
@@ -33,10 +33,10 @@ namespace SliceALot.Core
             _wasInside = inside(start);
         }
 
-        /// <summary>Длина хвоста, который уже исчез: по ней штрихи стоят на месте.</summary>
+        /// <summary>Length of the tail that has already gone: it keeps the dashes in place.</summary>
         public float TrimmedLength { get; private set; }
 
-        /// <summary>Сглаженный след: и на экране, и для разреза он один и тот же.</summary>
+        /// <summary>The smoothed trail: the same one on the screen and for the cut.</summary>
         public List<Vector2> Trail()
         {
             var points = new List<Vector2>(_points);
@@ -54,8 +54,8 @@ namespace SliceALot.Core
         }
 
         /// <summary>
-        /// Ведёт нож к точке равными шагами. Как только пройден весь силуэт, останавливается и
-        /// отдаёт линию разреза; оба её конца снаружи. Чтобы вести дальше, вызвать ещё раз.
+        /// Moves the knife to a point in equal steps. Once the whole silhouette has been crossed, stops and
+        /// returns the cutting line; both its ends are outside. Call again to keep moving.
         /// </summary>
         public bool MoveTo(Vector2 target, out List<Vector2> cut)
         {
@@ -85,7 +85,7 @@ namespace SliceALot.Core
         List<Vector2> CutLine()
         {
             List<Vector2> trail = Trail();
-            // Крайние точки берём без сглаживания: они точно снаружи.
+            // The end points are taken without smoothing: they are certain to be outside.
             var line = new List<Vector2> { _points[_entry - 1] };
             for (int i = _entry; i + 1 < trail.Count; i += CutStride) line.Add(trail[i]);
             line.Add(_points[^1]);
@@ -101,7 +101,7 @@ namespace SliceALot.Core
             TrimmedLength += extra * Step;
         }
 
-        /// <summary>Линия, которая пересекает сама себя, вырезала бы пробку. Петли выбрасываем.</summary>
+        /// <summary>A line that crosses itself would cut out a plug. Loops are dropped.</summary>
         public static void RemoveLoops(List<Vector2> line)
         {
             for (int i = 0; i + 3 < line.Count; i++)

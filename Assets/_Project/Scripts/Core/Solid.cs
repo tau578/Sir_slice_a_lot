@@ -4,20 +4,20 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// Замкнутое тело. Вершины общие для соседних треугольников, поэтому связность читается
-    /// прямо из индексов. Корка гладкая, между коркой и срезом резкая грань.
+    /// A closed solid. Adjacent triangles share vertices, so connectivity can be read
+    /// straight from the indices. The rind is smooth, with a sharp edge between the rind and a cut.
     /// </summary>
     public sealed class Solid
     {
         public const int Rind = -1;
 
         public readonly List<Vector3> Positions = new();
-        /// <summary>Сглаженные нормали корки. На срезах не используются.</summary>
+        /// <summary>Smoothed normals of the rind. Not used on cuts.</summary>
         public readonly List<Vector3> RindNormals = new();
         public readonly List<int> Triangles = new();
-        /// <summary>По одному значению на треугольник: Rind или номер среза в CutNormals.</summary>
+        /// <summary>One value per triangle: Rind or the number of the cut in CutNormals.</summary>
         public readonly List<int> Faces = new();
-        /// <summary>Средняя нормаль каждого среза: сам срез может быть кривым.</summary>
+        /// <summary>The average normal of each cut: the cut itself may be curved.</summary>
         public readonly List<Vector3> CutNormals = new();
 
         public int TriangleCount => Faces.Count;
@@ -37,10 +37,10 @@ namespace SliceALot.Core
             Faces.Add(face);
         }
 
-        /// <summary>Сумма знаковых тетраэдров. Верна только для замкнутого тела.</summary>
+        /// <summary>The sum of signed tetrahedra. Correct only for a closed solid.</summary>
         public double Volume()
         {
-            // Считаем от первой вершины, а не от нуля: так меньше потери точности.
+            // Measured from the first vertex, not from zero: less precision is lost.
             Vector3 origin = Positions[0];
             double sum = 0;
             for (int i = 0; i < Triangles.Count; i += 3)
@@ -80,7 +80,7 @@ namespace SliceALot.Core
                 Positions[i] = (Positions[i] + offset) * scale;
         }
 
-        /// <summary>Делит тело на несвязанные части.</summary>
+        /// <summary>Splits the solid into unconnected parts.</summary>
         public List<Solid> SplitConnected()
         {
             var parent = new int[Positions.Count];

@@ -6,16 +6,16 @@ namespace SliceALot.Core
     public static class FairShare
     {
         /// <summary>
-        /// Какая часть сыра досталась не тому: E = 1 − Σ min(доля, цель).
-        /// Самый большой кусок достаётся тому, кому положено больше. Лишние куски — крошки,
-        /// они никому не достаются; если кусков не хватило, кто-то уходит с пустыми руками.
+        /// What part of the cheese went to the wrong person: E = 1 − Σ min(share, goal).
+        /// The largest piece goes to whoever is owed more. Extra pieces are crumbs that nobody gets;
+        /// if there are not enough pieces, somebody leaves empty-handed.
         /// </summary>
         public static double Error(IReadOnlyList<double> volumes, IReadOnlyList<double> targets)
         {
             double total = 0, targetTotal = 0;
             foreach (double v in volumes) total += v;
             foreach (double t in targets) targetTotal += t;
-            if (total <= 0 || targetTotal <= 0) throw new ArgumentException("Сумма долей должна быть больше нуля");
+            if (total <= 0 || targetTotal <= 0) throw new ArgumentException("The sum of the shares must be greater than zero");
 
             double[] pieces = Descending(volumes);
             double[] goals = Descending(targets);

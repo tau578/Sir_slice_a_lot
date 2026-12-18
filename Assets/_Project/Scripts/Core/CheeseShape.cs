@@ -3,19 +3,19 @@ using UnityEngine;
 
 namespace SliceALot.Core
 {
-    /// <summary>Настройки формы сыра. Значения и их смысл описаны в docs/design.md.</summary>
+    /// <summary>Cheese shape settings. The values and their meaning are described in docs/design.md.</summary>
     [Serializable]
     public struct CheeseShape
     {
         [Range(2, 6)] public int subdivisions;
-        [Tooltip("Высота относительно ширины"), Range(0.4f, 1f)] public float flattening;
-        [Tooltip("Широкие выступы в случайные стороны"), Range(0, 5)] public int lobes;
-        [Tooltip("Высота самого большого выступа относительно радиуса"), Range(0f, 1.5f)] public float lobeHeight;
-        [Tooltip("Насколько один конец тоньше другого"), Range(0f, 0.8f)] public float taper;
-        [Tooltip("Крупные бугры"), Range(0f, 0.4f)] public float lumpiness;
+        [Tooltip("Height relative to width"), Range(0.4f, 1f)] public float flattening;
+        [Tooltip("Wide bulges in random directions"), Range(0, 5)] public int lobes;
+        [Tooltip("Height of the largest bulge relative to the radius"), Range(0f, 1.5f)] public float lobeHeight;
+        [Tooltip("How much thinner one end is than the other"), Range(0f, 0.8f)] public float taper;
+        [Tooltip("Large bumps"), Range(0f, 0.4f)] public float lumpiness;
         [Range(0, 12)] public int dents;
         [Range(0f, 0.5f)] public float dentDepth;
-        [Tooltip("Общий объём: у всех форм одинаковый")] public float volume;
+        [Tooltip("Total volume: the same for all shapes")] public float volume;
 
         public static CheeseShape Default => new()
         {

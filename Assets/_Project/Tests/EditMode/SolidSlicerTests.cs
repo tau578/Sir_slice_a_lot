@@ -48,7 +48,7 @@ namespace SliceALot.Tests
                     AssertWatertight(piece, seed);
                     sum += piece.Volume();
                 }
-                Assert.That(sum, Is.EqualTo(solid.Volume()).Within(1e-4), $"форма {seed}");
+                Assert.That(sum, Is.EqualTo(solid.Volume()).Within(1e-4), $"shape {seed}");
             }
         }
 
@@ -78,14 +78,14 @@ namespace SliceALot.Tests
                     sum += piece.Volume();
                 }
                 Assert.That(pieces.Count, Is.GreaterThanOrEqualTo(8));
-                Assert.That(sum, Is.EqualTo(solid.Volume()).Within(1e-4), $"форма {seed}");
+                Assert.That(sum, Is.EqualTo(solid.Volume()).Within(1e-4), $"shape {seed}");
             }
         }
 
         [Test]
         public void ConcaveSolidFallsIntoThreePieces()
         {
-            // Подкова: разрез поперёк ножек даёт спинку и две отдельные ножки.
+            // A horseshoe: a cut across the legs gives the back and two separate legs.
             Solid solid = Extrude(new[]
             {
                 new Vector2(0, 0), new Vector2(3, 0), new Vector2(3, 3), new Vector2(2, 3),
@@ -129,8 +129,8 @@ namespace SliceALot.Tests
         [Test]
         public void ParabolaCutsExactVolume()
         {
-            // Глаз далеко, поэтому лучи почти параллельны. Под дугой y = 0,5 − x² в кубе 2×2×2
-            // остаётся 2 · ∫(1,5 − x²)dx = 2 · (3 − 2/3).
+            // The eye is far away, so the rays are almost parallel. Under the arc y = 0.5 − x² in a 2×2×2 cube
+            // there remains 2 · ∫(1.5 − x²)dx = 2 · (3 − 2/3).
             Solid cube = Subdivide(Extrude(new[] { new Vector2(-1, -1), new Vector2(1, -1), new Vector2(1, 1), new Vector2(-1, 1) }), 5);
             for (int i = 0; i < cube.Positions.Count; i++)
             {
@@ -175,17 +175,17 @@ namespace SliceALot.Tests
                     line[i] = new Vector2(x, bend * Mathf.Sin(x * waves + seed));
                 }
                 (List<Solid> left, List<Solid> right) = Cut(solid, viewpoint, line);
-                Assert.That(left, Is.Not.Empty, $"форма {seed}");
-                Assert.That(right, Is.Not.Empty, $"форма {seed}");
+                Assert.That(left, Is.Not.Empty, $"shape {seed}");
+                Assert.That(right, Is.Not.Empty, $"shape {seed}");
                 double sum = 0;
                 foreach (Solid piece in Join(left, right))
                 {
                     AssertWatertight(piece, seed);
-                    Assert.That(piece.Volume(), Is.GreaterThan(0), $"форма {seed}");
-                    Assert.That(piece.TriangleCount, Is.LessThan(solid.TriangleCount + 4000), $"срез раздробился, форма {seed}");
+                    Assert.That(piece.Volume(), Is.GreaterThan(0), $"shape {seed}");
+                    Assert.That(piece.TriangleCount, Is.LessThan(solid.TriangleCount + 4000), $"the cut is too finely divided, shape {seed}");
                     sum += piece.Volume();
                 }
-                Assert.That(sum, Is.EqualTo(solid.Volume()).Within(1e-4), $"форма {seed}");
+                Assert.That(sum, Is.EqualTo(solid.Volume()).Within(1e-4), $"shape {seed}");
             }
         }
 
@@ -216,7 +216,7 @@ namespace SliceALot.Tests
                         sum += part.Volume();
                     }
                 }
-                Assert.That(sum, Is.EqualTo(solid.Volume()).Within(1e-4), $"форма {seed}");
+                Assert.That(sum, Is.EqualTo(solid.Volume()).Within(1e-4), $"shape {seed}");
             }
         }
 
@@ -235,7 +235,7 @@ namespace SliceALot.Tests
             Assert.That(CheeseGenerator.Create(5, Shape).Positions, Is.EqualTo(CheeseGenerator.Create(5, Shape).Positions));
         }
 
-        // Каждое ребро замкнутого тела встречается ровно один раз в каждом направлении.
+        // Each edge of a closed solid appears exactly once in each direction.
         static void AssertWatertight(Solid solid, int seed)
         {
             var edges = new HashSet<(int, int)>();
@@ -244,13 +244,13 @@ namespace SliceALot.Tests
                 for (int k = 0; k < 3; k++)
                     doubled |= !edges.Add((solid.Triangles[i + k], solid.Triangles[i + (k + 1) % 3]));
             foreach ((int a, int b) in edges) open |= !edges.Contains((b, a));
-            Assert.That(doubled, Is.False, $"двойное ребро, форма {seed}");
-            Assert.That(open, Is.False, $"дыра, форма {seed}");
+            Assert.That(doubled, Is.False, $"doubled edge, shape {seed}");
+            Assert.That(open, Is.False, $"hole, shape {seed}");
         }
 
         static (List<Solid>, List<Solid>) Cut(Solid solid, Vector3 point, Vector3 normal)
         {
-            // Прямая линия поперёк всего вида — это плоскость через глаз; слева от неё сторона нормали.
+            // A straight line across the whole view is a plane through the eye; the normal's side is to its left.
             Vector3 forward = Vector3.Cross(normal, Mathf.Abs(normal.y) < 0.9f ? Vector3.up : Vector3.right).normalized;
             var viewpoint = new Viewpoint(point - forward * 20f, Quaternion.LookRotation(forward, normal));
             return Cut(solid, viewpoint, new Vector2(-1, 0), new Vector2(1, 0));
@@ -270,7 +270,7 @@ namespace SliceALot.Tests
             return all;
         }
 
-        // Делит каждый треугольник на четыре: кривая ложится точно только на мелкую сетку.
+        // Splits each triangle into four: a curve fits accurately only on a fine mesh.
         static Solid Subdivide(Solid source, int levels)
         {
             for (int level = 0; level < levels; level++)

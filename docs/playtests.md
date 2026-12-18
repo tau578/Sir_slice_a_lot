@@ -1,31 +1,31 @@
-# Плейтесты
+# Playtests
 
-## Первый: серый прототип
+## First: the grey prototype
 
-Вопросы из брифа:
+Questions from the brief:
 
-| № | Вопрос | Что смотрим | Плохой знак |
+| No. | Question | What we look at | Bad sign |
 |---|---|---|---|
-| 1 | Приятно ли резать без сюжета и очков? | Комментарии вслух, повторные разрезы | Режет и сразу отдаёт мышь |
-| 2 | Есть ли место навыку? | Ошибка попыток 1–5 и 6–10 | Почти всегда ниже 1% или разброс без улучшения |
-| 3 | Хочется ли ещё? | Число добровольных «Ещё раз» | Меньше трёх |
+| 1 | Is cutting pleasant without a story or points? | Comments out loud, repeated cuts | Cuts once and hands the mouse back |
+| 2 | Is there room for skill? | Error in attempts 1–5 and 6–10 | Almost always below 1%, or scattered with no improvement |
+| 3 | Do they want another go? | Number of voluntary "Again" presses | Fewer than three |
 
-**Если второй пункт не выполняется,** меняем форму сыра и обзор, контент не добавляем.
+**If the second point fails,** change the shape of the cheese and the view; do not add content.
 
-### Как проводить
+### How to run it
 
-Билда нет, поэтому играем в редакторе: сцена `Prototype`, окно Game развёрнуто, Play.
+There is no build, so we play in the editor: the `Prototype` scene, Game window maximised, Play.
 
-1. Перед Play поставить `firstSeed` на объекте «Игра»: нечётным игрокам 1, чётным 6. Тогда формы 6–10 у одних последние, а у других первые, и рост навыка не спутать с лёгкими формами. При 0 формы случайные; после плейтеста вернуть 0.
-2. Посадить человека за игру и ничего не объяснять.
-3. Записать, понял ли он вращение правой кнопкой и то, что вести нож нужно от края до края, и через сколько секунд. Отдельно: режет прямо или по кривой.
-4. Не просить продолжать, пока он не остановится сам: это ответ на третий вопрос.
-5. Если попыток меньше десяти, попросить доиграть до десяти: это ответ на второй. Сравниваем попытки 1–5 и 6–10, даже если сыграно больше.
-6. Скопировать строки `[Playtest]` из консоли до следующего запуска. Что в них, описано в [architecture.md](architecture.md#запуск-и-проверка).
+1. Before Play, set `firstSeed` on the "Game" object: 1 for odd players, 6 for even ones. Shapes 6–10 then come last for some and first for others, so growing skill cannot be confused with easier shapes. At 0 the shapes are random; set it back to 0 after the playtest.
+2. Sit the person down at the game and explain nothing.
+3. Write down whether they worked out that the right button rotates and that the knife must go from edge to edge, and after how many seconds. Separately: do they cut straight or along a curve.
+4. Do not ask them to continue until they stop by themselves: that answers the third question.
+5. If there were fewer than ten attempts, ask them to play up to ten: that answers the second. Compare attempts 1–5 and 6–10 even if they played more.
+6. Copy the `[Playtest]` lines from the console before the next run. Their contents are described in [architecture.md](architecture.md#running-and-checking).
 
-## Результаты
+## Results
 
-Имена не пишем: игрок 1, игрок 2.
+No names: player 1, player 2.
 
-| Дата | Игрок | «Ещё раз» сам | Попыток всего | Ошибка, попытки 1–5 | Ошибка, попытки 6–10 | Наблюдения | Что меняем |
+| Date | Player | "Again" unprompted | Attempts in total | Error, attempts 1–5 | Error, attempts 6–10 | Observations | What we change |
 |---|---|---|---|---|---|---|---|

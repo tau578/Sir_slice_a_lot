@@ -4,8 +4,8 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// Неровная головка сыра по номеру формы. Поверхность задана радиусом из центра,
-    /// поэтому скрытых полостей не бывает: каждая вмятина видна снаружи.
+    /// An uneven wheel of cheese by shape number. The surface is defined by its radius from the centre,
+    /// so there are no hidden cavities: every dent is visible from outside.
     /// </summary>
     public static class CheeseGenerator
     {
@@ -52,7 +52,7 @@ namespace SliceALot.Core
                     radius -= shape.dentDepth * depth * depth * (3f - 2f * depth);
                 }
                 Vector3 p = direction * Mathf.Max(radius, 0.2f);
-                // Сужение поперёк оси: поверхность не пересекает себя, полостей не появляется.
+                // Narrowing across the axis: the surface does not cross itself, and no cavities appear.
                 float along = Vector3.Dot(p, thinEnd);
                 float width = 1f - shape.taper * (0.5f + 0.5f * along / Mathf.Sqrt(1f + along * along));
                 p = thinEnd * along + (p - thinEnd * along) * width;
@@ -60,8 +60,8 @@ namespace SliceALot.Core
                 solid.Positions[i] = p;
             }
 
-            // Вращаем вокруг центра габаритов, а не центра масс: иначе разрез через
-            // центр экрана почти всегда делил бы сыр поровну.
+            // Rotate around the centre of the bounds, not the centre of mass: otherwise a cut through
+            // the centre of the screen would almost always divide the cheese equally.
             float scale = Mathf.Pow((float)(shape.volume / solid.Volume()), 1f / 3f);
             solid.Transform(-solid.Bounds().center, scale);
             RecalculateRindNormals(solid);

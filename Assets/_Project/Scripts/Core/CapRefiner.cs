@@ -5,8 +5,8 @@ using UnityEngine;
 namespace SliceALot.Core
 {
     /// <summary>
-    /// Ставит внутрь среза точки ровной сеткой, чтобы он мог изгибаться вслед за линией.
-    /// Треугольники выравниваются по Делоне. Край среза не меняется: он общий с коркой.
+    /// Places points inside the cut on an even grid so that it can bend along with the line.
+    /// The triangles are kept Delaunay. The rim of the cut does not change: it is shared with the rind.
     /// </summary>
     sealed class CapRefiner
     {
@@ -15,7 +15,7 @@ namespace SliceALot.Core
         readonly List<Vector2> _points;
         readonly List<int> _triangles;
         readonly Dictionary<int, int> _next;
-        // Направленное ребро → начало его треугольника в списке.
+        // Directed edge → start of its triangle in the list.
         readonly Dictionary<long, int> _owner = new();
         readonly Stack<(int a, int b)> _queue = new();
         int _last;
@@ -27,9 +27,9 @@ namespace SliceALot.Core
             _next = next;
         }
 
-        /// <param name="points">Сюда дописываются новые точки.</param>
-        /// <param name="triangles">Меняются на месте.</param>
-        /// <param name="next">Край: за какой точкой какая идёт.</param>
+        /// <param name="points">New points are appended here.</param>
+        /// <param name="triangles">Changed in place.</param>
+        /// <param name="next">The rim: which point follows which.</param>
         public static void Refine(List<Vector2> points, List<int> triangles, Dictionary<int, int> next, float spacing)
         {
             var refiner = new CapRefiner(points, triangles, next);
@@ -48,7 +48,7 @@ namespace SliceALot.Core
                 high = Mathf.Max(high, p.y);
             }
 
-            // Точки только между краями среза.
+            // Points only between the rims of the cut.
             var grid = new List<Vector2>();
             var borders = new List<float>();
             bool shifted = false;
@@ -69,8 +69,8 @@ namespace SliceALot.Core
                 }
             }
 
-            // Порядок случайный, но всегда один и тот же. Если ставить подряд, каждая точка
-            // перестраивает веер до дальнего края, и разрез заметно тормозит.
+            // The order is random but always the same. Added row by row, each point would rebuild
+            // the fan up to the far rim, and the cut would stall noticeably.
             var random = new System.Random(1);
             for (int i = grid.Count - 1; i >= 0; i--)
             {
@@ -99,7 +99,7 @@ namespace SliceALot.Core
             Flip();
         }
 
-        /// <summary>Треугольник, внутри которого лежит точка, или -1. Идёт от прошлого найденного к соседям.</summary>
+        /// <summary>The triangle containing the point, or -1. Walks to neighbours from the last one found.</summary>
         int Locate(Vector2 p)
         {
             int current = _last;
@@ -108,7 +108,7 @@ namespace SliceALot.Core
                 int exit = Outside(current, p);
                 if (exit < 0) return current;
                 int a = _triangles[current + exit], b = _triangles[current + (exit + 1) % 3];
-                // Упёрлись в край: срез вогнутый, по прямой не дойти.
+                // Hit the rim: the cut is concave, so there is no straight way there.
                 if (!_owner.TryGetValue(Key(b, a), out current)) break;
             }
             for (int i = 0; i < _triangles.Count; i += 3)
@@ -117,8 +117,8 @@ namespace SliceALot.Core
         }
 
         /// <summary>
-        /// Ребро, за которым лежит точка, или -1, если она внутри. Точка на самом ребре тоже внутри:
-        /// иначе поиск ходил бы между двумя соседями по кругу.
+        /// The edge the point lies beyond, or -1 if it is inside. A point exactly on an edge is inside too:
+        /// otherwise the search would go back and forth between two neighbours.
         /// </summary>
         int Outside(int start, Vector2 p)
         {
@@ -144,7 +144,7 @@ namespace SliceALot.Core
             _queue.Clear();
         }
 
-        // Углы напротив ребра в сумме больше 180°, а четырёхугольник выпуклый.
+        // The angles opposite the edge add up to more than 180°, and the quadrilateral is convex.
         static bool ShouldFlip(Vector2 a, Vector2 b, Vector2 c, Vector2 d)
         {
             double sinC = Plane2D.Side(c, a, b), sinD = Plane2D.Side(d, b, a);
