@@ -12,7 +12,7 @@
 
 ## The receipt redrawn
 
-**The credits stand on a paper slip of their own under the Moon** (Sergei, 2026-12-18): [ru](leaderboard-3-slip-ru.jpg), [en](leaderboard-3-slip-en.jpg). The credit for the music is the [full text](sound.md#credit) its licence asks for, word for word, so no links are needed.
+**The credits stand on a paper slip of their own under the Moon** (Sergei, 2026-12-18): [ru](leaderboard-3-slip-ru.jpg), [en](leaderboard-3-slip-en.jpg). The credit for the music is the [full text](sound.md#credit) its licence asks for, so no links are needed. The pictures leave out "https://" in the address of the licence; the game should show the text exactly as it is there.
 
 The pictures show the nine orders of the present row. The places and sizes of the receipt and the board did not change. The numbers are placeholders. The clay has no fingerprints, as agreed in [art.md](../art.md#agreed).
 
