@@ -1,6 +1,6 @@
 # Animation
 
-**Status: under discussion.** One topic at a time. Only what is listed under "Agreed" is approved by Sergei.
+**Status: the motion is agreed (Sergei, 2026-12-18).** All of it was approved from moving mock-ups with the twins as the example. Small details marked **[proposal]** were not confirmed separately. What is still to be drawn is in the [list for production](#list-for-production). Nothing has been checked in the game yet.
 
 ## Agreed
 
@@ -13,6 +13,8 @@
 - **Customers wait in a big manner, nod quietly at equal shares, and play a mistake big** (Sergei, 2026-12-18): [storyboard](animation-3-reactions.jpg).
 
 - **The knife goes with the mouse** (Sergei, 2026-12-18) and cuts the cheese during the swipe, with a dent, a gap behind the blade and threads between the pieces: [frames](#the-cut).
+
+- **After the last cut the pieces do not fall: they sink onto the scale the Sir puts under them** (Sergei, 2026-12-18), calmly, without blows or jerks: [storyboard](animation-8-to-scale.jpg).
 
 - **The scale swings honestly** (Sergei, 2026-12-18) and dies out at the answer, with no false stop: [frames](#the-scale).
 
@@ -112,8 +114,7 @@ Frames of the approved mock-up, 12 per second, and the [storyboard](animation-4-
 | 12–20 | The blade moves with the mouse, the gap opens behind it. The customers strain |
 | 21 | The knife is through: the cheese jumps up, crumbs fall, the customers gape |
 | 21–23 | The pieces hold still, with only a gap between them |
-| 24–30 | **Last cut:** the pieces part slowly, three threads of cheese stretch and snap one by one |
-| 31–33 | **Last cut:** the pieces land, flatten, bounce once; the customers hop from the blow |
+| from 24 | **Last cut:** the pieces part slowly and stay in the air, see [From the cut to the scale](#from-the-cut-to-the-scale). In rows 1 and 2 of the storyboard they still fall on the counter: that end is replaced |
 | 21–30 | **Not the last cut:** the pieces open, close again and leave a thin seam, as in [design.md](../design.md#the-whole-game-in-a-row) |
 
 If the button is released inside the cheese **[proposal]**, the knife tugs twice, jerks out upwards and the cheese closes behind it without a mark, 8 frames. The customers breathe out.
@@ -126,25 +127,24 @@ What follows from this choice:
 
 ## From the cut to the scale
 
-Sergei asked what happens between the last cut and the weighing (2026-12-18). The first two answers are rejected as too aggressive (Sergei, 2026-12-18): the scale banged down so that the pieces and the customers were thrown to their places; and hands that grabbed the pieces while frowning customers hauled the scale up. So: no blows, no jerks, no frightened or angry faces here.
+**The pieces sink onto the scale** (Sergei, 2026-12-18): [storyboard](animation-8-to-scale.jpg). After the last cut they do not fall on the counter. They stay in the air, where the cheese hung before, and the Sir puts the scale under them. Everything here is calm: no blows, no jerks, no frightened or angry faces.
 
-**Waiting for Sergei's choice** between two calm ways, shown side by side. Frames are counted from the moment the knife comes out.
+Frames of the approved mock-up, 12 per second, numbered as in the storyboard. The knife comes out 2 frames before frame 0.
 
-| | C. Sinking **[proposal]**, recommended | D. On open palms |
-|---|---|---|
-| 0–10 | The pieces part slowly, the threads stretch and snap. **The pieces do not fall**, they stay in the air, where the cheese hung before | The pieces fall on the counter, as in the approved cut |
-| Next | 8–20: the Sir's hands bring the scale from under the counter and put it down quietly; the pieces drift to the sides; the customers walk to the middle in small steps | 16–21: open palms slide under the pieces; the customers nod to each other and go under the counter |
-| Next | 20–27: the hands leave, the pieces sink onto the pans | 21–37: the palms lift the pieces; the customers come up in the middle, smiling, and put the scale down |
-| Next | | 36–44: the palms lower the pieces onto the pans and leave |
-| Pieces on the pans | 27, 2.3 s after the knife | 44, 3.7 s |
+| Frames | What happens |
+|---|---|
+| 0–9 | The pieces part slowly, three threads of cheese stretch and snap one by one. The task is squashed into the counter |
+| 5–18 | The Sir's hands bring the scale from under the counter, over its front edge, and put it down quietly |
+| 7–19 | The customers walk to the middle in small steps, looking at their pieces |
+| 8–20 | The pieces drift to the sides and turn, each above its pan |
+| 19–24 | The hands open and leave downwards |
+| 18–26 | The pieces sink: the left one touches its pan on 25, the right one on 26. From here on it is [the scale](#the-scale) from its frame 8 |
 
-After that both continue as in [The scale](#the-scale) from its frame 8, but the first swing starts softer, because nothing drops on the pans.
-
-- C changes the end of the approved [cut](#the-cut): frames 31–33, where the pieces land and the customers hop, are gone, and the task is squashed when the pieces start to part.
-- In C the pieces pass in front of the customers' faces for about 4 frames.
-- D needs more time, and with two hands six pieces take three trips.
-- **[proposal]** In C the kitchen scales come the same way, the whole row at once, and each piece sinks onto its own scale. Not drawn.
+- The pieces pass in front of the customers' faces for about 4 frames.
+- **[proposal]** The kitchen scales come the same way, the whole row at once, and each piece sinks onto its own scale. Not drawn.
 - In the prototype the pieces also hang after the cut and then travel to the scale, see [design.md](../design.md#one-attempt); there the camera follows them, here it stands still.
+
+Rejected (Sergei, 2026-12-18): the scale banged down so that the pieces and the customers were thrown to their places, and hands that grabbed the pieces while frowning customers hauled the scale up, both as too aggressive; the pieces lifted from the counter on open palms while smiling customers brought the scale.
 
 ## The scale
 
@@ -154,13 +154,13 @@ Frames of the approved mock-up, 12 per second, and the [storyboard](animation-6-
 
 | Frames | What happens |
 |---|---|
-| 3–12 | The pieces drop from above, not together: the left one lands on 8, the right one on 10 as the scale comes back. Each bounces once |
+| up to 8 | The pieces touch the pans, see [From the cut to the scale](#from-the-cut-to-the-scale). In the storyboard they still drop from above and bounce: that beginning is replaced, and the first swing is softer |
 | 8–34 | Swinging, each swing smaller. Both customers turn their heads after the lower pan, like at a tennis match |
 | 34–38 | The last small swing. The customers lean in and stare |
 | 38 | The scale stops at the answer |
 | 44 | The reaction starts, as in [the table above](#customers-waiting-and-reacting) |
 
-- Two pans and kitchen scales have the same timing. On the kitchen scales the needles start and stop together, the pieces land 2 frames apart.
+- Two pans and kitchen scales have the same timing. On the kitchen scales the needles start and stop together, the pieces touch them 1–2 frames apart.
 - **[proposal]** At the kitchen scales a customer cannot sink behind the counter: their own piece hides them. They duck a little and come back.
 - **[proposal]** The percentages appear together with the reaction, not before it. How they appear: [UI motion](#ui-motion).
 - The lion and the mouse in the mock-up are drawn after the drafts; the approved looks are in [customers.md](customers.md#who-they-are).
@@ -203,9 +203,9 @@ What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is
 | After the line | A dash for each cut left is pressed in |
 | After the dash, order 1 only | The mouse hints; they are squashed at the first press of the knife |
 | Four frames after the knife comes out, when the hand no longer covers it | The dash breaks in two and falls, 4 frames |
-| The pieces fall | The task is squashed |
+| The pieces part after the last cut | The task is squashed |
 | The scale has stopped, the reaction starts | The left percentage, 3 frames later the next one |
-| 7 frames after the first percentage | The error |
+| 7 frames after the first percentage | The error. Now it is printed on a bit of receipt from under the scale, see [leaderboard.md](leaderboard.md#screens); how the paper moves is not drawn |
 | 11 frames after the first percentage | The button: a ball, a pancake, a button |
 | "Next" pressed | Everything is squashed at once |
 
@@ -217,6 +217,84 @@ What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is
 - Nothing on the screen loops, blinks or calls for attention by itself.
 - With six percentages all six land within 1 s, so they are one frame apart or two.
 
+## List for production
+
+Everything that moves, collected from this page and its neighbours. "Approved" means that Sergei has seen it move. "Picture" means an approved still picture without motion. "Not drawn" needs a mock-up or a decision first. Frames are at 12 per second.
+
+### One order
+
+| No. | Animation | Frames | State |
+|---|---|---|---|
+| 1 | Waiting: one loop for each customer, not in step with the others | 72, loops | Twins approved, the others not drawn |
+| 2 | The player turns the item | while the button is held | By the rule, 12 steps per second; not drawn |
+| 3 | The hand with the knife comes to the cursor | 4 | [Approved](#the-cut) |
+| 4 | Dent, the blade goes in, the gap opens behind it | as long as the swipe | Approved |
+| 5 | The customers while cutting: watch, strain, gape | with 3–4 | Twins approved |
+| 6 | A cut that is not the last: the pieces open and close, a seam stays | 10 | Approved |
+| 7 | Cancelled cut: the knife jerks out, the cheese closes | 8 | In the mock-up, **[proposal]** |
+| 8 | The last cut: the pieces part, threads snap | 10 | [Approved](#from-the-cut-to-the-scale) |
+| 9 | The Sir puts the two pans on the counter, the pieces sink, the customers walk to the middle | 26, starts with 8 | Approved |
+| 10 | The same with two, three, four and six kitchen scales | about the same | Not drawn |
+| 11 | The two pans swing and stop; the customers follow with their heads | 30 | [Approved](#the-scale) |
+| 12 | The needles of the kitchen scales swing and stop | 30 | Approved on two scales |
+| 13 | Hold before the reaction | 6 | Approved |
+
+### Reactions, by group
+
+Each scene takes 36 frames and follows the [table above](#customers-waiting-and-reacting). The gestures after a bad cut are in [customers.md](customers.md#reactions-by-pose).
+
+| No. | Group | Waiting | Nod | A little off | Far off |
+|---|---|---|---|---|---|
+| 14 | Twins | approved | approved | approved | approved |
+| 15 | Dragon, two and three heads | not drawn | not drawn | not drawn | picture |
+| 16 | Musketeers | not drawn | not drawn | not drawn | picture |
+| 17 | Lion and mouse | not drawn | not drawn | not drawn | picture; at the scale they moved with the twins' gestures |
+| 18 | Husband and wife | not drawn | not drawn | not drawn | picture |
+| 19 | Robbers | not drawn | not drawn | not drawn | picture |
+| 20 | Kings | not drawn | not drawn | not drawn | picture |
+| 21 | Aliens | as the twins | as the twins | as the twins | as the twins; the antennae are not drawn |
+
+### Between orders
+
+| No. | Animation | Frames | State |
+|---|---|---|---|
+| 22 | Common beginning: fright, pushed into a lump, three squeezes | 22 | [Approved](#transition-between-customers) |
+| 23 | Ending "torn apart", for customers who stand separately | 36 | Approved for two |
+| 24 | Ending "pulled out of one lump", for the dragon | 38 | Approved for two heads |
+| 25 | Endings for 3, 4 and 6 customers: how many tears, who is pulled out first | about 36 **[proposal]** | Not drawn. Also the dragon with three heads |
+| 26 | The item falls in and bounces | 6, inside 23–24 | Approved for the cheese. Blanket, nugget and island: the same way **[proposal]** |
+| 27 | A gift appears on the shelves in place of something sold, see [art.md](../art.md#agreed) | – | Not drawn |
+| 28 | The flying saucer brings the aliens and lowers the galaxy in a beam | – | Not drawn. Also open: how the kings leave |
+
+### Finale and screens
+
+| No. | Animation | Frames | State |
+|---|---|---|---|
+| 29 | The aliens and the saucer leave, night, the mouse comes | – | Not drawn |
+| 30 | The Moon is unscrewed and lights up in the hands | 72 | [Approved](#finale-the-sir-takes-the-moon-down) |
+| 31 | The Moon is cut: as 3–8, the pieces stay in the air | 2 s in the prototype | Not drawn |
+| 32 | The task, the dashes and the hints are modelled and squashed | 4 per letter, 9 for a line | [Approved](#ui-motion) |
+| 33 | Percentages, then the button | 11–14 | Approved |
+| 34 | The bit of receipt with the error and the points comes out from under the scale, see [leaderboard.md](leaderboard.md#screens) | – | Picture. It replaces the line with the error in 33 |
+| 35 | "Next": lighter, pressed, squashed | at once; 3 to leave | Approved; the instant answer to the mouse is a **[proposal]** |
+| 36 | The long receipt, the "Record" stamp, the mouse cheers | – | Picture |
+| 37 | Menu: the title turns from clay to cheese while loading, the twins come out, the cut title falls apart, the twins pull the parts to themselves, see [main-menu.md](main-menu.md#behaviour) | – | Picture |
+
+### Shared parts
+
+- **The Sir's hands:** open, press, grip, pinch, and the hand with the knife. They are used in 3–10, 22–25 and 30.
+- **Faces:** eyes with a moving pupil and a blink; brows that tilt and lift; mouths: smile, sad, straight, round, wide grin with teeth.
+- **The lump:** a few shared models, recoloured, see [asset-production.md](asset-production.md#animation).
+- **By formula, not by hand [proposal]:** the swing of the pans and the needles, the knife, the gap and the letters. They depend on the player, the result or the language. The rest is a list of held poses.
+
+### Order of work **[proposal]**
+
+1. The whole of order 1 with the twins: 1–9, 11, 13, 14, 32, 33, 35. Almost all of it is approved, and it shows the whole cycle of the game.
+2. The transition to the dragon: 22, 24, 26.
+3. Kitchen scales and the lion with the mouse: 10, 12, 17.
+4. The other groups, one at a time: the ending of the transition, waiting, the nod, the small mistake, the bad cut.
+5. The finale and the screens.
+
 ## Topics
 
 | Topic | Status |
@@ -225,7 +303,7 @@ What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is
 | Transition between customers | agreed |
 | Customers waiting and reacting | agreed |
 | The cut | agreed |
-| From the cut to the scale | under discussion |
+| From the cut to the scale | agreed |
 | The scale | agreed |
 | Finale: night and the Moon | agreed |
 | UI motion | agreed |
