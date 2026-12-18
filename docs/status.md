@@ -25,6 +25,7 @@ Updated 2026-12-18.
 - The cheese is yellow in every scene. The base of the reference frame is built in a separate scene, `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`: the timber shop, the square, the goods, the light. The musketeers, the glove and the letters are stand-ins. [Compared with the mock-up](art.md#the-frame-in-unity); no errors in the console, not run in Play Mode.
 - The clay has no fingerprints any more, in every scene that uses it, see [art.md](art.md#agreed). Looked at only in the reference frame.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
+- **A draft of the itch.io page**: texts in two languages, a cover, five screenshots, the colours. No build on it, not public, see [itch.md](itch.md).
 
 ## Next
 
@@ -49,6 +50,7 @@ Updated 2026-12-18.
 | The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the aliens is staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | Sound: whether music plays during the cutting, and whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | before the sounds go into the game |
+| The itch.io page: the texts, the cover, the tags, the AI disclosure, see [itch.md](itch.md) | after Sergei looks at the draft |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
 | Git LFS for models and textures | before the first large asset |

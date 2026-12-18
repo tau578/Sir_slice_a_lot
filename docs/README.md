@@ -14,6 +14,7 @@ One page answers one question. Each fact is written down in one place, and the o
 | [quality-bar.md](quality-bar.md) | The criteria for good work. Private: exists only on Sergei's computer and is not in git |
 | [assets.md](assets.md) | Where each asset came from and its licence |
 | [playtests.md](playtests.md) | What we test on people and what we learned |
+| [itch.md](itch.md) | What is on the itch.io page and what is left before it goes public |
 
 ## Rules
 
