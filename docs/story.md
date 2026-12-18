@@ -8,7 +8,7 @@
 - Towards the end the Sir cuts more than cheese: people hear about him and bring him their disputes.
 - The game may be a little longer than seven orders.
 - The six kings are the last customers, right before the mouse with the Moon. So there are nine orders, then the epilogue.
-- Aliens who ask the Sir to divide the galaxy were tried as order 10 after the kings and are out: they do not fit in. See the decision about the aliens in [decisions.md](decisions.md). The two generals are out too.
+- Aliens who ask the Sir to divide the galaxy were tried as order 10 after the kings and are out: they do not fit in. See [decision 66](decisions.md). The two generals are out too.
 - Order 7 is a tribute to The Neverhood: the round customer asks to be cut in four himself. The husband and wife now come before the dragon with three heads. See [neverhood.md](art/neverhood.md) and [decision 57](decisions.md).
 
 ## Orders

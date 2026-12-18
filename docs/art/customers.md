@@ -5,9 +5,9 @@
 ## Agreed
 
 - **The layout: at the sides of the cheese** (Sergei, 2026-12-18), [2, 3, 4 and 6 customers](customers-count-sides.jpg). Details are in [Layout](#layout).
-- The divorcing couple, the heirs, the farmer with the tax office, the [generals](clay-5-moon.jpg), and the [aliens](customers-spouses-aliens.jpg) with the galaxy are out (Sergei, 2026-12-18). The aliens do not fit in, see [decisions.md](../decisions.md). The pictures on this page still show some of them.
+- The divorcing couple, the heirs, the farmer with the tax office, the [generals](clay-5-moon.jpg), and the [aliens](customers-spouses-aliens.jpg) with the galaxy are out (Sergei, 2026-12-18). The aliens do not fit in, see [decision 66](../decisions.md). The pictures on this page still show some of them.
 - **The looks of all the customers** (Sergei, 2026-12-18): [dragon, lion and mouse, musketeers, kings](customers-count-sides.jpg), [husband and wife](customers-spouses-aliens.jpg), and the [robbers](customers-robbers.jpg) as in the earlier mock-up. Details are in [Who they are](#who-they-are). The pirates are out.
-- **The robbers' boss wears a red beret** (Sergei, 2026-12-18), not a red fez: the fez could offend people.
+- **The robbers' boss wears a red beret** (Sergei, 2026-12-18), not a red fez: the fez could offend people, see [decision 67](../decisions.md).
 - **The round one** (Sergei, 2026-12-18), order 7, a tribute to The Neverhood: he is alone and is cut himself. Everything about him is in [neverhood.md](neverhood.md).
 - **Reactions by pose** (Sergei, 2026-12-18): one gesture of its own for each group, [pictures](customers-reactions.jpg). Details are in [Reactions by pose](#reactions-by-pose).
 - **The player is the Sir** (Sergei, 2026-12-18). Only his hands and the knife are ever seen, never his face. The look of the hands is in [animation.md](animation.md#agreed).
