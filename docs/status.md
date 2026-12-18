@@ -20,6 +20,7 @@ Updated 2026-12-18.
 - The animation is agreed in moving mock-ups with the twins as the example, see [animation.md](art/animation.md). What is still to be drawn is in its list for production.
 - A test scene of this motion: order 1 with the twins, `Assets/_Project/TwinsMotion/TwinsMotion.unity`, see [animation.md](art/animation.md#the-test-scene-in-unity). Played only by a script so far. The two grey scenes do not have this motion.
 - The cheese is yellow in every scene. The base of the reference frame is built in a separate scene, `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`: the timber shop, the square, the goods, the light. The musketeers, the glove and the letters are stand-ins. [Compared with the mock-up](art.md#the-frame-in-unity); no errors in the console, not run in Play Mode.
+- The clay has no fingerprints any more, in every scene that uses it, see [art.md](art.md#agreed). Looked at only in the reference frame.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next

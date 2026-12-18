@@ -82,7 +82,7 @@ The first customers modelled for the game, not for a mock-up. **Waiting for Serg
 
 **[not verified]** The scene has not been run in Play Mode: the pictures show it standing still. `ClayPart.shader` computes the bumps on the fly, like the shader of the mock-ups, and is heavy for a browser.
 
-**Known flaws.** During inspection the hands are below the frame, because the prototype's camera looks at the cheese high above the table. The fingerprint on the nose of the right twin is too strong.
+**Known flaws.** During inspection the hands are below the frame, because the prototype's camera looks at the cheese high above the table.
 
 ## Shared parts
 

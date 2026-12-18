@@ -66,7 +66,7 @@ The method is decided; the notes are **[proposal]**.
 | One vertex with its triangles | 40 bytes, about 28 after gzip |
 | Lumps in a frame with two customers | 69–112 |
 
-So the weight comes from storing a new model for every frame, not from the clay look. The fingerprints are computed in `Clay.shader`, so the models can be much coarser. The shader itself is heavy for a browser; its own comment says the bumps must be baked into a texture.
+So the weight comes from storing a new model for every frame, not from the clay look. The small bumps are computed in `Clay.shader`, so the models can be much coarser. The shader itself is heavy for a browser; its own comment says the bumps must be baked into a texture.
 
 ## Animation
 

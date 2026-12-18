@@ -1,10 +1,10 @@
-// Пластилин: цвет из вершин, бугры и отпечатки пальцев считаются на лету.
-// Для браузера бугры и отпечатки нужно будет запечь в текстуру.
+// Пластилин: цвет из вершин, бугры считаются на лету.
+// Для браузера бугры нужно будет запечь в текстуру.
 Shader "Sir Slice-a-lot/Clay"
 {
     Properties
     {
-        [Toggle(_CHEESE)] _Cheese ("Сыр: гладкий, без отпечатков", Float) = 0
+        [Toggle(_CHEESE)] _Cheese ("Сыр: почти гладкий", Float) = 0
 
         _SpecStrength ("Highlight strength", Range(0, 0.5)) = 0.22
         _SpecWidth ("Highlight width", Range(0, 1)) = 0.5058
@@ -13,7 +13,6 @@ Shader "Sir Slice-a-lot/Clay"
         _EyeSpecWidth ("Eyes: highlight width", Range(0, 1)) = 0.21545
 
         _BumpStrength ("Сила бугров", Range(0, 2)) = 1
-        _Fingerprints ("Fingerprint strength", Range(0, 2)) = 1
         _Wrap ("Shadow softness", Range(0, 1)) = 0.12
 
         _RimStrength ("Rim light strength", Range(0, 2)) = 1
@@ -21,7 +20,7 @@ Shader "Sir Slice-a-lot/Clay"
         _Sky ("Свет сверху", Color) = (0.765, 0.807, 0.877, 1)
         _Ground ("Отсвет снизу", Color) = (0.62, 0.485, 0.45, 1)
         _Fill ("Заполняющий свет справа", Color) = (0.62, 0.557, 0.537, 1)
-        [HideInInspector] _Boil ("Сдвиг отпечатков", Float) = 0
+        [HideInInspector] _Boil ("Сдвиг бугров", Float) = 0
     }
     SubShader
     {
@@ -32,7 +31,7 @@ Shader "Sir Slice-a-lot/Clay"
 
         CBUFFER_START(UnityPerMaterial)
             float _Cheese, _BumpStrength, _Exposure, _Boil;
-            float _SpecStrength, _SpecWidth, _SpecDetail, _EyeSpecStrength, _EyeSpecWidth, _Fingerprints, _Wrap, _RimStrength;
+            float _SpecStrength, _SpecWidth, _SpecDetail, _EyeSpecStrength, _EyeSpecWidth, _Wrap, _RimStrength;
             float4 _Sky, _Ground, _Fill;
         CBUFFER_END
 
@@ -92,16 +91,6 @@ Shader "Sir Slice-a-lot/Clay"
                     lerp(lerp(Hash(i + float3(0, 0, 1)), Hash(i + float3(1, 0, 1)), f.x), lerp(Hash(i + float3(0, 1, 1)), Hash(i + float3(1, 1, 1)), f.x), f.y), f.z);
             }
 
-            float Fingerprint(float3 p)
-            {
-                float3 q = p * 1.9 + 0.4 * Noise(p * 2.0), i = floor(q), f = frac(q) - 0.5;
-                if (Hash(i + 7.0) < 0.45) return 0.0;
-                float3 o = (float3(Hash(i), Hash(i + 3.0), Hash(i + 5.0)) - 0.5) * 0.5;
-                float mask = smoothstep(0.36, 0.16, length((f - o) * float3(1.0, 0.75, 1.0)));
-                float3 centre = o + float3(0.1, -0.3, 0.0);
-                return mask * sin(length((f - centre) * float3(1.25, 0.8, 1.0)) * 115.0 + 3.0 * Noise(p * 7.0));
-            }
-
             // Высота поверхности. Материал лежит в альфе цвета: 0 пластилин, 0.5 плитка, 1 глаз.
             float Height(float3 p, float kind)
             {
@@ -110,7 +99,7 @@ Shader "Sir Slice-a-lot/Clay"
                 #else
                 if (kind > 0.75) return 0.0;
                 p += _Boil * float3(0.05, 0.03, 0.04) * step(kind, 0.25);
-                float h = 0.030 * Noise(p * 3.1) + 0.016 * abs(Noise(p * 6.3 + 9.0) - 0.5) + 0.0045 * Noise(p * 19.0) + 0.0011 * _Fingerprints * Fingerprint(p);
+                float h = 0.030 * Noise(p * 3.1) + 0.016 * abs(Noise(p * 6.3 + 9.0) - 0.5) + 0.0045 * Noise(p * 19.0);
                 if (kind > 0.25)
                     h -= 0.02 * (smoothstep(0.06, 0.0, abs(frac(p.x * 1.15 + 0.04 * sin(p.y * 3.0)) - 0.5)) +
                                  smoothstep(0.06, 0.0, abs(frac(p.y * 1.35 + 0.05 * sin(p.x * 2.0)) - 0.5)));

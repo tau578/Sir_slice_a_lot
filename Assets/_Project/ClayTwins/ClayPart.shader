@@ -1,5 +1,5 @@
 // Clay for rigid parts. The same look as ClayTransition/Clay.shader (gloss variant B), but the bumps are tied to the part itself,
-// so a part can move and turn without its fingerprints sliding. Draft: for a browser the bumps must be baked into a texture.
+// so a part can move and turn without its bumps sliding. Draft: for a browser the bumps must be baked into a texture.
 Shader "Sir Slice-a-lot/Clay Part"
 {
     Properties
@@ -17,7 +17,6 @@ Shader "Sir Slice-a-lot/Clay Part"
         _EyeSpecWidth ("Eyes: highlight width", Range(0, 1)) = 0.21545
 
         _BumpStrength ("Bump strength", Range(0, 2)) = 1
-        _Fingerprints ("Fingerprint strength", Range(0, 2)) = 1
         _Wrap ("Shadow softness", Range(0, 1)) = 0.12
 
         _RimStrength ("Rim light strength", Range(0, 2)) = 0.35
@@ -35,7 +34,7 @@ Shader "Sir Slice-a-lot/Clay Part"
 
         CBUFFER_START(UnityPerMaterial)
             float _UseTint, _ClayScale, _BumpStrength, _Exposure;
-            float _SpecStrength, _SpecWidth, _SpecDetail, _EyeSpecStrength, _EyeSpecWidth, _Fingerprints, _Wrap, _RimStrength;
+            float _SpecStrength, _SpecWidth, _SpecDetail, _EyeSpecStrength, _EyeSpecWidth, _Wrap, _RimStrength;
             float4 _Tint, _Glow, _Seed, _Sky, _Ground, _Fill;
         CBUFFER_END
 
@@ -102,21 +101,11 @@ Shader "Sir Slice-a-lot/Clay Part"
                     lerp(lerp(Hash(i + float3(0, 0, 1)), Hash(i + float3(1, 0, 1)), f.x), lerp(Hash(i + float3(0, 1, 1)), Hash(i + float3(1, 1, 1)), f.x), f.y), f.z);
             }
 
-            float Fingerprint(float3 p)
-            {
-                float3 q = p * 1.9 + 0.4 * Noise(p * 2.0), i = floor(q), f = frac(q) - 0.5;
-                if (Hash(i + 7.0) < 0.45) return 0.0;
-                float3 o = (float3(Hash(i), Hash(i + 3.0), Hash(i + 5.0)) - 0.5) * 0.5;
-                float mask = smoothstep(0.36, 0.16, length((f - o) * float3(1.0, 0.75, 1.0)));
-                float3 centre = o + float3(0.1, -0.3, 0.0);
-                return mask * sin(length((f - centre) * float3(1.25, 0.8, 1.0)) * 115.0 + 3.0 * Noise(p * 7.0));
-            }
-
             // Height of the surface. The alpha of the colour is the kind: 0 clay, 1 eye.
             float Height(float3 p, float kind)
             {
                 if (kind > 0.5) return 0.0;
-                return 0.030 * Noise(p * 3.1) + 0.016 * abs(Noise(p * 6.3 + 9.0) - 0.5) + 0.0045 * Noise(p * 19.0) + 0.0011 * _Fingerprints * Fingerprint(p);
+                return 0.030 * Noise(p * 3.1) + 0.016 * abs(Noise(p * 6.3 + 9.0) - 0.5) + 0.0045 * Noise(p * 19.0);
             }
 
             // Width 0 is a pinpoint, 1 is a soft patch across half a figure.

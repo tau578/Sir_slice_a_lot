@@ -67,6 +67,8 @@
   | `ClayCheese.mat` | 0.16 | 0.48 | 1 | 0.35 | 0.06 |
   | Eyes, set in `Clay.mat` | 0.9 | 0.215 | – | as in the first draft | – |
 
+  **No fingerprints** (Sergei, 2026-12-18): the rings of thin arcs drew attention and read as roughness. The dents and the soft unevenness stay: [before and after](art/clay-8-no-fingerprints.jpg). They are removed from both clay shaders; the older mock-ups still show them.
+
   The `ClayCheese.mat` row is for the mock-ups only: in the game the cheese is no longer plasticine, see the next point.
 
 - **The cheese looks like real cheese, not like plasticine** (Sergei, 2026-12-18): it has a rind, pale flesh and eyes, and every cheese is a little different. How it is made and what it was compared with: [cheese.md](art/cheese.md). The new cheese goes into the reference frame, in yellow (Sergei, 2026-12-18), see [the colours](#the-reference-frame).
@@ -106,7 +108,7 @@ What had to be changed to make the parts work together:
 
 ### The frame in Unity
 
-[The mock-up and Unity, one above the other](art/reference-frame-unity-1.jpg). The scene is `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`; how it is built: [architecture.md](architecture.md#the-scene-of-the-reference-frame). Sergei has not judged it yet.
+[The mock-up and Unity, one above the other](art/reference-frame-unity-1.jpg). The scene is `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`; how it is built: [architecture.md](architecture.md#the-scene-of-the-reference-frame). Sergei likes the material as a whole (2026-12-18); the fingerprints he asked to remove are gone, though this picture still shows them. He has not judged the rest yet.
 
 Checked in Unity, in the editor:
 

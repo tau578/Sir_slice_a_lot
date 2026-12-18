@@ -117,13 +117,11 @@ public static class ClayTwins
         if (!cheese)
         {
             m.SetFloat("_BumpStrength", 0.3f);
-            m.SetFloat("_Fingerprints", 0.6f);
         }
         else
         {
             // Almost smooth: the player would take bumps for dents. Gloss as in variant B of the cheese.
             m.SetFloat("_BumpStrength", 0.12f);
-            m.SetFloat("_Fingerprints", 0f);
             m.SetFloat("_SpecStrength", 0.16f);
             m.SetFloat("_SpecWidth", 0.48f);
             m.SetFloat("_Wrap", 0.06f);
