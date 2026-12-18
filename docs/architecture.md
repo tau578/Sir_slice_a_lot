@@ -14,6 +14,7 @@ Assets/_Project/
   Cheese/          the cheese shader and its two materials, used by every scene
   TwinsMotion/     a test of the agreed motion: TwinsMotion.unity and its own assembly, see below
   ReferenceFrame/  the base of the reference frame: a still scene, its meshes and the recipe, see below
+  Stage/Editor/    ClaySculptor: models things from lumps of clay for the recipes in Source~, editor only
 Assets/Settings/   URP settings from the Unity template
 docs/              the wiki
 ```

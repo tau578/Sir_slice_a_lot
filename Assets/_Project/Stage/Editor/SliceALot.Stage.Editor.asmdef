@@ -1,0 +1,6 @@
+{
+    "name": "SliceALot.Stage.Editor",
+    "rootNamespace": "SliceALot.Stage.Editor",
+    "references": [],
+    "includePlatforms": ["Editor"]
+}
