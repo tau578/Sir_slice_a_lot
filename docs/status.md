@@ -51,7 +51,7 @@ Updated 2026-12-18.
 | The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the kings is staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | Sound: whether music plays during the cutting, and whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | before the sounds go into the game |
-| The itch.io page: the texts, the cover, the tags, the AI disclosure, see [itch.md](itch.md) | after Sergei looks at the draft |
+| The itch.io page: the texts, the tags, the AI disclosure; which key art, cover and background, see [itch.md](itch.md) | after Sergei looks at the draft and the pictures |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
 | Git LFS for models and textures | before the first large asset |
