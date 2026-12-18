@@ -55,7 +55,13 @@
   - **No sign and no shield** (Sergei, 2026-12-18), so the joke with "Cheese" turning into "Cheese and disputes" is not shown in the shop.
   - The front of the counter stays empty: the [lettering](art/ui.md) is there.
   - The ceiling and the walls cast no shadow, otherwise they would darken the faces and the cheese. Checked in [Unity](#the-frame-in-unity).
-  - The colours in the pictures are drafts. The shop in the four palettes is below.
+  - **The wood in the four palettes** (Sergei, 2026-12-19): [Blue, Plum, Brick, Quiet](art/shop-7-palettes.jpg), and with the agreed darker counter [by day](art/ui-colours-1-order-day.jpg) and [at night](art/ui-colours-2-order-night.jpg). The counter and the other colours are in [palette.md](art/palette.md#the-four-palettes). In Quiet the goods are muted too; the gifts keep their colours in every palette.
+
+    | Role | Plum | Brick | Blue | Quiet |
+    |---|---|---|---|---|
+    | Planks | `#5E3638` | `#5A3A2A` | `#6B4134` | `#54474E` |
+    | Posts and beam | `#7A4330` | `#2F5F49` | `#8E4630` | `#6E6478` |
+    | Shelves | `#BC8350` | `#B98A58` | `#BC8350` | `#A58C76` |
 
 - **Scales** (Sergei, 2026-12-18). The balance with two pans for the 1:1 orders, and kitchen scales, one for each customer, for all the others: [three](art/weigh-1-dials-3.jpg), [six](art/customers-weigh-6.jpg). The green mark at the top of the dial is the share this customer is owed: the needle on it means exactly the fair share, left is too little, right is too much. So 2:1 and 3:2:1 read the same way as equal shares.
 
@@ -146,21 +152,11 @@ Each topic was discussed with Sergei separately and has its own page.
 | Reference frame | this page | made, with yellow cheese; its base is built in Unity, Sergei has not judged it yet |
 | One more order, a tribute to The Neverhood | [neverhood.md](art/neverhood.md) | agreed: order 7, the round one is cut in four; the gift is a proposal |
 | Sound and music | [sound.md](art/sound.md) | the first set chosen, plays in `Game.unity`; Sergei has not listened to it there yet |
-| Shop | this page | timber shop, its shelves and the gifts chosen; only the wood colours are a proposal |
+| Shop | this page | timber shop, its shelves, the gifts and the wood colours agreed |
 
 ## Waiting for approval
 
-**Details of the timber shop**
-
-- **[proposal]** **The shop in the four palettes**: [Blue, Plum, Brick, Quiet](art/shop-7-palettes.jpg). The colours come from [palette.md](art/palette.md), which has no roles for wood. Added here, with the posts darker than there in Blue and Plum, so that they stay wood:
-
-  | Role | Plum | Brick | Blue | Quiet |
-  |---|---|---|---|---|
-  | Planks | `#5E3638` | `#5A3A2A` | `#6B4134` | `#54474E` |
-  | Posts and beam | `#7A4330` | `#2F5F49` | `#8E4630` | `#6E6478` |
-  | Shelves | `#BC8350` | `#B98A58` | `#BC8350` | `#A58C76` |
-
-  In Quiet the goods are muted too. The gifts keep their colours in every palette.
+**The timber shop** is agreed; these are the variants that were not taken.
 
 Not taken, from the pictures with the four variants ([day](art/shop-6-day.jpg), [night](art/shop-6-night.jpg)): the Sir's wagon (its dark blue merges with the night sky), inside a cheese (little depth, the walls are as light as the faces), a cellar (too cold for a street fair).
 

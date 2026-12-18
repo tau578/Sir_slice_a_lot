@@ -74,7 +74,7 @@ Taken from the approved mock-ups. Sizes are given for a window height of 720.
 
 - **One family, two voices.** Rubik Black with the clay effect for what the game says out loud: tasks, percentages, titles. Rubik Medium (500) without the effect for small explanations: hints, the customers' line about the result, notes; 500-700 in tables.
 - **Sizes.** The result label 124 and 64, task 44, percentages 48 for two pieces and 30 for six, button 28, small text 22. Nothing is smaller than 18. The clay effect is not used below 30: it eats the letters. Button letters have only a hard shadow.
-- **Colours [proposal]** until [palette.md](palette.md) is agreed: letters cream `#F3DFB4`, the button red `#D8452E`. Letters go only on the counter, never on the sky, which changes from pale to dark; the [result label](#the-result-label) is the one exception and has a dark outline for it.
+- **Colours** (Sergei, 2026-12-19): cream letters and one red button, the same in all four palettes; the values, the button states and the contrast are in [palette.md](palette.md#letters-and-the-button). The pictures here are older and show the first colours. Letters go only on the counter, never on the sky, which changes from pale to dark; the [result label](#the-result-label) is the one exception and has a dark outline for it.
 - **One main button per screen**, a red lump of clay: [normal, hover, pressed, keyboard focus](ui-3-button.jpg). Hover is lighter; pressed is darker, smaller and 3 lower; focus is a cream outline. Other actions are plain small text.
 - **Text.** Customers' lines may have full stops. Buttons, hints and notes have none. No exclamation marks.
 - **Numbers.** One decimal: `46,7 %` in Russian with a no-break space, `46.7%` in English.

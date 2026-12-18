@@ -1,6 +1,6 @@
 # Palette
 
-**Status: the choice is made, the colours in the game are not.** The player picks the palette in the main menu; C, "Blue", is the default and the other three are included (Sergei, 2026-12-18). The exact colours below are a **[proposal]** until they are seen in Unity.
+**Status: the choice is made, the colours in the game are not.** The player picks the palette in the main menu; C, "Blue", is the default and the other three are included (Sergei, 2026-12-18). The colours of the counter, the [letters and the button](#letters-and-the-button) and the [wood of the shop](../art.md#agreed) are agreed from mock-ups (Sergei, 2026-12-19). The other exact colours below are a **[proposal]** until they are seen in Unity.
 
 ## Switching in the main menu
 
@@ -23,14 +23,13 @@ Only the colours differ: shapes, camera and the light on the cheese are the same
 | Role | A. Plum | B. Brick | C. Blue | D. Quiet |
 |---|---|---|---|---|
 | Awning | `#D8452E` / `#F3DFB4` | `#2F6B4F` / `#F3DFB4` | `#D8452E` / `#F6F0E2` | `#A65A52` / `#E6DDD0` |
-| Posts | `#8A4B2E` | `#2F5F49` | `#B4472F` | `#6E6478` |
-| Counter | `#A8643C` | `#7A4A34` | `#AE6A40` | `#8A6A58` |
+| Counter | `#8A5231` | `#7A4A34` | `#8B5433` | `#755A4B` |
 | Scale | `#EFE6D8` | `#EFE6D8` | `#F0E8DA` | `#EFE6D8` |
 | Twins | `#2E7C80` | `#3D6FA8` | `#8E3140` | `#56687C` |
 | The Sir's sleeve | `#2B2440` | `#2F5F49` | `#2C3A66` | `#3E3346` |
 | Accent | `#D8452E` | `#2F6B4F` | `#D8452E` | `#A65A52` |
 
-The same in all four: the cheese, the glove, lettering `#F3DFB4` and the robbers. These are material colours; on the screen the light and tone mapping make them brighter.
+The posts, planks and shelves of the shop are in [art.md](../art.md#agreed). Pictures older than 2026-12-19 show a lighter counter in Plum, Blue and Quiet. The same in all four: the cheese, the glove, the [lettering and the button](#letters-and-the-button) and the robbers. These are material colours; on the screen the light and tone mapping make them brighter.
 
 ## Time of day
 
@@ -78,35 +77,32 @@ Distance in Lab between average colours of areas in the rendered street frames; 
 - The robbers' black is close to the evening hills in every palette; their white stripes carry the figure.
 - The twins were measured only in the morning: they appear only in order 1.
 
-## Letters and the button **[proposal]**
+## Letters and the button
 
-Waits for Sergei's answer; nothing of this is in Unity. Pictures: [an order by day](ui-colours-1-order-day.jpg) · [at night](ui-colours-2-order-night.jpg) · [menu](ui-colours-3-menu.jpg) · [the counter, before and after](ui-colours-4-counter.jpg) · [the button in the accent colour or red](ui-colours-5-button-red.jpg) · [button states](ui-colours-6-button-states.jpg) · [colour blindness](ui-colours-7-colour-blind.jpg)
+Agreed (Sergei, 2026-12-19), not in Unity yet. Pictures: [an order by day](ui-colours-1-order-day.jpg) · [at night](ui-colours-2-order-night.jpg) · [menu](ui-colours-3-menu.jpg) · [the counter, before and after](ui-colours-4-counter.jpg) · [the button in the accent colour or red](ui-colours-5-button-red.jpg) · [button states](ui-colours-6-button-states.jpg) · [colour blindness](ui-colours-7-colour-blind.jpg)
 
-| | Plum | Brick | Blue | Quiet |
-|---|---|---|---|---|
-| Counter, now | `#A8643C` | `#7A4A34` | `#AE6A40` | `#8A6A58` |
-| Counter, proposed | `#8A5231` | no change | `#8B5433` | `#755A4B` |
+The counter was made darker together with them, because small text was hard to read on it: `#A8643C` in Plum, `#AE6A40` in Blue and `#8A6A58` in Quiet became the colours in [the table](#the-four-palettes). Brick did not change.
 
 The same in all four palettes:
 
 | Role | Colour |
 |---|---|
-| Letters, percentages, dashes, focus outline | `#F3DFB4`, no change |
-| Small text, text on the button | `#F8EBCB` (small text was `#F6E6C4`) |
-| Button | `#C93A26` (was `#D8452E`) |
+| Letters, percentages, dashes, focus outline | `#F3DFB4` |
+| Small text, text on the button | `#F8EBCB` |
+| Button | `#C93A26` |
 | Button, hover / pressed | `#D8452E` / `#A12C1B` |
 | Button, dark rim / shadow of its letters | `#4A120A` / `#6E170C` |
 
 Contrast, measured on the rendered mock-ups against the average colour behind the text. The aim is 4.5 for small text and 3 for large letters.
 
-| Pair | Now, worst palette by day | Proposed, worst palette, day and night |
+| Pair | Before, worst palette by day | Agreed, worst palette, day and night |
 |---|---|---|
-| Small text on the lit edge of the counter ("Off by 3.3%") | 3.2 | 4.6 |
+| Small text on the lit edge of the counter (measured on "Off by 3.3%", since replaced by the [result label](ui.md#the-result-label)) | 3.2 | 4.6 |
 | Percentages | 3.3 | 4.5 |
 | Task | 4.2 | 5.9 |
 | Text on the button: normal / hover / pressed | 3.2 / 2.8 / 3.5 | 3.6 / 3.2 / 4.7 |
 
-- On the lightest 5% of the wood the proposed percentages drop to 2.7; the shadow of the letters helps there.
+- On the lightest 5% of the wood the percentages drop to 2.7; the shadow of the letters helps there.
 - One red for all palettes: in Quiet the muted accent is half as far from the counter (28 against 53 in Lab). In Brick a green button is just as readable; red is kept so that the one action on the screen always looks the same.
 - For the colour-blind the button is told by its dark rim, its place and its word, not by red.
 

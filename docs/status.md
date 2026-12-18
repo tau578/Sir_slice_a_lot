@@ -44,10 +44,9 @@ Updated 2026-12-19.
 | The first drafts of the customers in `Game.unity`, the reactions of three and more customers, the pieces of the round one growing into whole ones, the new poses of the back row, the gold, the new Moon, see [design.md](design.md#the-game-in-the-agreed-look) | after Sergei plays `Game.unity` |
 | The sawing hand in Unity: is it the one from the mock-up, and is its speed right, see [animation.md](art/animation.md#the-cut) | after Sergei plays `TwinsMotion.unity` |
 | The base of the reference frame in Unity: is it close enough to the mock-up, and do the plank walls stay, see [art.md](art.md#the-frame-in-unity) | after Sergei looks at the picture |
-| The wood colours of the shop in the four palettes, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the picture |
 | Order 7, the round one: the reactions, the gift and his name on the receipt are proposals, see [neverhood.md](art/neverhood.md) and [leaderboard.md](art/leaderboard.md#texts) | after Sergei plays the order |
 | The new cheese, whose look and yellow colour are chosen from the mock-up: the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |
-| The exact colours of the four palettes, see [palette.md](art/palette.md#switching-in-the-main-menu) | when the main menu is built in Unity |
+| The rest of the colours in the four palettes: awning, twins, sky, hills. The counter, the wood, the letters and the button are agreed and not in Unity yet, see [palette.md](art/palette.md#letters-and-the-button) | when the main menu is built in Unity |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the kings is staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
