@@ -68,7 +68,8 @@ namespace SliceALot.TwinsMotion
             flat.SetActive(!open && p.Mood == 0);
             tongue.SetActive(p.Tongue);
 
-            for (int i = 0; i < 2; i++)
+            // A head of the dragon has no arms.
+            for (int i = 0; i < arms.Length; i++)
             {
                 int s = i == 0 ? -1 : 1;
                 TwinPose.Arm arm = (i == 0 ? p.Left : p.Right)

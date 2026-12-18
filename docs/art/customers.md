@@ -37,7 +37,7 @@ Both variants with the new customers: [A, at the sides](customers-count-sides.jp
 
 ## Who they are
 
-The numbers are the orders in [story.md](../story.md#orders). The code still has nine, in the order from before the round one.
+The numbers are the orders in [story.md](../story.md#orders). All of them are in `Game.unity` as first drafts: newly sculpted heads, hats and bodies with the eyes, mouths and hands of the twins, see [architecture.md](../architecture.md#the-game-scene). Sergei has not judged them yet. [Pictures from the game](game-1-orders.jpg).
 
 Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-sides.jpg); [robbers](customers-robbers.jpg); [husband and wife, aliens](customers-spouses-aliens.jpg); [twins](twins-model-1-inspect.jpg); [the round one](neverhood-1-order.jpg).
 

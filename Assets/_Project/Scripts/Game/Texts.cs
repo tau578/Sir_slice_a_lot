@@ -34,6 +34,22 @@ namespace SliceALot.Game
 
             // The test scene of the agreed motion. The lines are approved in docs/art/ui.md.
             ["twins.task"] = ("Двоим поровну", "Equal shares for two"),
+            ["dragon2.task"] = ("Каждой голове поровну", "The same for each head"),
+            ["musketeers.task"] = ("Один на всех. Поровну.", "One for all. Equal shares."),
+            ["lion.task"] = ("Льву вдвое больше", "Twice as much for the lion"),
+            ["couple.task"] = ("Одеяло. Пополам.", "The blanket. In half."),
+            ["dragon3.task"] = ("Теперь нас трое", "There are three of us now"),
+            // Too long for one line: the small part stands above or below.
+            ["round.above"] = ("Мне скучно.", "I'm bored."),
+            ["round.task"] = ("Порежьте меня на четверых.", "Make four of me."),
+            ["round.below"] = ("Три разреза, четыре куска", "Three cuts, four pieces"),
+            ["robbers.task"] = ("На троих, пожалуйста.", "Three ways, please."),
+            ["robbers.below"] = ("И без лишних вопросов.", "And no questions asked."),
+            ["kings.task"] = ("Остров. На шестерых.", "The island. Six ways."),
+            ["aliens.task"] = ("Галактику. Пополам.", "The galaxy. In half."),
+            ["moon.task"] = ("Луну. Сколько не жалко.", "The Moon. Help yourself."),
+            ["notEnough"] = ("Не всем хватило", "Not enough for everyone"),
+            ["piecesOf"] = ("{0} {1} из {2}", "{0} {1} of {2}"),
             ["hint.cut"] = ("Режьте", "Cut"),
             ["hint.turn"] = ("Вращайте", "Turn"),
             ["off"] = ("Мимо на {0}", "Off by {0}"),
@@ -79,6 +95,34 @@ namespace SliceALot.Game
             ["alien"] = ("Пришелец", "Alien"),
         };
 
+        // By ErrorStep, docs/art/verdicts.md. The English lines are a proposal.
+        static readonly (string ru, string en)[][] Verdicts =
+        {
+            new[]
+            {
+                ("Даже поспорить не о чем.", "Nothing to argue about."),
+                ("Перевесьте. Не верим.", "Weigh it again. We don't believe it."),
+                ("Подозрительно честно.", "Suspiciously fair.")
+            },
+            new[]
+            {
+                ("На глаз как в аптеке.", "Good as a pharmacist's scale."),
+                ("Придраться можно, но лень.", "We could complain, but why bother."),
+                ("Почти честно. Сойдёт.", "Almost fair. It'll do.")
+            },
+            new[]
+            {
+                ("Сделаем вид, что не заметили.", "We'll pretend we didn't notice."),
+                ("Кому-то повезло. Чуть-чуть.", "Somebody got lucky. Slightly."),
+                ("Спишем на крошки.", "Let's blame the crumbs.")
+            },
+            new[] { ("Кто-то сегодня любимчик.", "Somebody is the favourite today."), ("Теперь нам есть что обсудить.", "Now we have something to discuss.") },
+            new[] { ("А пришли друзьями.", "And we came here as friends."), ("Один доволен. Угадайте кто.", "One of us is happy. Guess who.") },
+            new[] { ("Вы делили или отнимали?", "Was that division or subtraction?"), ("Просили разрезать, а не рассорить.", "We asked for a cut, not a feud.") },
+            new[] { ("Одним всё, другим опыт.", "Some get it all, some get experience."), ("Это не доля, это сдача.", "That's not a share, that's change.") },
+            new[] { ("Проще было не резать.", "Better not to have cut it at all."), ("В следующий раз режем сами.", "Next time we'll cut it ourselves.") }
+        };
+
         static bool? _russian;
 
         public static event Action Changed;
@@ -97,6 +141,22 @@ namespace SliceALot.Game
         }
 
         public static string Get(string key) => Russian ? Table[key].ru : Table[key].en;
+
+        public static bool Has(string key) => Table.ContainsKey(key);
+
+        /// <summary>What the customers say about the result.</summary>
+        /// <param name="step">See ErrorStep.</param>
+        public static string Verdict(int step, int line) => Russian ? Verdicts[step][line].ru : Verdicts[step][line].en;
+
+        public static int VerdictCount(int step) => Verdicts[step].Length;
+
+        /// <summary>"2 pieces of 3".</summary>
+        public static string PiecesOf(int made, int needed)
+        {
+            string word = Russian ? made % 100 is > 10 and < 15 ? "кусков" : (made % 10) switch { 1 => "кусок", 2 or 3 or 4 => "куска", _ => "кусков" }
+                : made == 1 ? "piece" : "pieces";
+            return string.Format(Get("piecesOf"), made, word, needed);
+        }
 
         public static string Percent(double share)
         {

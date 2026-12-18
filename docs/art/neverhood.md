@@ -74,7 +74,7 @@ The shape in the game was measured the same way on 2026-12-18, 20 shapes: in hal
 
 ## What has to change
 
-The order is in the code since 2026-12-18: `Order.cs`, `Texts.cs` and the lump in `RoundOne.cs`. In the grey scenes he is grey. The hint and the English line are still proposals. Not done: a place for the gift on the shelves.
+The order is in the code since 2026-12-18: `Order.cs`, `Texts.cs` and the lump in `RoundOne.cs`. In the grey scenes he is grey. The hint and the English line are still proposals. In `Game.unity` he has his colours, his pieces grow into whole ones, and his gift stands on a shelf.
 
 ## Rejected
 

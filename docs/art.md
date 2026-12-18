@@ -142,7 +142,7 @@ Each topic was discussed with Sergei separately and has its own page.
 | Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt, the points formula and the screens approved |
 | Customers' lines about the result | [verdicts.md](art/verdicts.md) | the steps and the Russian lines agreed |
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
-| Animation | [animation.md](art/animation.md) | all topics approved in mock-ups, not tried in the game |
+| Animation | [animation.md](art/animation.md) | all topics approved in mock-ups; in `Game.unity`, except the transition |
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
 | Reference frame | this page | made, with yellow cheese; its base is built in Unity, Sergei has not judged it yet |
 | One more order, a tribute to The Neverhood | [neverhood.md](art/neverhood.md) | agreed: order 7, the round one is cut in four; the gift and the English line are proposals |

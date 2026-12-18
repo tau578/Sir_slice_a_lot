@@ -1,6 +1,6 @@
 # How the game behaves now
 
-There are two grey scenes. `Prototype.unity` is the first prototype: one cheese, one cut, divided in half; it is kept for the first playtest. `Progression.unity` is [the whole game in a row](#the-whole-game-in-a-row). The idea of the whole game is in [brief.md](brief.md).
+The whole game in the agreed look is [`Game.unity`](#the-game-in-the-agreed-look). Before it there are two grey scenes. `Prototype.unity` is the first prototype: one cheese, one cut, divided in half; it is kept for the first playtest. `Progression.unity` is [the whole game in a row](#the-whole-game-in-a-row). The idea of the whole game is in [brief.md](brief.md).
 
 All the numbers below come from the scene, not from the code. To change them, see [architecture.md](architecture.md#where-to-change-the-numbers).
 
@@ -83,6 +83,22 @@ Measured on 2026-12-18 outside the editor: 72 cuts of each item, three random st
 - The galaxy was first 3.7%, easier than an ordinary cheese, so it was made more lopsided.
 - The nugget was first 5.4%, no harder than crooked cheese, so one end was made thicker. The pirate ship it replaced was 23.6%, and most cuts at random angles left loose bits of sail.
 - **No gaps in the silhouette.** The cut ends as soon as the knife comes out, if at least 2% is cut off by then. Random straight swipes that ended in a gap with more of the item ahead, from the starting view: the ship 73 of 206, the nugget 0 of 223, the island 0 of 202. From random sides: the nugget 0 of 423, the island 3 of 414, the blanket 1 of 395. The crooked cheese: 1 of 470 from the starting view, with a tiny edge ahead, and 0 of 470 from random sides. The round one, random straight lines from the starting view: 5 of 800. Every line from head to foot within 0.08 of his middle is clear, and the lines that make four equal parts lie at about 0.06, 0 and 0.06; a test checks this.
+
+## The game in the agreed look
+
+Scene `Assets/_Project/Stage/Game.unity`, put together from the test scenes. The orders, shares, cuts, items and the rule for [when the cutting ends](#when-the-cutting-ends) are the same as in `Progression.unity`. What is different:
+
+1. **The motion** is the one of [animation.md](art/animation.md): the item falls on the counter, the player marks the line, the Sir saws along it, the hands bring the scale, the customers react. 1:1 orders for two use the pans, the others kitchen scales.
+2. **The customers** stand on both sides of the item, and behind their own scale when it is weighed. While they wait they blink and look at the item, while the knife moves they watch it.
+3. **The words** stand on the front of the counter: the task, a dash for every planned cut, the fractions for unequal shares. If somebody has nothing, "Not enough for everyone" says how many pieces there are.
+4. **The result**: the percentages, "Off by", the [customers' line](art/verdicts.md), the button. Below 1% only the line.
+5. **The reactions** have the limits of decision 58. With more than two customers each reacts to their own share: whoever is owed more looks for the one who got the most too much, and whoever has about the right share looks on. **[proposal]**
+6. **Order 7**: every piece of the round one grows into a whole one, as large as the piece. **[proposal]** for the moment when it happens: when the scale has begun to swing.
+7. Extra pieces fall on the cutting board and leave with it. They still count as an error.
+8. The time of day changes every three orders, the galaxy and the Moon come at night. The [gifts](story.md) of everybody who has left stand on the shelves.
+9. The same customers' line does not come back until all the others of its step have been said.
+
+Not there yet: the [transition](art/animation.md#transition-between-customers), instead of which the customers sink behind the counter; the [points and the receipt](art/leaderboard.md); the [main menu](art/main-menu.md) with the palettes; sound.
 
 ## The shape of the cheese
 

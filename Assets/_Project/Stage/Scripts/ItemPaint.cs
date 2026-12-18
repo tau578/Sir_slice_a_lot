@@ -1,0 +1,93 @@
+using System;
+using SliceALot.Core;
+using SliceALot.Game;
+using UnityEngine;
+
+namespace SliceALot.Stage
+{
+    /// <summary>The colours of everything that is cut and is not cheese: by the point of the whole item, so they stay in place when it is cut.</summary>
+    public static class ItemPaint
+    {
+        static readonly int Seed = Shader.PropertyToID("_Seed");
+        static readonly Color32[] Patches = { Hex(0xC8402F), Hex(0x2F6FB0), Hex(0xEFE3C6), Hex(0x5E9A45), Hex(0x8E62A8), Hex(0xD98A35) };
+
+        public static void Paint(CheesePiece piece, ItemKind kind, int seed, float clayScale)
+        {
+            Mesh mesh = piece.GetComponent<MeshFilter>().sharedMesh;
+            Solid solid = piece.Solid;
+            Vector3[] points = mesh.vertices;
+            var colours = new Color32[points.Length];
+            var open = new Vector2[points.Length];
+            Func<Vector3, Vector3, Color32> outside = Outside(kind, seed);
+            Color32 inside = Inside(kind);
+            for (int i = 0; i < points.Length; i++)
+            {
+                // After the points of the solid come the ones of the cuts.
+                bool cut = i >= solid.Positions.Count;
+                colours[i] = cut ? inside : outside(points[i] + piece.Center, solid.RindNormals[i]);
+                open[i] = Vector2.right;
+            }
+            mesh.colors32 = colours;
+            mesh.uv = open;
+            // The bumps stay in place too.
+            var block = new MaterialPropertyBlock();
+            block.SetVector(Seed, piece.Center * clayScale);
+            piece.GetComponent<MeshRenderer>().SetPropertyBlock(block);
+        }
+
+        static Color32 Inside(ItemKind kind) => kind switch
+        {
+            ItemKind.Blanket => Hex(0xF3E6C8),
+            ItemKind.Nugget => Hex(0xE8A21C),
+            ItemKind.Island => Hex(0x7A4C30),
+            ItemKind.Galaxy => Hex(0x5A3F9A),
+            ItemKind.Moon => Hex(0xF0C24A),
+            _ => Hex(0xEAD2A2)
+        };
+
+        static Func<Vector3, Vector3, Color32> Outside(ItemKind kind, int seed)
+        {
+            switch (kind)
+            {
+                case ItemKind.Blanket:
+                    return (p, _) => Patches[Wrap(Mathf.FloorToInt(p.x / 0.52f) * 2 + Mathf.FloorToInt(p.z / 0.52f) * 3 + seed, Patches.Length)];
+                case ItemKind.Nugget:
+                    return (p, _) => Color32.Lerp(Hex(0xC9780F), Hex(0xEDB02A), Mathf.PerlinNoise(p.x * 1.6f + 9f, p.y * 1.6f + p.z * 1.1f + 9f));
+                case ItemKind.Island:
+                    return (p, n) => n.y < -0.35f ? Hex(0x6B4330)
+                        : p.y > 0.62f ? Hex(0xF4F1E8)
+                        : p.y > 0.2f ? Hex(0x8C8078)
+                        : n.y < 0.45f && p.y < -0.25f ? Hex(0xD9B677)
+                        : new Vector2(p.x, p.z).magnitude > 1.42f ? Hex(0xE3C486) : Hex(0x5F9440);
+                case ItemKind.Galaxy:
+                    // The arms are raised, so the height tells them apart.
+                    return (p, _) =>
+                    {
+                        float high = Mathf.Abs(p.y);
+                        Color32 arms = Color32.Lerp(Hex(0x2A2478), Hex(0xB89BE2), Mathf.InverseLerp(0.16f, 0.24f, high));
+                        return Color32.Lerp(arms, Hex(0xF6EBD2), Mathf.InverseLerp(0.33f, 0.4f, high));
+                    };
+                case ItemKind.Moon:
+                    return (p, _) => Color32.Lerp(Hex(0xC9B27C), Hex(0xF3E7BE), Mathf.InverseLerp(1.24f, 1.36f, p.magnitude));
+                default:
+                    Func<Vector3, RoundOne.Part> parts = RoundOne.Parts(seed);
+                    return (p, _) => parts(p) switch
+                    {
+                        RoundOne.Part.Vest => Hex(0xE08A22),
+                        RoundOne.Part.Eye => Glossy(0xF6F0E2),
+                        RoundOne.Part.Lips => Hex(0xD23A26),
+                        RoundOne.Part.Button => Hex(0x7A3F9A),
+                        RoundOne.Part.Peg => Hex(0x8A3F28),
+                        _ => Hex(0xE9D3A0)
+                    };
+            }
+        }
+
+        static int Wrap(int i, int count) => (i % count + count) % count;
+
+        // The alpha is the kind of surface for ClayPart.shader: 0 is clay, 255 is a glossy eye.
+        static Color32 Hex(int rgb) => new((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 0);
+
+        static Color32 Glossy(int rgb) => new((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
+    }
+}

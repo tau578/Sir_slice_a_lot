@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="/Assets/_Project/TwinsMotion/UI/Lettering.uss" />
+    <ui:Style src="Counter.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:Label name="above" class="small above" picking-mode="Ignore" />
+        <ui:VisualElement name="row" class="row" picking-mode="Ignore">
+            <ui:VisualElement name="task" class="line task-flow" picking-mode="Ignore" />
+            <ui:VisualElement name="dashes" class="dashes" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="below" class="small below" picking-mode="Ignore" />
+        <ui:Label name="hint-cut" class="small hint-cut" picking-mode="Ignore" />
+        <ui:Label name="hint-turn" class="small hint-turn" picking-mode="Ignore" />
+        <ui:VisualElement name="labels" class="labels" picking-mode="Ignore" />
+        <ui:Label name="error" class="small error" picking-mode="Ignore" />
+        <ui:Label name="verdict" class="small verdict" picking-mode="Ignore" />
+        <ui:Button name="next" class="next blank" />
+        <ui:VisualElement name="final" class="final">
+            <ui:Label name="final-title" class="final-title" />
+            <ui:VisualElement name="final-rows" />
+            <ui:Button name="again" class="again" />
+        </ui:VisualElement>
+        <ui:Button name="language" class="language" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -18,5 +18,14 @@ namespace SliceALot.Tests
         [TestCase(new[] { 1.0, 2.0 }, new[] { 1.0, 1.0, 1.0 }, new[] { 1, 0, -1 }, TestName = "The last one leaves empty-handed")]
         public void Assign(double[] volumes, double[] targets, int[] expected) =>
             Assert.That(FairShare.Assign(volumes, targets), Is.EqualTo(expected));
+
+        [TestCase(new[] { 2, 0, 1 }, new[] { 1.0, 1.0, 1.0 }, new[] { 0, 1, 2 }, TestName = "Equal shares go from left to right")]
+        [TestCase(new[] { 2, 0, 1 }, new[] { 3.0, 1.0, 1.0 }, new[] { 2, 0, 1 }, TestName = "Whoever is owed more keeps the piece")]
+        [TestCase(new[] { 1, 0, -1 }, new[] { 1.0, 1.0, 1.0 }, new[] { 0, 1, -1 }, TestName = "The empty-handed stays empty-handed")]
+        public void SortEqualShares(int[] given, double[] targets, int[] expected)
+        {
+            FairShare.SortEqualShares(given, targets);
+            Assert.That(given, Is.EqualTo(expected));
+        }
     }
 }

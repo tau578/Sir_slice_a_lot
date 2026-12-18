@@ -1,6 +1,6 @@
 # What the customers say about the result
 
-**Status: the steps and the Russian lines are agreed (Sergei, 2026-12-18).** What is marked **[proposal]** was not confirmed separately. Not in the code yet.
+**Status: the steps and the Russian lines are agreed (Sergei, 2026-12-18).** What is marked **[proposal]** was not confirmed separately. In the code since 2026-12-18: `ErrorStep.cs`, `Texts.cs`, shown in `Game.unity`.
 
 ## Agreed
 
@@ -44,7 +44,7 @@ A lower limit belongs to its step: exactly 10% is "10–20%". The English lines 
 
 ## On the screen **[proposal]**
 
-- The line stands under "Off by 3.3%", in small text, size 22. Not drawn yet, also not together with the [bit of receipt](leaderboard.md#screens) and six percentages.
+- The line stands under "Off by 3.3%", in small text, size 22. With kitchen scales there is no room in the middle, so "Off by" stands to the left of the button and the line to the right. Both are in `Game.unity`; not drawn together with the [bit of receipt](leaderboard.md#screens).
 - Below 1% the line stands alone, without the number, so "Off by 0.0%" is never shown.
 
 ## Together with the reactions
@@ -62,4 +62,4 @@ Rejected: far off from 10%, so that the line and the gesture change together.
 ## Not verified
 
 - How often each step comes up for people. The shares of blind cuts are a calculation for one cheese divided in half.
-- Whether the longest lines fit next to the button in both languages.
+- Whether every line fits next to the button in both languages: only the ones that came up in the test runs were seen.

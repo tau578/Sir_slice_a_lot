@@ -91,4 +91,5 @@ Checked against the API reference shipped with the 6000.3.11f1 editor, not tried
 
 - How letters appear and leave: "UI motion" in [animation.md](animation.md#topics).
 - What is shown for an exact cut, where "Off by 0.0%" would look silly. **[proposal]** Only the customers' line, without the number, see [verdicts.md](verdicts.md#on-the-screen-proposal).
-- Where the customers' line about the result stands: the [lines](verdicts.md) are agreed, their place is not drawn yet.
+- Where the customers' line about the result stands. `Game.unity` has a [proposal](verdicts.md#on-the-screen-proposal) for both kinds of scales.
+- The font. `Game.unity` uses the one of the prototype, not Rubik Black: the file is not in the project yet.

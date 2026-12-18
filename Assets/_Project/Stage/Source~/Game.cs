@@ -1,0 +1,578 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using SliceALot.Stage;
+using SliceALot.TwinsMotion;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+using Object = UnityEngine.Object;
+
+/// <summary>
+/// Puts the whole game together: the cutting and the scale from TwinsMotion.unity, the shop and the square from ReferenceFrame.unity,
+/// the customers, the gifts and the kitchen scales from Models.cs. Run those recipes first. In the open editor:
+/// unity command script run --file "Assets/_Project/Stage/Source~/Game.cs" --entry Game.Build
+/// The scene that is open in the editor stays open; if it is Game.unity, the new one takes its place. Manual changes in it are lost.
+/// </summary>
+public static class Game
+{
+    const string Folder = "Assets/_Project/Stage/", Meshes = Folder + "Meshes/", Materials = Folder + "Materials";
+    const string ScenePath = Folder + "Game.unity", MotionScene = "Assets/_Project/TwinsMotion/TwinsMotion.unity", FrameScene = "Assets/_Project/ReferenceFrame/ReferenceFrame.unity";
+    const string Twins = "Assets/_Project/ClayTwins/", Motion = "Assets/_Project/TwinsMotion/", Frame = "Assets/_Project/ReferenceFrame/";
+    // The centre of the head in the twins' model; poses are counted from it.
+    static readonly Vector3 HeadCentre = new(0f, 2.43f, 0f);
+    static readonly Color32 TwinSkin = new(0xE9, 0xA2, 0x7C, 0), Dark = new(0x2A, 0x1A, 0x24, 0);
+
+    static Scene _scene;
+    static Material _clay;
+    static Dictionary<string, (Mesh mesh, Quaternion turn, Vector3 size)> _parts;
+    static Dictionary<string, Vector3> _pivots;
+
+    /// <summary>Who a customer is and where he stands.</summary>
+    sealed class Who
+    {
+        public string Name, Skin = "#E9A27C", Sleeve = "#5B3A5E", Brows = "#7A3E22";
+        public string[] Parts;
+        public int Side, Shift;
+        // The centre of the head at the side of the item and behind the scale.
+        public Vector3 Waits, Weighs;
+        public float Size = 1f, WeighingSize = 1f;
+        // The twins' eyes and mouths, moved and scaled to the face.
+        public Vector3 Eyes, Mouth = new(0f, -0.06f, 0f);
+        public float EyeSize = 1f, MouthSize = 1f;
+        public bool OneEye, HasNeck;
+        public Vector3 NeckRoot;
+    }
+
+    public static string Build()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) return "The editor is busy, try later";
+        Scene opened = SceneManager.GetActiveScene();
+        bool replaces = opened.path == ScenePath;
+        if (replaces && opened.isDirty) return "Game.unity is open with unsaved changes";
+        if (!AssetDatabase.IsValidFolder(Materials)) AssetDatabase.CreateFolder(Folder.TrimEnd('/'), "Materials");
+        ReadParts();
+        _clay = Load<Material>(Frame + "ReferenceClay.mat");
+
+        Scene frame = EditorSceneManager.OpenPreviewScene(FrameScene);
+        _scene = EditorSceneManager.OpenScene(MotionScene, OpenSceneMode.Additive);
+        try
+        {
+            Transform stage = Root("Stage");
+            foreach (string old in new[] { "Counter Top", "Counter Front" }) Object.DestroyImmediate(stage.Find(old).gameObject);
+            Transform town = Bring(frame, "Town", stage), shop = Bring(frame, "Shop", stage), goods = Bring(frame, "Goods", stage);
+            Light sun = Daylight();
+            var camera = Root("Camera").GetComponent<Camera>();
+            camera.backgroundColor = new Color(0.018f, 0.013f, 0.026f).gamma;
+
+            CustomerGroup[] groups = Customers(stage);
+            ClayDial[] dials = Dials(stage);
+            Shelves shelves = Shelve(goods);
+            ClayScale pans = stage.GetComponentInChildren<ClayScale>(true);
+            Set(pans, ("counter", 0.42f));
+
+            Renderer sky = town.Find("Sky").GetComponent<Renderer>(), hill = town.Find("Hill").GetComponent<Renderer>();
+            sky.sharedMaterial = Clay("StageSky", "#5F9CC6");
+            hill.sharedMaterial = Clay("StageHill", "#7F9150");
+            var time = stage.gameObject.AddComponent<TimeOfDay>();
+            // docs/art/palette.md: the Blue column and the light of the four times.
+            Set(time, ("sun", sun), ("sky", sky), ("hill", hill),
+                ("skies", Hex("#8FA9C4", "#5F9CC6", "#5A4F86", "#1C2348")), ("hills", Hex("#A9C4B0", "#7F9150", "#4A4A68", "#2B3350")),
+                ("lights", new Vector3[] { new(1f, 0.88f, 0.8f), new(0.97f, 0.92f, 0.82f), new(1.2f, 0.82f, 0.52f), new(0.82f, 0.9f, 1.08f) }),
+                ("shadows", new Vector3[] { new(0.74f, 0.56f, 0.66f), new(0.48f, 0.64f, 0.84f), new(0.64f, 0.42f, 0.74f), new(0.36f, 0.46f, 0.8f) }));
+
+            var document = Root("UI").GetComponent<UIDocument>();
+            Object.DestroyImmediate(document.GetComponent<Lettering>());
+            document.visualTreeAsset = Load<VisualTreeAsset>(Folder + "UI/Counter.uxml");
+            var text = document.gameObject.AddComponent<CounterText>();
+            Set(text, ("view", camera));
+
+            // The test scene's film already knows its hands, threads and crumbs.
+            var film = stage.GetComponent<TwinsOrder>();
+            var known = new SerializedObject(film);
+            Object[] Known(string field) => Enumerable.Range(0, known.FindProperty(field).arraySize).Select(i => known.FindProperty(field).GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
+            Object[] hands = Known("scaleHands"), threads = Known("threads"), crumbs = Known("crumbs");
+            Object.DestroyImmediate(film);
+
+            Material item = Saved("StageItem", () => new Material(_clay));
+            item.CopyPropertiesFromMaterial(_clay);
+            item.SetFloat("_ClayScale", 0.8f);
+            EditorUtility.SetDirty(item);
+            Material shade = Saved("StageShadow", () => new Material(Load<Material>(Frame + "CheeseShadow.mat")));
+            shade.SetFloat("_Height", 0.52f);
+            shade.SetFloat("_FarEdge", 1.54f);
+            EditorUtility.SetDirty(shade);
+
+            Set(stage.gameObject.AddComponent<Day>(), ("board", Root("Board").GetComponent<SwipeBoard>()), ("text", text), ("time", time), ("shelves", shelves), ("groups", groups),
+                ("scaleHands", hands), ("pans", pans), ("dials", dials), ("cuttingBoard", shop.Find("Cutting Board")), ("threads", threads), ("crumbs", crumbs),
+                ("cheeseRind", Load<Material>(Twins + "TwinsCheeseRind.mat")), ("cheeseFlesh", Load<Material>(Twins + "TwinsCheeseFlesh.mat")), ("clay", item), ("counterShadow", shade), ("pupil", Pupil(stage)));
+
+            // A scene cannot be saved over an open one.
+            if (replaces) EditorSceneManager.CloseScene(opened, true);
+            if (!EditorSceneManager.SaveScene(_scene, ScenePath)) throw new Exception("The scene was not saved");
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(frame);
+            if (SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(_scene, true);
+        }
+        AssetDatabase.SaveAssets();
+        return "Built " + ScenePath;
+    }
+
+    // ---------- the shop ----------
+
+    static Transform Root(string name) => _scene.GetRootGameObjects().First(g => g.name == name).transform;
+
+    static Transform Bring(Scene from, string name, Transform stage)
+    {
+        GameObject copy = Object.Instantiate(from.GetRootGameObjects().First(g => g.name == name));
+        copy.name = name;
+        SceneManager.MoveGameObjectToScene(copy, _scene);
+        copy.transform.SetParent(stage, false);
+        return copy.transform;
+    }
+
+    // Switched off: the game makes copies.
+    static GameObject Pupil(Transform stage)
+    {
+        Transform pupil = Joint("Pupil of the Round One", stage, Vector3.zero, Load<Material>(Twins + "ClayTwinA.mat"), "Pupil L");
+        pupil.gameObject.SetActive(false);
+        return pupil.gameObject;
+    }
+
+    static Light Daylight()
+    {
+        var sun = Root("Light").GetComponent<Light>();
+        // Towards the light in the mock-ups: the same for everything, all day.
+        sun.transform.rotation = Quaternion.LookRotation(-At(new Vector3(-0.5f, 0.78f, 0.62f)));
+        sun.color = new Color(0.97f, 0.92f, 0.82f).gamma;
+        return sun;
+    }
+
+    static Shelves Shelve(Transform goods)
+    {
+        const float a = 1f, b = 2.05f, c = 3.1f;
+        Vector3[] places =
+        {
+            new(-3.9f, a, -0.8f), new(3.9f, c, -0.8f), new(-3.96f, c, -0.6f), new(3.94f, a, -0.7f), new(-3.9f, b, -0.8f),
+            new(3.94f, b, -0.7f), new(4.08f, c, 0.3f), new(-4.08f, a, 0.3f), new(4f, a, 0.2f), new(-4.08f, b, 0.25f)
+        };
+        GameObject Gift(int i, string mesh) => Thing(mesh, goods, places[i - 1], Load<Mesh>(Meshes + "SM_" + mesh.Replace(" ", "") + ".asset"), _clay).gameObject;
+        GameObject Good(string name) => goods.Find(name).gameObject;
+        GameObject[] gifts =
+        {
+            Good("Gift 1 Bow Tie"), Good("Gift 2 Scale"), Gift(3, "Gift 3 Hat"), Gift(4, "Gift 4 Mane"), Gift(5, "Gift 5 Patches"),
+            Gift(6, "Gift 6 Tooth"), Gift(7, "Gift 7 Button"), Gift(8, "Gift 8 Mask"), Gift(9, "Gift 9 Crown"), Gift(10, "Gift 10 Galaxy")
+        };
+        // Turned to the player a little, as the first two.
+        for (int i = 2; i < gifts.Length; i++) gifts[i].transform.localRotation = Quaternion.Euler(0f, places[i].x < 0f ? -23f : 23f, 0f);
+        GameObject[] sold =
+        {
+            Thing("Wheel of the First Day", goods, places[0], Load<Mesh>(Frame + "Meshes/SM_WheelOrange.asset"), _clay).gameObject,
+            Thing("Wheel under the Beam", goods, places[1], Load<Mesh>(Frame + "Meshes/SM_WheelRed.asset"), _clay).gameObject,
+            Good("Half Wheel Red"), Good("Wheel Orange"), Good("Wheel Blue"), Good("Half Wheel Blue"), Good("Jar Olive"), Good("Jar Purple"), Good("Wheel Red"), Good("Bottle Green")
+        };
+        var shelves = goods.gameObject.AddComponent<Shelves>();
+        Set(shelves, ("sold", sold), ("gifts", gifts), ("hanging", new[] { "Garlic", "Salami 1", "Salami 2", "Salami 3", "Lamp" }.Select(Good).ToArray()));
+        return shelves;
+    }
+
+    static ClayDial[] Dials(Transform stage)
+    {
+        Transform all = New("Kitchen Scales", stage);
+        Mesh Part(string name) => Load<Mesh>(Meshes + "SM_Dial" + name + ".asset");
+        return Enumerable.Range(1, 6).Select(i =>
+        {
+            Transform dial = New("Kitchen Scale " + i, all);
+            Thing("Box", dial, Vector3.zero, Part("Box"), _clay);
+            Transform needle = Thing("Needle", dial, new Vector3(0f, 0.46f, 0.45f), Part("Needle"), _clay), plate = Thing("Plate", dial, new Vector3(0f, 1.14f, 0f), Part("Plate"), _clay);
+            var scale = dial.gameObject.AddComponent<ClayDial>();
+            Set(scale, ("needle", needle), ("plate", plate));
+            return scale;
+        }).ToArray();
+    }
+
+    // ---------- the customers ----------
+
+    const string Skin1 = "#F0BE98", Skin2 = "#E9A27C", Skin3 = "#D98B6A", Skin4 = "#8A4B36", Hair = "#7A3E22";
+
+    static CustomerGroup[] Customers(Transform stage)
+    {
+        Transform all = New("Customers", stage);
+        var groups = new List<CustomerGroup>();
+
+        CustomerGroup Group(string order, params Customer[] customers)
+        {
+            var group = New("Order " + order, all).gameObject.AddComponent<CustomerGroup>();
+            foreach (Customer each in customers)
+            {
+                each.transform.SetParent(group.transform, false);
+                // The neck is beside its head, not inside it: its points are in the axes of the scene.
+                if (new SerializedObject(each).FindProperty("neck").objectReferenceValue is ClaySausage neck) neck.transform.SetParent(group.transform, false);
+            }
+            Set(group, ("order", order), ("customers", customers));
+            groups.Add(group);
+            return group;
+        }
+
+        // Behind the scales everybody stands in one row; small ones stand on something, or the scale would hide them.
+        Vector3 Row(int i, int count, float spacing, float size, float more = 0f) => new((i - (count - 1) * 0.5f) * spacing, Mathf.Max(0.38f + 2.6f * size, 2.35f) + more, -1.3f);
+        Who Side(string name, int side, string skin, string sleeve) => new()
+        {
+            Name = name, Parts = new[] { name }, Side = side, Skin = skin, Sleeve = sleeve, Brows = Hair,
+            Waits = new Vector3(side * 2.25f, 2.42f, -1.3f), Weighs = new Vector3(side * 1.02f, 2.95f, -1.3f), Shift = side < 0 ? 0 : 7
+        };
+
+        // 1. The twins come from the test scene.
+        Group("twins", new[] { -1, 1 }.Select(side =>
+        {
+            Transform twin = stage.Find(side < 0 ? "Twin Left" : "Twin Right"), place = New(twin.name, all);
+            twin.SetParent(place, false);
+            twin.name = "Puppet";
+            var puppet = twin.GetComponent<TwinPuppet>();
+            Set(puppet, ("standingDepth", 0f));
+            var customer = place.gameObject.AddComponent<Customer>();
+            Set(customer, ("puppet", puppet), ("waiting", new Vector3(side * 2.25f, 2.42f, -1.3f)), ("weighing", new Vector3(side * 1.02f, 2.95f, -1.3f)), ("shift", 0));
+            return customer;
+        }).ToArray());
+
+        // 2 and 6. The dragon: one body behind the cheese, the necks go round it.
+        const string green = "#5C9E3E";
+        Who Dragon(string name, int side, Vector3 waits, float size, Vector3 weighs, float root, int shift) => new()
+        {
+            Name = name, Parts = new[] { "Dragon" }, Side = side, Skin = green, Sleeve = green, Brows = "#2F5E33", Waits = waits, Weighs = weighs, Size = size, WeighingSize = 0.9f, Shift = shift,
+            Eyes = new Vector3(0f, 0.15f, 0.02f), Mouth = new Vector3(0f, 0.03f, 0.28f), MouthSize = 0.8f, HasNeck = true, NeckRoot = new Vector3(root, 1.3f, -1.75f)
+        };
+        void Trunk(CustomerGroup group)
+        {
+            var place = new Vector3(0f, 0.9f, -1.9f);
+            Transform body = Thing("Trunk", group.transform, place, Sculpted("Dragon Trunk Body"), _clay);
+            Set(group, ("body", body), ("bodyPlace", place));
+        }
+        Trunk(Group("dragon2", Put(all, Dragon("Head Left", -1, new(-2.3f, 2.6f, -1.3f), 0.95f, new(-1.05f, 2.95f, -1.3f), -0.85f, 0)), Put(all, Dragon("Head Right", 1, new(2.3f, 2.6f, -1.3f), 0.95f, new(1.05f, 2.95f, -1.3f), 0.85f, 7))));
+
+        // 3. Two in front, two behind them, taller.
+        const string cloth = "#3D6FA8";
+        Who Musketeer(int i, float x, string skin, string brows)
+        {
+            bool back = i is 1 or 4;
+            return new Who
+            {
+                Name = "Musketeer " + i, Parts = new[] { "Musketeer " + i }, Side = x < 0 ? -1 : 1, Skin = skin, Sleeve = cloth, Brows = brows, Mouth = new Vector3(0f, -0.1f, 0f), Shift = 5 * i,
+                Waits = back ? new(x, 2.68f, -1.9f) : new(x, 1.75f, -1.3f), Size = 0.74f, WeighingSize = 0.8f, Weighs = Row(i - 1, 4, 1.75f, 0.8f, i % 2 == 0 ? 0.1f : 0.2f)
+            };
+        }
+        Group("musketeers", Put(all, Musketeer(1, -2.95f, Skin1, "#2E2030")), Put(all, Musketeer(2, -2.02f, Skin3, "#8A4426")), Put(all, Musketeer(3, 2.02f, Skin1, "#A9A296")), Put(all, Musketeer(4, 2.95f, Skin2, "#B4622C")));
+
+        // 4. The size shows the share. The mouse comes back in the epilogue.
+        Who mouse = Side("Mouse", 1, "#8F90A6", "#8F90A6");
+        (mouse.Waits, mouse.Size, mouse.Weighs, mouse.WeighingSize) = (new(2.15f, 1.5f, -1.3f), 0.55f, new(1.5f, 2.6f, -1.3f), 0.66f);
+        (mouse.Eyes, mouse.Mouth, mouse.MouthSize, mouse.Brows) = (new(0f, 0.04f, 0.02f), new(0f, -0.05f, 0.08f), 0.7f, "#5C5D72");
+        Who lion = Side("Lion", -1, "#A9542C", "#A9542C");
+        (lion.Waits, lion.Size, lion.Weighs, lion.WeighingSize) = (new(-2.2f, 2.75f, -1.3f), 1.15f, new(-1.5f, 3.1f, -1.3f), 1.05f);
+        (lion.Eyes, lion.Mouth, lion.Brows) = (new(0f, 0.06f, 0f), new(0f, -0.09f, 0.08f), "#5E2A1E");
+        Group("lion", Put(all, lion), Put(all, mouse));
+        Group("moon", Put(all, mouse));
+
+        // 5.
+        Who husband = Side("Husband", -1, "#DB8F62", "#8DB4D6"), wife = Side("Wife", 1, Skin1, "#DD7FA4");
+        husband.Mouth = new Vector3(0f, -0.13f, 0f);
+        (husband.Brows, wife.Brows) = ("#8A4426", "#8A4426");
+        Group("couple", Put(all, husband), Put(all, wife));
+
+        // 6. The dragon returns with one more head.
+        Trunk(Group("dragon3",
+            Put(all, Dragon("Head Left", -1, new(-2.75f, 2.95f, -1.8f), 0.85f, new(-2.1f, 2.95f, -1.3f), -0.95f, 0)),
+            Put(all, Dragon("Head Middle", -1, new(-2f, 1.7f, -1.15f), 0.85f, new(0f, 3.1f, -1.3f), -0.4f, 9)),
+            Put(all, Dragon("Head Right", 1, new(2.3f, 2.6f, -1.3f), 0.9f, new(2.1f, 2.95f, -1.3f), 0.85f, 5))));
+
+        // 8. Boss, safecracker, lookout: 3 to 2 to 1, also by size.
+        const string jumper = "#2B2230";
+        Who boss = Side("Boss", -1, Skin1, jumper), safecracker = Side("Safecracker", 1, Skin3, jumper), lookout = Side("Lookout", 1, Skin2, jumper);
+        (boss.Waits, boss.Weighs, boss.WeighingSize) = (new(-2.3f, 2.45f, -1.3f), Row(0, 3, 2.1f, 0.95f, 0.15f), 0.95f);
+        (safecracker.Waits, safecracker.Size, safecracker.Weighs, safecracker.WeighingSize) = (new(2.95f, 2.75f, -1.9f), 0.82f, Row(1, 3, 2.1f, 0.85f, 0.25f), 0.85f);
+        (lookout.Waits, lookout.Size, lookout.Weighs, lookout.WeighingSize, lookout.Shift) = (new(1.98f, 1.72f, -1.2f), 0.68f, Row(2, 3, 2.1f, 0.72f, 0.35f), 0.72f, 13);
+        boss.Mouth = safecracker.Mouth = new Vector3(0f, -0.1f, 0f);
+        Group("robbers", Put(all, boss), Put(all, safecracker), Put(all, lookout));
+
+        // 9. Three and three; from left to right as at the scales.
+        (string name, string robe, string skin, float x, bool back)[] kings =
+        {
+            ("Green", "#69A04A", Skin1, -3.1f, false), ("Red", "#B0352C", Skin4, -2.55f, true), ("Orange", "#DE8A34", Skin2, -1.98f, false),
+            ("Blue", "#3F76BE", Skin1, 1.98f, false), ("Purple", "#7E4A9E", Skin3, 2.55f, true), ("Pink", "#E08AAE", Skin2, 3.1f, false)
+        };
+        Group("kings", kings.Select((k, i) => Put(all, new Who
+        {
+            Name = "King " + k.name, Parts = new[] { "King " + k.name }, Side = k.x < 0 ? -1 : 1, Skin = k.skin, Sleeve = k.robe, Brows = k.skin == Skin4 ? "#3A1C18" : Hair, Shift = 7 * i,
+            Waits = k.back ? new(k.x, 2.62f, -1.9f) : new(k.x, 1.62f, -1.25f), Size = 0.6f, WeighingSize = 0.62f, Weighs = Row(i, 6, 1.3f, 0.62f), Mouth = new Vector3(0f, k.name == "Red" ? -0.1f : -0.06f, 0f)
+        })).ToArray());
+
+        // 10. As alike as the twins.
+        Who Alien(int side)
+        {
+            Who alien = Side("Alien", side, "#7CC8C6", "#5B3A5E");
+            (alien.Name, alien.OneEye, alien.Brows) = (side < 0 ? "Alien Left" : "Alien Right", true, "#5FAFAE");
+            alien.Shift = 0;
+            return alien;
+        }
+        Group("aliens", Put(all, Alien(-1)), Put(all, Alien(1)));
+        return groups.ToArray();
+    }
+
+    /// <summary>A puppet with the twins' eyes, mouths and arms round its own head and body.</summary>
+    static Customer Put(Transform parent, Who who)
+    {
+        // The place and the size are the customer's, the movements are the puppet's.
+        Transform place = New(who.Name, parent), root = New("Puppet", place), head = New("Head", root);
+        string model = who.Parts[0];
+        Thing("Head Mesh", head, Vector3.zero, Sculpted(model + " Head"), _clay);
+        foreach (string hat in new[] { "Hat", "Crown" })
+            if (Sculpted($"{model} {hat}", true) is { } mesh) Thing(hat, head, Vector3.zero, mesh, _clay).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+        if (!who.HasNeck) Thing("Body Mesh", root, Vector3.zero, Sculpted(model + " Body"), _clay);
+
+        Material twin = Load<Material>(Twins + "ClayTwinA.mat"), skin = Tinted(who.Skin), brow = Tinted(who.Brows);
+        // Scaled round the middle between the eyes, and round the middle of the mouth.
+        Transform Moved(string name, Vector3 centre, Vector3 by, float size)
+        {
+            Transform moved = New(name, head);
+            moved.localPosition = At(centre * (1f - size) + by);
+            moved.localScale = Vector3.one * size;
+            return moved;
+        }
+        Transform look = Moved("Eyes", new Vector3(0f, 0.13f, 0.36f), who.Eyes, who.EyeSize), mouth = Moved("Mouths", new Vector3(0f, -0.38f, 0.45f), who.Mouth, who.MouthSize);
+
+        Transform Eye(string name, string pivot, Material material, string part, string e)
+        {
+            Vector3 p = _pivots[$"{pivot} {e}"] - HeadCentre;
+            if (!who.OneEye) return Joint(name + " " + e, look, p, material, part + " " + e);
+            // The other eye is there for the code, but there is nothing to see.
+            if (e == "R") return New(name + " None", look);
+            bool isBrow = pivot == "Brow";
+            Transform one = Joint(name, look, new Vector3(0f, isBrow ? 0.5f : 0.1f, isBrow ? 0.4f : 0.24f), material, part + " " + e);
+            one.GetChild(0).localScale *= isBrow ? 1.5f : 1.7f;
+            return one;
+        }
+        Transform[] Pair(Func<string, Transform> make) => new[] { make("L"), make("R") };
+        Transform[] eyes = Pair(e => Eye("Eye", "Eye", twin, "Eye", e));
+        Transform[] pupils = eyes.Select((eye, i) =>
+        {
+            if (who.OneEye && i == 1) return New("Pupil None", eye);
+            Transform pupil = Joint("Pupil", eye, Vector3.zero, twin, i == 0 ? "Pupil L" : "Pupil R");
+            if (who.OneEye) pupil.GetChild(0).localScale *= 1.7f;
+            return pupil;
+        }).ToArray();
+        GameObject Mouth(string name, Vector3 pivot, Material material, string part) => Joint(name, mouth, pivot - HeadCentre, material, part).gameObject;
+        string own = OwnSkin(who.Skin);
+
+        var hands = Array.Empty<Transform>();
+        var arms = Array.Empty<ClaySausage>();
+        var fingers = Array.Empty<Transform>();
+        if (!who.HasNeck)
+        {
+            hands = Pair(e => Joint("Hand " + e, root, Vector3.zero, skin, "Palm " + e));
+            Transform[] Fingers(Transform hand) => Enumerable.Range(0, 3).Select(i => Joint("Finger " + (i + 1), hand, new Vector3((i - 1) * 0.115f, -0.02f, 0.08f), skin, "Finger")).ToArray();
+            Fingers(hands[0]);
+            fingers = Fingers(hands[1]);
+            arms = new[] { "L", "R" }.Select(e => Sausage("Arm " + e, root, Tinted(who.Sleeve))).ToArray();
+        }
+
+        var puppet = root.gameObject.AddComponent<TwinPuppet>();
+        Set(puppet, ("side", who.Side), ("head", head), ("standingDepth", 0f), ("eyes", eyes), ("pupils", pupils),
+            ("brows", Pair(e => Eye("Brow", "Brow", brow, "Brow", e))), ("shutEyes", Pair(e => Eye("Shut Eye", "Eye", twin, "Blink" + own, e))), ("lids", Pair(e => Eye("Lid", "Eye", skin, "Lid", e))),
+            ("smile", Mouth("Mouth Smile", _pivots["Mouth Happy"], twin, "Mouth Happy")), ("sad", Mouth("Mouth Sad", _pivots["Mouth Sad"], twin, "Mouth Sad")),
+            ("flat", Mouth("Mouth Flat", new Vector3(0f, 2.03f, 0.46f), twin, "Mouth Flat")), ("gape", Mouth("Mouth Round", new Vector3(0f, 2.01f, 0.45f), twin, "Mouth Round")),
+            ("grin", Mouth("Mouth Grin", new Vector3(0f, 2.06f, 0.43f), twin, "Mouth Grin" + own)), ("tongue", Mouth("Tongue", new Vector3(0.06f, 2.07f, 0.5f), twin, "Tongue")),
+            ("arms", arms), ("hands", hands), ("fingers", fingers));
+
+        var customer = place.gameObject.AddComponent<Customer>();
+        Set(customer, ("puppet", puppet), ("waiting", who.Waits), ("weighing", who.Weighs), ("size", who.Size), ("weighingSize", who.WeighingSize), ("shift", who.Shift));
+        if (who.HasNeck) Set(customer, ("neck", Sausage("Neck of " + who.Name, parent, skin)), ("neckRoot", who.NeckRoot));
+        return customer;
+    }
+
+    /// <summary>The shut eyes and the grin have skin round them, so every skin has its own. Returns what to add to the name of the part.</summary>
+    static string OwnSkin(string hex)
+    {
+        if (hex == Skin2) return "";
+        string mark = " " + hex.Substring(1);
+        foreach (string part in new[] { "Blink L", "Blink R", "Mouth Grin" })
+        {
+            string name = part.StartsWith("Blink") ? $"Blink{mark} {part[^1]}" : part + mark;
+            if (_parts.ContainsKey(name)) continue;
+            (Mesh mesh, Quaternion turn, Vector3 size) = _parts[part];
+            _parts[name] = (Repaint(mesh, name, hex), turn, size);
+        }
+        return mark;
+    }
+
+    static Mesh Repaint(Mesh from, string name, string hex)
+    {
+        ColorUtility.TryParseHtmlString(hex, out Color skin);
+        string path = $"{Meshes}SM_{name.Replace(" ", "")}.asset";
+        var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+        if (mesh == null) AssetDatabase.CreateAsset(mesh = new Mesh(), path);
+        mesh.Clear();
+        using Mesh.MeshDataArray all = MeshUtility.AcquireReadOnlyMeshData(from);
+        Mesh.MeshData data = all[0];
+        var points = new List<Vector3>();
+        var normals = new List<Vector3>();
+        var open = new List<Vector2>();
+        using var vertices = new Unity.Collections.NativeArray<Vector3>(data.vertexCount, Unity.Collections.Allocator.Temp);
+        using var directions = new Unity.Collections.NativeArray<Vector3>(data.vertexCount, Unity.Collections.Allocator.Temp);
+        using var colours = new Unity.Collections.NativeArray<Color32>(data.vertexCount, Unity.Collections.Allocator.Temp);
+        using var light = new Unity.Collections.NativeArray<Vector2>(data.vertexCount, Unity.Collections.Allocator.Temp);
+        using var indices = new Unity.Collections.NativeArray<int>(data.GetSubMesh(0).indexCount, Unity.Collections.Allocator.Temp);
+        data.GetVertices(vertices);
+        data.GetNormals(directions);
+        data.GetColors(colours);
+        if (data.HasVertexAttribute(VertexAttribute.TexCoord0)) data.GetUVs(0, light);
+        data.GetIndices(indices, 0);
+        mesh.SetVertices(vertices);
+        mesh.SetNormals(directions);
+        mesh.SetUVs(0, light);
+        mesh.SetColors(colours.Select(c =>
+        {
+            // The colour is the twins' skin, or a step from it to the dark line; anything else stays.
+            Vector3 a = new(TwinSkin.r, TwinSkin.g, TwinSkin.b), way = new Vector3(Dark.r, Dark.g, Dark.b) - a, p = new Vector3(c.r, c.g, c.b) - a;
+            float t = Mathf.Clamp01(Vector3.Dot(p, way) / way.sqrMagnitude);
+            if ((p - way * t).magnitude > 30f) return c;
+            Color32 made = Color.Lerp(skin, Dark, t);
+            made.a = c.a;
+            return made;
+        }).ToArray());
+        mesh.SetIndices(indices, MeshTopology.Triangles, 0);
+        mesh.RecalculateBounds();
+        MeshUtility.SetMeshCompression(mesh, ModelImporterMeshCompression.Medium);
+        EditorUtility.SetDirty(mesh);
+        return mesh;
+    }
+
+    // ---------- helpers ----------
+
+    // From the axes of the mock-ups (z towards the viewer) to Unity.
+    static Vector3 At(Vector3 p) => new(p.x, p.y, -p.z);
+
+    static Transform New(string name, Transform parent)
+    {
+        var thing = new GameObject(name);
+        SceneManager.MoveGameObjectToScene(thing, _scene);
+        if (parent != null) thing.transform.SetParent(parent, false);
+        return thing.transform;
+    }
+
+    static Transform Thing(string name, Transform parent, Vector3 place, Mesh mesh, Material material)
+    {
+        Transform thing = New(name, parent);
+        thing.localPosition = At(place);
+        thing.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+        thing.gameObject.AddComponent<MeshRenderer>().sharedMaterial = material;
+        return thing;
+    }
+
+    /// <summary>An empty object that moves, with the twins' meshes inside: they come half a turn round and twice as large.</summary>
+    static Transform Joint(string name, Transform parent, Vector3 pivot, Material material, params string[] parts)
+    {
+        Transform joint = New(name, parent);
+        joint.localPosition = At(pivot);
+        foreach (string part in parts)
+        {
+            (Mesh mesh, Quaternion turn, Vector3 size) = _parts[part];
+            Transform body = Thing(part + " Mesh", joint, Vector3.zero, mesh, material);
+            body.localRotation = Quaternion.Euler(0f, 180f, 0f) * turn;
+            body.localScale = size * 0.5f;
+        }
+        return joint;
+    }
+
+    static ClaySausage Sausage(string name, Transform parent, Material material)
+    {
+        var sausage = New(name, parent).gameObject.AddComponent<ClaySausage>();
+        sausage.GetComponent<MeshRenderer>().sharedMaterial = material;
+        return sausage;
+    }
+
+    static void ReadParts()
+    {
+        _parts = new Dictionary<string, (Mesh, Quaternion, Vector3)>();
+        _pivots = new Dictionary<string, Vector3>();
+        foreach (MeshFilter part in Load<GameObject>(Motion + "SM_TwinsMotion.fbx").GetComponentsInChildren<MeshFilter>(true))
+            _parts[part.name.Replace("SM_Motion_", "").Replace('_', ' ')] = (part.sharedMesh, part.transform.rotation, part.transform.lossyScale);
+        foreach (MeshFilter part in Load<GameObject>(Twins + "SM_Twin.fbx").GetComponentsInChildren<MeshFilter>(true))
+        {
+            string name = part.name.Replace("SM_Twin_", "").Replace('_', ' ');
+            _parts[name] = (part.sharedMesh, part.transform.rotation, part.transform.lossyScale);
+            Vector3 p = part.transform.position / 2f;
+            _pivots[name] = new Vector3(-p.x, p.y, p.z);
+        }
+    }
+
+    static Mesh Sculpted(string name, bool optional = false)
+    {
+        var mesh = AssetDatabase.LoadAssetAtPath<Mesh>($"{Meshes}SM_{name.Replace(" ", "")}.asset");
+        return mesh != null || optional ? mesh : throw new Exception($"No mesh {name}: run Models.cs first");
+    }
+
+    static T Load<T>(string path) where T : Object
+    {
+        var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+        return asset != null ? asset : throw new Exception("No asset " + path);
+    }
+
+    static Material Saved(string name, Func<Material> create)
+    {
+        string path = $"{Materials}/{name}.mat";
+        var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (material == null) AssetDatabase.CreateAsset(material = create(), path);
+        return material;
+    }
+
+    static Material Tinted(string hex) => Clay("Clay_" + hex.Substring(1), hex);
+
+    static Material Clay(string name, string hex)
+    {
+        Material m = Saved(name, () => new Material(_clay));
+        m.CopyPropertiesFromMaterial(_clay);
+        m.SetFloat("_UseTint", 1f);
+        m.EnableKeyword("_TINT");
+        m.SetColor("_Tint", Hex(hex)[0]);
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    static Color[] Hex(params string[] hex) => hex.Select(h => ColorUtility.TryParseHtmlString(h, out Color c) ? c : Color.magenta).ToArray();
+
+    static void Set(Object target, params (string name, object value)[] fields)
+    {
+        var data = new SerializedObject(target);
+        foreach ((string name, object value) in fields)
+        {
+            SerializedProperty field = data.FindProperty(name) ?? throw new Exception($"{target.GetType().Name} has no field {name}");
+            if (value is Array list)
+            {
+                field.arraySize = list.Length;
+                for (int i = 0; i < list.Length; i++) Set(field.GetArrayElementAtIndex(i), list.GetValue(i));
+            }
+            else Set(field, value);
+        }
+        data.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static void Set(SerializedProperty field, object value)
+    {
+        switch (value)
+        {
+            case int number: field.intValue = number; break;
+            case float number: field.floatValue = number; break;
+            case string words: field.stringValue = words; break;
+            case Vector3 point: field.vector3Value = point; break;
+            case Color colour: field.colorValue = colour; break;
+            case Object thing: field.objectReferenceValue = thing; break;
+            default: throw new Exception($"{field.propertyPath}: nothing to set");
+        }
+    }
+}

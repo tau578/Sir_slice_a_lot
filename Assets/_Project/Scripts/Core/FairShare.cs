@@ -33,6 +33,15 @@ namespace SliceALot.Core
             return given;
         }
 
+        /// <summary>People owed the same get their pieces in the order of the pieces: from left to right if they are numbered so.</summary>
+        public static void SortEqualShares(int[] given, IReadOnlyList<double> targets)
+        {
+            for (int i = 0; i < given.Length; i++)
+                for (int j = i + 1; j < given.Length; j++)
+                    if (targets[i] == targets[j] && given[j] >= 0 && given[j] < given[i])
+                        (given[i], given[j]) = (given[j], given[i]);
+        }
+
         static double Sum(IReadOnlyList<double> values)
         {
             double sum = 0;

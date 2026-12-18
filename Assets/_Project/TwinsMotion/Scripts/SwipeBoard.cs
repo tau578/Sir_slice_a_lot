@@ -69,6 +69,8 @@ namespace SliceALot.TwinsMotion
         /// <summary>Steps since the button was pressed or released.</summary>
         public int Steps { get; private set; }
         public IReadOnlyList<CheesePiece> Pieces => _pieces;
+        /// <summary>The item before any cut.</summary>
+        public Solid Whole => _carving.Whole;
         public float Size => size;
         /// <summary>Planned cuts still to be made. At zero the cutting goes on if somebody would get no piece.</summary>
         public int CutsLeft { get; private set; }

@@ -14,6 +14,7 @@ Assets/_Project/
   Cheese/          the cheese shader and its two materials, used by every scene
   TwinsMotion/     a test of the agreed motion: TwinsMotion.unity and its own assembly, see below
   ReferenceFrame/  the base of the reference frame: a still scene, its meshes and the recipe, see below
+  Stage/           the whole game in the agreed look: Game.unity, its own assembly, UI, meshes and recipes, see below
   Stage/Editor/    ClaySculptor: models things from lumps of clay for the recipes in Source~, editor only
 Assets/Settings/   URP settings from the Unity template
 docs/              the wiki
@@ -36,9 +37,10 @@ docs/              the wiki
 | `CheeseBody` | The formula of one cheese: wheel, sliced sides, eyes. All its pieces keep it, so any point of a cut knows how deep under the rind it lies |
 | `Carving` | One item and all its pieces in the same coordinates: one line cuts them all. Counts the pieces without crumbs |
 | `ItemKind`, `ItemGenerator` | Everything that is cut, by kind and number |
-| `RoundOne` | The customer of order 7 as one lump, and which part of him a point belongs to, for the colours |
+| `RoundOne` | The customer of order 7 as one lump, which part of him a point belongs to, for the colours, and where his eyes are, for the pupils |
 | `ImplicitMesher` | A closed mesh from a formula of the shape (marching tetrahedra) |
-| `FairShare` | Who gets which piece, and the error, using the formula from the brief |
+| `FairShare` | Who gets which piece, and the error, using the formula from the brief. `SortEqualShares`: people owed the same get their pieces from left to right |
+| `ErrorStep` | Which step of the [customers' lines](art/verdicts.md) an error belongs to |
 | `Dial` | The angle of the needle on a kitchen scale |
 
 Pieces stay closed solids, so they can be cut again.
@@ -113,7 +115,8 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 | `Film` | Keys, easing, and the conversion from mock-up units to Unity: twice as large, z flipped |
 | `TwinPoses`, `TwinPose`, `TwinPuppet` | What a twin does on a step, the pose as numbers, the pose on the model |
 | `SirHand`, `ClayScale`, `ClaySausage` | Gloves, scale, and bending arms, sleeves and cheese threads |
-| `Lettering` | The lines made of clay lumps, the dash, the button |
+| `ClayLine`, `ClayLump`, `ClayButton`, `ClayDash`, `ClayPose` | Words made of clay lumps, one lump, the button, the dash of a planned cut, the pose of any of them on a step |
+| `Lettering` | Which of these words stand on the counter in this scene |
 
 - The coordinates and frame numbers are the ones of the mock-ups, so a storyboard can be compared with the code.
 - The scene is built by `TwinsMotion.Build` from `Source~/TwinsMotion.cs`, the command is at the top of the file. Manual changes to the scene are lost.
@@ -121,19 +124,41 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 - The shares cannot depend on the hand: `Carving.Cut` gets the marked line before `SawCut` exists.
 - In the editor the frame in which the line is ready takes 50–80 ms, most of it `Carving.Cut`, which the prototype has too; `Relief` is about 17 ms of it. The frame in which the cheese opens takes about 30 ms. Not measured in a browser.
 
+## The game scene
+
+`Stage/Game.unity` is the whole game in the agreed look: ten orders, the Moon, the list of errors. It takes the cutting, the hand, the pans, the poses and the clay words from `SliceALot.TwinsMotion`, the rules from `Core` and the table of orders from `SliceALot.Game`. Its own assembly is `SliceALot.Stage`. `Prototype` and `Progression` do not use it.
+
+| Component | Responsible for |
+|---|---|
+| `Day` | The only clock, 12 steps per second, and the order of events: landing, inspection, weighing, leaving, the Moon, the final list. All the motion of the pieces and scales |
+| `CustomerGroup`, `Customer` | Who comes with an order. A customer has two places, at the item and behind the scale, a size, a neck and folded hands; the pose itself is put on by `TwinPuppet` |
+| `ClayDial` | A kitchen scale: the body, the plate that sinks, the needle |
+| `CounterText` | All the words on the counter and the final list, from `UI/Counter.uxml` |
+| `Shelves` | The gifts of the customers who have left; the garlic and sausages that hide the six kings |
+| `TimeOfDay` | Morning, day, evening, night: the light, the sky and copies of the materials, so that the assets do not change |
+| `ItemPaint` | The colours of everything that is not cheese, into the vertices. The same point of an item has the same colour in every piece |
+
+- **Two recipes, both replace what they make.** `Source~/Models.cs` sculpts the customers, the gifts and the kitchen scale into `Stage/Meshes/` (about 20 s, or one group with `Models.Only`). `Source~/Game.cs` builds the scene from `TwinsMotion.unity`, `ReferenceFrame.unity` and those meshes. So run the recipes of those two scenes first if they change, then `Game.Build`. The commands are at the top of the files.
+- Coordinates are the ones of the mock-ups; `Film.Place` converts them.
+- The eyes, brows, mouths, hands and sleeves of every customer are the twins' ones, recoloured. `Game.cs` says where they sit on each head.
+- The pupils of the round one are separate objects: the mesh of the lump is too coarse for them. Each is a child of the piece that has the front of the eye.
+- The weight: about 170,000 vertices in `Stage/Meshes/` for all groups together, of which one group is on the screen, and 9 MB in the repository. Not measured in a browser.
+- For checks `Day.Where` tells the order, the part, the step and what the knife is doing.
+
 ## Running and checking
 
 - To play: open `Progression.unity` (the whole game) or `Prototype.unity` (one cut) and press Play. In `Progression` the keys 1–9 and 0 jump to an order, the minus to the epilogue; `firstOrder` on "Game" sets the one to start with.
+- To play in the agreed look: open `Stage/Game.unity` and press Play. The keys are the same as in `Progression`; `firstOrder` is on "Stage".
 - To try the agreed motion: open `TwinsMotion/TwinsMotion.unity` and press Play.
 - A script that plays with a fixed frame time: set `Time.captureDeltaTime` to 1/60, then one step of the film is exactly five frames. Set it back to 0. Such a run goes faster or slower than real time, so the speed of the motion cannot be judged from it.
 - Tests: Window → General → Test Runner → EditMode, or `unity command test run --mode editor` with the editor open. The command refuses to run if the scene has unsaved changes.
 - In Play Mode, each attempt writes a `[Playtest]` line to the console: attempt and shape numbers, shares, error, number of pieces, inspection time.
-- `Progression` writes one `[Playtest]` line per order (order, shape, shares, error, pieces, seconds until the last cut) and one at the end with all the errors.
+- `Progression` and `Game` write one `[Playtest]` line per order (order, shape, shares, error, pieces, seconds until the last cut) and one at the end with all the errors.
 - Checking with simulated mouse events while the editor is in the background: UI Toolkit ignores the mouse until the editor window has focus, so buttons seem dead while the knife works. After the editor has had focus and lost it, the Input System ignores the simulated mouse and keyboard as well: for the run, set `InputSystem.settings` in memory to `IgnoreFocus` and `AllDeviceInputAlwaysGoesToGameView`, then set it back. Press a button with a `NavigationSubmitEvent`.
 
 ## The scene of the reference frame
 
-`ReferenceFrame/ReferenceFrame.unity` is a still picture for comparing with [the mock-up](art.md#the-frame-in-unity). No scripts run in it and the game does not use it.
+`ReferenceFrame/ReferenceFrame.unity` is a still picture for comparing with [the mock-up](art.md#the-frame-in-unity). No scripts run in it and the game does not use the scene itself; `Game.unity` takes its shop, square and goods.
 
 - The scene is made by `Source~/ReferenceFrame.cs`. It repeats the mock-up's recipe: lumps with positions, sizes and colours. Lumps of one colour grow together, different colours are separate surfaces in one mesh.
 - To rebuild: `unity command script run --file "Assets/_Project/ReferenceFrame/Source~/ReferenceFrame.cs" --entry ReferenceFrame.Build --timeout 120`. **It replaces everything in the scene**, so change the recipe, not the scene. `ReferenceFrame.Shoot` takes a picture; right after a shader change the first one may come out without the cheese, take it again.

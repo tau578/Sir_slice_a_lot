@@ -152,7 +152,7 @@ namespace SliceALot.Game
             }
             foreach (double share in order.Shares) owed += share;
             int[] given = FairShare.Assign(volumes, order.Shares);
-            SortEqualShares(given, order.Shares);
+            FairShare.SortEqualShares(given, order.Shares);
 
             var crumbs = new List<int>();
             for (int i = 0; i < pieces.Count; i++)
@@ -222,15 +222,6 @@ namespace SliceALot.Game
 
             Vector3 PlaceInRow(int place) => Vector3.right * ((place - (places - 1) * 0.5f) * step);
             Quaternion Laid(CheesePiece piece) => order.LiesOnCut ? Carry.CutSideDown(piece) : Quaternion.identity;
-        }
-
-        // The pieces are numbered from left to right: people owed the same get them in that order.
-        static void SortEqualShares(int[] given, double[] shares)
-        {
-            for (int i = 0; i < given.Length; i++)
-                for (int j = i + 1; j < given.Length; j++)
-                    if (shares[i] == shares[j] && given[j] >= 0 && given[j] < given[i])
-                        (given[i], given[j]) = (given[j], given[i]);
         }
     }
 }

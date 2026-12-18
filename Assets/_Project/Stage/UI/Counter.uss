@@ -1,0 +1,36 @@
+/* Over Lettering.uss. Sizes are for 1920 x 1080, see docs/art/ui.md. The font is a stand-in. */
+.row { position: absolute; left: 0; right: 0; top: 92%; translate: 0 -50%; flex-direction: row; align-items: center; justify-content: center; }
+.task-flow { position: relative; top: 0; }
+.dashes { flex-direction: row; margin-left: 34px; }
+.dash-slot { width: 34px; rotate: 14deg; }
+.dash-slot > .dash { position: relative; height: 70px; width: 14px; }
+.above { left: 50%; top: 86.6%; font-size: 36px; }
+.below { left: 50%; top: 97.6%; font-size: 36px; }
+.labels { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.share { top: 85.4%; font-size: 52px; }
+.result { top: 90.5%; }
+.error { top: 85.4%; }
+.verdict { left: 50%; top: 89.4%; font-size: 32px; }
+/* Three and more percentages take the whole counter: the error and the line stand beside the button. */
+.many .result { top: 89%; }
+.many .error { left: 23%; top: 96%; font-size: 36px; }
+.many .verdict { left: 77%; top: 96%; font-size: 32px; }
+.many .next { top: 96%; padding: 6px 40px; font-size: 40px; }
+.final {
+    position: absolute; left: 50%; top: 47%; translate: -50% -50%; width: 860px; padding: 34px 56px; align-items: stretch;
+    background-color: rgb(243, 231, 204); border-radius: 22px; color: rgb(42, 26, 36);
+}
+.final-title { font-size: 44px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 18px; white-space: normal; }
+.final-row { flex-direction: row; justify-content: space-between; font-size: 34px; padding: 3px 0; }
+.final-row > Label { margin: 0; padding: 0; }
+.again {
+    align-self: center; margin-top: 24px; padding: 10px 52px; font-size: 46px; -unity-font-style: bold;
+    color: rgb(42, 26, 36); background-color: rgb(216, 69, 46); border-width: 0; border-radius: 34px;
+}
+.again:hover { background-color: rgb(236, 98, 72); }
+.again:active { background-color: rgb(184, 52, 34); scale: 0.97 0.94; }
+.language {
+    position: absolute; right: 24px; top: 18px; padding: 6px 18px; margin: 0; font-size: 28px; -unity-font-style: bold;
+    color: rgb(243, 223, 180); background-color: rgba(42, 26, 36, 0.55); border-width: 0; border-radius: 20px;
+}
+.language:hover { background-color: rgba(42, 26, 36, 0.8); }

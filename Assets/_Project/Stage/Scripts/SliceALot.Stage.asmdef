@@ -1,0 +1,5 @@
+{
+    "name": "SliceALot.Stage",
+    "rootNamespace": "SliceALot.Stage",
+    "references": ["SliceALot.Core", "SliceALot.Game", "SliceALot.TwinsMotion", "Unity.InputSystem"]
+}

@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using SliceALot.Core;
 using UnityEngine;
@@ -74,6 +75,20 @@ namespace SliceALot.Tests
         }
 
         [Test]
+        public void EyesOfTheRoundOneLieOnHisSurface([Values(1, 2, 3)] int seed)
+        {
+            Solid solid = RoundOne.Create(seed);
+            (Vector3 centre, Vector3 radii)[] eyes = RoundOne.Eyes(seed);
+            Assert.That(eyes.Length, Is.EqualTo(2));
+            Assert.That(eyes[0].centre.x, Is.LessThan(eyes[1].centre.x));
+            foreach ((Vector3 centre, Vector3 radii) in eyes)
+            {
+                Vector3 front = centre + Vector3.back * radii.z;
+                Assert.That(solid.Positions.Min(p => (p - front).magnitude), Is.LessThan(0.1f));
+            }
+        }
+
+        [Test]
         public void RoundOneHasAFaceTowardsThePlayer([Values(1, 2, 3)] int seed)
         {
             var found = new System.Collections.Generic.HashSet<RoundOne.Part>();
@@ -81,7 +96,7 @@ namespace SliceALot.Tests
             {
                 RoundOne.Part part = RoundOne.PartAt(seed, p);
                 found.Add(part);
-                if (part is RoundOne.Part.Eye or RoundOne.Part.Pupil or RoundOne.Part.Lips or RoundOne.Part.Button) Assert.That(p.z, Is.LessThan(0f));
+                if (part is RoundOne.Part.Eye or RoundOne.Part.Lips or RoundOne.Part.Button) Assert.That(p.z, Is.LessThan(0f));
             }
             Assert.That(found, Is.EquivalentTo(System.Enum.GetValues(typeof(RoundOne.Part))));
         }

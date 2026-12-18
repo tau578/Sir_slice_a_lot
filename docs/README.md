@@ -10,7 +10,7 @@ One page answers one question. Each fact is written down in one place, and the o
 | [design.md](design.md) | How the game behaves now, with all the numbers |
 | [story.md](story.md) | Who comes to the counter, in what order, what is cut and how it ends (under discussion) |
 | [architecture.md](architecture.md) | How the code and the scene are organised |
-| [art.md](art.md) | How the game looks: agreed in mock-ups, not in the game yet |
+| [art.md](art.md) | How the game looks: agreed in mock-ups, and in `Game.unity` as a first version |
 | [quality-bar.md](quality-bar.md) | The criteria for good work. Private: exists only on Sergei's computer and is not in git |
 | [assets.md](assets.md) | Where each asset came from and its licence |
 | [playtests.md](playtests.md) | What we test on people and what we learned |

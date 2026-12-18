@@ -10,7 +10,7 @@ namespace SliceALot.Core
     public static class RoundOne
     {
         /// <summary>What a point of his surface belongs to, for the colours.</summary>
-        public enum Part { Skin, Vest, Eye, Pupil, Lips, Button, Peg }
+        public enum Part { Skin, Vest, Eye, Lips, Button, Peg }
 
         // From the mock-up's proportions to the size of the other items, and the middle of him in those proportions.
         const float Scale = 1.42f, Cell = 0.05f;
@@ -21,6 +21,9 @@ namespace SliceALot.Core
             public readonly Part Part;
             public readonly float Blend;
             readonly Vector3 _centre, _size;
+
+            public Vector3 Centre => _centre;
+            public Vector3 Size => _size;
 
             public Lump(Part part, Vector3 centre, Vector3 size, float blend) => (Part, _centre, _size, Blend) = (part, centre, size, blend);
 
@@ -54,6 +57,13 @@ namespace SliceALot.Core
         {
             Lump[] lumps = Lumps(seed);
             return point => PartAt(lumps, point);
+        }
+
+        /// <summary>The left and the right eye: centre and radii, in the coordinates of the solid. The pupils are put on them separately.</summary>
+        public static (Vector3 centre, Vector3 radii)[] Eyes(int seed)
+        {
+            Lump[] eyes = Array.FindAll(Lumps(seed), lump => lump.Part == Part.Eye);
+            return Array.ConvertAll(eyes, eye => ((eye.Centre - Middle) * Scale, eye.Size * Scale));
         }
 
         static Part PartAt(Lump[] lumps, Vector3 point)
@@ -95,8 +105,6 @@ namespace SliceALot.Core
                 new Lump(Part.Lips, new(head, 0.2f, -0.4f), new(0.4f, 0.12f, 0.17f), 0.03f),
                 new Lump(Part.Eye, new(head - 0.21f, 0.55f, -0.34f), new(0.26f, 0.26f, 0.22f), 0.02f),
                 new Lump(Part.Eye, new(head + 0.29f, 0.56f, -0.34f), new(0.17f, 0.17f, 0.16f), 0.02f),
-                new Lump(Part.Pupil, new(head - 0.19f, 0.53f, -0.535f), new(0.065f, 0.075f, 0.04f), 0.01f),
-                new Lump(Part.Pupil, new(head + 0.3f, 0.54f, -0.475f), new(0.06f, 0.07f, 0.04f), 0.01f),
                 // One eyelid is half down: he is bored.
                 new Lump(Part.Skin, new(head - 0.2f, 0.75f, -0.32f), new(0.27f, 0.14f, 0.26f), 0.04f),
                 new Lump(Part.Peg, new(head - 0.2f, 0.98f, 0f), new(0.09f, 0.2f, 0.09f), 0.04f),
