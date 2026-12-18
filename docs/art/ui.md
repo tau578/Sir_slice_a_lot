@@ -5,6 +5,7 @@
 ## Agreed
 
 - **Letters straight on the front of the counter** (Sergei, 2026-12-18), no plaques and no signboard. Chosen out of three: [A](ui-draft-a-ru.jpg). Not taken: [B, plaques and knives](ui-draft-b-ru.jpg), [C, a signboard](ui-draft-c-ru.jpg).
+- **One exception: the result label "96,7 % точно"** (Sergei, 2026-12-19) stands in the centre of the screen, over the customers and the scales, see [the result label](#the-result-label).
 - Display lettering is Rubik Black (900) with the clay effect (Sergei, 2026-12-18).
 - Everything works in Russian and in English.
 
@@ -21,14 +22,30 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 | Cut | The same. A dash disappears after each cut |
 | Planned cuts made, pieces missing | "Не всем хватило" / "Not enough for everyone", one dash, and below it "2 куска из 3" / "2 pieces of 3" |
 | Scale swinging | Nothing |
-| Result | A percentage under each piece, "Мимо на 3,3 %" / "Off by 3.3%", the button "Следующие" / "Next, please" |
+| Result | The [label](#the-result-label) "96,7 % точно" / "96.7% fair" in the centre, a percentage under each piece, the [customers' line](verdicts.md#on-the-screen), the button "Следующие" / "Next, please" |
 | Transition | Nothing; the new task appears together with the cheese |
 
 - The dash is the same dashed line the knife draws. Colour alone never shows anything.
-- The button is always in the same place. The error is above it when the middle is free, and to its left when there are three or more percentages.
+- The button is always in the same place. The customers' line is above it when the middle is free, and to its left when there are three or more percentages.
 - Removed compared with the prototype: the order number, the customers' names, the long hint, "owed", the language switch. Language and sound are in the main menu.
 - No picture of a wheel cut into sectors: three sectors need three cuts to the centre, and the player has two straight ones.
 - Letters never catch the mouse: a swipe can start on top of them. Only the button does.
+
+## The result label
+
+Agreed (Sergei, 2026-12-19): [Russian](result-1-centre-ru.jpg), [English](result-1-centre-en.jpg). It replaces "Мимо на 3,3 %" / "Off by 3.3%" of the first approved screens. Not in Unity yet.
+
+- It shows `100 − E` in percent, where `E` is the error from [design.md](../design.md): off by 3.3% is "96,7 % точно" / "96.7% fair".
+- Two lines in the centre of the screen: the number at size 124, the word at size 64 below it. At a height of 720 their middles are at 382 and 476. It stays until the player presses the button.
+- Rubik Black with the clay effect, cream, with a dark outline `#2A1A24` about 7 wide: it stands over the sky, the customers and the food, which can be pale or dark. The outline was in the approved pictures, nobody discussed it separately.
+- The number is shown below 1% of error too. The old proposal to hide it was about "Off by 0.0%".
+- **[proposal]** A number that rounds to 100.0 is written without the decimal: "100 % точно" / "100% fair".
+- **Known cost:** with six customers it covers the two middle pieces and touches two faces, see the last frame of the pictures. Sergei saw this and chose the centre.
+- A bad cut sounds good: 60:40 gives 90%. The joke is left to the customers' line.
+
+Not taken: [on the counter](result-2-counter-ru.jpg) ([en](result-2-counter-en.jpg)), [on a hanging sign](result-3-sign-ru.jpg) ([en](result-3-sign-en.jpg)), [first the centre, then the counter](result-4-centre-then-counter-ru.jpg) ([en](result-4-centre-then-counter-en.jpg)), which Claude had recommended; [other fonts and sizes, "accurate" and "spot on"](result-5-type.jpg). The counter with six scales and a small error: [ru](result-6-six-small-ru.jpg), [en](result-6-six-small-en.jpg), the upper two strips.
+
+In the pictures the frames come from `Game.unity`. The numbers of the twins with "96,7 %" are set by hand, and a dragon stands for the large error on two pans.
 
 ## Tasks
 
@@ -55,9 +72,9 @@ Line 7, measured in Rubik Black in a browser: at size 40 the Russian line is 896
 
 Taken from the approved mock-ups. Sizes are given for a window height of 720.
 
-- **One family, two voices.** Rubik Black with the clay effect for what the game says out loud: tasks, percentages, titles. Rubik Medium (500) without the effect for small explanations: hints, the error, notes; 500-700 in tables.
-- **Sizes.** Task 44, percentages 48 for two pieces and 30 for six, button 28, small text 22. Nothing is smaller than 18. The clay effect is not used below 30: it eats the letters. Button letters have only a hard shadow.
-- **Colours [proposal]** until [palette.md](palette.md) is agreed: letters cream `#F3DFB4`, the button red `#D8452E`. Letters go only on the counter, never on the sky, which changes from pale to dark.
+- **One family, two voices.** Rubik Black with the clay effect for what the game says out loud: tasks, percentages, titles. Rubik Medium (500) without the effect for small explanations: hints, the customers' line about the result, notes; 500-700 in tables.
+- **Sizes.** The result label 124 and 64, task 44, percentages 48 for two pieces and 30 for six, button 28, small text 22. Nothing is smaller than 18. The clay effect is not used below 30: it eats the letters. Button letters have only a hard shadow.
+- **Colours [proposal]** until [palette.md](palette.md) is agreed: letters cream `#F3DFB4`, the button red `#D8452E`. Letters go only on the counter, never on the sky, which changes from pale to dark; the [result label](#the-result-label) is the one exception and has a dark outline for it.
 - **One main button per screen**, a red lump of clay: [normal, hover, pressed, keyboard focus](ui-3-button.jpg). Hover is lighter; pressed is darker, smaller and 3 lower; focus is a cream outline. Other actions are plain small text.
 - **Text.** Customers' lines may have full stops. Buttons, hints and notes have none. No exclamation marks.
 - **Numbers.** One decimal: `46,7 %` in Russian with a no-break space, `46.7%` in English.
@@ -88,8 +105,5 @@ Checked against the API reference shipped with the 6000.3.11f1 editor, not tried
 
 ## Still open
 
-- The result screen with a big label "96,7 % точно" instead of "Off by 3.3%", which Sergei asked for on 2026-12-18. Drawn for his choice, nothing agreed: [in the centre](result-1-centre-ru.jpg), [on the counter](result-2-counter-ru.jpg), [on a hanging sign](result-3-sign-ru.jpg), [first the centre, then the counter](result-4-centre-then-counter-ru.jpg) **[proposal]**; the same in English ([1](result-1-centre-en.jpg), [2](result-2-counter-en.jpg), [3](result-3-sign-en.jpg), [4](result-4-centre-then-counter-en.jpg)); [fonts, sizes and English wording](result-5-type.jpg); six scales with a small error, the counter of variants 1 and 2 ([ru](result-6-six-small-ru.jpg), [en](result-6-six-small-en.jpg)).
 - How letters appear and leave: "UI motion" in [animation.md](animation.md#topics).
-- What is shown for an exact cut, where "Off by 0.0%" would look silly. **[proposal]** Only the customers' line, without the number, see [verdicts.md](verdicts.md#on-the-screen-proposal).
-- Where the customers' line about the result stands. `Game.unity` has a [proposal](verdicts.md#on-the-screen-proposal) for both kinds of scales.
 - The font. `Game.unity` uses the one of the prototype, not Rubik Black: the file is not in the project yet.

@@ -1,17 +1,17 @@
 # What the customers say about the result
 
-**Status: the steps and the Russian lines are agreed (Sergei, 2026-12-18).** What is marked **[proposal]** was not confirmed separately. In the code since 2026-12-18: `ErrorStep.cs`, `Texts.cs`, shown in `Game.unity`.
+**Status: the steps and the Russian lines are agreed (Sergei, 2026-12-18), the English lines and the place on the screen too (Sergei, 2026-12-19).** What is marked **[proposal]** was not confirmed separately. In the code since 2026-12-18: `ErrorStep.cs`, `Texts.cs`, shown in `Game.unity`.
 
 ## Agreed
 
-- **The result is judged in steps of 10% of error** (Sergei, 2026-12-18). The error is the number in "Off by 3.3%", `E` in [design.md](../design.md).
+- **The result is judged in steps of 10% of error** (Sergei, 2026-12-18). The error is `E` in [design.md](../design.md); the screen shows `100 − E`, so off by 3.3% is ["96,7 % точно"](ui.md#the-result-label).
 - The first step is divided into three: below 1%, below 5%, below 10%. Half of the blind cuts of a crooked cheese are within 5.1% and only one in ten is worse than 13.5%, see [design.md](../design.md#why-the-shape-is-so-crooked). With one step for all of them the player would see the same line too often.
 - **The customers say the line**, as they say the task. Not taken: the dry voice of the receipt ("Усушка, утруска").
 - The points do not change: they are computed from the exact error, see [leaderboard.md](leaderboard.md#points).
 
 ## Lines
 
-A lower limit belongs to its step: exactly 10% is "10–20%". The English lines are a **[proposal]**.
+A lower limit belongs to its step: exactly 10% is "10–20%". The English lines are agreed (Sergei, 2026-12-19).
 
 | Off by | For example, for two | Russian | English |
 |---|---|---|---|
@@ -42,10 +42,14 @@ A lower limit belongs to its step: exactly 10% is "10–20%". The English lines 
 - **[proposal]** A line is not repeated within one game while its step still has an unused one. The first three steps have three lines each because most results are expected there.
 - The epilogue has no line: nobody weighs the Moon.
 
-## On the screen **[proposal]**
+## On the screen
 
-- The line stands under "Off by 3.3%", in small text, size 22. With kitchen scales there is no room in the middle, so "Off by" stands to the left of the button and the line to the right. Both are in `Game.unity`; not drawn together with the [bit of receipt](leaderboard.md#screens).
-- Below 1% the line stands alone, without the number, so "Off by 0.0%" is never shown.
+Agreed (Sergei, 2026-12-19): [Russian](result-1-centre-ru.jpg), [English](result-1-centre-en.jpg).
+
+- The line stands on the counter, in small text, size 22, while the [big label](ui.md#the-result-label) is in the centre of the screen. With two percentages the line is above the button, with three or more to its left, in two lines if it is long.
+- The label is shown on every step, below 1% of error too. Before this the line was to stand there alone.
+- `Game.unity` still has the old layout: "Off by" together with the line, and only the line below 1%.
+- Not drawn together with the [bit of receipt](leaderboard.md#screens).
 
 ## Together with the reactions
 
