@@ -1,6 +1,6 @@
 # Palette
 
-**Status: the choice is made, the colours in the game are not.** The player picks the palette in the main menu; C, "Blue", is the default and the other three are included (Sergei, 2026-12-18). The colours of the counter, the [letters and the button](#letters-and-the-button) and the [wood of the shop](../art.md#agreed) are agreed from mock-ups (Sergei, 2026-12-19). The other exact colours below are a **[proposal]** until they are seen in Unity.
+**Status: the choice is made; only Blue is in the game, and there is no switch yet.** The player picks the palette in the main menu; C, "Blue", is the default and the other three are included (Sergei, 2026-12-18). The colours of the counter, the [letters and the button](#letters-and-the-button) and the [wood of the shop](../art.md#agreed) are agreed from mock-ups (Sergei, 2026-12-19), and the Blue ones are in `Game.unity`. The other exact colours below are a **[proposal]** until they are seen in Unity.
 
 ## Switching in the main menu
 
@@ -79,7 +79,7 @@ Distance in Lab between average colours of areas in the rendered street frames; 
 
 ## Letters and the button
 
-Agreed (Sergei, 2026-12-19), not in Unity yet. Pictures: [an order by day](ui-colours-1-order-day.jpg) · [at night](ui-colours-2-order-night.jpg) · [menu](ui-colours-3-menu.jpg) · [the counter, before and after](ui-colours-4-counter.jpg) · [the button in the accent colour or red](ui-colours-5-button-red.jpg) · [button states](ui-colours-6-button-states.jpg) · [colour blindness](ui-colours-7-colour-blind.jpg)
+Agreed (Sergei, 2026-12-19). In `Game.unity` since the same day, with the counter of Blue: [picture](ui-colours-8-unity.jpg). Mock-ups: [an order by day](ui-colours-1-order-day.jpg) · [at night](ui-colours-2-order-night.jpg) · [menu](ui-colours-3-menu.jpg) · [the counter, before and after](ui-colours-4-counter.jpg) · [the button in the accent colour or red](ui-colours-5-button-red.jpg) · [button states](ui-colours-6-button-states.jpg) · [colour blindness](ui-colours-7-colour-blind.jpg)
 
 The counter was made darker together with them, because small text was hard to read on it: `#A8643C` in Plum, `#AE6A40` in Blue and `#8A6A58` in Quiet became the colours in [the table](#the-four-palettes). Brick did not change.
 
@@ -101,6 +101,18 @@ Contrast, measured on the rendered mock-ups against the average colour behind th
 | Percentages | 3.3 | 4.5 |
 | Task | 4.2 | 5.9 |
 | Text on the button: normal / hover / pressed | 3.2 / 2.8 / 3.5 | 3.6 / 3.2 / 4.7 |
+
+In `Game.unity`, measured the same way in the four times of day at 1920 x 1080:
+
+| Pair | Contrast |
+|---|---|
+| Task | 6.4-7.0 |
+| Hints | 6.8-7.6 |
+| Percentages, two shares / four shares | 5.3-5.8 / 3.7-4.3 |
+| "Off by", two shares / four shares | 4.3-4.8 / 9.5-10.4 |
+| The customers' line, two shares / four shares | **4.0-4.4** / 9.4-10.4 |
+
+With two shares "Off by" and the customers' line stand on the lit edge of the counter, which is lighter in Unity than in the mock-up, and miss the aim of 4.5. Both places change with the [result label](ui.md#the-result-label), so measure the line again then.
 
 - On the lightest 5% of the wood the percentages drop to 2.7; the shadow of the letters helps there.
 - One red for all palettes: in Quiet the muted accent is half as far from the counter (28 against 53 in Lab). In Brick a green button is just as readable; red is kept so that the one action on the screen always looks the same.

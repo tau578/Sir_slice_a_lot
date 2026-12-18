@@ -13,11 +13,15 @@
         <ui:VisualElement name="labels" class="labels" picking-mode="Ignore" />
         <ui:Label name="error" class="small error" picking-mode="Ignore" />
         <ui:Label name="verdict" class="small verdict" picking-mode="Ignore" />
-        <ui:Button name="next" class="next blank" />
+        <ui:Button name="next" class="next blank">
+            <ui:VisualElement class="ring" picking-mode="Ignore" />
+        </ui:Button>
         <ui:VisualElement name="final" class="final">
             <ui:Label name="final-title" class="final-title" />
             <ui:VisualElement name="final-rows" />
-            <ui:Button name="again" class="again" />
+            <ui:Button name="again" class="again">
+                <ui:VisualElement class="ring" picking-mode="Ignore" />
+            </ui:Button>
         </ui:VisualElement>
         <ui:Button name="language" class="language" />
     </ui:VisualElement>

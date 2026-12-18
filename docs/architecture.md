@@ -139,7 +139,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 | `CustomerGroup`, `Customer` | Who comes with an order. A customer has two places, at the item and behind the scale, a size, a neck and a stance for the hands that do not reach the counter; the pose itself is put on by `TwinPuppet` |
 | `Stances` | The idle poses of the back row: hands on hips, crossed arms |
 | `ClayDial` | A kitchen scale: the body, the plate that sinks, the needle |
-| `CounterText` | All the words on the counter and the final list, from `UI/Counter.uxml` |
+| `CounterText` | All the words on the counter and the final list, from `UI/Counter.uxml`; the colours and sizes are in `UI/Counter.uss`. The buttons have a fixed size, because a button with the focus ring inside does not measure its own text |
 | `DaySounds` | Everything that can be heard: the music and its level, twelve voices for short sounds, the whistle of the scale. `Day` tells it what happens. The clips and the main volumes are on "Stage" |
 | `Shelves` | The gifts of the customers who have left; the garlic and sausages that hide the six kings |
 | `TimeOfDay` | Morning, day, evening, night: the light, the sky and copies of the materials, so that the assets do not change |
@@ -171,7 +171,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 `ReferenceFrame/ReferenceFrame.unity` is a still picture for comparing with [the mock-up](art.md#the-frame-in-unity). No scripts run in it and the game does not use the scene itself; `Game.unity` takes its shop, square and goods.
 
 - The scene is made by `Source~/ReferenceFrame.cs`. It repeats the mock-up's recipe: lumps with positions, sizes and colours. Lumps of one colour grow together, different colours are separate surfaces in one mesh.
-- To rebuild: `unity command script run --file "Assets/_Project/ReferenceFrame/Source~/ReferenceFrame.cs" --entry ReferenceFrame.Build --timeout 120`. **It replaces everything in the scene**, so change the recipe, not the scene. `ReferenceFrame.Shoot` takes a picture; right after a shader change the first one may come out without the cheese, take it again.
+- To rebuild: `unity command script run --file "Assets/_Project/ReferenceFrame/Source~/ReferenceFrame.cs" --entry ReferenceFrame.Build --timeout 120`. **It replaces everything in the scene**, so change the recipe, not the scene. `ReferenceFrame.Only` with the start of a name (`--args '["Counter"]'`) refills only those meshes and leaves the scene alone: enough for a new colour, and `Game.unity` shows it at once. `ReferenceFrame.Shoot` takes a picture; right after a shader change the first one may come out without the cheese, take it again.
 - All the clay is one material, `ReferenceClay.mat`, with `ClayTwins/ClayPart.shader`. The colour is in the vertices, so a palette switch needs something more: **[not decided]** how.
 - The soft dark corners are counted once, into the vertices, from the shop and the square only. Stand-ins and goods leave no mark there, so they can be replaced.
 - `CounterShadow.shader` casts the shadow of the cheese only where it lands on the counter. The height and the far edge of the counter are numbers in `CheeseShadow.mat`.

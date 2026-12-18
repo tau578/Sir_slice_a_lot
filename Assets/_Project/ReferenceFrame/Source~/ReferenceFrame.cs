@@ -38,7 +38,7 @@ public static class ReferenceFrame
     // ---------- Colours: the Blue palette by day, docs/art/palette.md and docs/art.md ----------
 
     const string Cream = "#F3DFB4", White = "#F6F0E2", Red = "#B23B33", String = "#B99A66", Dark = "#6B3F2C";
-    const string Awning1 = "#D8452E", Awning2 = "#F6F0E2", Post = "#8E4630", Plank = "#6B4134", Shelf = "#BC8350", Counter = "#AE6A40";
+    const string Awning1 = "#D8452E", Awning2 = "#F6F0E2", Post = "#8E4630", Plank = "#6B4134", Shelf = "#BC8350", Counter = "#8B5433";
     const string Sky = "#5F9CC6", FarHill = "#7F9150";
     static readonly string CounterTop = Mix(Counter, "#3A2018", 0.22f);
     static readonly string[] HouseWalls = new[] { "#E7D2B0", "#D9A68C", "#B9C4B0", "#D8BFA6" }.Select(c => Mix(c, Sky, 0.06f)).ToArray();
@@ -319,6 +319,23 @@ public static class ReferenceFrame
         }
         finally { EditorSceneManager.CloseScene(scene, true); }
         return log.Append($"Built {ScenePath} in {watch.Elapsed.TotalSeconds:0.0} s").ToString();
+    }
+
+    /// <summary>Only the meshes of the things whose name starts like this, without touching the scene. For a new colour or a new shape in the same place.</summary>
+    public static string Only(string name)
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) return "The editor is busy, try later";
+        Recipe();
+        var log = new StringBuilder();
+        foreach (Thing thing in Things.Where(t => t.Name.StartsWith(name)))
+        {
+            Shape shape = Sculpt(thing, Around(thing));
+            Mesh mesh = SavedMesh(thing.Name);
+            Fill(mesh, shape, thing.Pivot);
+            AssetDatabase.SaveAssetIfDirty(mesh);
+            log.AppendLine($"{thing.Name}: {shape.Vertices.Count} vertices");
+        }
+        return log.Length > 0 ? log.ToString() : $"No thing starts with {name}";
     }
 
     // Only what can darken this thing. Stand-ins will be replaced and the goods are sold, so nothing else remembers them.
