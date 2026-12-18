@@ -138,6 +138,30 @@ Frames of the approved mock-up, 12 per second:
 - **[proposal]** The percentages appear together with the reaction, not before it. How they appear is the UI motion topic.
 - The lion and the mouse in the mock-up are the draft looks from [customers.md](customers.md).
 
+## Finale: the Sir takes the Moon down
+
+The epilogue from [story.md](../story.md#turning-points-proposal): night, everyone has left, the cheese has run out. The mouse looks at the empty counter, then points at the Moon. **Waiting for Sergei's choice** between two ways to take it down, shown side by side:
+
+- **A. Unscrewed like a bulb [proposal], recommended.** Both hands reach into the sky and turn the Moon three times. It flickers, comes off and goes out: for 3 frames, 0.25 s, the whole scene is dark and only the mouse's wide eyes are seen well. Then it lights up again in the hands and is hung where the cheese used to be. An empty bulb holder stays in the sky.
+- **B. Cut off its thread.** The Moon hangs on a thread like stage scenery. The hand with the knife saws the thread through, the Moon falls, bounces off a roof, lands on the counter, flattens and floats up to the place of the cheese.
+
+| Frames, A | Frames, B | What happens |
+|---|---|---|
+| 0–13 | 0–13 | The mouse looks at the player, at the empty counter, then points up |
+| 15–21 | 15–20 | The hands reach the Moon |
+| 22–34 | 21–26 | Three turns with a new grip after each; or six strokes of the knife |
+| 35–37 | 27–34 | Darkness; or the fall and the bounce off the roof |
+| 38–47 | 35–44 | The Moon grows on its way to the counter; or lands, flattens and floats up |
+| 48–71 | 44–71 | The mouse rubs its hands. The player can turn the Moon and cut |
+
+In both, **[proposal]**:
+
+- The Moon is already in the sky during the last orders, in the same place, so the player has seen it before the mouse asks.
+- The glow around it leaves the sky together with it.
+- When the Moon stops, its craters and the chipped area face the player, and its own glow almost goes out, or the relief cannot be seen.
+
+The stall, the town and the mouse in the mock-up are stand-ins: the stall is being chosen in [art.md](../art.md), the mouse is a draft look from [customers.md](customers.md). The flying saucer with the galaxy, order 9, is not drawn yet.
+
 ## Topics
 
 | Topic | Status |
