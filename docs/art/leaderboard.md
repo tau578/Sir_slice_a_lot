@@ -18,8 +18,9 @@ The pictures show the nine orders of the present row. The places and sizes of th
 
 - Not taken: the credits as letters on the counter, with the title and the licence as links ([ru](leaderboard-3-final-ru.jpg), [en](leaderboard-3-final-en.jpg)).
 - The slip stays in the middle 4:3, and its text is size 18, the smallest allowed.
-- The [other states](leaderboard-2-states.jpg) still show the old row and the old credits on the counter.
-- The column "мимо" / "off by" may change together with the new label on the result screen, which is being discussed.
+- The first game and the new record are [redrawn too](leaderboard-4-states.jpg), in Russian.
+- **The column says "точно", not "мимо"** (Sergei, 2026-12-19, [decision 71](../decisions.md)): it shows `100 − E`, as the [label](ui.md#the-result-label) does. The English "fair" follows from the label and is a **[proposal]** here. The points do not change.
+- The tightest line is "Lion and mouse": 9 is left between the name and the number.
 
 ## Points
 
@@ -46,13 +47,13 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | Moment | On the screen | Picture |
 |---|---|---|
 | The end of the game | The receipt, the cut Moon, the mouse, the five best games with this one marked red, the credits on a slip under the Moon, "Again" | [ru](leaderboard-3-slip-ru.jpg), [en](leaderboard-3-slip-en.jpg); with the old row: [ru](leaderboard-1-final-ru.jpg), [en](leaderboard-1-final-en.jpg) |
-| First game | The same; places 2–5 are dashes. No "Record" stamp: there was nothing to beat | [states](leaderboard-2-states.jpg), top left |
-| New record | A red stamp on the receipt, the game takes place 1, the mouse cheers | [states](leaderboard-2-states.jpg), top right |
-| After each order | The first bit of the receipt sticks out from under the scale: the error and the points | [states](leaderboard-2-states.jpg), middle: ru, en |
+| First game | The same; places 2–5 are dashes. No "Record" stamp: there was nothing to beat | [states](leaderboard-4-states.jpg), left |
+| New record | A red stamp on the receipt, the game takes place 1, the mouse cheers | [states](leaderboard-4-states.jpg), right |
+| After each order | The first bit of the receipt sticks out from under the scale: the points | [old picture](leaderboard-2-states.jpg), middle, still with the error |
 | From the menu | The board with the five best games and their dates, "Back" | [states](leaderboard-2-states.jpg), bottom left |
 | From the menu, nothing played yet | Five dashes and a line | [states](leaderboard-2-states.jpg), bottom right |
 
-- The bit of receipt replaces the plain line "Off by 3.3%" of the approved [result screen](ui.md#screens): the same words, now on paper and with the points. The percentages and the button stay where they are.
+- **[proposal]** The bit of receipt shows only the points: the big [label](ui.md#the-result-label) already says how exact the cut was. Before the label it also carried "Off by 3.3%". Not drawn together with the label yet.
 - If this game is not among the best five, the board has no red line.
 - A game left halfway does not go into the table.
 - Everything stays in the middle 4:3 of the window.
@@ -62,7 +63,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | Where | Russian | English |
 |---|---|---|
 | Receipt, title | Поровну | Fair Share |
-| Receipt, columns | мимо, очки | off by, points |
+| Receipt, columns | точно, очки | fair **[proposal]**, points |
 | Lines 1–6 | Близнецы, Дракон, Мушкетёры, Лев и мышь, Муж и жена, Снова дракон | Twins, Dragon, Musketeers, Lion and mouse, Married couple, Dragon again |
 | Line 7, the [round one](neverhood.md) | Круглый **[proposal]** | The round one **[proposal]** |
 | Lines 8–9 | Грабители, Короли | Robbers, Kings |
@@ -73,7 +74,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | Board, menu link | Доска почёта | Wall of Fame |
 | Empty board | Сыр ещё цел | The cheese is still whole |
 | Buttons | Ещё раз, Назад | Again, Back |
-| After an order | Мимо на 3,3 % | Off by 3.3% |
+| After an order, on the bit of receipt **[proposal]** | 633 очка | 633 points |
 | Credits | Автор: Сергей Воронов, Шрифт: Rubik | Made by Sergei Voronov, Typeface: Rubik |
 
 The music has to join the credits as soon as a scene plays it: its licence requires the [text](sound.md#credit). It stands on the [slip](#the-receipt-redrawn), in English in both languages.
