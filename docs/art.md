@@ -96,7 +96,7 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 
   In Quiet the goods are muted too. The gifts keep their colours in every palette.
 
-Not taken, in the same pictures: the Sir's wagon (its dark blue merges with the night sky), inside a cheese (little depth, the walls are as light as the faces), a cellar (too cold for a street fair).
+Not taken, from the pictures with the four variants ([day](art/shop-6-day.jpg), [night](art/shop-6-night.jpg)): the Sir's wagon (its dark blue merges with the night sky), inside a cheese (little depth, the walls are as light as the faces), a cellar (too cold for a street fair).
 
 Rejected: the [second round](art/shop-5-day.jpg) except its view from the seller's place, and the [first](art/shop-4-street-day.jpg), of which only the town square stays. Earlier drafts: [wood](art/shop-1-wood.jpg), [street](art/shop-2-street.jpg), [brick](art/shop-3-brick.jpg).
 
