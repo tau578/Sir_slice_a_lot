@@ -88,6 +88,7 @@ Checked against the API reference shipped with the 6000.3.11f1 editor, not tried
 
 ## Still open
 
+- The result screen with a big label "96,7 % точно" instead of "Off by 3.3%", which Sergei asked for on 2026-12-18. Drawn for his choice, nothing agreed: [in the centre](result-1-centre-ru.jpg), [on the counter](result-2-counter-ru.jpg), [on a hanging sign](result-3-sign-ru.jpg), [first the centre, then the counter](result-4-centre-then-counter-ru.jpg) **[proposal]**; the same in English ([1](result-1-centre-en.jpg), [2](result-2-counter-en.jpg), [3](result-3-sign-en.jpg), [4](result-4-centre-then-counter-en.jpg)); [fonts, sizes and English wording](result-5-type.jpg); six scales with a small error, the counter of variants 1 and 2 ([ru](result-6-six-small-ru.jpg), [en](result-6-six-small-en.jpg)).
 - How letters appear and leave: "UI motion" in [animation.md](animation.md#topics).
 - What is shown for an exact cut, where "Off by 0.0%" would look silly. **[proposal]** Only the customers' line, without the number, see [verdicts.md](verdicts.md#on-the-screen-proposal).
 - Where the customers' line about the result stands. `Game.unity` has a [proposal](verdicts.md#on-the-screen-proposal) for both kinds of scales.
