@@ -26,7 +26,7 @@ Updated 2026-12-18.
 |---|---|
 | Art style | separate discussion |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
-| Order of the customers, the epilogue and what happens to the Moon, see [story.md](story.md) | under discussion now |
+| The turning points: the dragon growing a third head, the shop sign, how the finale and the epilogue are staged, see [story.md](story.md) | after trying `Progression.unity` |
 | Score threshold: 0.25 from the brief or 0.10, see [design.md](design.md) | before the results table |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
