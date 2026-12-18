@@ -124,6 +124,6 @@ This is a calculation of simple strategies, not player behaviour. The [playtest]
 
 ## What this changes in the brief
 
-- **The 0.25 score threshold is too soft.** A blind cut with a 5.1% error scores about 800 points out of 1000. **[proposal]** A threshold of 0.10: then a blind cut scores about 490 and a silhouette cut about 640.
+- **The points have no threshold.** The formula in the brief is replaced by decision 41 in [decisions.md](decisions.md); the new one is in [leaderboard.md](art/leaderboard.md#points).
 - **Order 1 (the almost even wheel)** will be very easy. That is good for learning, but nothing to boast about.
 - **Extra pieces** did not appear once in 400 single straight cuts. This has not been counted for curved ones. They will matter once there are repeated cuts.
