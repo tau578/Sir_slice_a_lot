@@ -12,6 +12,8 @@
 
 - **Customers wait in a big manner, nod quietly at equal shares, and play a mistake big** (Sergei, 2026-12-18): [storyboard](animation-3-reactions.jpg).
 
+- **The knife goes with the mouse** (Sergei, 2026-12-18) and cuts the cheese during the swipe, with a dent, a gap behind the blade and threads between the pieces: [frames](#the-cut).
+
 ## What this means for the code
 
 - **[proposal]** The mouse is read every frame and only the picture is stepped. The cut follows the real path of the mouse, so stepping does not make the cut less accurate.
@@ -91,26 +93,27 @@ In the approved mock-ups:
 
 ## The cut
 
-**Waiting for Sergei's choice** between two ways, shown side by side:
+**The knife goes with the mouse** (Sergei, 2026-12-18): the glove with the knife is at the cursor, and the cheese opens during the swipe. Rejected: drawing the whole line first and then pushing the knife through along it.
 
-- **A. The knife goes with the mouse.** The glove with the knife is at the cursor, and the cheese opens during the swipe.
-- **B. The line first, then the knife [proposal], recommended.** The mouse only draws the dashed line. When the line has crossed the cheese, the Sir comes in with the knife and pushes it through along that line.
+Frames of the approved mock-up, 12 per second:
 
-| | A | B |
-|---|---|---|
-| View while aiming | The hand covers part of the cheese | The cheese is open, only the line is on it |
-| Button released inside the cheese | The knife is already in: it has to come out and the cheese has to heal | The line disappears, the cheese was not touched |
-| Resistance | Limited by the speed of the mouse | Dent, stuck, push, stuck, through |
-| Time from the end of the swipe to the cut | none | about 1.6 s in the mock-up |
+| Frames | What happens |
+|---|---|
+| 3–8 | The button is pressed: the hand with the knife comes to the cursor. The customers stop fidgeting and look at the knife |
+| 9–11 | The knife touches the cheese: a dent, the whole cheese flattens to 86% of its height |
+| 12 | The blade goes in, the cheese springs back |
+| 12–20 | The blade moves with the mouse, the gap opens behind it. The customers strain |
+| 21 | The knife is through: the cheese jumps up, crumbs fall, the customers gape |
+| 21–23 | The pieces hold still, with only a gap between them |
+| 24–30 | **Last cut:** the pieces part slowly, three threads of cheese stretch and snap one by one |
+| 31–33 | **Last cut:** the pieces land, flatten, bounce once; the customers hop from the blow |
+| 21–30 | **Not the last cut:** the pieces open, close again and leave a thin seam, as in [design.md](../design.md#the-whole-game-in-a-row) |
 
-The same in both, **[proposal]**:
+What follows from this choice:
 
-- The knife first presses a dent, the whole cheese flattens, and only then the blade goes in. The gap opens behind the blade.
-- After the knife comes out, the pieces hold still for 2 frames, then part slowly. Cheese threads stretch between them and snap one by one. Crumbs fall.
-- **Last cut:** 10 frames after the knife comes out the pieces hit the counter, flatten for a frame and bounce once. The customers hop from the blow.
-- **Not the last cut:** the pieces open, close again and leave a thin seam, as in [design.md](../design.md#the-whole-game-in-a-row); 9 frames.
-- The customers stop fidgeting and follow the knife with their eyes. They strain while it is stuck and gape when it goes through.
-- The counter in the mock-up is a stand-in: in the game the pieces go to the scale. That is the next topic.
+- **[proposal]** The hand is on the screen only while the button is held. While the player turns and judges the cheese, nothing covers it.
+- **[proposal]** The hand comes from the lower right and the blade points up and to the left, so the line stays visible next to it.
+- **[proposal]** In the mock-up the mouse itself slows down in the cheese. A real swipe can be faster, so inside the cheese the picture of the knife may lag 1–2 steps behind the cursor. The cut is still computed from the mouse.
 
 ## Topics
 
@@ -119,7 +122,7 @@ The same in both, **[proposal]**:
 | Frame rate | agreed |
 | Transition between customers | agreed |
 | Customers waiting and reacting | agreed |
-| The cut | under discussion |
-| The scale | not started |
+| The cut | agreed |
+| The scale | under discussion |
 | Finale: night and the Moon | not started |
 | UI motion | not started |
