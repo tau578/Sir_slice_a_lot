@@ -34,7 +34,7 @@ Updated 2026-12-18.
 
 | Question | When we decide |
 |---|---|
-| The limits of the three reactions, see [animation.md](art/animation.md#the-test-scene-in-unity) | after Sergei plays `TwinsMotion.unity` |
+| The limits of the three reactions, now 5% and 15%: are these numbers right, see [animation.md](art/animation.md#the-test-scene-in-unity) | after Sergei plays `TwinsMotion.unity` |
 | The base of the reference frame in Unity: is it close enough to the mock-up, and do the plank walls stay, see [art.md](art.md#the-frame-in-unity) | after Sergei looks at the picture |
 | The wood colours of the shop in the four palettes, see [art.md](art.md#waiting-for-approval) | after Sergei looks at the picture |
 | Order 7, the round one: the English line, the hint, the reactions and the gift are proposals, and he has no name on the receipt yet, see [neverhood.md](art/neverhood.md) and [leaderboard.md](art/leaderboard.md#texts) | before the order goes into the code |
