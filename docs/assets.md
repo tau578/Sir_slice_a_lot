@@ -9,8 +9,19 @@ The row is added in the same change as the file itself. An asset without a licen
 | Parts for the motion test: the twin's torso, hands, mouths and eyelids, the Sir's gloves, knife, clay scale | `Assets/_Project/TwinsMotion/SM_TwinsMotion.fbx` | Modelled from code in Blender: `TwinsMotion/Source~/sculpt_motion.py` | Our own | — | not decided |
 | Shop, goods, town square and stand-ins of the reference frame | `Assets/_Project/ReferenceFrame/Meshes/` | Modelled from code in the editor: `ReferenceFrame/Source~/ReferenceFrame.cs` | Our own | — | not decided |
 | Customers of orders 2–10, their gifts, the kitchen scale: first drafts | `Assets/_Project/Stage/Meshes/` | Modelled from code in the editor: `Stage/Source~/Models.cs`, recoloured twin parts: `Stage/Source~/Game.cs` | Our own | — | not decided |
+| Music "Onion Capers" | `Assets/_Project/Audio/MUS_OnionCapers.mp3` | [incompetech.com](https://incompetech.com/music/royalty-free/music.html), Kevin MacLeod, downloaded 2026-12-18 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit required: [text](art/sound.md#credit) | — | yes |
+| "Cartoon Quick Zip 02" | `Assets/_Project/Audio/SFX_SawZip.mp3` | [Freesound 541507](https://freesound.org/s/541507/), se2001 | CC0 | — | yes |
+| "Stretch - Short" | `Assets/_Project/Audio/SFX_Stretch.mp3` | [Freesound 676988](https://freesound.org/s/676988/), NearTheAtmoshphere | CC0 | — | yes |
+| "Rubber Band Twang" | `Assets/_Project/Audio/SFX_BandTwang.mp3` | [Freesound 882279](https://freesound.org/s/882279/), Qvantor | CC0 | — | yes |
+| "Cartoon Smooch" | `Assets/_Project/Audio/SFX_Smooch.mp3` | [Freesound 444493](https://freesound.org/s/444493/), Breviceps | CC0 | — | yes |
+| "Plop!" | `Assets/_Project/Audio/SFX_Plop.mp3` | [Freesound 447910](https://freesound.org/s/447910/), Breviceps | CC0 | — | yes |
+| "Boing 2" | `Assets/_Project/Audio/SFX_Boing.mp3` | [Freesound 540790](https://freesound.org/s/540790/), magnuswaker | CC0 | — | yes |
+| "SLIDE WHISTLE - 1" | `Assets/_Project/Audio/SFX_SlideWhistle.mp3` | [Freesound 517633](https://freesound.org/s/517633/), SamuelGremaud | CC0 | — | yes |
+| "wa-wa effect" | `Assets/_Project/Audio/SFX_WaWaVoice.mp3` | [Freesound 243379](https://freesound.org/s/243379/), JohnsonBrandEditing | CC0 | — | yes |
+| "Gulp!" | `Assets/_Project/Audio/SFX_Gulp.mp3` | [Freesound 450624](https://freesound.org/s/450624/), Breviceps | CC0 | — | yes |
+| "Cartoon Bonk Head Hit" | `Assets/_Project/Audio/SFX_Bonk.mp3` | [Freesound 882289](https://freesound.org/s/882289/), Qvantor | CC0 | — | yes |
 
-There are no third-party assets yet: the cheese and the scale are built from code and Unity primitives.
+Only the music and the sounds are third-party. The sounds from Freesound are its MP3 previews, 128 kbps, downloaded on 2026-12-18; the originals need a sign-in there. The cheese and the scale are built from code and Unity primitives.
 
 ## Shared library
 

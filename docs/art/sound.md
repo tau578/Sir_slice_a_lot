@@ -1,6 +1,6 @@
 # Sound and music
 
-**Status: the first set is chosen (Sergei, 2026-12-18).** What is marked **[proposal]** was not confirmed. Nothing has been downloaded, and there is no sound in the game.
+**Status: the first set is chosen (Sergei, 2026-12-18).** What is marked **[proposal]** was not confirmed. The files are in `Assets/_Project/Audio/`, see [assets.md](../assets.md); no scene plays them yet.
 
 Listen: open [sound-candidates.html](sound-candidates.html) in a browser. It streams the second round, 12 pieces of music and 40 sounds, from the authors' sites; the chosen ones are marked.
 
@@ -50,9 +50,15 @@ Checked on the sites on 2026-12-18.
 | [incompetech](https://incompetech.com/music/royalty-free/faq.html), Kevin MacLeod | CC BY 4.0 | A credit the player can find: title, author, licence and link |
 | [Freesound](https://freesound.org/), all ten sounds | CC0 | Nothing; we may thank the authors |
 
-Freesound gives the originals only after signing in. Without it there are MP3 previews in better quality than on the page, about 0.7 MB for all ten. "Onion Capers" is 5.4 MB, see the [target weight](asset-production.md#target-weight). Music by Kevin MacLeod is widely used, so players may recognise it **[not verified]**.
+The ten sounds are MP3 previews from Freesound, 128 kbps, 0.7 MB together: the originals need a sign-in there. "Onion Capers" is 5.4 MB on the disk; what it weighs in the browser build is **[not verified]**, see the [target weight](asset-production.md#target-weight). Music by Kevin MacLeod is widely used, so players may recognise it **[not verified]**.
+
+### Credit
+
+The licence of the music asks for this text where the player can find it, so it goes to the [credits](leaderboard.md#texts) under the Moon:
+
+> "Onion Capers" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
 
 ## Open questions
 
 1. Is there music during the cutting, or only in the menu, between orders and in the finale?
-2. Are the previews good enough, or does Sergei download the originals?
+2. Do the previews sound good enough in the game? If not, Sergei downloads the originals.

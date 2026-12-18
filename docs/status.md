@@ -65,4 +65,4 @@ Updated 2026-12-18.
 - The step of 5 percentage points in the points formula is to be tuned in playtests, see [leaderboard.md](art/leaderboard.md#points).
 - No HTML5 build has been made, so the download size is unknown.
 - No font of our own is included: Cyrillic has not been checked in a browser.
-- There is no sound in the game. The first set is chosen, see [sound.md](art/sound.md); nothing has been downloaded, and nobody has heard it together with the picture.
+- There is no sound in the game. The first set is chosen, see [sound.md](art/sound.md); the files are in the project, but no scene plays them, and nobody has heard them together with the picture.

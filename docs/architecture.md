@@ -12,6 +12,7 @@ Assets/_Project/
   Materials/       grey prototype materials
   Prefabs/          KitchenScale, built from primitives
   Cheese/          the cheese shader and its two materials, used by every scene
+  Audio/           the music and the sounds, not used by any scene yet; what plays where: art/sound.md
   TwinsMotion/     a test of the agreed motion: TwinsMotion.unity and its own assembly, see below
   ReferenceFrame/  the base of the reference frame: a still scene, its meshes and the recipe, see below
   Stage/           the whole game in the agreed look: Game.unity, its own assembly, UI, meshes and recipes, see below

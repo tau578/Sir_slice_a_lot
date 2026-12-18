@@ -65,7 +65,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | After an order | Мимо на 3,3 % | Off by 3.3% |
 | Credits | Автор: Сергей Воронов, Шрифт: Rubik | Made by Sergei Voronov, Typeface: Rubik |
 
-The sounds join the credits when there are any.
+The music has to join the credits as soon as a scene plays it: its licence requires the [text](sound.md#credit). Where it fits on the screen is not drawn.
 
 ## Type
 
