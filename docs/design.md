@@ -94,7 +94,7 @@ Scene `Assets/_Project/Stage/Game.unity`, put together from the test scenes. The
 4. **The result**: the percentages, "Off by", the [customers' line](art/verdicts.md), the button. Below 1% only the line.
 5. **The reactions** have the limits of decision 58. With more than two customers each reacts to their own share: whoever is owed more looks for the one who got the most too much, and whoever has about the right share looks on. **[proposal]**
 6. **Order 7**: every piece of the round one grows into a whole one, as large as the piece. **[proposal]** for the moment when it happens: when the scale has begun to swing.
-7. Extra pieces fall on the cutting board and leave with it. They still count as an error.
+7. Both kinds of scales stand on the counter itself: the cutting board leaves before they come and is back for the next order. Extra pieces fall on the board and leave with it. They still count as an error.
 8. The time of day changes every three orders: 1–3 are in the morning, 4–6 in the day, 7–9 in the evening. The night comes only with the Moon. The [gifts](story.md) of everybody who has left stand on the shelves.
 9. The same customers' line does not come back until all the others of its step have been said.
 10. The nugget has its own metal material, `StageGold.mat`; everything else that is not cheese is plain clay.

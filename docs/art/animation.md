@@ -161,6 +161,7 @@ Frames of the approved mock-up, 12 per second, numbered as in the storyboard. Th
 | Frames | What happens |
 |---|---|
 | 0–9 | The pieces part slowly, three threads of cheese stretch and snap one by one. The task is squashed into the counter |
+| 2–9 | In `Game.unity` the cutting board leaves over the front edge: the scale stands on the counter itself. Not in the storyboard |
 | 5–18 | The Sir's hands bring the scale from under the counter, over its front edge, and put it down quietly |
 | 7–19 | The customers walk to the middle in small steps, looking at their pieces |
 | 8–20 | The pieces drift to the sides and turn, each above its pan |

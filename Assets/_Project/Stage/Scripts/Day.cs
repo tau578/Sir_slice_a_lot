@@ -42,7 +42,7 @@ namespace SliceALot.Stage
         [Tooltip("Left and right; poses: holds, open"), SerializeField] SirHand[] scaleHands;
         [SerializeField] ClayScale pans;
         [SerializeField] ClayDial[] dials;
-        [Tooltip("Put away when the kitchen scales come"), SerializeField] Transform cuttingBoard;
+        [Tooltip("Put away when the scales come"), SerializeField] Transform cuttingBoard;
         [SerializeField] ClaySausage[] threads;
         [SerializeField] Transform[] crumbs;
 
@@ -471,7 +471,7 @@ namespace SliceALot.Stage
             float tilt = !OnPans ? 0f : f is >= 12 and < ScaleDown ? f % 4 < 2 ? 0.012f : -0.012f : _answer * Film.Soft(swing, 9, 24) + Wobble(swing);
             if (f >= 6) ShowScales(up, near, tilt, swing);
             _boardGone = cuttingBoard.localPosition - _boardPlace;
-            if (!OnPans) PutBoardAway(Film.Soft(f, 2, 9));
+            PutBoardAway(Film.Soft(f, 2, 9));
             ShowScaleHands(f, up, near);
             foreach (Flight flight in _flights) Fly(flight, f);
             foreach (CheesePiece piece in _loose) Drop(piece, f);
@@ -515,7 +515,7 @@ namespace SliceALot.Stage
             }
         }
 
-        // The kitchen scales need the whole counter.
+        // Every scale stands on the counter itself, not on the board.
         void PutBoardAway(float gone)
         {
             cuttingBoard.localPosition = _boardPlace + Film.Place(new Vector3(0f, -3f * gone * gone, 2.6f * gone));
@@ -564,7 +564,7 @@ namespace SliceALot.Stage
             if (f < 2) p.y = Mathf.Max(OnBoard + piece.DepthBelowPivot(t.localRotation) * board.Size, p.y - 0.35f * (f + KnifeOut));
             else p += gone - _boardGone;
             t.localPosition = p;
-            if (!OnPans) piece.gameObject.SetActive(cuttingBoard.gameObject.activeSelf);
+            piece.gameObject.SetActive(cuttingBoard.gameObject.activeSelf);
         }
 
         bool HasThreads => IsCheese && _flights.Count == 2;
@@ -766,11 +766,9 @@ namespace SliceALot.Stage
             float up = Film.Key(_frame, (0, 0f), (2, -0.15f), (8, -4f)), near = Film.Key(_frame, (0, 0f), (2, 1.6f), (4, 2.3f));
             if (OnPans) pans.Show(_answer, up, near);
             else
-            {
                 for (int i = 0; i < People; i++)
                     dials[i].Show(DialPlace(i) + new Vector3(0f, up, near), DialSize, (float)Dial.Angle(_shares[i], _fair[i]), 0.04f);
-                PutBoardAway(1f - Film.Soft(_frame, 6, LeaveTime - 1));
-            }
+            PutBoardAway(1f - Film.Soft(_frame, 6, LeaveTime - 1));
             foreach (Flight flight in _flights) flight.Piece.transform.localPosition = Film.Place(Rest(flight, true));
             foreach (CheesePiece piece in _loose) piece.transform.localPosition += Film.Place(new Vector3(0f, -0.1f * _frame, 0.5f));
             ShowGrown(100, 0);

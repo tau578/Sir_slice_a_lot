@@ -74,7 +74,7 @@ public static class Game
             ClayDial[] dials = Dials(stage);
             Shelves shelves = Shelve(goods);
             ClayScale pans = stage.GetComponentInChildren<ClayScale>(true);
-            Set(pans, ("counter", 0.42f));
+            Set(pans, ("counter", 0.28f));
 
             Renderer sky = town.Find("Sky").GetComponent<Renderer>(), hill = town.Find("Hill").GetComponent<Renderer>();
             sky.sharedMaterial = Clay("StageSky", "#5F9CC6");

@@ -50,6 +50,7 @@ What Sergei said, and what was done the same day ([pictures](art/game-2-after-pl
 | The robber on the left should get a red beret, the fez could offend | [Decision 67](decisions.md) |
 | The Moon is pale and poor, the craters should stand out | Craters with rims, warmer colours, a chip |
 | The aliens do not fit in; the kings come last before the Moon | [Decision 66](decisions.md) |
+| The two-pan scale stands on the cutting board (said on 2026-12-19) | It stands on the counter, see [decision 75](decisions.md) |
 
 ## Results
 
