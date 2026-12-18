@@ -1,6 +1,6 @@
 # In-game UI
 
-**Status: approach A, letters on the counter, is chosen (Sergei, 2026-12-18).** The worked-out screens below wait for his approval; what he has not approved is marked **[proposal]**. The page covers one order. The [leaderboard](leaderboard.md) and the [main menu](main-menu.md) have their own pages and take the shared rules from here.
+**Status: the mock-ups are approved (Sergei, 2026-12-18).** Letters on the counter, the screens of one order, the task lines and the button. What is still marked **[proposal]** was not part of that approval. The page covers one order. The [leaderboard](leaderboard.md) and the [main menu](main-menu.md) have their own pages and take the shared rules from here.
 
 ## Agreed
 
@@ -10,7 +10,7 @@
 
 ## Screens
 
-**[proposal]** [Russian](ui-1-screens-ru.jpg), [English](ui-1-screens-en.jpg). The stall, the sky and most customers are stand-ins: the robbers stand for the pirates, and a cheese for the ship.
+Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-screens-en.jpg). The stall, the sky and most customers are stand-ins: the robbers stand for the pirates, and a cheese for the ship.
 
 | Moment | On the screen |
 |---|---|
@@ -31,7 +31,7 @@
 
 ## Tasks
 
-**[proposal]** [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Orders and shares are in [story.md](../story.md#orders).
+Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The task is a line the customers say. Orders and shares are in [story.md](../story.md#orders).
 
 | No. | Russian | English |
 |---|---|---|
@@ -48,11 +48,11 @@
 
 ## Shared rules for every screen
 
-**[proposal]** Sizes are given for a window height of 720.
+Taken from the approved mock-ups. Sizes are given for a window height of 720.
 
 - **One family, two voices.** Rubik Black with the clay effect for what the game says out loud: tasks, percentages, titles. Rubik Medium (500) without the effect for small explanations: hints, the error, notes; 500-700 in tables.
 - **Sizes.** Task 44, percentages 48 for two pieces and 30 for six, button 28, small text 22. Nothing is smaller than 18. The clay effect is not used below 30: it eats the letters. Button letters have only a hard shadow.
-- **Colours** until [palette.md](palette.md) is agreed: letters cream `#F3DFB4`, the button red `#D8452E`. Letters go only on the counter, never on the sky, which changes from pale to dark.
+- **Colours [proposal]** until [palette.md](palette.md) is agreed: letters cream `#F3DFB4`, the button red `#D8452E`. Letters go only on the counter, never on the sky, which changes from pale to dark.
 - **One main button per screen**, a red lump of clay: [normal, hover, pressed, keyboard focus](ui-3-button.jpg). Hover is lighter; pressed is darker, smaller and 3 lower; focus is a cream outline. Other actions are plain small text.
 - **Text.** Customers' lines may have full stops. Buttons, hints and notes have none. No exclamation marks.
 - **Numbers.** One decimal: `46,7 %` in Russian with a no-break space, `46.7%` in English.
