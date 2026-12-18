@@ -78,6 +78,38 @@ Distance in Lab between average colours of areas in the rendered street frames; 
 - The robbers' black is close to the evening hills in every palette; their white stripes carry the figure.
 - The twins were measured only in the morning: they appear only in order 1.
 
+## Letters and the button **[proposal]**
+
+Waits for Sergei's answer; nothing of this is in Unity. Pictures: [an order by day](ui-colours-1-order-day.jpg) · [at night](ui-colours-2-order-night.jpg) · [menu](ui-colours-3-menu.jpg) · [the counter, before and after](ui-colours-4-counter.jpg) · [the button in the accent colour or red](ui-colours-5-button-red.jpg) · [button states](ui-colours-6-button-states.jpg) · [colour blindness](ui-colours-7-colour-blind.jpg)
+
+| | Plum | Brick | Blue | Quiet |
+|---|---|---|---|---|
+| Counter, now | `#A8643C` | `#7A4A34` | `#AE6A40` | `#8A6A58` |
+| Counter, proposed | `#8A5231` | no change | `#8B5433` | `#755A4B` |
+
+The same in all four palettes:
+
+| Role | Colour |
+|---|---|
+| Letters, percentages, dashes, focus outline | `#F3DFB4`, no change |
+| Small text, text on the button | `#F8EBCB` (small text was `#F6E6C4`) |
+| Button | `#C93A26` (was `#D8452E`) |
+| Button, hover / pressed | `#D8452E` / `#A12C1B` |
+| Button, dark rim / shadow of its letters | `#4A120A` / `#6E170C` |
+
+Contrast, measured on the rendered mock-ups against the average colour behind the text. The aim is 4.5 for small text and 3 for large letters.
+
+| Pair | Now, worst palette by day | Proposed, worst palette, day and night |
+|---|---|---|
+| Small text on the lit edge of the counter ("Off by 3.3%") | 3.2 | 4.6 |
+| Percentages | 3.3 | 4.5 |
+| Task | 4.2 | 5.9 |
+| Text on the button: normal / hover / pressed | 3.2 / 2.8 / 3.5 | 3.6 / 3.2 / 4.7 |
+
+- On the lightest 5% of the wood the proposed percentages drop to 2.7; the shadow of the letters helps there.
+- One red for all palettes: in Quiet the muted accent is half as far from the counter (28 against 53 in Lab). In Brick a green button is just as readable; red is kept so that the one action on the screen always looks the same.
+- For the colour-blind the button is told by its dark rim, its place and its word, not by red.
+
 ## Rules
 
 - Yellow belongs to the cheese. The stars in the night sky are cream. **[proposal]** The robbers' nugget is a darker, redder gold, so that it is not taken for one more cheese.
