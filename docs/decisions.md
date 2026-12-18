@@ -4,6 +4,7 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 
 | No. | Date | Decision | Why | Who |
 |---|---|---|---|---|
+| 29 | 2026-12-18 | The needle of a kitchen scale turns by the difference in percentage points, exaggerated for small mistakes, and never reaches the limit. The formula is in [design.md](design.md#kitchen-scales) | The same difference counts the same in the score, whoever it happens to. A small mistake must be visible and a large one must not run off the dial | Claude's proposal |
 | 28 | 2026-12-18 | In the grey progression the pieces stay together and rotate as one item until the last cut; then everything is weighed by itself | The player can look at the item from all sides before each cut, and one swipe can cut several pieces. To be confirmed by playing | Claude's proposal |
 | 27 | 2026-12-18 | `TransitionFilm.asset`, the baked draft of the customer transition, is not in git | 68 MB for a test of the motion, and it can be rebuilt from `transition.json` in about a minute. The cost: in a fresh clone it must be rebuilt and assigned in `ClayTransition.unity` again | Sergei |
 | 26 | 2026-12-18 | Every session commits its own work after each finished update, without pushing. A hook reminds it at the end of a turn; the rules are in [CLAUDE.md](../CLAUDE.md) | Several sessions work in one folder, and a whole day of work had piled up uncommitted | Sergei |

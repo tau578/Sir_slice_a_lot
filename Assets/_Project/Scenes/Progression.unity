@@ -701,8 +701,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 904979429}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.26693356, y: 0, z: 0, w: 0.96371496}
-  m_LocalPosition: {x: 0, y: 6, z: -9.5}
+  m_LocalRotation: {x: 0.061192278, y: 0, z: 0, w: 0.99812603}
+  m_LocalPosition: {x: 0, y: 3.2, z: -13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1465,6 +1465,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: SliceALot.Game::SliceALot.Game.Progression
   board: {fileID: 1810653928}
   scale: {fileID: 968491988}
+  kitchenScale: {fileID: 3154982535887939924, guid: fd610f0ee760c6b46a78ef518534d96c, type: 3}
   row: {fileID: 798221335}
   crumbPlace: {fileID: 176195376}
   hud: {fileID: 511400783}
@@ -1475,11 +1476,12 @@ MonoBehaviour:
   firstSeed: 0
   travelTime: 0.8
   weighTime: 2.4
-  rowTime: 1.2
   epilogueTime: 2
   rowWidth: 11
   panWidth: 2.8
+  largestScale: 1.5
   labelOffset: 1.5
+  rowLabelOffset: 0.7
 --- !u!1 &1851069869
 GameObject:
   m_ObjectHideFlags: 0

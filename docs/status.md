@@ -10,8 +10,8 @@ Updated 2026-12-18.
 - Cutting with a swipe, as in Fruit Ninja: a dashed trail, straight or curved. The right button rotates.
 - Uneven cheese, scale, percentages, "Again" with a new shape.
 - Russian and English, with a switch in the corner.
-- The whole progression in grey: several cuts, unequal shares, seven kinds of items, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
-- 58 tests for the cut, several cuts, the items, the knife trail, volume and scoring. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
+- The whole progression in grey: several cuts, unequal shares, seven kinds of items, two pans or a kitchen scale for each customer, the list of errors, the epilogue with the Moon. How it behaves: [design.md](design.md#the-whole-game-in-a-row).
+- 64 tests for the cut, several cuts, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next
@@ -19,7 +19,6 @@ Updated 2026-12-18.
 1. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
 2. Discuss [art.md](art.md).
 3. Sergei plays `Progression.unity` and decides on the shares, the number of cuts and the items that do not work.
-4. Kitchen scales instead of the row with labels, see decision 25 in [decisions.md](decisions.md).
 
 ## Waiting for a decision
 

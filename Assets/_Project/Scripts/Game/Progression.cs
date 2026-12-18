@@ -16,6 +16,7 @@ namespace SliceALot.Game
         [Header("Scene")]
         [SerializeField] CuttingBoard board;
         [SerializeField] PanScale scale;
+        [Tooltip("One for each customer when the order is not in half"), SerializeField] KitchenScale kitchenScale;
         [Tooltip("The middle of the row of pieces"), SerializeField] Transform row;
         [SerializeField] Transform crumbPlace;
         [SerializeField] ProgressionHud hud;
@@ -30,15 +31,17 @@ namespace SliceALot.Game
         [Header("Time, seconds")]
         [SerializeField] float travelTime = 0.8f;
         [SerializeField] float weighTime = 2.4f;
-        [Tooltip("Pause before the shares when the pieces lie in a row"), SerializeField] float rowTime = 1.2f;
         [Tooltip("How long the cut Moon hangs before the list"), SerializeField] float epilogueTime = 2f;
 
         [Header("Layout")]
-        [Tooltip("Width for all the pieces in a row"), SerializeField] float rowWidth = 11f;
+        [Tooltip("Width for all the kitchen scales in a row"), SerializeField] float rowWidth = 11f;
         [Tooltip("Widest piece that fits a pan"), SerializeField] float panWidth = 2.8f;
-        [Tooltip("Labels are in front of the pieces, towards the camera"), SerializeField] float labelOffset = 1.5f;
+        [Tooltip("Largest size of a kitchen scale: with few customers there is room for more"), SerializeField] float largestScale = 1.5f;
+        [Tooltip("Labels are in front of the pans, towards the camera"), SerializeField] float labelOffset = 1.5f;
+        [Tooltip("Labels are in front of the kitchen scales"), SerializeField] float rowLabelOffset = 0.7f;
 
         readonly double[] _errors = new double[Order.All.Length];
+        readonly List<KitchenScale> _kitchenScales = new();
         int _index, _seed;
         float _startedAt, _cutTime;
 
@@ -94,6 +97,9 @@ namespace SliceALot.Game
             _index = index;
             _startedAt = Time.time;
             board.Place(ItemGenerator.Create(Current.Item, Shape), Current.View, Current.Cuts);
+            // After Place: it removes the pieces that lie on the plates.
+            foreach (KitchenScale each in _kitchenScales) Destroy(each.gameObject);
+            _kitchenScales.Clear();
             scale.gameObject.SetActive(Current.IsHalves);
             scale.Clear();
             LookThrough(inspectCamera);
@@ -156,18 +162,19 @@ namespace SliceALot.Game
             float widest = 0f;
             foreach (CheesePiece piece in pieces) widest = Mathf.Max(widest, 2f * piece.HalfWidth(Laid(piece)));
             // One scale for all: otherwise the pieces could not be compared by eye.
-            float size = Mathf.Min(1f, (onPans ? panWidth : step * 0.92f) / widest);
+            float scaleSize = Mathf.Min(largestScale, step / (kitchenScale.PlateWidth * 1.05f));
+            float size = Mathf.Min(1f, (onPans ? panWidth : kitchenScale.PlateWidth * scaleSize) / widest);
 
             var moves = new List<Carry>();
             var tags = new List<ShareTag>();
             for (int i = 0; i < order.Shares.Length; i++)
             {
-                Transform support = !onPans ? row : i == 0 ? scale.LeftPan : scale.RightPan;
-                Vector3 offset = onPans ? Vector3.zero : PlaceInRow(i);
-                if (given[i] >= 0) moves.Add(new Carry(pieces[given[i]], support, offset, Laid(pieces[given[i]]), size));
-                Vector3 label = onPans ? new Vector3(support.position.x, row.position.y, support.position.z) : row.position + offset;
-                tags.Add(new ShareTag(order.People[i], given[i] < 0 ? 0 : volumes[given[i]] / total, order.Shares[i] / owed,
-                    label + Vector3.back * labelOffset));
+                double fair = order.Shares[i] / owed;
+                Transform support = onPans ? i == 0 ? scale.LeftPan : scale.RightPan : AddKitchenScale(i, fair).Plate;
+                if (given[i] >= 0) moves.Add(new Carry(pieces[given[i]], support, Vector3.zero, Laid(pieces[given[i]]), size));
+                Vector3 label = onPans ? new Vector3(support.position.x, row.position.y, support.position.z) : row.position + PlaceInRow(i);
+                tags.Add(new ShareTag(order.People[i], given[i] < 0 ? 0 : volumes[given[i]] / total, fair,
+                    label + Vector3.back * (onPans ? labelOffset : rowLabelOffset)));
             }
             if (crumbs.Count > 0)
             {
@@ -181,7 +188,7 @@ namespace SliceALot.Game
                     moves.Add(new Carry(crumb, support, offset, Laid(crumb), size));
                     share += volumes[crumbs[i]] / total;
                 }
-                tags.Add(new ShareTag("crumbs", share, 0, support.position + middle + Vector3.back * (onPans ? 0.3f : labelOffset)));
+                tags.Add(new ShareTag("crumbs", share, 0, support.position + middle + Vector3.back * (onPans ? 0.3f : rowLabelOffset)));
             }
 
             LookThrough(onPans ? weighCamera : rowCamera);
@@ -191,7 +198,8 @@ namespace SliceALot.Game
             });
             foreach (Carry move in moves) move.Finish();
             if (onPans) scale.Weigh((float)tags[0].Share, (float)tags[1].Share);
-            yield return new WaitForSeconds(onPans ? weighTime : rowTime);
+            for (int i = 0; i < _kitchenScales.Count; i++) _kitchenScales[i].Weigh(tags[i].Share);
+            yield return new WaitForSeconds(weighTime);
 
             double error = FairShare.Error(volumes, order.Shares);
             _errors[_index] = error;
@@ -200,6 +208,15 @@ namespace SliceALot.Game
             foreach (ShareTag tag in tags) shares.Add(Texts.Percent(tag.Share));
             Debug.Log($"[Playtest] order={_index + 1} {order.Id} shape={Shape} shares={string.Join("/", shares)} " +
                       $"error={Texts.Percent(error)} pieces={pieces.Count} time={_cutTime:0.0}s");
+
+            KitchenScale AddKitchenScale(int place, double fair)
+            {
+                KitchenScale added = Instantiate(kitchenScale, row.position + PlaceInRow(place), Quaternion.identity);
+                added.transform.localScale = Vector3.one * scaleSize;
+                added.Clear(fair);
+                _kitchenScales.Add(added);
+                return added;
+            }
 
             Vector3 PlaceInRow(int place) => Vector3.right * ((place - (places - 1) * 0.5f) * step);
             Quaternion Laid(CheesePiece piece) => order.IsCheese ? Carry.CutSideDown(piece) : Quaternion.identity;

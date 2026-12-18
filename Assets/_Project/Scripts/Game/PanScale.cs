@@ -18,14 +18,14 @@ namespace SliceALot.Game
         [SerializeField] float damping = 0.2f;
         [Tooltip("Push when the pieces land, degrees per second"), SerializeField] float landingKick = 70f;
 
-        float _angle, _velocity, _target;
+        Swing _swing;
 
         public Transform LeftPan => leftPan;
         public Transform RightPan => rightPan;
 
         public void Clear()
         {
-            _angle = _velocity = _target = 0f;
+            _swing = default;
             Pose();
         }
 
@@ -34,29 +34,21 @@ namespace SliceALot.Game
         {
             float difference = Mathf.Clamp((left - right) / fullTiltDifference, -1f, 1f);
             // The square root makes a small difference visible too.
-            _target = Mathf.Sign(difference) * Mathf.Sqrt(Mathf.Abs(difference)) * maximumAngle;
-            _velocity = Random.value < 0.5f ? landingKick : -landingKick;
+            _swing.Target = Mathf.Sign(difference) * Mathf.Sqrt(Mathf.Abs(difference)) * maximumAngle;
+            _swing.Velocity = Random.value < 0.5f ? landingKick : -landingKick;
         }
 
         void Awake() => Pose();
 
         void Update()
         {
-            // A small fixed step: the spring does not blow up after a frame drop.
-            float time = Mathf.Min(Time.deltaTime, 0.1f);
-            while (time > 0f)
-            {
-                float step = Mathf.Min(time, 1f / 120f);
-                _velocity += (frequency * frequency * (_target - _angle) - 2f * damping * frequency * _velocity) * step;
-                _angle += _velocity * step;
-                time -= step;
-            }
+            _swing.Advance(Time.deltaTime, frequency, damping);
             Pose();
         }
 
         void Pose()
         {
-            beam.localRotation = Quaternion.Euler(0f, 0f, _angle);
+            beam.localRotation = Quaternion.Euler(0f, 0f, _swing.Angle);
             leftPan.position = beam.TransformPoint(Vector3.left * armLength) + Vector3.down * panDrop;
             rightPan.position = beam.TransformPoint(Vector3.right * armLength) + Vector3.down * panDrop;
         }

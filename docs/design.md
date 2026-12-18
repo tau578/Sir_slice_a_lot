@@ -33,11 +33,23 @@ Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all
 2. An order can take 1, 2 or 3 cuts. After a cut that is not the last, the pieces open for a moment, close again and leave a thin seam. They stay in place and rotate together. **[proposal]**
 3. One swipe cuts every piece it passes. It must cross the whole item, not one piece: the seams do not count as outside. Every cut needs a new press of the button.
 4. The 2% for a graze is counted from the whole item, over all pieces. A piece that would lose less than 0.2% of the item stays whole; specks under 0.05% are thrown away.
-5. After the last cut everything goes to be weighed by itself. 1:1 orders use the two pans. The others lie in a row on the table with labels, which is a stand-in for the kitchen scales of [decision 25](decisions.md).
-6. Each label shows who it is, the share received and the share owed. Pieces are handed out in the way that gives the smallest error; equal shares go from left to right. Extra pieces get their own label and count as an error.
+5. After the last cut everything goes to be weighed by itself. 1:1 orders use the two pans. In the others every customer has their own [kitchen scale](#kitchen-scales).
+6. Each label shows who it is, the share received and the share owed. Pieces are handed out in the way that gives the smallest error; equal shares go from left to right. Extra pieces lie on the table with their own label and count as an error.
 7. "Next" starts the next order. In the epilogue there is no scale, percentage or score: the cut Moon hangs for 2 s, then the nine errors and "Again" appear. "Again" gives new shapes.
 
 In Play Mode the keys 1–9 open an order and 0 opens the epilogue. Orders that were skipped have no error in the list.
+
+### Kitchen scales
+
+The mark at the top of the dial is the share this customer is owed: 2/3 for the lion, 1/3 for the mouse. The needle on the mark means exactly the fair share, to the left is too little, to the right too much.
+
+The angle is `150° × d / (|d| + 15)`, where `d` is the difference from the fair share in percentage points. **[proposal]** A small mistake is exaggerated, and 150° is never reached, so a bigger mistake always shows as a bigger angle:
+
+| Difference, percentage points | 1 | 5 | 10 | 15 | 30 |
+|---|---|---|---|---|---|
+| Needle | 9° | 38° | 60° | 75° | 100° |
+
+An empty scale shows "nothing received". When the piece lands, the needle swings with a random push, and the shares appear after the same 2.4 s as with the pans. The numbers are in `Dial.cs`, the swing is on the `KitchenScale` prefab.
 
 ### What is cut
 

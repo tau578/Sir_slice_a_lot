@@ -10,6 +10,7 @@ Assets/_Project/
   UI/              Hud and Progression: .uxml is the layout, .uss the look; HudPanel, Theme
   Scenes/          Prototype.unity (one cut), Progression.unity (the whole game)
   Materials/       grey prototype materials
+  Prefabs/          KitchenScale, built from primitives
 Assets/Settings/   URP settings from the Unity template
 docs/              the wiki
 ```
@@ -32,6 +33,7 @@ docs/              the wiki
 | `ItemKind`, `ItemGenerator` | Everything that is cut, by kind and number |
 | `ImplicitMesher` | A closed mesh from a formula of the shape (marching tetrahedra) |
 | `FairShare` | Who gets which piece, and the error, using the formula from the brief |
+| `Dial` | The angle of the needle on a kitchen scale |
 
 Pieces stay closed solids, so they can be cut again.
 
@@ -47,7 +49,8 @@ Pieces stay closed solids, so they can be cut again.
 | `KnifeInput` | Mouse: the right button rotates, the left one moves the knife. After a cut it waits for the button to be released. Reads `Mouse.current`; `InputSystem_Actions` is left over from the template and is not used |
 | `CutLine` | The dashed knife trail: a `LineRenderer` with the `Dash.png` texture |
 | `CheesePiece` | The mesh of a piece: rind and flesh are two materials |
-| `PanScale` | The swinging of the scale |
+| `PanScale`, `KitchenScale` | The two pans, and a dial for one customer |
+| `Swing` | The damped swing of both |
 | `Hud`, `ProgressionHud` | Labels and buttons of each scene |
 | `ShareTag` | What one label says: who, received, owed |
 | `Texts` | All wording in Russian and English; remembers the chosen language |
@@ -62,7 +65,7 @@ Pieces stay closed solids, so they can be cut again.
 | "Crumb Spot" | Where extra pieces fall |
 | "Camera" | `CinemachineBrain`: the move takes 0.8 s. Change it together with `travelTime` on "Game", or the camera and the pieces will drift apart |
 | "Camera: Inspect", "Camera: Weigh" | Cinemachine, FOV 35; switched by priority |
-| "Row", "Camera: Row" | Only in `Progression`: the middle of the row of pieces and the camera for it |
+| "Row", "Camera: Row" | Only in `Progression`: the middle of the row of kitchen scales and the camera for it. `Progression` creates the scales from the prefab for each order |
 | "UI" | `UIDocument` and `Hud` or `ProgressionHud` |
 | "Cut Line" | `CutLine` |
 
@@ -78,13 +81,13 @@ The shape, timing and scale values are saved in the scene: change them in the in
 2. `KnifeStroke` moves the knife in steps of 0.003 (about 5 pixels), so a fast swipe cannot jump over the cheese. Once the silhouette has been crossed, it returns a line with both ends outside.
 3. `Carving` passes every piece to `SolidSlicer`, which splits the vertices into two sides by parity: a mesh edge crossed by the line joins different sides. The line does not have to be extended past the cheese, and the pieces are closed whatever its shape. A concave cheese can give more than two pieces.
 4. `Prototype`: the two largest go to the pans. `Progression`: `FairShare.Assign` chooses the pieces. The rest count as crumbs.
-5. `FairShare` computes the error, and the labels show it after `weighTime` (`rowTime` for a row).
+5. `FairShare` computes the error, and the labels show it after `weighTime`.
 
 Precision: the line is laid onto the cheese mesh, so details smaller than its triangle (about 0.05) are lost. Shares are computed from the finished pieces, that is, from what is visible on screen. `LineRenderer` silently drops points closer together than about 0.003, so `CutLine` uses every third one.
 
 ## Limits of several cuts
 
-- `PanScale` tilts by the difference between the pieces, not by the distance from the goal: an exact 2:1 cut would look completely unbalanced. So only 1:1 orders use it; the others lie in a row.
+- `PanScale` tilts by the difference between the pieces, not by the distance from the goal: an exact 2:1 cut would look completely unbalanced. So only 1:1 orders use it; the others use `KitchenScale`, which shows the distance from the goal.
 - `Silhouette` is built once per swipe from the whole item, and `KnifeStroke` stops at the first silhouette it crosses. An item with a gap in its silhouette (the ship's masts) has to be crossed completely.
 - The pieces are children of "Cheese Anchor" only until the last cut; then `Carry` moves them.
 - `FairShare` gives one piece to one person. Two small pieces cannot make up one share.
