@@ -34,7 +34,7 @@
 
 `Assets/_Project/TwinsMotion/TwinsMotion.unity`: order 1 from the falling cheese to "next", the cheese smooth until the cut and the rest in 12 steps per second. How it is built: [architecture.md](../architecture.md#the-test-scene-of-the-motion).
 
-It was played by a script with simulated mouse events: turning, a release inside the cheese, a slow swipe, one so fast that it crosses the screen in one step, a swipe past the cheese, and all three reactions, with the larger piece on the left and on the right for the strong one. The present version was played by the script at 60 frames per second: turning, a release inside the cheese, a slow and a one-step swipe, an even and a far off result, "next". The whole cheese changed on every frame, the pieces and the rest on every fifth; no errors in the console. Sergei has not played this version yet.
+It was played by a script with simulated mouse events: turning, a release inside the cheese, a slow swipe, one so fast that it crosses the screen in one step, a swipe past the cheese, and all three reactions, with the larger piece on the left and on the right for the strong one. The present version was played by the script at 60 frames per second: turning, a release inside the cheese, a slow and a one-step swipe, an even and a far off result, "next". The whole cheese changed on every frame, the pieces and the rest on every fifth; no errors in the console. Sergei decided to keep the switch from the smooth cheese to the stepped pieces (2026-12-18).
 
 What differs from the mock-ups:
 
