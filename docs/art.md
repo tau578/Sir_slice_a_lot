@@ -36,6 +36,14 @@
 
 - **Scales** (Sergei, 2026-12-18). The balance with two pans for the 1:1 orders, and kitchen scales, one for each customer, for all the others: [three](art/weigh-1-dials-3.jpg), [six](art/customers-weigh-6.jpg). The green mark at the top of the dial is the share this customer is owed: the needle on it means exactly the fair share, left is too little, right is too much. So 2:1 and 3:2:1 read the same way as equal shares.
 
+- **Matte plasticine** (Sergei, 2026-12-18): variant B of three, [close-up](art/clay-7-matte-closeup.jpg), [all frames](art/clay-7-matte-variants.jpg). The clay has only a weak, wide highlight; the eyes stay glossy. The cheese keeps a soft highlight on purpose: without it the dents almost disappear, see [three rotations](art/clay-7-matte-cheese.jpg). What made the first draft look wet: [cause](art/clay-7-matte-cause.jpg).
+
+  | Material | Highlight strength | Highlight width | Break-up by bumps | Rim light | Shadow softness |
+  |---|---|---|---|---|---|
+  | `Clay.mat` | 0.045 | 0.70 | 0.4 | 0.35 | 0.12 |
+  | `ClayCheese.mat` | 0.16 | 0.48 | 1 | 0.35 | 0.06 |
+  | Eyes, set in `Clay.mat` | 0.9 | 0.215 | – | as in the first draft | – |
+
 ## Topics in progress
 
 Each topic is discussed with Sergei separately and gets its own page. The reference frame is made last, after all the mock-ups are approved.
@@ -50,7 +58,6 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 | Animation | `art/animation.md` |
 | How to make assets | `art/asset-production.md` |
 | Shop | this page |
-| Plasticine gloss | this page |
 
 ## Waiting for approval
 
@@ -76,15 +83,3 @@ First round, not accepted (Sergei, 2026-12-18: "the fair is not bad", but none o
 - The figures are modelled from `Editor/transition.json`. After editing it: Tools → Sir Slice-a-lot → "Перелепить переход между клиентами" ("Remodel the transition between customers"), about a minute.
 - The film, `TransitionFilm.asset`, is not in git ([decision 27](decisions.md)). In a fresh clone, run the same menu item, then assign the film and its stall and cheese meshes in `ClayTransition.unity` again: the new file gets a new GUID.
 - The transition is not connected to the game (`Prototype.unity`).
-
-**Plasticine gloss**, three variants on the same frames: [all frames](art/clay-7-matte-variants.jpg), [close-up](art/clay-7-matte-closeup.jpg), [cheese in three rotations](art/clay-7-matte-cheese.jpg), [what caused the gloss](art/clay-7-matte-cause.jpg). Sergei has not chosen yet; the materials currently hold variant B.
-
-| Variant | Clay: strength / width / break-up of the highlight, rim light | Cheese: strength / width, shadow softness |
-|---|---|---|
-| Before | 0.22 / 0.51 / 1, 1 | 0.20 / 0.44, 0.14 |
-| A, semi-matte | 0.08 / 0.62 / 0.6, 0.6 | 0.16 / 0.48, 0.06 |
-| B, matte (recommended) | 0.045 / 0.70 / 0.4, 0.35 | 0.16 / 0.48, 0.06 |
-| C, dry | 0.015 / 0.85 / 0.3, 0.15 | 0.07 / 0.68, 0.05 |
-
-- All of these are sliders on `Clay.mat` and `ClayCheese.mat`. The eyes have their own two sliders and stay glossy.
-- The cheese keeps a soft highlight on purpose: without it the dents almost disappear.
