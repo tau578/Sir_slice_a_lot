@@ -6,7 +6,7 @@ namespace SliceALot.TwinsMotion
     /// Helpers for poses. All motion was agreed in the mock-ups (docs/art/animation.md), so it is written in their units:
     /// x right, y up, z towards the viewer, frames at 12 per second. Place and Turn convert to Unity.
     /// </summary>
-    static class Film
+    public static class Film
     {
         public const float FramesPerSecond = 12f;
 

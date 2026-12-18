@@ -3,7 +3,7 @@ using UnityEngine;
 namespace SliceALot.TwinsMotion
 {
     /// <summary>One held pose of a twin. Names and numbers are those of the mock-ups; angles are in radians.</summary>
-    struct TwinPose
+    public struct TwinPose
     {
         /// <summary>Where the head of a standing twin is.</summary>
         public Vector2 At;

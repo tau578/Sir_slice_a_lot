@@ -106,7 +106,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 | Component | Responsible for |
 |---|---|
 | `TwinsOrder` | The only clock, 12 steps per second, and the order of events: from the falling cheese to "next". `Show` poses everything on a step, the cut pieces too; `ShowSmooth` moves the whole cheese and the hand that saws it on every frame |
-| `SwipeBoard` | The cheese: turning, marking the line with the rules of the prototype, cutting the geometry the moment the line is ready. The old cheese stays on the screen until the knife is out, then `Step` opens it |
+| `SwipeBoard` | The cheese: turning, marking the line with the rules of the prototype, cutting the geometry the moment the line is ready. The old cheese stays on the screen until the knife is out, then `Step` opens it. It can also make several cuts with the rules of `CuttingBoard`: `Place` takes the number of cuts and customers, and after a cut that is not the last the pieces open, close and keep a thin seam (`Closing`) |
 | `SawCut` | Where the knife is at every moment of one cut, planned from the whole line. No scene, only numbers |
 | `KnifeHand` | The knife from `SawCut` and the arm behind it: the glove round the handle, the wrist, the elbow |
 | `Relief` | How far the rind is under any point of the line, so that the knife, the dashes and the gap lie on it |

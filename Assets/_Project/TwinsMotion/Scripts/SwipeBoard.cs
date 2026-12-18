@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using SliceALot.Core;
 using SliceALot.Game;
@@ -7,7 +8,8 @@ namespace SliceALot.TwinsMotion
 {
     /// <summary>
     /// The cheese in front of the player. First the line is marked, with the rules of the grey prototype; the moment it leaves
-    /// the cheese, the geometry is cut and the Sir saws along it. The cheese opens when his knife is out.
+    /// the cheese, the geometry is cut and the Sir saws along it. The cheese opens when his knife is out. With several cuts the
+    /// pieces open for a moment, close again and stay in place with a thin seam until the last one.
     /// </summary>
     [DefaultExecutionOrder(50)]
     public sealed class SwipeBoard : MonoBehaviour
@@ -20,11 +22,16 @@ namespace SliceALot.TwinsMotion
             Marking,
             /// <summary>The line is ready and the hand follows it.</summary>
             Cutting,
-            /// <summary>The knife is out and the cheese is open.</summary>
+            /// <summary>The knife is out, but there are cuts to come: the pieces open for a moment and close again.</summary>
+            Closing,
+            /// <summary>The knife is out after the last cut and the cheese is open.</summary>
             Through
         }
 
         static readonly Vector3 Centre = new(0f, 1.9f, 1f);
+        // How far the pieces stand apart on each step of Closing; the last number stays until the next cut.
+        static readonly float[] Closing = { 0.04f, 0.09f, 0.12f, 0.12f, 0.1f, 0.06f, 0.03f, Seam };
+        const float Seam = 0.012f;
 
         [Header("Scene")]
         [SerializeField] Camera view;
@@ -55,13 +62,22 @@ namespace SliceALot.TwinsMotion
         Vector2 _mouse;
         float _front, _dashesBefore;
         // Steps until the knife is out; zero until the film has given the cut its first frame.
-        int _stepsLeft;
+        int _stepsLeft, _customers;
+        float _spread;
 
         public Blade State { get; private set; }
         /// <summary>Steps since the button was pressed or released.</summary>
         public int Steps { get; private set; }
         public IReadOnlyList<CheesePiece> Pieces => _pieces;
         public float Size => size;
+        /// <summary>Planned cuts still to be made. At zero the cutting goes on if somebody would get no piece.</summary>
+        public int CutsLeft { get; private set; }
+        /// <summary>Pieces that can be given to a customer: crumbs do not count.</summary>
+        public int PieceCount { get; private set; }
+        /// <summary>The planned cuts are made and there is a piece for every customer.</summary>
+        public bool IsDone => CutsLeft == 0 && PieceCount >= _customers;
+        /// <summary>A new piece is on the screen: for items that need colours or a shadow of their own.</summary>
+        public event Action<CheesePiece> PieceMade;
         /// <summary>The hand at work; null until a line is ready.</summary>
         public SawCut Cut { get; private set; }
 
@@ -87,7 +103,12 @@ namespace SliceALot.TwinsMotion
             knife.StrokeEnded -= EndStroke;
         }
 
-        public void Place(Solid solid, Quaternion rotation)
+        /// <summary>Other materials than the cheese's, for the next Place.</summary>
+        public void Use(Material outside, Material inside) => (rind, flesh) = (outside, inside);
+
+        /// <param name="cuts">How many cuts are planned: fewer are never enough.</param>
+        /// <param name="customers">After the planned cuts the cutting goes on until each of them has a piece.</param>
+        public void Place(Solid solid, Quaternion rotation, int cuts = 1, int customers = 0)
         {
             knife.enabled = false;
             hand.Hide();
@@ -98,12 +119,22 @@ namespace SliceALot.TwinsMotion
             gap.enabled = false;
 
             _carving = new Carving(solid);
+            (CutsLeft, PieceCount, _customers, _spread) = (cuts, 1, customers, 0f);
             anchor.localRotation = _aim = rotation;
             anchor.localScale = Vector3.one * size;
-            CheesePiece whole = CheesePiece.Create("Cheese", solid, rind, flesh);
-            whole.transform.SetParent(anchor, false);
-            whole.transform.localPosition = whole.Center;
-            _pieces.Add(whole);
+            ShowPieces();
+        }
+
+        /// <summary>Empties the counter.</summary>
+        public void Clear()
+        {
+            knife.enabled = false;
+            hand.Hide();
+            gap.enabled = false;
+            cutLine.Hide();
+            Cut = null;
+            State = Blade.Away;
+            RemovePieces();
         }
 
         public void GiveKnife() => knife.enabled = true;
@@ -131,6 +162,9 @@ namespace SliceALot.TwinsMotion
             Vector3 centre = stage.TransformPoint(Film.Place(Centre));
             _viewpoint = new Viewpoint(toCheese * (view.transform.position - centre) / (size * stage.lossyScale.x), toCheese * view.transform.rotation);
             _mouse = ViewPoint(screen);
+            // The hand may still be leaving after the previous cut.
+            Cut = null;
+            hand.Hide();
             _stroke = new KnifeStroke(_mouse, tailLength, new Silhouette(_carving.Whole, _viewpoint).Contains);
             float nearest = 0f;
             foreach (Vector3 p in _carving.Whole.Positions) nearest = Mathf.Max(nearest, -(_aim * p).z);
@@ -146,6 +180,8 @@ namespace SliceALot.TwinsMotion
             while (_stroke.MoveTo(_mouse, out List<Vector2> line))
             {
                 if (!_carving.Cut(_viewpoint, line, minimumShare)) continue;
+                CutsLeft = Mathf.Max(0, CutsLeft - 1);
+                PieceCount = _carving.CountPieces(minimumShare);
                 StartCut(line);
                 return;
             }
@@ -172,7 +208,7 @@ namespace SliceALot.TwinsMotion
             var relief = new Relief(_carving.Whole, _viewpoint);
             float[] real = _line.ConvertAll(relief.Depth).ToArray();
             // The ends are outside the silhouette: there the depth of the nearest point of the cheese is taken.
-            int first = System.Array.FindIndex(real, float.IsFinite);
+            int first = Array.FindIndex(real, float.IsFinite);
             for (int i = 0; i < real.Length; i++)
                 if (!float.IsFinite(real[i])) real[i] = real[i < first ? first : i - 1];
             // Without falling into the eyes of the cheese.
@@ -210,6 +246,7 @@ namespace SliceALot.TwinsMotion
         {
             Steps++;
             if (State == Blade.Cutting && _stepsLeft > 0 && --_stepsLeft == 0) Open();
+            else if (State == Blade.Closing) Close();
         }
 
         /// <summary>The hand and the cheese under it, on every frame of the screen.</summary>
@@ -232,21 +269,61 @@ namespace SliceALot.TwinsMotion
 
         void Open()
         {
-            State = Blade.Through;
             Steps = 0;
             gap.enabled = false;
             cutLine.Hide();
-            RemovePieces();
-            foreach (Solid solid in _carving.Pieces)
+            squash.localPosition = Film.Place(Centre);
+            ShowPieces();
+            if (!IsDone)
             {
-                CheesePiece piece = CheesePiece.Create("Piece", solid, rind, flesh);
+                State = Blade.Closing;
+                Close();
+                return;
+            }
+            State = Blade.Through;
+            foreach (CheesePiece piece in _pieces)
+            {
                 Transform t = piece.transform;
                 t.SetParent(stage, false);
                 t.localRotation = _aim;
                 t.localScale = Vector3.one * size;
-                t.localPosition = Film.Place(Centre) + _aim * piece.Center * size;
-                _pieces.Add(piece);
+                t.localPosition = Film.Place(Centre) + _aim * (piece.Center + piece.Away * _spread) * size;
             }
+        }
+
+        void Close()
+        {
+            Spread(Closing[Mathf.Min(Steps, Closing.Length - 1)]);
+            if (Steps < Closing.Length - 1) return;
+            Steps = 1000;
+            State = Blade.Away;
+            GiveKnife();
+        }
+
+        // A piece the knife did not touch stays the same.
+        void ShowPieces()
+        {
+            var solids = new HashSet<Solid>(_carving.Pieces);
+            for (int i = _pieces.Count - 1; i >= 0; i--)
+            {
+                if (solids.Remove(_pieces[i].Solid)) continue;
+                Destroy(_pieces[i].gameObject);
+                _pieces.RemoveAt(i);
+            }
+            foreach (Solid solid in solids)
+            {
+                CheesePiece piece = CheesePiece.Create("Piece", solid, rind, flesh);
+                piece.transform.SetParent(anchor, false);
+                _pieces.Add(piece);
+                PieceMade?.Invoke(piece);
+            }
+            Spread(_spread);
+        }
+
+        void Spread(float distance)
+        {
+            _spread = distance;
+            foreach (CheesePiece piece in _pieces) piece.transform.localPosition = piece.Center + piece.Away * distance;
         }
 
         void RemovePieces()

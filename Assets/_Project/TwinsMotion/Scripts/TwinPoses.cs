@@ -3,10 +3,10 @@ using UnityEngine;
 namespace SliceALot.TwinsMotion
 {
     /// <summary>What went wrong, if anything. The limits are in TwinsOrder.</summary>
-    enum Verdict { Even, Slight, Big }
+    public enum Verdict { Even, Slight, Big }
 
     /// <summary>The approved poses of order 1, frame by frame. See docs/art/animation.md for the tables.</summary>
-    static class TwinPoses
+    public static class TwinPoses
     {
         /// <summary>A loop of 72 frames. The twins are three frames apart, so they never move in step.</summary>
         public static TwinPose Waiting(int side, int frame)

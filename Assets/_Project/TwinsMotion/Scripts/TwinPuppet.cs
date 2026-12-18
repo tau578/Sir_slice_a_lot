@@ -5,7 +5,7 @@ namespace SliceALot.TwinsMotion
     /// <summary>A twin made of rigid parts. Show puts all of them into one held pose; nothing moves in between.</summary>
     public sealed class TwinPuppet : MonoBehaviour
     {
-        const float StandingDepth = -1.3f;
+        [Tooltip("How far behind the counter it stands, in mock-up units"), SerializeField] float standingDepth = -1.3f;
 
         [Tooltip("-1 is the left twin, 1 is the right one"), SerializeField] int side;
         [SerializeField] Transform head;
@@ -38,9 +38,9 @@ namespace SliceALot.TwinsMotion
             _fingerRest = System.Array.ConvertAll(fingers, t => t.localPosition);
         }
 
-        internal void Show(TwinPose p)
+        public void Show(TwinPose p)
         {
-            Film.Put(transform, new Vector3(p.At.x + p.Dx, p.At.y + p.Dy, StandingDepth), Film.Euler(0f, -side * 0.28f, p.Lean));
+            Film.Put(transform, new Vector3(p.At.x + p.Dx, p.At.y + p.Dy, standingDepth), Film.Euler(0f, -side * 0.28f, p.Lean));
             Film.Put(head, p.HeadShift, Film.Euler(p.HeadPitch, p.HeadYaw, p.HeadRoll));
 
             Quaternion gaze = Film.Euler(-Mathf.Asin(p.Look.y * 0.6f), Mathf.Asin(p.Look.x * 0.6f), 0f);
