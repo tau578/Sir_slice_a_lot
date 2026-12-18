@@ -4,6 +4,7 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 
 | No. | Date | Decision | Why | Who |
 |---|---|---|---|---|
+| 38 | 2026-12-18 | The shop is a timber street stall seen from inside, from the seller's place: the first of four variants. See [art.md](art.md#agreed) | The dark frame leaves the brightest place to the customers and the cheese | Sergei; the reason: Claude |
 | 37 | 2026-12-18 | After a bad cut each group of customers has one gesture of its own, see [art/customers.md](art/customers.md#reactions-by-pose). The gesture depends on the piece, not on the character | The offence is readable from the pose even in a small frame, not only from the mouth and the brows | Sergei; the reasons: Claude |
 | 36 | 2026-12-18 | The player is the Sir. Only his hands and the knife are ever seen, never his face | The mouse is his hand. The hands that crumple and model the customers are funnier without an owner, and there is one character less to make | Sergei; the reasons: Claude |
 | 35 | 2026-12-18 | The player chooses one of four palettes with an icon in the main menu. "Blue" is the default, "Plum", "Brick" and "Quiet" are included. See [art/palette.md](art/palette.md#switching-in-the-main-menu) | Sergei's idea instead of choosing only one | Sergei, including one click for the next palette, round and round; the choice is remembered: Claude's proposal |
