@@ -112,6 +112,26 @@ namespace SliceALot.Stage
             Pose();
         }
 
+        /// <summary>What the customers say before their item falls. False if they have nothing to say.</summary>
+        /// <param name="delay">Steps until the first letters land.</param>
+        public bool ShowIntro(string order, int delay)
+        {
+            string line = order + ".intro", below = order + ".introBelow";
+            if (!Texts.Has(line)) return false;
+            (_cuts, _small) = (0, Texts.Has(below));
+            // With its margin too, or the line would not be in the middle.
+            _slots[0].parent.style.display = DisplayStyle.None;
+            _task.Write("", _frame + delay);
+            if (_small) _below.Show("", _frame + delay + 12);
+            _sayTask = () =>
+            {
+                WriteTask(Texts.Get(line));
+                if (Texts.Has(below)) _below.Text = Texts.Get(below);
+            };
+            _sayTask();
+            return true;
+        }
+
         /// <param name="delay">Steps until the first letters land.</param>
         public void ShowTask(string order, int cuts, int delay, bool hints)
         {
@@ -122,6 +142,7 @@ namespace SliceALot.Stage
             _task.Write("", at);
             if (Texts.Has(above)) _above.Show("", at);
             if (Texts.Has(below)) _below.Show("", at + 8);
+            _slots[0].parent.style.display = DisplayStyle.Flex;
             for (int i = 0; i < MostCuts; i++) _slots[i].style.display = i < cuts ? DisplayStyle.Flex : DisplayStyle.None;
             for (int i = 0; i < cuts; i++) _dashes[i].Show(at + 8 + i);
             if (hints)

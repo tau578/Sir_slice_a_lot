@@ -39,14 +39,25 @@ namespace SliceALot.Game
             ["lion.task"] = ("Льву вдвое больше", "Twice as much for the lion"),
             ["couple.task"] = ("Одеяло. Пополам.", "The blanket. In half."),
             ["dragon3.task"] = ("Теперь нас трое", "There are three of us now"),
-            // Too long for one line: the small part stands above or below.
-            ["round.above"] = ("Мне скучно.", "I'm bored."),
+            // Too long for one line: the small part stands below.
             ["round.task"] = ("Порежьте меня на четверых.", "Make four of me."),
             ["round.below"] = ("Три разреза, четыре куска", "Three cuts, four pieces"),
             ["robbers.task"] = ("На троих, пожалуйста.", "Three ways, please."),
             ["robbers.below"] = ("И без лишних вопросов.", "And no questions asked."),
             ["kings.task"] = ("Остров. На шестерых.", "The island. Six ways."),
             ["moon.task"] = ("Луну. Сколько не жалко.", "The Moon. Help yourself."),
+
+            // What the customers say before their item falls, docs/story.md. Orders 2 to 4 have no such line.
+            ["twins.intro"] = ("Нам сыра.", "Some cheese, please."),
+            ["couple.intro"] = ("Мы не за сыром.", "We're not here for cheese."),
+            ["couple.introBelow"] = ("Говорят, вы делите что угодно.", "We hear you can divide anything."),
+            ["dragon3.intro"] = ("Это снова мы.", "It's us again."),
+            ["round.intro"] = ("Мне скучно.", "I'm bored."),
+            ["robbers.intro"] = ("Мы тоже не за сыром.", "We're not here for cheese either."),
+            ["kings.intro"] = ("О вас говорят при дворе.", "They speak of you at court."),
+            ["kings.introBelow"] = ("При всех шести.", "At all six."),
+            ["moon.intro"] = ("А я за сыром.", "I am here for cheese."),
+
             ["notEnough"] = ("Не всем хватило", "Not enough for everyone"),
             ["piecesOf"] = ("{0} {1} из {2}", "{0} {1} of {2}"),
             ["hint.cut"] = ("Режьте", "Cut"),

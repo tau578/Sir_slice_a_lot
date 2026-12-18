@@ -22,7 +22,9 @@ namespace SliceALot.Stage
         // Frames of the storyboard "from the cut to the scale": it starts 2 frames after the knife is out; the scale stands on
         // the counter on its frame 18, and from there the frames of the scale are counted.
         const int KnifeOut = 2, ScaleDown = 18, Stopped = 38, Silence = 6, LeaveTime = 14, Rise = 9, MoonHangs = 24;
-        const float FallTime = 2.6f, GloveSize = 0.8f, OnPan = 0.92f, PanArm = 2.05f, ScaleDepth = 0.75f, Counter = 0.28f, OnBoard = 0.42f;
+        // The customers' line before the item falls: how long it stays, with the small words below it too, and how long it is squashed.
+        const int Line = 26, LongLine = 38, LineGone = 3;
+        const float OutOfSight = 60f, FallTime = 2.6f, GloveSize = 0.8f, OnPan = 0.92f, PanArm = 2.05f, ScaleDepth = 0.75f, Counter = 0.28f, OnBoard = 0.42f;
         // The scales stand closer to the camera than the customers, so they stand closer together too.
         const float ScaleSpacing = 0.765f;
         // How wide the round one is at size 1, and how far apart his four copies stand.
@@ -74,6 +76,8 @@ namespace SliceALot.Stage
         CheesePiece _whole;
         Material _clay, _gold;
         Vector3 _exit, _boardPlace, _boardGone;
+        // The step on which the item falls: later than 0 if the customers say something first.
+        int _fall;
         int _index, _frame, _waiting, _seed, _cutsShown, _strokes;
         float _clock, _answer, _timeFrom, _timeTo, _cutTime;
         double[] _shares, _fair;
@@ -150,7 +154,11 @@ namespace SliceALot.Stage
                 text.Step();
                 if (text.Landed) sounds.Letter();
             }
-            if (_part == Part.Landing) Fall(_frame + _clock);
+            if (_part == Part.Landing)
+            {
+                if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) CutTheLineShort();
+                Fall(_frame + _clock);
+            }
             // After the cut the hand still has to leave.
             else board.Show(frames, _clock);
             SoundTheMotion();
@@ -212,10 +220,24 @@ namespace SliceALot.Stage
             else board.Use(_clay, _clay);
             board.Clear();
             board.Place(ItemGenerator.Create(Current.Item, Shape), Current.View, Current.Cuts, People);
-            Fall(0f);
 
             text.Clear();
-            text.ShowTask(Current.Id, Current.Cuts, 6, index == 0);
+            _fall = !text.ShowIntro(Current.Id, 5) ? 0 : Texts.Has(Current.Id + ".introBelow") ? LongLine : Line;
+            Fall(0f);
+            if (_fall == 0) SayTheTask();
+        }
+
+        // Whoever plays again has read it already. The customers still have to come up.
+        void CutTheLineShort()
+        {
+            int soonest = Mathf.Max(_frame, Rise) + 1 + LineGone;
+            if (soonest < _fall) _fall = soonest;
+        }
+
+        // The words land after the item.
+        void SayTheTask()
+        {
+            text.ShowTask(Current.Id, Current.Cuts, 6, _index == 0);
             if (_group != null && Current.IsWeighed && !Array.TrueForAll(Current.Shares, s => s == Current.Shares[0]))
             {
                 var places = new List<Vector3>();
@@ -258,7 +280,7 @@ namespace SliceALot.Stage
         void Show()
         {
             if (_part == Part.Leaving && _frame >= LeaveTime) Begin(_index + 1);
-            if (_part == Part.Landing && _frame >= Rise)
+            if (_part == Part.Landing && _frame >= _fall + Rise)
             {
                 board.Lift(1.9f, 1f);
                 board.GiveKnife();
@@ -301,6 +323,13 @@ namespace SliceALot.Stage
 
         void Fall(float frame)
         {
+            // The round one is the customer himself: he falls first and then speaks.
+            if (Current.Item != ItemKind.RoundOne) frame -= _fall;
+            if (frame < 0f)
+            {
+                board.Lift(OutOfSight, 1f);
+                return;
+            }
             if (frame < FallTime)
             {
                 float fallen = frame / FallTime;
@@ -314,9 +343,16 @@ namespace SliceALot.Stage
 
         void ShowLanding()
         {
-            if (_frame == Mathf.CeilToInt(FallTime)) sounds.Land();
+            bool himself = Current.Item == ItemKind.RoundOne;
+            if (_frame == (himself ? 0 : _fall) + Mathf.CeilToInt(FallTime)) sounds.Land();
+            if (_fall > 0)
+            {
+                if (_frame == Rise - 1) sounds.Say(DaySounds.Mood.Talk, VoiceOf(0), 0.5f);
+                if (_frame == _fall - LineGone) text.SquashTask();
+                if (_frame == _fall) SayTheTask();
+            }
             // Somebody says the order; the words are on the counter.
-            if (_frame == Rise - 1 && _group != null) sounds.Say(DaySounds.Mood.Talk, VoiceOf(0), 0.5f);
+            if (_frame == _fall + Rise - 1 && (_group != null || himself)) sounds.Say(DaySounds.Mood.Talk, VoiceOf(0), 0.5f);
             Everybody((c, _) => Waiting(c), 0f, 1f - Film.Soft(_frame, 0, Rise - 1));
         }
 

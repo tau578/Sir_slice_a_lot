@@ -15,6 +15,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 
 | Moment | On the screen |
 |---|---|
+| The customers have come, orders 1, 5–9 and the Moon | Only [their line](../story.md#what-they-say-when-they-come), where the task will be; no item and no dashes yet |
 | Inspection, order 1 | The task, a dash for each cut left, two mouse hints: left button "Режьте" / "Cut", right button "Вращайте" / "Turn" |
 | Inspection, later orders | The task and the dashes, no hints |
 | Inspection, order 7 | Also a hint that the cuts must not cross: "Три разреза, четыре куска" / "Three cuts, four pieces" |
@@ -66,7 +67,7 @@ Approved (Sergei, 2026-12-18): [All of them on the counter](ui-2-tasks.jpg). The
 
 Line 8 does not name the shares: the fractions in front of the robbers do. It is too long for one line even at size 30 (an estimate from the number of letters). So it takes two lines (Sergei, 2026-12-18): the first sentence is the task at full size, the second goes below it in small text, like "2 pieces of 3"; when pieces are missing, that message replaces both.
 
-Line 7, measured in Rubik Black in a browser: at size 40 the Russian line is 896 wide (line 3 is 497), so it fits into 700 only at size 31, and then nothing is left for the three dashes. So it takes two lines too (Sergei, 2026-12-18), as line 8, but the other way round: "Мне скучно." small above, "Порежьте меня на четверых." below it at full size. The English line is 559 wide and would fit, but it is split in the same way in `Texts.cs`.
+Line 7, measured in Rubik Black in a browser: at size 40 the Russian line is 896 wide (line 3 is 497), so it fits into 700 only at size 31, and then nothing is left for the three dashes. So it takes two lines too (Sergei, 2026-12-18), as line 8, but the other way round: "Мне скучно." small above, "Порежьте меня на четверых." below it at full size. The English line is 559 wide and would fit, but it is split in the same way in `Texts.cs`. Since 2026-12-19 "Мне скучно." comes first, alone, as [his line](../story.md#what-they-say-when-they-come), and the task follows it.
 
 ## Shared rules for every screen
 

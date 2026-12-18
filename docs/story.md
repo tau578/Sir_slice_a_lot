@@ -36,10 +36,34 @@ At the brief's 40 seconds per order the nine orders take 6 minutes, plus the epi
 
 Spare order: a polar bear and a penguin with an iceberg.
 
+## What they say when they come
+
+**Agreed** (Sergei, 2026-12-19), except what is marked. In `Game.unity` since the same day.
+
+The story in one sentence: people came to the shop for cheese, then they started coming for a fair division; by night the cheese is gone and only the Moon is left. The picture already told it: the time of day, the goods that give way to gifts, the bigger and bigger disputes. But no task ever named the cheese, so a blanket was no surprise.
+
+First the customers come up and say one line, with the counter still empty. Then the item falls and the [task](art/ui.md#tasks) takes the place of the line. [The three ways that were compared](art/intro-1-variants-ru.jpg), [all the lines](art/intro-2-lines-ru.jpg), [in the game, both languages](art/intro-3-game.jpg).
+
+| No. | Russian | English **[proposal]** | What it does |
+|---|---|---|---|
+| 1 | Нам сыра. | Some cheese, please. | An ordinary cheese shop |
+| 2–4 | – | – | The player gets used to cheese, the pace stays |
+| 5 | Мы не за сыром. / Говорят, вы делите что угодно. | We're not here for cheese. / We hear you can divide anything. | The turn: word has spread |
+| 6 | Это снова мы. | It's us again. | Customers come back |
+| 7 | Мне скучно. | I'm bored. | It used to stand above the task |
+| 8 | Мы тоже не за сыром. | We're not here for cheese either. | The joke repeats |
+| 9 | О вас говорят при дворе. / При всех шести. | They speak of you at court. / At all six. | The height of the fame |
+| Moon | А я за сыром. **[proposal]** | I am here for cheese. | The mouse is the only one who still wants cheese, and there is none |
+
+- After "/" comes the small line below.
+- No line praises or blames the cutting: it has to fit after a bad cut too.
+- The round one is the customer himself, so he falls first and speaks afterwards.
+- Rejected: the line in small text above the task, easy to miss and the item gives the joke away; a speech bubble, which breaks the rule "letters only on the counter" and has no room next to six kings. For the mouse: "Сыр ещё остался?".
+
 ## Turning points **[proposal]**
 
 - **The dragon returns.** In order 2 it has two heads, so one cut is enough. By order 6 it has grown a third.
-- **The fame grows** from order to order. How to show it is open: there is no sign in the shop, see [decision 43](decisions.md).
+- **The fame grows** from order to order. The [customers' lines](#what-they-say-when-they-come) tell it; there is no sign in the shop, see [decision 43](decisions.md).
 - **The finale.** The six kings with their island are the last dispute and the largest one: six equal shares. After them comes the epilogue.
 - **The epilogue.** Everyone has left and the cheese has run out. The mouse, who got the smaller share in order 4, comes back and points at the Moon. The Sir takes it down, and the player cuts off as much as they like: the only cut in the game that nobody weighs.
 
