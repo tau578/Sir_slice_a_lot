@@ -18,6 +18,8 @@
 
 - **The Sir unscrews the Moon like a bulb** (Sergei, 2026-12-18): it flickers, goes out and lights up again in the hands: [storyboard](animation-5-moon.jpg).
 
+- **The lettering is modelled from lumps of clay** (Sergei, 2026-12-18), in the same 12 steps per second: [storyboard](animation-7-lettering.jpg).
+
 ## What this means for the code
 
 - **[proposal]** The mouse is read every frame and only the picture is stepped. The cut follows the real path of the mouse, so stepping does not make the cut less accurate.
@@ -125,7 +127,7 @@ What follows from this choice:
 
 **Honest swinging** (Sergei, 2026-12-18): the scale swings and dies out at the answer. Rejected: a false calm, where the scale first stops exactly level and then drops to the answer.
 
-Frames of the approved mock-up, 12 per second:
+Frames of the approved mock-up, 12 per second, and the [storyboard](animation-6-scale.jpg), with the kitchen scales in the last row:
 
 | Frames | What happens |
 |---|---|
@@ -137,7 +139,7 @@ Frames of the approved mock-up, 12 per second:
 
 - Two pans and kitchen scales have the same timing. On the kitchen scales the needles start and stop together, the pieces land 2 frames apart.
 - **[proposal]** At the kitchen scales a customer cannot sink behind the counter: their own piece hides them. They duck a little and come back.
-- **[proposal]** The percentages appear together with the reaction, not before it. How they appear is the UI motion topic.
+- **[proposal]** The percentages appear together with the reaction, not before it. How they appear: [UI motion](#ui-motion).
 - The lion and the mouse in the mock-up are the draft looks from [customers.md](customers.md).
 
 ## Finale: the Sir takes the Moon down
@@ -168,22 +170,23 @@ The stall, the town and the mouse in the mock-up are stand-ins: the stall is bei
 
 ## UI motion
 
-What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is only about how it moves. **Waiting for Sergei's choice** between two manners, shown side by side:
+What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is only about how it moves.
 
-- **A. Modelled [proposal], recommended.** Every letter is a lump of clay that drops on the counter, is pressed flat and becomes a letter: ball, pancake, too tall, letter, one frame each, 12 steps per second like everything else. To leave, a line is squashed into the counter in 3 frames.
-- **B. Smooth.** Lines fade in and rise a little in 0.36 s and fade out in 0.2 s, 60 frames per second. The percentages run from 50% to the answer in 0.6 s.
+**The lettering is modelled** (Sergei, 2026-12-18): [storyboard](animation-7-lettering.jpg), the new order in rows 1 and 2, the result in rows 3 and 4. Every letter is a lump of clay that drops on the counter, is pressed flat and becomes a letter: ball, pancake, too tall, letter, one frame each, 12 steps per second like everything else. To leave, a line is squashed into the counter in 3 frames. Rejected: lines that fade in smoothly and percentages that run up from 50%.
 
-| Moment | A | B |
-|---|---|---|
-| The task, after the cheese has landed | Two letters per frame from left to right, 0.75 s for "Двоим поровну" | The whole line at once |
-| A dash for a cut left | Pressed in after the line. Four frames after the knife comes out, when the hand no longer covers it, it breaks in two and falls, 4 frames | Fades in and out |
-| Mouse hints, order 1 only | After the dash; squashed at the first press of the knife | Fade in and out |
-| The pieces fall | The task is squashed | The task fades out |
-| The scale has stopped, the reaction starts | The left percentage, 3 frames later the next one | All together, the numbers run |
-| The error, the button | 7 and 11 frames after the first percentage | 0.6 and 0.72 s after it |
-| "Next" pressed | Everything is squashed at once | Everything fades out |
+| Moment | What happens |
+|---|---|
+| The cheese has landed | The task, two letters per frame from left to right, 0.75 s for "Двоим поровну" |
+| After the line | A dash for each cut left is pressed in |
+| After the dash, order 1 only | The mouse hints; they are squashed at the first press of the knife |
+| Four frames after the knife comes out, when the hand no longer covers it | The dash breaks in two and falls, 4 frames |
+| The pieces fall | The task is squashed |
+| The scale has stopped, the reaction starts | The left percentage, 3 frames later the next one |
+| 7 frames after the first percentage | The error |
+| 11 frames after the first percentage | The button: a ball, a pancake, a button |
+| "Next" pressed | Everything is squashed at once |
 
-In both, **[proposal]**:
+**[proposal]**, in the mock-up but not confirmed separately:
 
 - The button answers on the same frame as the mouse and does not wait for the 12 per second clock: lighter under the cursor, darker, smaller and lower when pressed.
 - "Next" works from the moment the button appears, even if the reaction is not over.
@@ -201,4 +204,4 @@ In both, **[proposal]**:
 | The cut | agreed |
 | The scale | agreed |
 | Finale: night and the Moon | agreed |
-| UI motion | under discussion |
+| UI motion | agreed |
