@@ -83,7 +83,7 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 | In-game UI | [ui.md](art/ui.md) | mock-ups approved |
 | Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt, the points formula and the screens approved |
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved |
-| Animation | [animation.md](art/animation.md) | approved except the motion of the lettering |
+| Animation | [animation.md](art/animation.md) | all topics approved in mock-ups, not tried in the game |
 | How to make assets | [asset-production.md](art/asset-production.md) | method chosen: code first |
 | Shop | this page | timber shop, its shelves and the gifts chosen; only the wood colours are a proposal |
 
