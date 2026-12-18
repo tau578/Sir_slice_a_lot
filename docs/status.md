@@ -28,7 +28,7 @@ Updated 2026-12-18.
 | Question | When we decide |
 |---|---|
 | Art style | separate discussion |
-| The four palettes: the exact colours, and whether one click should simply turn on the next one, see [palette.md](art/palette.md#switching-in-the-main-menu) | when the main menu is built in Unity |
+| The exact colours of the four palettes, see [palette.md](art/palette.md#switching-in-the-main-menu) | when the main menu is built in Unity |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | The turning points: the dragon growing a third head, the shop sign, how the finale and the epilogue are staged, see [story.md](story.md) | after trying `Progression.unity` |
 | Score threshold: 0.25 from the brief or 0.10, see [design.md](design.md) | before the results table |

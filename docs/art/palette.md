@@ -7,7 +7,7 @@
 [Clickable mock-up](palette-switch.html) (open it in a browser) · [picture](palette-menu.jpg)
 
 - A painter's palette icon stands in the bottom right corner, after the language and the sound. The dabs on it take the colours of the current palette.
-- **[proposal]** One click turns on the next palette at once: Blue, Plum, Brick, Quiet, and round again. No list and no names on the screen: the whole picture is the answer.
+- One click turns on the next palette at once: Blue, Plum, Brick, Quiet, and round again (Sergei, 2026-12-18). No list and no names on the screen: the whole picture is the answer.
 - **[proposal]** The choice is remembered in the browser, like the language, and holds for the whole game. It can be changed only in the main menu.
 - The palette changes only colours. The cheese, its light, the robbers and the lettering stay the same, so judging by eye is equally hard in all four.
 - In the mock-up only the palette icon and the language work.
