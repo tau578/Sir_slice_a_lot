@@ -143,3 +143,8 @@ crashlytics-build.properties
 
 # Private page, stays on this computer only
 /docs/quality-bar.md
+
+# Baked draft of the customer transition, 68 MB. Rebuilt from Editor/transition.json:
+# Tools > Sir Slice-a-lot > "Перелепить переход между клиентами"
+/Assets/_Project/ClayTransition/TransitionFilm.asset
+/Assets/_Project/ClayTransition/TransitionFilm.asset.meta

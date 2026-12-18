@@ -4,6 +4,7 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 
 | No. | Date | Decision | Why | Who |
 |---|---|---|---|---|
+| 27 | 2026-12-18 | `TransitionFilm.asset`, the baked draft of the customer transition, is not in git | 68 MB for a test of the motion, and it can be rebuilt from `transition.json` in about a minute. The cost: in a fresh clone it must be rebuilt and assigned in `ClayTransition.unity` again | Sergei |
 | 26 | 2026-12-18 | Every session commits its own work after each finished update, without pushing. A hook reminds it at the end of a turn; the rules are in [CLAUDE.md](../CLAUDE.md) | Several sessions work in one folder, and a whole day of work had piled up uncommitted | Sergei |
 | 25 | 2026-12-18 | Two pans for the 1:1 orders, kitchen scales for each customer in all the others. The [carousel](art/weigh-3-carousel.jpg) is rejected | A dial can show any share, not only equal ones; the carousel's arms cross the faces. The swinging pans stay where they work, so the finale repeats the first order | Sergei |
 | 24 | 2026-12-18 | The order of the customers in [story.md](story.md) is agreed. Prototype all of it without assets: only the things that are cut | To find out how the whole progression plays | Sergei |
