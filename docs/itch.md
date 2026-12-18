@@ -11,7 +11,7 @@
 |---|---|
 | Title | Fair Share |
 | Tagline | Cut cheese by eye. Try not to offend the dragon. |
-| Description | English first, then Russian under the heading "Поровну": what the game is, how to play, the languages. The kings, the aliens and the Moon are not mentioned in the text |
+| Description | English first, then Russian under the heading "Поровну": what the game is, how to play, the languages. The kings and the Moon are not mentioned in the text |
 | Kind, status | HTML, "In development" |
 | Price | No payments |
 | Genre, tags | Puzzle; 3d, casual, funny, short, mouse-only, stop-motion, food, cartoon |
@@ -26,7 +26,7 @@
 All are in [itch/](itch/).
 
 - [Cover](itch/cover.png), 1260×1000: a frame of order 1 from `Game.unity` with the letters cut out of the approved [menu mock-up](art/main-menu-1-title.jpg).
-- Screenshots, 1920×1080, from a scripted run of `Game.unity` on 2026-12-18: [lion and mouse](itch/screenshot-1.jpg), [musketeers](itch/screenshot-2.jpg), [the round one](itch/screenshot-3.jpg), [robbers](itch/screenshot-4.jpg), [kings](itch/screenshot-5.jpg). On the page the musketeers come first. The aliens and the Moon are left out so as not to give the finale away.
+- Screenshots, 1920×1080, from a scripted run of `Game.unity` on 2026-12-18: [lion and mouse](itch/screenshot-1.jpg), [musketeers](itch/screenshot-2.jpg), [the round one](itch/screenshot-3.jpg), [robbers](itch/screenshot-4.jpg), [kings](itch/screenshot-5.jpg). On the page the musketeers come first. The Moon is left out so as not to give the finale away. They were taken before commit 6c32284 and show the old look: the robbers' boss still has the fez (now a red beret), and the back rows of musketeers and kings have the old poses.
 
 ## Key art, cover and background: drafts **[proposal]**
 
@@ -48,7 +48,7 @@ The frames are made by [KeyArt.cs](itch/KeyArt.cs). It poses a preview copy of `
 
 1. Upload the build: a ZIP with `index.html` at the top, marked "This file will be played in the browser". Limits: 1,000 files, 200 MB for one file, 500 MB in all ([rules](https://itch.io/docs/creators/html5)).
 2. Try it in the page and in full screen, also without signing in.
-3. Make the screenshots again if the look of the game has changed.
+3. Make the screenshots again: they show the look before playtest 1 (decisions 66 to 68), above all the robbers.
 4. If the music is in the build, credit it: "Onion Capers" is CC BY 4.0, see [assets.md](assets.md).
 5. Check that the text still matches the game.
 6. Sergei switches the visibility to Public. The page gets into "Most Recent" only once, so polish it first ([rules](https://itch.io/docs/creators/quality-guidelines)).
