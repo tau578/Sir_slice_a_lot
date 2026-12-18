@@ -123,6 +123,26 @@ What follows from this choice:
 - **[proposal]** The hand comes from the lower right and the blade points up and to the left, so the line stays visible next to it.
 - **[proposal]** In the mock-up the mouse itself slows down in the cheese. A real swipe can be faster, so inside the cheese the picture of the knife may lag 1–2 steps behind the cursor. The cut is still computed from the mouse.
 
+## From the counter to the scale
+
+After the last cut the pieces lie on the counter; the weighing starts with them above the pans. Sergei asked what happens in between (2026-12-18). **Waiting for Sergei's choice** between two ways, shown side by side. Frames are counted from 4 frames before the pieces land.
+
+| | A. The blow **[proposal]**, recommended | B. Carried |
+|---|---|---|
+| 4–10 | The pieces land; the customers hop and look at them | the same |
+| Next | 11–13: the Sir's hands hold the scale above the counter, the customers look up and gape | 11–14: the Sir's hands take the pieces from the sides; the customers duck behind the counter |
+| Next | 14–16: the hands let go, the scale falls and hits the counter | 15–19: the pieces are lifted and held at the sides |
+| Next | 16–23: from the blow the pieces fly up, turn over once and fall on the pans; the customers are thrown up and land side by side in the middle | 17–24: the customers come up in the middle with the scale in their hands and put it down |
+| Next | | 26–33: the hands lower the pieces, let go above the pans and leave |
+| First piece on a pan | 23, 1.6 s after the pieces landed | 33, 2.4 s |
+
+From the first piece on a pan both continue as in [The scale](#the-scale), from its frame 8.
+
+- For A: one blow moves everybody to their places, and it works the same for two and for six.
+- For B: the joke that the customers do not trust the Sir and bring their own scale. Its weak side: the Sir has two hands, and six pieces need three trips.
+- **[proposal]** With kitchen scales in A the whole row falls in one blow. Not drawn.
+- In the prototype the pieces hang in the air and travel down to a scale below the frame, and the camera follows them, see [design.md](../design.md#one-attempt). In the approved mock-ups the camera does not move.
+
 ## The scale
 
 **Honest swinging** (Sergei, 2026-12-18): the scale swings and dies out at the answer. Rejected: a false calm, where the scale first stops exactly level and then drops to the answer.
@@ -202,6 +222,7 @@ What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is
 | Transition between customers | agreed |
 | Customers waiting and reacting | agreed |
 | The cut | agreed |
+| From the counter to the scale | under discussion |
 | The scale | agreed |
 | Finale: night and the Moon | agreed |
 | UI motion | agreed |
