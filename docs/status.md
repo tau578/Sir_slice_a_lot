@@ -14,6 +14,7 @@ Updated 2026-12-18.
 - An order is weighed only when every customer has a piece, see [design.md](design.md#when-the-cutting-ends). This came from Sergei's first run.
 - Order 7 is now robbers with a gold nugget: Sergei's cut of the pirate ship ended in the gap between the mast and the hull, see [design.md](design.md#what-is-cut). The shape of the nugget waits for his opinion.
 - 72 tests for the cut, several cuts, the items, the knife trail, volume, scoring and the dial. Both scenes were run in the editor with simulated mouse events, the progression from the first order to "Again"; no errors in the console.
+- The customers are agreed in mock-ups: who they are, how they look, stand and react, see [customers.md](art/customers.md). Only the twins have a model so far.
 - A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
 
 ## Next

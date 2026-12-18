@@ -1,12 +1,13 @@
 # Customers
 
-**Status: under discussion.** Everything marked **[proposal]** needs Sergei's approval. The order of the groups and their tasks are in [story.md](../story.md).
+**Status: the layout, the looks and the reactions are agreed (Sergei, 2026-12-18).** Small details marked **[proposal]** were shown in the pictures but not confirmed separately. The order of the groups and their tasks are in [story.md](../story.md).
 
 ## Agreed
 
 - **The layout: at the sides of the cheese** (Sergei, 2026-12-18), [2, 3, 4 and 6 customers](customers-count-sides.jpg). Details are in [Layout](#layout).
 - The divorcing couple, the heirs, the farmer with the tax office, and the [generals](clay-5-moon.jpg) are out (Sergei, 2026-12-18). The mock-ups on this page still show some of them.
 - **The looks of all the customers** (Sergei, 2026-12-18): [dragon, lion and mouse, musketeers, kings](customers-count-sides.jpg), [husband and wife, aliens](customers-spouses-aliens.jpg), and the [robbers](customers-robbers.jpg) as in the earlier mock-up. Details are in [Who they are](#who-they-are). The pirates are out.
+- **Reactions by pose** (Sergei, 2026-12-18): one gesture of its own for each group, [pictures](customers-reactions.jpg). Details are in [Reactions by pose](#reactions-by-pose).
 - **The player is the Sir** (Sergei, 2026-12-18). Only his hands and the knife are ever seen, never his face. The look of the hands is in [animation.md](animation.md#agreed).
 - Between orders the Sir crumples the customers into a lump and models the next ones: [storyboard](clay-6-transition.jpg).
 
@@ -35,7 +36,7 @@ Both variants with the new customers: [A, at the sides](customers-count-sides.jp
 
 ## Who they are
 
-The numbers are the orders in [story.md](../story.md); the order itself is a proposal.
+The numbers are the orders in [story.md](../story.md).
 
 Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-sides.jpg); [robbers](customers-robbers.jpg); [husband and wife, aliens](customers-spouses-aliens.jpg); [twins](twins-model-1-inspect.jpg).
 
@@ -52,7 +53,7 @@ Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-s
 
 ## Reactions by pose
 
-The four scenes and their manner are agreed for the twins in [animation.md](animation.md#customers-waiting-and-reacting): big waiting, a quiet nod at equal shares, a mistake played big. **[proposal]** The others use the same scenes, and in a bad cut each group has one gesture of its own, readable from the silhouette without the face: [six groups after a bad cut](customers-reactions.jpg).
+**Agreed** (Sergei, 2026-12-18). All customers use the four scenes from [animation.md](animation.md#customers-waiting-and-reacting): big waiting, a quiet nod at equal shares, a small mistake and a large one played big. In a bad cut each group has one gesture of its own, readable from the silhouette without the face: [six groups after a bad cut](customers-reactions.jpg).
 
 | Group | Who got too little | Who got too much | The others |
 |---|---|---|---|
@@ -62,7 +63,9 @@ The four scenes and their manner are agreed for the twins in [animation.md](anim
 | Husband and wife | Turns her back | Shrugs | |
 | Robbers | The lookout looks away, whistles and reaches for the next piece | Notices nothing | The boss admires his own gold |
 | Kings | The crown slides over his eyes | Laughs with his head thrown back | Look at the piece of the lucky one |
-| Aliens | As the twins; the antennae droop | As the twins; the antennae stand up | not drawn |
+| Aliens | As the twins; the antennae droop | As the twins; the antennae stand up | not drawn yet |
+
+Only the moment after a bad cut is drawn; waiting, the nod and the small mistake are still to be drawn for everyone except the twins.
 
 The gesture belongs to the piece, not to the character: whoever gets too little plays the first column, with changes where the size matters.
 
