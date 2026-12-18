@@ -28,6 +28,8 @@ namespace SliceALot.Stage
         // How wide the round one is at size 1, and how far apart his four copies stand.
         const float RoundWidth = 2.8f, RoundSpacing = 1.75f;
         const double NotPlayed = -1;
+        // More voices at once are noise.
+        const int MostVoices = 3;
 
         static readonly float[] CrumbSpeed = { -0.5f, 0.42f, -0.16f, 0.75f }, CrumbJump = { 1.5f, 1.9f, 1.1f, 1.2f };
 
@@ -35,6 +37,7 @@ namespace SliceALot.Stage
         [SerializeField] CounterText text;
         [SerializeField] TimeOfDay time;
         [SerializeField] Shelves shelves;
+        [SerializeField] DaySounds sounds;
         [SerializeField] CustomerGroup[] groups;
         [Tooltip("Left and right; poses: holds, open"), SerializeField] SirHand[] scaleHands;
         [SerializeField] ClayScale pans;
@@ -71,11 +74,11 @@ namespace SliceALot.Stage
         CheesePiece _whole;
         Material _clay, _gold;
         Vector3 _exit, _boardPlace, _boardGone;
-        int _index, _frame, _waiting, _seed, _cutsShown;
+        int _index, _frame, _waiting, _seed, _cutsShown, _strokes;
         float _clock, _answer, _timeFrom, _timeTo, _cutTime;
         double[] _shares, _fair;
         double _error;
-        bool _missing;
+        bool _missing, _opened;
 
         /// <summary>A piece on its way to its scale.</summary>
         sealed class Flight
@@ -145,15 +148,18 @@ namespace SliceALot.Stage
                 board.Step();
                 Show();
                 text.Step();
+                if (text.Landed) sounds.Letter();
             }
             if (_part == Part.Landing) Fall(_frame + _clock);
             // After the cut the hand still has to leave.
             else board.Show(frames, _clock);
+            SoundTheMotion();
         }
 
         void Next()
         {
             if (_part != Part.Weighing) return;
+            sounds.Press();
             text.SquashResult();
             (_part, _frame) = (Part.Leaving, 0);
         }
@@ -164,6 +170,7 @@ namespace SliceALot.Stage
             _said.Clear();
             Array.Fill(_errors, NotPlayed);
             Begin(0);
+            sounds.Press();
         }
 
         // Morning, day and evening last three orders each, then the night comes.
@@ -174,7 +181,9 @@ namespace SliceALot.Stage
             _index = index;
             (_part, _frame, _waiting) = (Part.Landing, 0, 0);
             (_timeFrom, _timeTo) = (_timeTo, TimeOf(index));
-            (_missing, _cutsShown, _cutTime) = (false, Current.Cuts, 0f);
+            (_missing, _opened, _cutsShown, _strokes, _cutTime) = (false, false, Current.Cuts, 0, 0f);
+            sounds.Hush();
+            sounds.MusicOpen();
             _flights.Clear();
             _loose.Clear();
             foreach (GameObject each in _grown) Destroy(each);
@@ -253,6 +262,7 @@ namespace SliceALot.Stage
             {
                 board.Lift(1.9f, 1f);
                 board.GiveKnife();
+                sounds.MusicWhileCutting();
                 (_part, _frame) = (Part.Inspection, 0);
             }
             if (_part == Part.Inspection) FollowTheCut();
@@ -274,9 +284,15 @@ namespace SliceALot.Stage
             bool closing = board.State == SwipeBoard.Blade.Closing, through = board.State == SwipeBoard.Blade.Through;
             if (board.State != SwipeBoard.Blade.Away) text.HideHints();
             if ((closing || through) && _cutsShown != board.CutsLeft) text.BreakDash(_cutsShown = board.CutsLeft);
+            if ((closing || through) && !_opened) sounds.Unstick();
+            _opened = closing || through;
             // Said again after every cut that did not help.
             bool missing = closing && board.CutsLeft == 0;
-            if (missing && !_missing) text.ShowMissing(board.PieceCount, People);
+            if (missing && !_missing)
+            {
+                text.ShowMissing(board.PieceCount, People);
+                sounds.Say(DaySounds.Mood.Sad, VoiceOf(0), 0.5f, 0.3f);
+            }
             _missing = missing;
             if (through) CutThrough();
         }
@@ -296,7 +312,13 @@ namespace SliceALot.Stage
             board.Lift(1.9f - 1.75f * flat, 1f - flat);
         }
 
-        void ShowLanding() => Everybody((c, _) => Waiting(c), 0f, 1f - Film.Soft(_frame, 0, Rise - 1));
+        void ShowLanding()
+        {
+            if (_frame == Mathf.CeilToInt(FallTime)) sounds.Land();
+            // Somebody says the order; the words are on the counter.
+            if (_frame == Rise - 1 && _group != null) sounds.Say(DaySounds.Mood.Talk, VoiceOf(0), 0.5f);
+            Everybody((c, _) => Waiting(c), 0f, 1f - Film.Soft(_frame, 0, Rise - 1));
+        }
 
         void Everybody(Func<Customer, int, TwinPose> pose, float middle, float sunk = 0f)
         {
@@ -343,8 +365,11 @@ namespace SliceALot.Stage
             if (!Current.IsWeighed)
             {
                 foreach (CheesePiece piece in pieces) _flights.Add(Plan(piece, -1, 1f));
+                sounds.MusicOpen();
+                sounds.MoonApart();
                 return;
             }
+            sounds.MusicWhileWeighing();
 
             var volumes = new List<double>();
             double total = 0, owed = 0;
@@ -431,7 +456,15 @@ namespace SliceALot.Stage
         {
             int swing = f - ScaleDown, reaction = swing - Stopped;
             if (_frame == 3) text.SquashTask();
-            if (reaction == Silence) ShowResult();
+            // The pieces land on two steps, see Fly.
+            if (f is 25 or 26) sounds.TouchScale();
+            if (reaction == 0) sounds.Gulp();
+            if (reaction == Silence)
+            {
+                ShowResult();
+                sounds.MusicOpen();
+                Speak();
+            }
 
             float up = Film.Key(f, (5, -4f), (7, -3.1f), (9, -1.9f), (11, -0.6f), (12, 0.1f), (13, 0.42f), (14, 0.5f), (15, 0.45f), (16, 0.28f), (17, 0.1f), (18, 0f));
             float near = Film.Key(f, (5, 2.5f), (11, 2.3f), (12, 2f), (13, 1.6f), (14, 1.1f), (15, 0.65f), (16, 0.3f), (17, 0.1f), (18, 0f));
@@ -461,7 +494,7 @@ namespace SliceALot.Stage
         }
 
         // The same swing for every result: it does not give the answer away before the end.
-        static float Wobble(int swing) => Film.Swing(swing,
+        static float Wobble(float swing) => Film.Swing(swing,
             (7, 0f), (10, -0.11f), (14, 0.15f), (18, -0.12f), (22, 0.09f), (26, -0.06f), (30, 0.035f), (34, -0.018f), (38, 0f));
 
         void ShowScales(float up, float near, float tilt, int swing)
@@ -538,9 +571,11 @@ namespace SliceALot.Stage
 
         void ShowThreads(int g)
         {
+            if (HasThreads && g == 3) sounds.Stretch();
             for (int i = 0; i < threads.Length; i++)
             {
                 int snaps = 7 + 2 * i;
+                if (HasThreads && g == snaps) sounds.Snap(i);
                 if (!HasThreads || g < 3 || g >= snaps)
                 {
                     threads[i].Hide();
@@ -609,6 +644,7 @@ namespace SliceALot.Stage
                 Flight flight = _flights[i];
                 int n = swing - 11 - i;
                 if (n < 0) continue;
+                if (n == 0) sounds.Pop();
                 flight.Piece.gameObject.SetActive(false);
                 _grown[i].SetActive(true);
                 double share = _shares[flight.Person], more = share - _fair[flight.Person];
@@ -663,6 +699,34 @@ namespace SliceALot.Stage
                 p.Right = new(new(0.42f, -1.15f + slap, 1.35f), new(0.95f, -1.3f, 0.6f));
             }
             return p;
+        }
+
+        // Those whose shares are the furthest from fair speak up, one after another.
+        void Speak()
+        {
+            var people = new List<int>();
+            for (int i = 0; i < People; i++) people.Add(i);
+            people.Sort((a, b) => Math.Abs(_shares[b] - _fair[b]).CompareTo(Math.Abs(_shares[a] - _fair[a])));
+            for (int i = 0; i < Mathf.Min(People, MostVoices); i++)
+            {
+                int person = people[i];
+                DaySounds.Mood mood = _error < evenBelow ? DaySounds.Mood.Glad : _error < slightBelow ? DaySounds.Mood.Talk
+                    : _shares[person] < _fair[person] ? DaySounds.Mood.Sad : DaySounds.Mood.Glad;
+                sounds.Say(mood, VoiceOf(person), 0.6f, 0.15f + 0.4f * i);
+            }
+        }
+
+        // Neighbours of one size still sound different. The round one is cut himself: his copies speak higher than anybody.
+        float VoiceOf(int person) => (_group != null ? _group.Customers[person].Voice : 1.35f) * (1f + 0.08f * (person % 3 - 1));
+
+        // What does not wait for a step of the film: the strokes of the saw and the whistle of the swing.
+        void SoundTheMotion()
+        {
+            int strokes = board.State == SwipeBoard.Blade.Cutting && board.Cut != null ? board.Cut.Strokes : 0;
+            if (strokes > _strokes) sounds.Saw();
+            _strokes = strokes;
+            float swing = _part == Part.Weighing ? _frame + _clock - KnifeOut - ScaleDown : 0f;
+            sounds.Swing(Wobble(swing) / 0.15f, Mathf.Min(swing - 7f, (Stopped - swing) / (Stopped - 7f)));
         }
 
         // For the poor the one who got the most too much, for the lucky the one who got the least.

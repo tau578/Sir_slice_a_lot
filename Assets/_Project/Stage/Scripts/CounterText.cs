@@ -34,6 +34,8 @@ namespace SliceALot.Stage
         bool _small;
 
         public event Action NextClicked, AgainClicked;
+        /// <summary>Something has hit the counter on the last step.</summary>
+        public bool Landed { get; private set; }
 
         void OnEnable()
         {
@@ -249,6 +251,7 @@ namespace SliceALot.Stage
         {
             _frame++;
             Pose();
+            Landed = _task.Lands(_frame) || Array.Exists(_lumps, l => l.Lands(_frame)) || Array.Exists(_shares, l => l.Lands(_frame)) || Array.Exists(_results, l => l.Lands(_frame));
         }
 
         void Pose()

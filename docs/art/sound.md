@@ -1,6 +1,6 @@
 # Sound and music
 
-**Status: the first set is chosen (Sergei, 2026-12-18).** What is marked **[proposal]** was not confirmed. The files are in `Assets/_Project/Audio/`, see [assets.md](../assets.md); no scene plays them yet.
+**Status: the first set is chosen (Sergei, 2026-12-18).** What is marked **[proposal]** was not confirmed. The files are in `Assets/_Project/Audio/`, see [assets.md](../assets.md). `Stage/Game.unity` plays them; Sergei has not listened to it there yet.
 
 Listen: open [sound-candidates.html](sound-candidates.html) in a browser. It streams the second round, 12 pieces of music and 40 sounds, from the authors' sites; the chosen ones are marked.
 
@@ -12,7 +12,7 @@ Sergei chose the sounds by ear. The moments come from the page, where each sound
 
 | Sound | Author | Length | Moment | Also **[proposal]** |
 |---|---|---|---|---|
-| [Onion Capers](https://incompetech.com/music/royalty-free/music.html) | Kevin MacLeod | 2:15 | music for the day | the whole game, also the aliens and the Moon |
+| [Onion Capers](https://incompetech.com/music/royalty-free/music.html) | Kevin MacLeod | 2:15 | music for the day | the whole game, also the Moon |
 | [Cartoon Quick Zip 02](https://freesound.org/s/541507/) | se2001 | 0.2 s | every stroke of the saw | the bit of receipt comes out |
 | [Stretch - Short](https://freesound.org/s/676988/) | NearTheAtmoshphere | 1.1 s | the threads of cheese stretch | the lump is pulled apart between orders; one turn of the Moon |
 | [Rubber Band Twang](https://freesound.org/s/882279/) | Qvantor | 0.7 s | a thread snaps | the neck of the lump snaps; the needles of the kitchen scales |
@@ -25,7 +25,7 @@ Sergei chose the sounds by ear. The moments come from the page, where each sound
 | [Cartoon Bonk Head Hit](https://freesound.org/s/882289/) | Qvantor | 0.6 s | the "Record" stamp | – |
 
 - **The customers have voices:** talking like a muted trumpet, without words, so there is nothing to translate.
-- **Nothing was ticked** for the aliens, the saucer, the night, kneading, a laugh, "hm" and the record fanfare. The table covers what it can; the saucer and the night stay silent for now.
+- **Nothing was ticked** for the night, kneading, a laugh, "hm" and the record fanfare. The table covers what it can; the night stays silent for now.
 
 ## Already fixed elsewhere
 
@@ -34,12 +34,32 @@ Sergei chose the sounds by ear. The moments come from the page, where each sound
 - The first swipe in the menu lets the browser play sound; there is one icon, on or off: [main-menu.md](main-menu.md#behaviour).
 - The sounds are named in the credits under the Moon: [leaderboard.md](leaderboard.md#texts).
 
-## To make them fit **[proposal]**
+## In the game scene **[proposal]**
 
-- **The music goes quiet while the scale swings**, so that the pause stays tense. It comes back with the reaction.
-- **The slide whistle must not give the answer away:** it follows the swing, not the heavier piece.
-- **Repeated sounds change their pitch a little** every time: the saw strokes, the letters, the voices.
-- The long files are cut into pieces: the whistle into "up" and "down", the voice into short phrases.
+What `Stage/Game.unity` plays. The moments are Claude's reading of the table above; Claude cannot hear, so the volumes were set by measured loudness and need Sergei's ear. All of them are on "Stage", component `DaySounds`, and in its code.
+
+| Moment | Sound |
+|---|---|
+| An order begins | music at its full level; the item falls and bounces: "Boing 2"; the first customer says the order: the voice |
+| Letters and numbers land | "Plop!", quiet, on every step on which something lands |
+| The player looks and cuts | the music goes quieter |
+| The saw | "Cartoon Quick Zip 02" on every push of the saw, 4.5 per second, with the hand |
+| The pieces come apart | "Cartoon Smooch", after every cut |
+| The threads of cheese, two pieces only | "Stretch - Short", then three "Rubber Band Twang", each one higher |
+| Not enough pieces for everybody | the voice, going down |
+| The pieces touch the scale | "Boing 2", very quiet |
+| The scale swings | the music almost disappears; the slide whistle goes up and down with the swing and fades |
+| The scale stands still, half a second before the answer | "Gulp!" |
+| The reaction | the music comes back; up to three customers speak, those furthest from a fair share: up if glad, down if sad; whoever is bigger speaks lower |
+| Order 7, every piece grows into a whole one | "Plop!", lower |
+| Buttons | "Plop!", low |
+| The Moon comes apart | "Plop!", very low, and the slide whistle going down |
+
+- **The whistle does not give the answer away:** it follows only the swing, which is the same for every result, and not the heavier piece.
+- **Repeated sounds change their pitch a little** every time, and three customers in a row never say the same phrase.
+- **"Cartoon Bonk Head Hit" is not used yet:** there is no "Record" stamp in the scene.
+- **There is no switch for the sound yet:** it belongs to the menu, see [main-menu.md](main-menu.md#behaviour).
+- **The game plays cuts, not the downloads.** `Audio/Source~/Sounds.cs` makes `Audio/Cut/`: no silence around a sound, mono, about equally loud. The voice is cut at its own pauses into nine phrases, three for each mood. The whistle gives the way down and one long even note, whose pitch the game bends with the scale. To change a cut, change its seconds there, run the recipe and press Play.
 
 ## Licences
 
@@ -60,5 +80,6 @@ The licence of the music asks for this text where the player can find it, so it 
 
 ## Open questions
 
-1. Is there music during the cutting, or only in the menu, between orders and in the finale?
-2. Do the previews sound good enough in the game? If not, Sergei downloads the originals.
+1. Is there music during the cutting, or only in the menu, between orders and in the finale? For now it plays quietly during the cutting and almost disappears while the scale swings.
+2. Are the moments and the volumes in the game scene right?
+3. Do the previews sound good enough in the game? If not, Sergei downloads the originals.

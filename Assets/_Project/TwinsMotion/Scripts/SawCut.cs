@@ -57,6 +57,8 @@ namespace SliceALot.TwinsMotion
         public float Out { get; private set; }
         /// <summary>How much of the line is cut.</summary>
         public float Way { get; private set; }
+        /// <summary>How many times the saw has been pushed so far.</summary>
+        public int Strokes => _now < Approach + Press ? 0 : 1 + (int)(Mathf.Max(0f, Mathf.Min(_now, Out - 0.1f) - Approach - Press) * StrokesPerSecond);
         /// <summary>The hand has left the frame.</summary>
         public bool IsOver => _now >= Out + HandStays + HandLeaves;
 

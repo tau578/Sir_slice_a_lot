@@ -12,7 +12,7 @@ Assets/_Project/
   Materials/       grey prototype materials
   Prefabs/          KitchenScale, built from primitives
   Cheese/          the cheese shader and its two materials, used by every scene
-  Audio/           the music and the sounds, not used by any scene yet; what plays where: art/sound.md
+  Audio/           the music and the downloaded sounds; Cut/ is what the game plays, made by Source~/Sounds.cs; what plays where: art/sound.md
   TwinsMotion/     a test of the agreed motion: TwinsMotion.unity and its own assembly, see below
   ReferenceFrame/  the base of the reference frame: a still scene, its meshes and the recipe, see below
   Stage/           the whole game in the agreed look: Game.unity, its own assembly, UI, meshes and recipes, see below
@@ -136,10 +136,12 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 | `Stances` | The idle poses of the back row: hands on hips, crossed arms |
 | `ClayDial` | A kitchen scale: the body, the plate that sinks, the needle |
 | `CounterText` | All the words on the counter and the final list, from `UI/Counter.uxml` |
+| `DaySounds` | Everything that can be heard: the music and its level, twelve voices for short sounds, the whistle of the scale. `Day` tells it what happens. The clips and the main volumes are on "Stage" |
 | `Shelves` | The gifts of the customers who have left; the garlic and sausages that hide the six kings |
 | `TimeOfDay` | Morning, day, evening, night: the light, the sky and copies of the materials, so that the assets do not change |
 | `ItemPaint` | The colours of everything that is not cheese, into the vertices. The same point of an item has the same colour in every piece |
 
+- **The sounds are cut by a third recipe,** `Audio/Source~/Sounds.cs`; `Game.cs` takes them from `Audio/Cut/`. `DaySounds.Heard` tells what has been played, for checks.
 - **Two recipes, both replace what they make.** `Source~/Models.cs` sculpts the customers, the gifts and the kitchen scale into `Stage/Meshes/` (about 20 s, or one group with `Models.Only`). `Source~/Game.cs` builds the scene from `TwinsMotion.unity`, `ReferenceFrame.unity` and those meshes. So run the recipes of those two scenes first if they change, then `Game.Build`. The commands are at the top of the files.
 - Coordinates are the ones of the mock-ups; `Film.Place` converts them.
 - The eyes, brows, mouths, hands and sleeves of every customer are the twins' ones, recoloured. `Game.cs` says where they sit on each head.

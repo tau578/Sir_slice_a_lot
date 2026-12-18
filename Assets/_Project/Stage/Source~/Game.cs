@@ -14,7 +14,7 @@ using Object = UnityEngine.Object;
 
 /// <summary>
 /// Puts the whole game together: the cutting and the scale from TwinsMotion.unity, the shop and the square from ReferenceFrame.unity,
-/// the customers, the gifts and the kitchen scales from Models.cs. Run those recipes first. In the open editor:
+/// the customers, the gifts and the kitchen scales from Models.cs, the sounds from Audio/Source~/Sounds.cs. Run those recipes first. In the open editor:
 /// unity command script run --file "Assets/_Project/Stage/Source~/Game.cs" --entry Game.Build
 /// The scene that is open in the editor stays open; if it is Game.unity, the new one takes its place. Manual changes in it are lost.
 /// </summary>
@@ -22,7 +22,7 @@ public static class Game
 {
     const string Folder = "Assets/_Project/Stage/", Meshes = Folder + "Meshes/", Materials = Folder + "Materials";
     const string ScenePath = Folder + "Game.unity", MotionScene = "Assets/_Project/TwinsMotion/TwinsMotion.unity", FrameScene = "Assets/_Project/ReferenceFrame/ReferenceFrame.unity";
-    const string Twins = "Assets/_Project/ClayTwins/", Motion = "Assets/_Project/TwinsMotion/", Frame = "Assets/_Project/ReferenceFrame/";
+    const string Twins = "Assets/_Project/ClayTwins/", Motion = "Assets/_Project/TwinsMotion/", Frame = "Assets/_Project/ReferenceFrame/", Audio = "Assets/_Project/Audio/";
     // The centre of the head in the twins' model; poses are counted from it.
     static readonly Vector3 HeadCentre = new(0f, 2.43f, 0f);
     static readonly Color32 TwinSkin = new(0xE9, 0xA2, 0x7C, 0), Dark = new(0x2A, 0x1A, 0x24, 0);
@@ -112,7 +112,12 @@ public static class Game
             shade.SetFloat("_FarEdge", 1.54f);
             EditorUtility.SetDirty(shade);
 
-            Set(stage.gameObject.AddComponent<Day>(), ("board", Root("Board").GetComponent<SwipeBoard>()), ("text", text), ("time", time), ("shelves", shelves), ("groups", groups),
+            var sounds = stage.gameObject.AddComponent<DaySounds>();
+            Set(sounds, ("music", Load<AudioClip>(Audio + "MUS_OnionCapers.mp3")), ("boing", Sound("Boing")), ("zip", Sound("Zip")), ("smooch", Sound("Smooch")),
+                ("stretch", Sound("Stretch")), ("twang", Sound("Twang")), ("whistleDown", Sound("WhistleDown")), ("whistleTone", Sound("WhistleTone")), ("gulp", Sound("Gulp")), ("plop", Sound("Plop")),
+                ("glad", Voices("Glad")), ("talk", Voices("Talk")), ("sad", Voices("Sad")));
+
+            Set(stage.gameObject.AddComponent<Day>(), ("board", Root("Board").GetComponent<SwipeBoard>()), ("text", text), ("time", time), ("shelves", shelves), ("sounds", sounds), ("groups", groups),
                 ("scaleHands", hands), ("pans", pans), ("dials", dials), ("cuttingBoard", shop.Find("Cutting Board")), ("threads", threads), ("crumbs", crumbs),
                 ("cheeseRind", Load<Material>(Twins + "TwinsCheeseRind.mat")), ("cheeseFlesh", Load<Material>(Twins + "TwinsCheeseFlesh.mat")), ("clay", item), ("gold", gold), ("counterShadow", shade), ("pupil", Pupil(stage)));
 
@@ -130,6 +135,10 @@ public static class Game
     }
 
     // ---------- the shop ----------
+
+    // Made by Audio/Source~/Sounds.cs out of the downloads.
+    static AudioClip Sound(string name) => Load<AudioClip>(Audio + "Cut/SFX_" + name + ".wav");
+    static AudioClip[] Voices(string mood) => new[] { Sound(mood + "A"), Sound(mood + "B"), Sound(mood + "C") };
 
     static Transform Root(string name) => _scene.GetRootGameObjects().First(g => g.name == name).transform;
 

@@ -24,6 +24,8 @@ namespace SliceALot.Stage
         public int Side => puppet.Side;
         public int Shift => shift;
         public Stance Stance => stance;
+        /// <summary>The pitch of the voice: whoever is bigger speaks lower.</summary>
+        public float Voice => Mathf.Pow(size, -0.5f);
 
         public Vector3 Place(float middle) => Vector3.Lerp(waiting, weighing, middle);
 

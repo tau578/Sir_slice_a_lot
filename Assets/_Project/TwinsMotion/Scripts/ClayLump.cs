@@ -24,6 +24,9 @@ namespace SliceALot.TwinsMotion
 
         public void Hide() => (_in, _out) = (ClayLine.Never, ClayLine.Never);
 
+        /// <summary>The words hit the counter on this step.</summary>
+        public bool Lands(int frame) => frame == _in;
+
         public void Pose(int frame)
         {
             int n = frame - _in, gone = frame - _out;

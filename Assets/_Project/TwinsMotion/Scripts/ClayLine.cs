@@ -48,6 +48,9 @@ namespace SliceALot.TwinsMotion
 
         public void Hide() => (_in, _out) = (Never, Never);
 
+        /// <summary>Some letter hits the counter on this step.</summary>
+        public bool Lands(int frame) => frame > _in && frame < _out && (frame - _in - 1) * _lettersPerStep < _letters.Count;
+
         public void Pose(int frame)
         {
             for (int i = 0; i < _letters.Count; i++) Mould(_letters[i], frame - _in - i / _lettersPerStep);

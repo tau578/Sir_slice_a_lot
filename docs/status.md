@@ -8,6 +8,7 @@ Updated 2026-12-19.
 
 - **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the nine orders, the sawing hand, both kinds of scales, the reactions, the customers' lines, the gifts, the Moon and the list of errors. A script played it with simulated mouse events while there were still ten orders: all of them and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures before playtest 1](art/game-1-orders.jpg). The customers other than the twins are first drafts.
 - **Playtest 1**: Sergei played the whole game three times and likes it. The remarks are done: the paws, the back row, the gold, the beret, the Moon, no aliens: [pictures](art/game-2-after-playtest-1.jpg). After that a script played all nine orders, the epilogue and "Again", no errors in the console. See [playtests.md](playtests.md#playtest-1-of-the-whole-game-2026-12-18).
+- **The sound is in `Game.unity`**: the music and nine of the ten chosen sounds, see [sound.md](art/sound.md#in-the-game-scene-proposal). A script played all nine orders and the Moon: every sound came at its moment, no errors in the console.
 - The Unity project and this wiki.
 - Cutting with a swipe, as in Fruit Ninja: a dashed trail, straight or curved. The right button rotates.
 - Uneven cheese, scale, percentages, "Again" with a new shape.
@@ -31,7 +32,7 @@ Updated 2026-12-19.
 
 ## Next
 
-1. Sergei looks at the changes after playtest 1. Then, in the order he chooses: the transition between customers, the points with the receipt, the main menu, the sound, better models of the customers.
+1. Sergei looks at the changes after playtest 1. Then, in the order he chooses: the transition between customers, the points with the receipt, the main menu, better models of the customers.
 2. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
 3. Sergei looks at [the frame in Unity](art.md#the-frame-in-unity) next to the mock-up and says what is wrong. The grey scenes stay grey until he says otherwise.
 4. Sergei decides on the shares, the number of cuts and the items that do not work.
@@ -50,7 +51,7 @@ Updated 2026-12-19.
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the kings is staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
-| Sound: whether music plays during the cutting, and whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | before the sounds go into the game |
+| Sound in `Game.unity`: the volumes, the moments, the music during the cutting, whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | after Sergei listens to the game |
 | The itch.io page: the texts, the tags, the AI disclosure; which key art, cover and background, see [itch.md](itch.md) | after Sergei looks at the draft and the pictures |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
@@ -68,4 +69,5 @@ Updated 2026-12-19.
 - The step of 5 percentage points in the points formula is to be tuned in playtests, see [leaderboard.md](art/leaderboard.md#points).
 - No HTML5 build has been made, so the download size is unknown.
 - No font of our own is included: Cyrillic has not been checked in a browser.
-- There is no sound in the game. The first set is chosen, see [sound.md](art/sound.md); the files are in the project, but no scene plays them, and nobody has heard them together with the picture.
+- **Nobody has listened to the sound in `Game.unity`.** Claude cannot hear: the moments were checked by a log and the loudness by numbers, the peaks of the first three orders reach 0.51 of 1. In a browser it was not tried at all.
+- The credit for the music is not in the game yet, and its licence requires it. It has to be there before any build is published, see [sound.md](art/sound.md#credit).
