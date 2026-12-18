@@ -39,6 +39,7 @@ Each picture shows Russian on the left and English on the right. The stall, the 
 | Results | Таблица лидеров | Leaderboard |
 | Language switch | English | Русский |
 | Sound | icon, on or off | icon, on or off |
+| Palette | icon, a click turns on the next one | icon, a click turns on the next one |
 
 Sizes, letters and the safe area follow [ui.md](ui.md). The wording of "Leaderboard" depends on [leaderboard.md](leaderboard.md).
 
@@ -46,7 +47,7 @@ Sizes, letters and the safe area follow [ui.md](ui.md). The wording of "Leaderbo
 
 Agreed (Sergei, 2026-12-18):
 
-- No settings screen: sound and language are already in the menu.
+- No settings screen: sound and language are already in the menu. So is the palette: an icon next to the sound, four palettes, "Blue" by default (Sergei, 2026-12-18). Mock-up and behaviour: [palette.md](palette.md#switching-in-the-main-menu).
 - The credits are shown at the very end, under the cut Moon: the author, the font and the sounds. They are not in the menu. The final screen is described in [leaderboard.md](leaderboard.md).
 
 ## Ideas not taken

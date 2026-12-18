@@ -66,20 +66,19 @@ Distance in Lab between average colours of areas in the rendered street frames; 
 
 | Pair | A | B | C | D |
 |---|---|---|---|---|
-| Cheese and sky: morning / day / evening / night | 69 / 79 / 77 / 102 | 47 / 64 / 58 / 92 | 68 / 79 / 90 / 104 | 60 / 63 / 58 / 92 |
-| Cheese and sky, colour-blind, worst time | 17 | 11 | 31 | 19 |
-| Twins and the hill behind, colour-blind, worst time | 31 | 46 | 2 | 18 |
-| Scale and twins | 51 | 61 | 72 | 10 |
-| Robbers' black and the hill | 20 | 10 | 24 | 16 |
-| The robber's blue cap and the sky | 47 | 63 | 38 | 27 |
+| Cheese and sky: morning / day / evening / night | 81 / 79 / 80 / 108 | 52 / 64 / 59 / 96 | 68 / 79 / 92 / 110 | 60 / 63 / 58 / 96 |
+| Cheese and sky, colour-blind, worst time | 25 | 27 | 31 | 19 |
+| Twins and the hill behind in the morning, colour-blind | 31 | 47 | 18 | 21 |
+| Scale and twins | 50 | 60 | 70 | 53 |
+| Robbers' black and the hill | 21 | 11 | 25 | 17 |
+| The robber's blue cap and the sky | 47 | 67 | 34 | 33 |
 
-- Rind and cut face: 38 in every variant, 15 with tritanopia.
-- A, B and D: with tritanopia, a rare type, the cheese is close in colour to the pale morning sky. A darker morning sky would help.
-- C: with protanopia the red twins merge with the green hills.
-- D: the dark scale is close to the grey-blue twins, so it would need another colour.
-- The robbers' black is close to the evening hills in every variant; their white stripes carry the figure.
+- Rind and cut face: 39 in every palette, 15 with tritanopia.
+- Changed after the first measurement: a darker morning sky in A and B (it was 17 and 11 for the colour-blind), paler morning hills in C (the red twins merged with them, 2), a light scale in D (it merged with the twins, 10).
+- The robbers' black is close to the evening hills in every palette; their white stripes carry the figure.
+- The twins were measured only in the morning: they appear only in order 1.
 
-## Rules to agree
+## Rules
 
 - Yellow belongs to the cheese. The stars in the night sky are cream. **[proposal]** The robbers' nugget is a darker, redder gold, so that it is not taken for one more cheese.
 - Colour alone never carries meaning: a share is shown by a number, the scale and a face.
