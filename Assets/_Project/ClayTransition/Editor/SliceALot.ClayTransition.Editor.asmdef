@@ -1,0 +1,6 @@
+{
+    "name": "SliceALot.ClayTransition.Editor",
+    "rootNamespace": "SliceALot.ClayTransition.Editor",
+    "references": ["SliceALot.ClayTransition"],
+    "includePlatforms": ["Editor"]
+}

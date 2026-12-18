@@ -72,6 +72,7 @@ Each topic is discussed with Sergei separately and gets its own page. The refere
 
 - Each frame is a separate model: 40 models, a 71 MB file. This will not do for a browser: it is a test of the motion, not a way to make assets.
 - The figures are modelled from `Editor/transition.json`. After editing it: Tools → Sir Slice-a-lot → "Перелепить переход между клиентами" ("Remodel the transition between customers"), about a minute.
+- The film, `TransitionFilm.asset`, is not in git ([decision 27](decisions.md)). In a fresh clone, run the same menu item, then assign the film and its stall and cheese meshes in `ClayTransition.unity` again: the new file gets a new GUID.
 - The transition is not connected to the game (`Prototype.unity`).
 
 **Plasticine gloss**, three variants on the same frames: [all frames](art/clay-7-matte-variants.jpg), [close-up](art/clay-7-matte-closeup.jpg), [cheese in three rotations](art/clay-7-matte-cheese.jpg), [what caused the gloss](art/clay-7-matte-cause.jpg). Sergei has not chosen yet; the materials currently hold variant B.
