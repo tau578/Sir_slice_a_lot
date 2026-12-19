@@ -1,6 +1,6 @@
 # Main menu
 
-**Status: the title and the mock-ups are approved (Sergei, 2026-12-18). The menu is in `Game.unity` since 2026-12-19, [without the loading screen](#in-unity).**
+**Status: the title and the mock-ups are approved (Sergei, 2026-12-18). The menu is in `Game.unity` since 2026-12-19, [the loading screen](#in-unity) in the web page since the first HTML5 build.**
 
 ## Title
 
@@ -55,7 +55,7 @@ Sizes, letters and the safe area follow [ui.md](ui.md). The link opens the board
 - The language switch was a plain word like "Wall of Fame". It worked, but in playtest 2 Sergei asked for such a button, so now it is a small dark lump of clay, like "Wall of Fame", see [clay-lettering.md](clay-lettering.md).
 - **[proposal]** The dashes that show where to cut are cream, as in the mock-up; the line of the player's own swipe stays dark, as in the orders.
 - **[proposal]** The twins stand a little lower than in the mock-up, or the sausages of the timber shop would hang over their foreheads.
-- The loading screen is not made: it belongs to the web page around the game, so it comes with the first HTML5 build.
+- The loading screen is in the web page around the game, `Assets/WebGLTemplates/FairShare/index.html`: two pictures of the menu without the twins and the words, the title in clay and in cheese, and the second one opens from left to right. There are two pairs, one for each language. If the menu or the title changes, the pictures have to be made again.
 
 ## The language of the browser
 
@@ -64,7 +64,7 @@ Agreed (Sergei, 2026-12-19, [decision 93](../decisions.md)): a browser in Russia
 - `Texts.Russian` asks Unity for `Application.systemLanguage`, and in a browser Unity takes it from `navigator.language`. That is the first language in the list of the browser, not the country or the keyboard.
 - Once the player has used the switch in the menu, the choice is remembered and the browser is not asked any more.
 - **Checked in a browser** on 2026-12-19, with a tiny separate build that held only `Texts.cs`, not with the game. The language of the browser was replaced by the page. Russian: `ru`, `ru-RU`, `ru-UA`, `ru-KZ`. English: `en`, `en-US`, `uk-UA`, `be`, `kk-KZ`, `de-DE`, `fr`, `zh-CN`, `sr-RS`. A switch in either direction was still there on the next visit.
-- The loading screen belongs to the web page, so its words will have to follow the same rule, the remembered choice included.
+- The loading screen follows the same rule, the remembered choice included: after a switch the game tells the page the language through `Page.jslib`. Seen only with a Russian browser and no remembered choice.
 
 ## Settings and credits
 

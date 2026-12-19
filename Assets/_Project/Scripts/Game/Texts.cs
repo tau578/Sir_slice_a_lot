@@ -169,6 +169,11 @@ namespace SliceALot.Game
 
         static bool? _russian;
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // For the words of the loading screen: Page.jslib.
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void TellPageLanguage(bool russian);
+#endif
+
         public static event Action Changed;
 
         public static bool Russian
@@ -180,6 +185,9 @@ namespace SliceALot.Game
                 _russian = value;
                 PlayerPrefs.SetString(SavedLanguage, value ? "ru" : "en");
                 PlayerPrefs.Save();
+#if UNITY_WEBGL && !UNITY_EDITOR
+                TellPageLanguage(value);
+#endif
                 Changed?.Invoke();
             }
         }

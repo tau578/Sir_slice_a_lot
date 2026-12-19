@@ -178,6 +178,18 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 - `Progression` and `Game` write one `[Playtest]` line per order (order, shape, shares, error, pieces, seconds until the last cut) and one at the end with all the errors.
 - Checking with simulated mouse events while the editor is in the background: UI Toolkit ignores the mouse until the editor window has focus, so buttons seem dead while the knife works. After the editor has had focus and lost it, the Input System ignores the simulated mouse and keyboard as well: for the run, set `InputSystem.settings` in memory to `IgnoreFocus` and `AllDeviceInputAlwaysGoesToGameView`, then set it back. Press a button with a `NavigationSubmitEvent`.
 
+## The HTML5 build
+
+Made only when Sergei asks. It goes into `Build/FairShare/`, which is not in git.
+
+- **What goes in:** one scene, `Stage/Game.unity`, the only one in the build list.
+- **The page** is our own template, `Assets/WebGLTemplates/FairShare/`: the picture always 16:9 in the middle of the window, the [loading screen](art/main-menu.md#in-unity), no browser menu on the right button, because it rotates the cheese. On a dense display the canvas is drawn at 1440 lines at most.
+- **`Plugins/WebGL/Page.jslib`** tells the page which language the player has chosen, for the words of the loading screen.
+- **Settings:** Brotli without the fallback, so the server must send `Content-Encoding: br`; the canvas 960×540; no Unity splash screen; quality "PC", because "Mobile" has hard shadows and draws at 80% of the size.
+- **Not in git:** the code optimisation "Runtime Speed" is kept in `Library/`. On another computer set it in the Build Profiles window, or the default "Build Times" is used.
+- The first build, 2026-12-19: 13 minutes, 31 MB to download, no errors or warnings. Of 33 MB unpacked, the meshes are 20.5: the letters 6.9, the figures of the round one 4.6.
+- **It is slow on integrated graphics** (Intel UHD, Chrome): about 22 frames per second at 1200×675 and 16 at 1563×879. The time grows with the number of pixels, so it goes to the shaders and the full-screen passes, not to the scripts. What to do about it is not decided.
+
 ## The scene of the reference frame
 
 `ReferenceFrame/ReferenceFrame.unity` is a still picture for comparing with [the mock-up](art.md#the-frame-in-unity). No scripts run in it and the game does not use the scene itself; `Game.unity` takes its shop, square and goods.

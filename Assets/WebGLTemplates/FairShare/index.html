@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair Share</title>
+<style>
+  @font-face { font-family: "Rubik Black"; src: url("Rubik-Black.ttf"); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2A1A24; }
+  /* Always 16:9: in another shape the edges of the game are cut off. */
+  #stage { position: absolute; inset: 0; margin: auto; width: min(100vw, 177.7778vh); height: min(100vh, 56.25vw); }
+  #game { display: block; width: 100%; height: 100%; outline: none; }
+  #loading { position: absolute; inset: 0; transition: opacity .35s; background-size: 100% 100%; }
+  #cheese { position: absolute; inset: 0; background-size: 100% 100%; clip-path: inset(0 100% 0 0); transition: clip-path .25s linear; }
+  #words { position: absolute; left: 0; right: 0; top: 91%; transform: translateY(-50%); text-align: center; color: #F3DFB4;
+           font: min(2.6vw, 4.6vh) "Rubik Black", sans-serif; text-shadow: 0 .06em .1em rgba(0, 0, 0, .6); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" tabindex="-1"></canvas>
+  <div id="loading"><div id="cheese"></div><div id="words"></div></div>
+</div>
+<script>
+  // The loading screen of docs/art/main-menu.md: the title of clay turns into cheese from left to right.
+  // The same rule for the language as in Texts.cs: the player's choice, or else the language of the browser.
+  let saved = null;
+  try { saved = localStorage.getItem("fair-share.language"); } catch (e) { }
+  const language = saved || (/^ru\b/i.test(navigator.language || "") ? "ru" : "en");
+  const say = (ru, en) => language === "ru" ? ru : en;
+  const loading = document.getElementById("loading"), cheese = document.getElementById("cheese"), words = document.getElementById("words");
+  document.documentElement.lang = language;
+  document.title = say("Поровну", "Fair Share");
+  loading.style.backgroundImage = `url("clay-${language}.jpg")`;
+  cheese.style.backgroundImage = `url("cheese-${language}.jpg")`;
+  words.textContent = say("Лепим сыр", "Shaping the cheese");
+  // The right button turns the cheese.
+  document.addEventListener("contextmenu", e => e.preventDefault());
+
+  // The letters of the title stand between these shares of the width.
+  const left = 0.1, right = 0.9;
+  const show = progress => cheese.style.clipPath = `inset(0 ${100 * (1 - left - (right - left) * progress)}% 0 0)`;
+  function fail(error) {
+    console.error(error);
+    words.textContent = say("Не получилось запустить. Обновите страницу.", "It did not start. Reload the page.");
+  }
+
+  const script = document.createElement("script");
+  script.src = "Build/{{{ LOADER_FILENAME }}}";
+  script.onerror = fail;
+  script.onload = () => createUnityInstance(document.getElementById("game"), {
+    dataUrl: "Build/{{{ DATA_FILENAME }}}",
+    frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+    codeUrl: "Build/{{{ CODE_FILENAME }}}",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+    productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+    productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+    // A screen of 4K would cost four times as much and look the same.
+    devicePixelRatio: Math.max(1, Math.min(window.devicePixelRatio, 1440 / screen.height)),
+    showBanner: (message, type) => type === "error" ? fail(message) : console.warn(message)
+  }, show).then(() => {
+    show(1);
+    // The first frame of the menu builds the title and takes a while; the picture stays until it is there.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      loading.style.opacity = 0;
+      setTimeout(() => loading.remove(), 400);
+      document.getElementById("game").focus();
+    }));
+  }, fail);
+  document.body.append(script);
+</script>
+</body>
+</html>

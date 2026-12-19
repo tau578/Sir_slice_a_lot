@@ -4,6 +4,7 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 
 | No. | Date | Decision | Why | Who |
 |---|---|---|---|---|
+| 94 | 2026-12-19 | The first HTML5 build: our own page with the loading screen, only `Game.unity`, Brotli, quality "PC", no Unity splash screen. See [architecture.md](architecture.md#the-html5-build) | Sergei asked for a build to play on itch.io. "Mobile" would lose the soft shadows; the splash screen would stand between our loading screen and the menu | Sergei: the build; the settings are Claude's proposal |
 | 93 | 2026-12-19 | A browser in Russian gets the Russian game, a browser in any other language the English one. The player's own switch in the menu is stronger and is remembered. See [art/main-menu.md](art/main-menu.md#the-language-of-the-browser) | The player should not have to look for the switch | Sergei: the rule for the browser; that the switch is stronger was there before |
 | 92 | 2026-12-19 | Loudness after playtest 3: everything 30% quieter, then the saw 15% quieter again and the music 10% louder. The row under the result stands a little higher, with a gap to the edge of the frame. See [art/sound.md](art/sound.md#loudness) and [art/verdicts.md](art/verdicts.md#on-the-screen) | Sergei, after playing. Then: "great now" | Sergei; the exact height of the row and of the percentages: Claude |
 | 91 | 2026-12-19 | All words on the counter are in clay letters: the second, smaller line under a task or an arrival line, "2 pieces of 3" and the words of the mouse hints too. Flat text stays only on paper, on the boards and on the second buttons. See [art/clay-lettering.md](art/clay-lettering.md#the-same-in-all-three) | Sergei: these lines looked left over in the old stand-in font | Sergei: the letters; the sizes: Claude's proposal |
@@ -92,7 +93,7 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 | 8 | 2026-12-18 | UI in UI Toolkit | Layout and styles are text, so they show up in diffs and are easy to restyle once the style is chosen | Claude's proposal |
 | 7 | 2026-12-18 | We compute the cut ourselves, with no third-party library; pieces are always closed | The volume of a closed mesh is exact, and a piece can be cut again | Claude |
 | 6 | 2026-12-18 | No Unity Cloud, accounts or analytics | The challenge requires the game to run without registration; services would make the build heavier | Claude's proposal |
-| 5 | 2026-12-18 | No HTML5 build for now | Work on the project itself comes first | Sergei |
+| 5 | 2026-12-18 | **Cancelled, see 94.** No HTML5 build for now | Work on the project itself comes first | Sergei |
 | 4 | 2026-12-18 | Polish and art style are separate; the prototype is grey | Discuss the style before making it | Sergei |
 | 3 | 2026-12-18 | Work through a wiki in `docs/` | A new session can start without a recap, and decisions are not lost | Sergei |
 | 2 | 2026-12-18 | Editor 6000.3.11f1, URP | Already installed, with the web module | Claude's proposal |
