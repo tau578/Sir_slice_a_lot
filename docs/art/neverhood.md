@@ -30,7 +30,7 @@ To be cut he sits on the counter as one solid lump: no neck, arms pressed to the
 
 ## A new look after playtest 2 **[proposal]**
 
-**Waiting for Sergei's choice.** After playtest 2 (2026-12-19) he asked for a customer closer to The Neverhood and sent a drawn poster of the three main characters and a sheet of fan art; both belong to other people and are not in the repository. In the game the customer had lost his fingers, the fat lips and the heavy eyelid, and looked like a chicken.
+**The direction is chosen: 1, gangly, with several buttons instead of one** (Sergei, 2026-12-19). The refined version below waits for his approval. After playtest 2 (2026-12-19) he asked for a customer closer to The Neverhood and sent a drawn poster of the three main characters and a sheet of fan art; both belong to other people and are not in the repository. In the game the customer had lost his fingers, the fat lips and the heavy eyelid, and looked like a chicken.
 
 What the two pictures have in common, and what we take: a small head on a thin neck, lips wider than the face, big teeth, shoulders wider than the hips, long thin arms and legs, big hands and feet.
 
@@ -44,9 +44,26 @@ Each picture shows the order above and the four of him after a bad cut below, wi
 
 In all three he is a closed lump only while he is cut. On the scales nothing is cut any more, so the arms and legs may be free.
 
-Checked on the models of the mock-ups, in cells of 0.03: each lump is one piece, its outline has no gaps bigger than a few cells, and the closed cavities are under 0.1% of the volume; they have to be filled in the model for the game. **[not verified]** How hard each shape is to divide, and whether four big figures fit into the game's frame: the shop in these pictures is a simplified one.
+Checked on the models of the mock-ups, in cells of 0.03: each lump is one piece, its outline has no gaps bigger than a few cells, and the closed cavities are under 0.1% of the volume; they have to be filled in the model for the game. **[not verified]** Whether four big figures fit into the game's frame: the shop in these pictures is a simplified one.
 
-Kept away from on purpose: Klaymen's single tuft, red shirt and three buttons, the ring on Willie Trombone's head, Klogg's claws and moustache. A curl on the head of variant 2 looked like that ring and was replaced by the cap.
+Kept away from on purpose: Klaymen's single tuft, red shirt and three buttons, the ring on Willie Trombone's head, Klogg's claws and moustache. A curl on the head of variant 2 looked like that ring and was replaced by the cap. For the same reason the buttons of the chosen one do not stand in a row across the chest.
+
+### The gangly one, refined
+
+Pictures: [three sets of buttons](neverhood-7-buttons.jpg), [the order, a bad cut, a good cut](neverhood-8-scenes.jpg).
+
+- **Less of a bird**: the hair is dark, bent and of three lengths instead of a red comb; the lips have a dip in the middle and one tooth; the skin is a little warmer.
+- **Buttons**: 1 a column of three, 2 three odd ones, sewn on anyhow, 3 two rows of two. The scenes are drawn with 2. In the lump the hands moved to the feet, so that the buttons are seen.
+- A nose and ears were tried and left out: without them he is closer to the game.
+
+How hard he is to divide, calculated with one script for both shapes, 300 random angles each, straight cuts, error `E`. The script is simpler than the earlier measurement below, so compare only the two rows with each other:
+
+| Shape | In half through the centre | Worst tenth from | In quarters at equal widths |
+|---|---|---|---|
+| In the game now | 5.3% | 9.7% | 21.3% |
+| Gangly lump | 8.7% | 18.2% | 24.1% |
+
+So the new lump is harder. Three parallel cuts gave four pieces in 39 angles of 40 and five in one: in the model for the game the parts that stick out have to be pressed closer.
 
 ## Scene by scene **[proposal]**
 
