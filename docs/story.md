@@ -53,19 +53,20 @@ First the customers come up and say one line, with the counter still empty. Then
 | 7 | Мне скучно. | I'm bored. | It used to stand above the task |
 | 8 | Мы тоже не за сыром. | We're not here for cheese either. | The joke repeats |
 | 9 | О вас говорят при дворе. / При всех шести. | They speak of you at court. / At all six. | The height of the fame |
-| Moon | А я за сыром. **[proposal]** | I am here for cheese. | The mouse is the only one who still wants cheese, and there is none |
+| Moon | А правда, что Луна / тоже сделана из сыра? | Is it true the Moon / is made of cheese too? | All day people brought things that are not cheese. The mouse still thinks about cheese, and looks at the only round yellow thing left |
 
 - After "/" comes the small line below.
 - No line praises or blames the cutting: it has to fit after a bad cut too.
 - The round one is the customer himself, so he falls first and speaks afterwards.
-- Rejected: the line in small text above the task, easy to miss and the item gives the joke away; a speech bubble, which breaks the rule "letters only on the counter" and has no room next to six kings. For the mouse: "Сыр ещё остался?".
+- Rejected: the line in small text above the task, easy to miss and the item gives the joke away; a speech bubble, which breaks the rule "letters only on the counter" and has no room next to six kings. For the mouse: "Сыр ещё остался?" and "А я за сыром.", which was in the game until playtest 2.
+- The mouse's line is Sergei's (2026-12-19, [decision 80](decisions.md)). It asks the question to which the cut is the answer, so it is clear why the mouse points at the Moon. The break into two lines is Claude's: in one line the Russian text would be about 1140 wide at the smallest size (an estimate from its first half), and the task has 1050.
 
 ## Turning points **[proposal]**
 
 - **The dragon returns.** In order 2 it has two heads, so one cut is enough. By order 6 it has grown a third.
 - **The fame grows** from order to order. The [customers' lines](#what-they-say-when-they-come) tell it; there is no sign in the shop, see [decision 43](decisions.md).
 - **The finale.** The six kings with their island are the last dispute and the largest one: six equal shares. After them comes the epilogue.
-- **The epilogue.** Everyone has left and the cheese has run out. The mouse, who got the smaller share in order 4, comes back and points at the Moon. The Sir takes it down, and the player cuts off as much as they like: the only cut in the game that nobody weighs.
+- **The epilogue.** Everyone has left and the cheese has run out. The mouse, who got the smaller share in order 4, comes back, asks whether the Moon is made of cheese too and points at it. The Sir takes it down, and the player cuts off as much as they like: the only cut in the game that nobody weighs.
 
 ## Constraints
 

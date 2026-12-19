@@ -56,7 +56,8 @@ namespace SliceALot.Game
             ["robbers.intro"] = ("Мы тоже не за сыром.", "We're not here for cheese either."),
             ["kings.intro"] = ("О вас говорят при дворе.", "They speak of you at court."),
             ["kings.introBelow"] = ("При всех шести.", "At all six."),
-            ["moon.intro"] = ("А я за сыром.", "I am here for cheese."),
+            ["moon.intro"] = ("А правда, что Луна", "Is it true the Moon"),
+            ["moon.introBelow"] = ("тоже сделана из сыра?", "is made of cheese too?"),
 
             ["notEnough"] = ("Не всем хватило", "Not enough for everyone"),
             ["piecesOf"] = ("{0} {1} из {2}", "{0} {1} of {2}"),
