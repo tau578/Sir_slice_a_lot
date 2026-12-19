@@ -13,9 +13,9 @@ namespace SliceALot.Stage
 
         [Header("Music")]
         [SerializeField] AudioClip music;
-        [Tooltip("Between the orders and during the reaction"), Range(0f, 1f), SerializeField] float musicOpen = 0.4f;
-        [Tooltip("While the player looks and cuts"), Range(0f, 1f), SerializeField] float musicCutting = 0.16f;
-        [Tooltip("While the scale swings"), Range(0f, 1f), SerializeField] float musicWeighing = 0.03f;
+        [Tooltip("Between the orders and during the reaction"), Range(0f, 1f), SerializeField] float musicOpen = 0.44f;
+        [Tooltip("While the player looks and cuts"), Range(0f, 1f), SerializeField] float musicCutting = 0.176f;
+        [Tooltip("While the scale swings"), Range(0f, 1f), SerializeField] float musicWeighing = 0.033f;
 
         [Header("The item")]
         [SerializeField] AudioClip boing;
@@ -62,7 +62,7 @@ namespace SliceALot.Stage
         public void MusicWhileWeighing() => _musicGoal = musicWeighing;
 
         public void Land() => Play(boing, 0.55f, 0.9f, 0.04f);
-        public void Saw() => Play(zip, 0.7f, 1f, 0.12f);
+        public void Saw() => Play(zip, 0.595f, 1f, 0.12f);
         public void Unstick() => Play(smooch, 0.8f, 1f, 0.06f);
         public void Stretch() => Play(stretch, 0.6f, 1f, 0.04f);
         /// <param name="which">Every next thread is thinner, so it sounds higher.</param>

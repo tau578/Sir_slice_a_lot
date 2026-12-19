@@ -6,6 +6,8 @@ namespace SliceALot.Stage
     public static class SoundSwitch
     {
         const string Saved = "sound";
+        // Of everything that can be heard, the music too. The levels of the sounds to each other are in DaySounds.
+        const float Loudness = 0.7f;
 
         public static bool On
         {
@@ -19,6 +21,6 @@ namespace SliceALot.Stage
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void Apply() => AudioListener.volume = On ? 1f : 0f;
+        static void Apply() => AudioListener.volume = On ? Loudness : 0f;
     }
 }

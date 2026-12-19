@@ -6,6 +6,7 @@ Updated 2026-12-19. The work is on the branch `main`.
 
 ## Done
 
+- **The remarks of playtest 3 are in `Game.unity`** (2026-12-19): the row under the result stands clear of the edge of the frame, all sounds are quieter, the saw more so, the music a little less, see [playtests.md](playtests.md#playtest-3-of-the-whole-game-2026-12-19). Sergei: "great now". A script played order 1 in both languages and showed the result for the six kings; the levels were read from the playing sources.
 - **All ten remarks of playtest 2 are in `Game.unity`** (2026-12-19): the pose of the leftmost musketeer, kitchen scales for the pairs, the mouse's line about the Moon, "Main menu" on the receipt, the language as a button, the formula of the accuracy, the clay letters and buttons, the mouse hints, the knives for the cuts left, the round customer. See [playtests.md](playtests.md#playtest-2-of-the-whole-game-2026-12-19). A script played a whole game in Russian and one in English, "Again", and the way from the receipt to the menu and into a second game; no errors in the console. The accuracy was looked at on result screens and on the receipt in both languages. The round customer came later and is not in that run.
 - **The gangly round customer is in `Game.unity`** (2026-12-19), see [neverhood.md](art/neverhood.md#in-unity) and the [picture](art/neverhood-9-unity.jpg). A script played order 7 with a fair, a bad and a very bad cut, went on to order 8, and cut him in four in `Progression.unity`; no errors in the console, 178 tests passed. Sergei has not seen him in the game yet.
 - **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the nine orders, the sawing hand, the scales, the reactions, the customers' lines, the gifts, the Moon and, at first, a list of errors. A script played it with simulated mouse events while there were still ten orders: all of them and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures before playtest 1](art/game-1-orders.jpg). The customers other than the twins are first drafts.
@@ -60,7 +61,7 @@ Updated 2026-12-19. The work is on the branch `main`.
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
 | The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the kings is staged, see [story.md](story.md) | after trying `Progression.unity` |
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
-| Sound in `Game.unity`: the volumes, the moments, the music during the cutting, whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | after Sergei listens to the game |
+| Sound in `Game.unity`: the moments, the music during the cutting, whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | after Sergei listens to the game |
 | The itch.io page: the texts, the tags, the AI disclosure, see [itch.md](itch.md) | after Sergei looks at the draft |
 | The price tag with the points and the size of the small clay letters on the counter (decisions 89 and 91), and where "Again" leads, see [leaderboard.md](art/leaderboard.md#screens) | after Sergei sees it in `Game.unity` |
 | The clay letters and buttons in the game: the look, the states, the smoothing of edges (decision 86), see [clay-lettering.md](art/clay-lettering.md#in-unity) | after Sergei looks at them in `Game.unity` |
@@ -81,5 +82,5 @@ Updated 2026-12-19. The work is on the branch `main`.
 - The step of 5 percentage points in the points formula is to be tuned in playtests, see [leaderboard.md](art/leaderboard.md#points).
 - No HTML5 build has been made, so the download size is unknown.
 - Rubik and its Cyrillic have been seen only in the editor, not in a browser.
-- **Nobody has listened to the sound in `Game.unity`.** Claude cannot hear: the moments were checked by a log and the loudness by numbers, the peaks of the first three orders reach 0.51 of 1. In a browser it was not tried at all.
+- The sound has not been tried in a browser. In the editor Sergei has listened to it and set the loudness.
 - There is no loading screen: it comes with the first HTML5 build, see [main-menu.md](art/main-menu.md#in-unity).

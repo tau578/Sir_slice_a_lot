@@ -48,7 +48,8 @@ Agreed (Sergei, 2026-12-19): [Russian](result-1-centre-ru.jpg), [English](result
 
 - The line stands on the counter, to the left of the button, while the [big label](ui.md#the-result-label) is in the centre of the screen.
 - **It is in [clay letters](clay-lettering.md), like the task and the percentages** (Sergei, 2026-12-19, [decision 89](../decisions.md)): [pictures from the game](result-7-unity.jpg). Before this it was flat small text, size 22.
-- **[proposal]** The size is 40 at 1920 x 1080. A line longer than 18 characters breaks into two, where the halves are closest in length, rather after a comma or a full stop: `Texts.InTwoLines`. For the two lines the percentages stand 18 points higher.
+- **[proposal]** The size is 40 at 1920 x 1080. A line longer than 18 characters breaks into two, where the halves are closest in length, rather after a comma or a full stop: `Texts.InTwoLines`. For the two lines the percentages stand 23 points higher than at first.
+- **There is a gap under the row** (Sergei, 2026-12-19, [decision 92](../decisions.md)): the line, the button and the price tag stand 16 points higher than before, about 24 points above the edge of the frame. The three move together, in `Counter.uss`.
 - The label is shown on every step, below 1% of error too. Before this the line was to stand there alone.
 - In `Game.unity` since 2026-12-19. A script showed all 19 lines in both languages: the widest, "something to discuss.", takes 519 of 1920 and ends 18 before the button. A new line must not be wider: there is no check in the game.
 

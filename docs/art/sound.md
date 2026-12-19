@@ -1,6 +1,6 @@
 # Sound and music
 
-**Status: the first set is chosen (Sergei, 2026-12-18).** What is marked **[proposal]** was not confirmed. The files are in `Assets/_Project/Audio/`, see [assets.md](../assets.md). `Stage/Game.unity` plays them; Sergei has not listened to it there yet.
+**Status: the first set is chosen (Sergei, 2026-12-18).** What is marked **[proposal]** was not confirmed. The files are in `Assets/_Project/Audio/`, see [assets.md](../assets.md). `Stage/Game.unity` plays them. Sergei has listened to it there and set the [loudness](#loudness) on 2026-12-19.
 
 Listen: open [sound-candidates.html](sound-candidates.html) in a browser. It streams the second round, 12 pieces of music and 40 sounds, from the authors' sites; the chosen ones are marked.
 
@@ -36,7 +36,7 @@ Sergei chose the sounds by ear. The moments come from the page, where each sound
 
 ## In the game scene **[proposal]**
 
-What `Stage/Game.unity` plays. The moments are Claude's reading of the table above; Claude cannot hear, so the volumes were set by measured loudness and need Sergei's ear. All of them are on "Stage", component `DaySounds`, and in its code.
+What `Stage/Game.unity` plays. The moments are Claude's reading of the table above; Claude cannot hear, so the volumes were first set by measured loudness and then corrected by Sergei's ear, see [below](#loudness). All of them are on "Stage", component `DaySounds`, and in its code.
 
 | Moment | Sound |
 |---|---|
@@ -61,6 +61,16 @@ What `Stage/Game.unity` plays. The moments are Claude's reading of the table abo
 - The switch is an icon in the menu: it mutes everything and is remembered, see [main-menu.md](main-menu.md#behaviour).
 - **The game plays cuts, not the downloads.** `Audio/Source~/Sounds.cs` makes `Audio/Cut/`: no silence around a sound, mono, about equally loud. The voice is cut at its own pauses into nine phrases, three for each mood. The whistle gives the way down and one long even note, whose pitch the game bends with the scale. To change a cut, change its seconds there, run the recipe and press Play.
 
+## Loudness
+
+Agreed (Sergei, 2026-12-19, [decision 92](../decisions.md)).
+
+- **Everything is 30% quieter**, the music too: one number, `Loudness` = 0.7 in `SoundSwitch`. The switch in the menu goes between it and 0.
+- **The saw is 15% quieter again:** 0.595 instead of 0.7, in `DaySounds.Saw`. The "Cartoon Smooch" of the pieces coming apart did not change.
+- **The music is 10% louder again:** 0.44 between the orders, 0.176 during the cutting, 0.033 while the scale swings. These three are on "Stage" in the scene; the numbers in the code are only the defaults.
+
+The last two are levels before the 0.7. So against playtest 3 the saw is at about 60% and the music at 77%.
+
 ## Licences
 
 Checked on the sites on 2026-12-18.
@@ -81,5 +91,5 @@ The licence of the music asks for this text where the player can find it, so it 
 ## Open questions
 
 1. Is there music during the cutting, or only in the menu, between orders and in the finale? For now it plays quietly during the cutting and almost disappears while the scale swings.
-2. Are the moments and the volumes in the game scene right?
+2. Are the moments in the game scene right? The volumes are agreed.
 3. Do the previews sound good enough in the game? If not, Sergei downloads the originals.

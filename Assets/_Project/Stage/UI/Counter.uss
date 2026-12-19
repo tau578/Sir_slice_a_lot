@@ -16,7 +16,8 @@
     /* A button does not measure its own letters, and the size is the same in both languages. */
     width: 366px; height: 72px; padding: 0; margin: 0; font-size: 48px;
 }
-.next { top: 95.4%; }
+/* The row under the result stands a little above the edge of the frame: the button, the line of the customers and the tag move together. */
+.next { top: 93.9%; }
 /* The lump is in the scene: ClayLumpButton.cs. It shows the mouse, the press and the focus of the keyboard. */
 .lump, .lump:hover, .lump:active, .lump:focus { background-color: rgba(0, 0, 0, 0); border-width: 0; text-shadow: 0 0 0 rgba(0, 0, 0, 0); }
 .caption { position: absolute; left: 0; right: 0; top: 0; bottom: 0; flex-direction: row; align-items: center; justify-content: center; }
@@ -52,16 +53,16 @@
 .labels { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .share { top: 84.6%; font-size: 46px; }
 /* Two lines of clay letters must fit below the percentages. */
-.result { top: 86.5%; }
+.result { top: 86%; }
 .result .space { width: 12px; }
 /* The customers' line beside the button, in two lines if it is long: Texts.InTwoLines. */
-.verdict { position: absolute; left: 50%; margin-left: -460px; top: 95.2%; font-size: 40px; align-items: center; }
+.verdict { position: absolute; left: 50%; margin-left: -460px; top: 93.7%; font-size: 40px; align-items: center; }
 .verdict-line { flex-direction: row; }
 .verdict .letter { height: 44px; }
 .verdict .glyph { padding: 0 0.5px; }
 .verdict .space { width: 13px; }
 /* The points on a price tag. The tag is 320 wide, its hole is on the left: SM_Hints.fbx. */
-.points-tag { position: absolute; left: 50%; margin-left: 392px; top: 95.4%; width: 320px; height: 72px; font-size: 34px; }
+.points-tag { position: absolute; left: 50%; margin-left: 392px; top: 93.9%; width: 320px; height: 72px; font-size: 34px; }
 .points-tag > .thing { left: 50%; top: 50%; }
 .points-tag > .caption { left: 58px; right: 14px; }
 .points-tag .letter { flex-shrink: 0; }

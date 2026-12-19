@@ -77,6 +77,16 @@ Ten remarks. "Done" means it is in `Game.unity` and Sergei has not seen it yet (
 | 9 | Mouse icons together with the words for cutting and turning, in the main menu too | Done, [decision 84](decisions.md) and 87 |
 | 10 | A better counter of the cuts left | Done, decisions 84 and 87: knives instead of dashes |
 
+## Playtest 3 of the whole game, 2026-12-19
+
+Sergei again, in the editor. The last corrections, all done the same day, [decision 92](decisions.md):
+
+| Remark | Change |
+|---|---|
+| The line, the button and the points under the result touch the edge of the frame | The row is 16 points higher, the percentages 5, see [verdicts.md](art/verdicts.md#on-the-screen) |
+| All sounds 30% quieter | Done, see [sound.md](art/sound.md#loudness) |
+| Then: the cutting 15% quieter again, the music 10% louder | Done. Sergei: "great now" |
+
 ## Results
 
 No names: player 1, player 2.
