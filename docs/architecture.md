@@ -157,7 +157,8 @@ Made only when Sergei asks. It goes into `Build/FairShare/`, which is not in git
 - **`Plugins/WebGL/Page.jslib`** tells the page which language the player has chosen, for the words of the loading screen.
 - **Settings:** Brotli without the fallback, so the server must send `Content-Encoding: br`; the canvas 960×540; no Unity splash screen; quality "PC", because "Mobile" has hard shadows and draws at 80% of the size.
 - **Not in git:** the code optimisation "Runtime Speed" is kept in `Library/`. On another computer set it in the Build Profiles window, or the default "Build Times" is used.
-- The first build, 2026-12-19: 13 minutes, 31 MB to download, no errors or warnings. Of 33 MB unpacked, the meshes are 20.5: the letters 6.9, the figures of the round one 4.6.
+- For itch.io the contents of the folder go into one ZIP with `index.html` at the top, `Build/fair-share-web.zip`, not in git either.
+- The build of 2026-12-19 from the cleaned project: 6 minutes, 29 MB to download, no errors or warnings. The first one, the same day, took 13 minutes and had 31 MB. Of 33 MB unpacked, the meshes are 20.5: the letters 6.9, the figures of the round one 4.6.
 - **Speed**, measured in Chrome on integrated graphics (Intel UHD), in the menu. The time grows with the number of pixels, so it goes to drawing, not to the scripts:
 
 | Picture | First build | Now |

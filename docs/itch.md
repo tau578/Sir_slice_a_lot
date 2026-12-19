@@ -1,6 +1,6 @@
 # The page on itch.io
 
-**Status: a draft, made on 2026-12-18. Nobody but Sergei can see it, and there is no build on it yet.** Sergei asked for the page; everything on it is a **[proposal]** until he has looked at it.
+**Status: a draft, made on 2026-12-18. Nobody but Sergei can see it.** The build for it is ready since 2026-12-19; Sergei uploads it himself, and it is not known here whether it is already there. Sergei asked for the page; everything on it is a **[proposal]** until he has looked at it.
 
 - Page: <https://sergeivoronov.itch.io/fair-share> (opens only for its owner while it is a draft)
 - Editing: <https://itch.io/game/edit/5661981>
@@ -50,7 +50,7 @@ The final pictures are made by [KeyArt.cs](itch/KeyArt.cs): it poses a preview c
 
 ## Before it goes public
 
-1. Upload the build: a ZIP with `index.html` at the top, marked "This file will be played in the browser". Limits: 1,000 files, 200 MB for one file, 500 MB in all ([rules](https://itch.io/docs/creators/html5)).
+1. Upload the build, `Build/fair-share-web.zip`: a ZIP with `index.html` at the top, marked "This file will be played in the browser". Limits: 1,000 files, 200 MB for one file, 500 MB in all ([rules](https://itch.io/docs/creators/html5)).
 2. Try it in the page and in full screen, also without signing in.
 3. Make the screenshots again: they show the look before playtest 1 (decisions 66 to 68), above all the robbers.
 4. If the music is in the build, credit it: "Onion Capers" is CC BY 4.0, see [assets.md](assets.md).

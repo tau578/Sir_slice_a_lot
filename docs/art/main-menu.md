@@ -65,7 +65,7 @@ Agreed (Sergei, 2026-12-19, [decision 93](../decisions.md)): a browser in Russia
 - `Texts.Russian` asks Unity for `Application.systemLanguage`, and in a browser Unity takes it from `navigator.language`. That is the first language in the list of the browser, not the country or the keyboard.
 - Once the player has used the switch in the menu, the choice is remembered and the browser is not asked any more.
 - **Checked in a browser** on 2026-12-19, with a tiny separate build that held only `Texts.cs`, not with the game. The language of the browser was replaced by the page. Russian: `ru`, `ru-RU`, `ru-UA`, `ru-KZ`. English: `en`, `en-US`, `uk-UA`, `be`, `kk-KZ`, `de-DE`, `fr`, `zh-CN`, `sr-RS`. A switch in either direction was still there on the next visit.
-- The loading screen follows the same rule, the remembered choice included: after a switch the game tells the page the language through `Page.jslib`. Seen only with a Russian browser and no remembered choice.
+- The loading screen follows the same rule, the remembered choice included: after a switch the game tells the page the language through `Page.jslib`. Checked in the HTML5 build: after a switch to English the next visit loads with "Shaping the cheese".
 
 ## Settings and credits
 
