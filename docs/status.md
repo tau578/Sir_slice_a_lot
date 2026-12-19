@@ -62,7 +62,7 @@ Updated 2026-12-19. The work is on the branch `main`.
 | What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
 | Sound in `Game.unity`: the volumes, the moments, the music during the cutting, whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | after Sergei listens to the game |
 | The itch.io page: the texts, the tags, the AI disclosure, see [itch.md](itch.md) | after Sergei looks at the draft |
-| The price tag with the points and the size of the small clay letters on the counter (decisions 89 and 90), and where "Again" leads, see [leaderboard.md](art/leaderboard.md#screens) | after Sergei sees it in `Game.unity` |
+| The price tag with the points and the size of the small clay letters on the counter (decisions 89 and 91), and where "Again" leads, see [leaderboard.md](art/leaderboard.md#screens) | after Sergei sees it in `Game.unity` |
 | The clay letters and buttons in the game: the look, the states, the smoothing of edges (decision 86), see [clay-lettering.md](art/clay-lettering.md#in-unity) | after Sergei looks at them in `Game.unity` |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
