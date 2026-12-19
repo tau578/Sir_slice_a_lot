@@ -4,6 +4,7 @@ Newest first. A cancelled decision is not deleted: mark it "cancelled" and link 
 
 | No. | Date | Decision | Why | Who |
 |---|---|---|---|---|
+| 93 | 2026-12-19 | A browser in Russian gets the Russian game, a browser in any other language the English one. The player's own switch in the menu is stronger and is remembered. See [art/main-menu.md](art/main-menu.md#the-language-of-the-browser) | The player should not have to look for the switch | Sergei: the rule for the browser; that the switch is stronger was there before |
 | 92 | 2026-12-19 | Loudness after playtest 3: everything 30% quieter, then the saw 15% quieter again and the music 10% louder. The row under the result stands a little higher, with a gap to the edge of the frame. See [art/sound.md](art/sound.md#loudness) and [art/verdicts.md](art/verdicts.md#on-the-screen) | Sergei, after playing. Then: "great now" | Sergei; the exact height of the row and of the percentages: Claude |
 | 91 | 2026-12-19 | All words on the counter are in clay letters: the second, smaller line under a task or an arrival line, "2 pieces of 3" and the words of the mouse hints too. Flat text stays only on paper, on the boards and on the second buttons. See [art/clay-lettering.md](art/clay-lettering.md#the-same-in-all-three) | Sergei: these lines looked left over in the old stand-in font | Sergei: the letters; the sizes: Claude's proposal |
 | 90 | 2026-12-19 | All work happens on `main`. `swipe-cut` was merged into it by fast-forward and is no longer used | One branch is enough until the end of the project | Sergei |

@@ -82,5 +82,6 @@ Updated 2026-12-19. The work is on the branch `main`.
 - The step of 5 percentage points in the points formula is to be tuned in playtests, see [leaderboard.md](art/leaderboard.md#points).
 - No HTML5 build has been made, so the download size is unknown.
 - Rubik and its Cyrillic have been seen only in the editor, not in a browser.
+- The choice of the language by the browser works in a small separate build, see [main-menu.md](art/main-menu.md#the-language-of-the-browser); the game itself has not been run in a browser.
 - The sound has not been tried in a browser. In the editor Sergei has listened to it and set the loudness.
 - There is no loading screen: it comes with the first HTML5 build, see [main-menu.md](art/main-menu.md#in-unity).

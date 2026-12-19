@@ -27,7 +27,7 @@ Each picture shows Russian on the left and English on the right. The stall, the 
 4. **After the cut.** The word falls into two parts where the player cut it. The twins pull the parts to themselves, one is pleased, the other looks at his brother's share. No text judges the cut (Sergei, 2026-12-18): the faces are enough. Then order 1 begins by itself.
 5. The trial cut is not scored and does not go into the table.
 6. The first swipe also lets the browser play sound: browsers keep a page silent until the player does something.
-7. The language is taken from the browser the first time and remembered after a switch. The title changes with the language.
+7. The language is taken from the browser and remembered after a switch, see [below](#the-language-of-the-browser). The title changes with the language.
 
 ## On the screen
 
@@ -56,6 +56,15 @@ Sizes, letters and the safe area follow [ui.md](ui.md). The link opens the board
 - **[proposal]** The dashes that show where to cut are cream, as in the mock-up; the line of the player's own swipe stays dark, as in the orders.
 - **[proposal]** The twins stand a little lower than in the mock-up, or the sausages of the timber shop would hang over their foreheads.
 - The loading screen is not made: it belongs to the web page around the game, so it comes with the first HTML5 build.
+
+## The language of the browser
+
+Agreed (Sergei, 2026-12-19, [decision 93](../decisions.md)): a browser in Russian gets the Russian game, any other the English one.
+
+- `Texts.Russian` asks Unity for `Application.systemLanguage`, and in a browser Unity takes it from `navigator.language`. That is the first language in the list of the browser, not the country or the keyboard.
+- Once the player has used the switch in the menu, the choice is remembered and the browser is not asked any more.
+- **Checked in a browser** on 2026-12-19, with a tiny separate build that held only `Texts.cs`, not with the game. The language of the browser was replaced by the page. Russian: `ru`, `ru-RU`, `ru-UA`, `ru-KZ`. English: `en`, `en-US`, `uk-UA`, `be`, `kk-KZ`, `de-DE`, `fr`, `zh-CN`, `sr-RS`. A switch in either direction was still there on the next visit.
+- The loading screen belongs to the web page, so its words will have to follow the same rule, the remembered choice included.
 
 ## Settings and credits
 
