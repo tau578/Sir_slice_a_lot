@@ -53,8 +53,8 @@ namespace SliceALot.Stage
             _below = new ClayLump(root.Q<Label>("below"));
             _cutHint = new ClayLump(root.Q<Label>("hint-cut"));
             _turnHint = new ClayLump(root.Q<Label>("hint-turn"));
-            _accuracy = new ClayLump(root.Q<Label>("accuracy"));
-            _exact = new ClayLump(root.Q<Label>("exact"));
+            _accuracy = new ClayLump(root.Q("accuracy"));
+            _exact = new ClayLump(root.Q("exact"));
             _verdict = new ClayLump(root.Q<Label>("verdict"));
             _lumps = new[] { _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict };
             _nextButton = root.Q<Button>("next");
@@ -71,8 +71,8 @@ namespace SliceALot.Stage
             }
             for (int i = 0; i < MostPeople; i++)
             {
-                _shares[i] = new ClayLine(Make(labels, "line", "share"), 9);
-                _results[i] = new ClayLine(Make(labels, "line", "result"), 9);
+                _shares[i] = new ClayLine(Make(labels, "line", "share", "clay"), 9);
+                _results[i] = new ClayLine(Make(labels, "line", "result", "clay"), 9);
             }
             _nextButton.clicked += OnNext;
             Texts.Changed += SayAgain;

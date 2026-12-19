@@ -29,11 +29,9 @@
             <ui:Label name="receipt-bye" class="at bye" picking-mode="Ignore" />
             <ui:Label name="stamp" class="at stamp" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:Button name="again" class="again blank">
-            <ui:VisualElement class="ring" picking-mode="Ignore" />
+        <ui:Button name="again" class="again lump blank">
+            <ui:VisualElement name="caption" class="caption clay" picking-mode="Ignore" />
         </ui:Button>
-        <ui:Button name="to-menu" class="again quiet blank">
-            <ui:VisualElement class="ring" picking-mode="Ignore" />
-        </ui:Button>
+        <ui:Button name="to-menu" class="again quiet lump blank" />
     </ui:VisualElement>
 </ui:UXML>

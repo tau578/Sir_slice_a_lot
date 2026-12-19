@@ -4,6 +4,7 @@ The row is added in the same change as the file itself. An asset without a licen
 
 | Asset | Path | Source or tool | Licence | What we changed | Suitable for other projects |
 |---|---|---|---|---|---|
+| Clay letters, the lump of the buttons, the focus string | `Assets/_Project/Stage/Meshes/SM_Letters.fbx` | Made by a script, `Stage/Source~/sculpt_letters.py`, in Blender 5.2 from the outlines of Rubik Black | Our own, the outlines under [SIL OFL 1.1](https://openfontlicense.org/) | — | no |
 | Dash of the knife trail | `Assets/_Project/Materials/Dash.png` | Made by a script: a white 64×4 strip, 60% opaque | Our own | — | no |
 | Twin, the first customer | `Assets/_Project/ClayTwins/SM_Twin.fbx` | Modelled from code in Blender: `ClayTwins/Source~/sculpt_twin.py` | Our own | — | not decided |
 | Parts for the motion test: the twin's torso, hands, mouths and eyelids, the Sir's gloves, knife, clay scale | `Assets/_Project/TwinsMotion/SM_TwinsMotion.fbx` | Modelled from code in Blender: `TwinsMotion/Source~/sculpt_motion.py` | Our own | — | not decided |

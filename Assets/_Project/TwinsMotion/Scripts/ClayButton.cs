@@ -6,15 +6,24 @@ namespace SliceALot.TwinsMotion
     public sealed class ClayButton
     {
         readonly Button _root;
+        readonly VisualElement _caption;
         int _in = ClayLine.Never, _out = ClayLine.Never;
 
-        public ClayButton(Button root) => _root = root;
+        public ClayButton(Button root) => (_root, _caption) = (root, root.Q("caption"));
 
-        public string Text { set => _root.text = value; }
+        /// <summary>The words of a button with a caption are modelled letter by letter.</summary>
+        public string Text
+        {
+            set
+            {
+                if (_caption == null) _root.text = value;
+                else ClayLine.Spell(_caption, value);
+            }
+        }
 
         public void Show(string text, int at)
         {
-            _root.text = text;
+            Text = text;
             (_in, _out) = (at, ClayLine.Never);
         }
 

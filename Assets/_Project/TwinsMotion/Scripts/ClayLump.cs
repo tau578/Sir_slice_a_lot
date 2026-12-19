@@ -3,24 +3,31 @@ using UnityEngine.UIElements;
 
 namespace SliceALot.TwinsMotion
 {
-    /// <summary>Small words that come and go as one piece.</summary>
+    /// <summary>Words that come and go as one piece: a label, or an element that gets its letters one by one.</summary>
     public sealed class ClayLump
     {
-        readonly Label _root;
+        readonly VisualElement _root;
         readonly bool _flows;
         int _in = ClayLine.Never, _out = ClayLine.Never;
 
-        public ClayLump(Label root, bool flows = false)
+        public ClayLump(VisualElement root, bool flows = false)
         {
             (_root, _flows) = (root, flows);
             if (!flows) ClayPose.KeepCentred(root);
         }
 
-        public string Text { set => _root.text = value; }
+        public string Text
+        {
+            set
+            {
+                if (_root is Label label) label.text = value;
+                else ClayLine.Spell(_root, value);
+            }
+        }
 
         public void Show(string text, int at)
         {
-            _root.text = text;
+            Text = text;
             (_in, _out) = (at, ClayLine.Never);
         }
 

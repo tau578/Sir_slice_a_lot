@@ -91,7 +91,10 @@ The same in all four palettes:
 | Small text, text on the button | `#F8EBCB` |
 | Button | `#C93A26` |
 | Button, hover / pressed | `#D8452E` / `#A12C1B` |
-| Button, dark rim / shadow of its letters | `#4A120A` / `#6E170C` |
+| Button, dark rim / shadow of its letters | `#4A120A` / `#6E170C`, not used since the buttons are modelled |
+| Second button, hover / pressed | `#6B3A2A`, `#7D4733` / `#4E281C` |
+
+On the modelled letters and buttons these are the colours on the screen, roughly; the clay itself has other numbers, see [clay-lettering.md](clay-lettering.md#in-unity). The contrast below was measured on the flat letters and not again on the clay ones.
 
 Contrast, measured on the rendered mock-ups against the average colour behind the text. The aim is 4.5 for small text and 3 for large letters.
 

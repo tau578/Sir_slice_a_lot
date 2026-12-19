@@ -6,7 +6,7 @@ Updated 2026-12-19.
 
 ## Done
 
-- **Six of the ten remarks of playtest 2 are in `Game.unity`** (2026-12-19): the pose of the leftmost musketeer, kitchen scales for the pairs, the mouse's line about the Moon, "Main menu" on the receipt, the language as a button, the formula of the accuracy. The other four are being discussed or drawn, see [playtests.md](playtests.md#playtest-2-of-the-whole-game-2026-12-19). A script played a whole game in Russian and one in English, "Again", and the way from the receipt to the menu and into a second game; no errors in the console. The accuracy was looked at on result screens and on the receipt in both languages. 139 tests passed.
+- **Seven of the ten remarks of playtest 2 are in `Game.unity`** (2026-12-19): the pose of the leftmost musketeer, kitchen scales for the pairs, the mouse's line about the Moon, "Main menu" on the receipt, the language as a button, the formula of the accuracy, the clay letters and buttons. The other three are agreed in mock-ups, see [playtests.md](playtests.md#playtest-2-of-the-whole-game-2026-12-19). A script played a whole game in Russian and one in English, "Again", and the way from the receipt to the menu and into a second game; no errors in the console. The accuracy was looked at on result screens and on the receipt in both languages. 139 tests passed.
 - **The new look of the round customer is chosen in mock-ups** (2026-12-19): gangly, with four buttons, see [neverhood.md](art/neverhood.md#how-he-looks). Not in the game yet: the lump is harder to divide than the present one, and the size of the four figures in the game's frame is not checked.
 - **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the nine orders, the sawing hand, the scales, the reactions, the customers' lines, the gifts, the Moon and, at first, a list of errors. A script played it with simulated mouse events while there were still ten orders: all of them and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures before playtest 1](art/game-1-orders.jpg). The customers other than the twins are first drafts.
 - **The main menu, the receipt, the points, the Wall of Fame and the four palettes are in `Game.unity`** (2026-12-19), see [main-menu.md](art/main-menu.md#in-unity) and [leaderboard.md](art/leaderboard.md#in-unity). A script played a whole game from the first cut through the title to "Again", the board with and without games, a record, a level cut of the title, both languages; no errors in the console. Sergei played it in playtest 2.
@@ -27,8 +27,8 @@ Updated 2026-12-19.
 - A tribute to The Neverhood is agreed as the new order 7: the round customer asks to be cut in four, see [neverhood.md](art/neverhood.md). The couple and the dragon with three heads swapped places. The code has the new row and his shape since 2026-12-18, see [design.md](design.md#what-is-cut). Order 7 has been played only by a script, in `Game.unity` and in `Progression.unity`.
 - The final screen and the points formula are agreed in mock-ups, see [leaderboard.md](art/leaderboard.md). Both are in `Game.unity`.
 - The customers' lines about the result are agreed, in steps of 10% of error, see [verdicts.md](art/verdicts.md). They are in `Game.unity`.
-- **The result label is in `Game.unity`**: a big "96,7 % точно" / "96.7% fair" in the centre instead of "Off by 3.3%", and all the words are in Rubik, see [ui.md](art/ui.md#the-result-label). A script looked at the results of orders 1, 2, 4, 6, 7, 8 and 9, at six tasks and at "Not enough for everyone", in both languages between them; no errors in the console. The clay effect on the letters is still missing.
-- The letters and the buttons modelled from clay are agreed in mock-ups, variant A, "puffy", see [clay-lettering.md](art/clay-lettering.md). They are not in `Game.unity` yet.
+- **The result label is in `Game.unity`**: a big "96,7 % точно" / "96.7% fair" in the centre instead of "Off by 3.3%", and all the words are in Rubik, see [ui.md](art/ui.md#the-result-label). A script looked at the results of orders 1, 2, 4, 6, 7, 8 and 9, at six tasks and at "Not enough for everyone", in both languages between them; no errors in the console.
+- **The letters and the buttons modelled from clay are in `Game.unity`** (2026-12-19), variant A, "puffy", see [clay-lettering.md](art/clay-lettering.md#in-unity) and the [picture](art/ui-clay-6-unity.jpg). A script played the menu, the board, orders 1, 4, 6, 8 and 9, the Moon, the receipt and the way back to the menu, orders 1 and 8 in English (order 9 before the last change of the colours and shapes), and the states of the button; no errors in the console. Sergei has not seen it in the game yet.
 - The knives for the cuts left, the mouse hints and the mouse in the main menu are agreed in mock-ups, see [hints-and-cuts.md](art/hints-and-cuts.md). They are not in `Game.unity` yet.
 - The animation is agreed in moving mock-ups with the twins as the example, see [animation.md](art/animation.md). What is still to be drawn is in its list for production.
 - A test scene of this motion: order 1 with the twins, `Assets/_Project/TwinsMotion/TwinsMotion.unity`, see [animation.md](art/animation.md#the-test-scene-in-unity). The cheese moves smoothly until the cut, the pieces and the rest in 12 steps per second. Sergei keeps it this way. The cut is new: first the line, then a hand that saws along it and turns with it, see [the cut](art/animation.md#the-cut). Sergei chose it in a mock-up and has not played it in Unity yet. The two grey scenes do not have this motion.
@@ -39,7 +39,7 @@ Updated 2026-12-19.
 
 ## Next
 
-1. Sergei looks at the six changes after playtest 2 and settles the other four remarks. Then, in the order he chooses: the transition between customers, better models of the customers.
+1. Sergei looks at the seven changes after playtest 2. The other three remarks, agreed in mock-ups, go into the game. Then, in the order he chooses: the transition between customers, better models of the customers.
 2. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
 3. Sergei looks at [the frame in Unity](art.md#the-frame-in-unity) next to the mock-up and says what is wrong. The grey scenes stay grey until he says otherwise.
 4. Sergei decides on the shares, the number of cuts and the items that do not work.
@@ -61,13 +61,14 @@ Updated 2026-12-19.
 | Sound in `Game.unity`: the volumes, the moments, the music during the cutting, whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | after Sergei listens to the game |
 | The itch.io page: the texts, the tags, the AI disclosure, see [itch.md](itch.md) | after Sergei looks at the draft |
 | The place of the bit of receipt next to the customers' line, and where "Again" leads, see [leaderboard.md](art/leaderboard.md#screens) | after Sergei sees it in `Game.unity` |
+| The clay letters and buttons in the game: the look, the states, the smoothing of edges (decision 86), see [clay-lettering.md](art/clay-lettering.md#in-unity) | after Sergei looks at them in `Game.unity` |
 | The makeweight | after the playtest |
 | Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
 | Git LFS for models and textures | before the first large asset |
 
 ## Not verified
 
-- The new buttons on the receipt and in the menu were pressed by a script, not with a real mouse. Pairs with kitchen scales were looked at only in the Blue palette.
+- The buttons, now modelled from clay, were pressed by a script, not with a real mouse; hover and pressed were shown by sent events. Pairs with kitchen scales were looked at only in the Blue palette.
 - `Game.unity`: how long a frame takes, a browser, a window that is not 16:9. The title takes about 1 s to build in the editor, at the start and at the first switch of the language. The orders in Plum and Quiet have not been looked at. Sergei has played it without the menu at full speed and had no remarks about the pace.
 - One scripted run of `Game.unity` got no answer to the mouse at all: none of its strokes marked a line. It came right after a full test run; five later runs, one of them after a full test run again, were fine. The cause is not found. If the knife ever does not answer to a person, start here.
 - Nobody but Sergei has played yet: we do not know what feels good or fair.

@@ -36,7 +36,7 @@ namespace SliceALot.Stage
             _language = root.Q<Button>("language");
             _sound = root.Q<Button>("sound");
             _palette = root.Q<Button>("palette");
-            _hint = new ClayLump(root.Q<Label>("start"));
+            _hint = new ClayLump(root.Q("start"));
             _title = root.Q<Label>("board-title");
             _rows = root.Q("board-rows");
             _empty = root.Q<Label>("board-empty");

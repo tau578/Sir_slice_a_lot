@@ -1,32 +1,30 @@
-/* Over Lettering.uss. Sizes are for 1920 x 1080, see docs/art/ui.md. Rubik is agreed there; the clay effect on the letters is still missing. */
+/* Over Lettering.uss. Sizes are for 1920 x 1080, see docs/art/ui.md. Rubik is agreed there; the big letters and the buttons are clay things in the scene, put there by ClayType.cs where this page has them. */
 .screen { -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); }
 /* The files are the weights: a bold style would thicken them once more. */
 .glyph, .next, .label { -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); -unity-font-style: normal; }
 .small { -unity-font-style: normal; }
-/* The result label stands over the sky and the customers, so it has an outline. */
-.label {
-    position: absolute; left: 50%; margin: 0; padding: 0; white-space: nowrap; -unity-text-align: middle-center;
-    -unity-text-outline-color: rgb(42, 26, 36); text-shadow: 4px 10px 8px rgba(26, 13, 22, 0.6);
-}
-.accuracy { top: 53%; font-size: 186px; -unity-text-outline-width: 10px; }
-.exact { top: 66.1%; font-size: 96px; -unity-text-outline-width: 8px; }
+/* The letters are laid out here and modelled in the scene. */
+.clay .glyph, .clay .ball { visibility: hidden; }
+.clay .glyph { padding: 0 1.5px; }
+.label .glyph { padding: 0 3px; }
+/* The result label stands over the sky and the customers, so there it has a dark plate behind it. */
+.label { position: absolute; left: 50%; flex-direction: row; }
+.accuracy { top: 53%; font-size: 186px; }
+.label .space { width: 45px; }
+.exact { top: 66.1%; font-size: 96px; }
 /* The agreed colours, the same in all four palettes: docs/art/palette.md, "Letters and the button". */
 .small { color: rgb(248, 235, 203); }
 .dash-part { background-color: rgb(243, 223, 180); }
 .next, .again {
-    color: rgb(248, 235, 203); background-color: rgb(201, 58, 38); text-shadow: 0 3px 0 rgb(110, 23, 12);
-    border-color: rgb(74, 18, 10); border-width: 2px 4px 7px 4px;
-    /* A button with something inside does not measure its own text, and the size is the same in both languages. */
-    width: 400px; height: 76px; padding: 0;
+    /* A button does not measure its own letters, and the size is the same in both languages. */
+    width: 366px; height: 72px; padding: 0; margin: 0; font-size: 48px;
 }
-.next { top: 95.2%; width: 366px; height: 69px; font-size: 42px; }
-.next:hover, .again:hover { background-color: rgb(216, 69, 46); }
-.next:active, .again:active { background-color: rgb(161, 44, 27); }
-.next.blank { text-shadow: 0 0 0 rgba(0, 0, 0, 0); }
-/* The outline for the keyboard. A mouse click also gives the focus, but then the pointer is over the button. */
-.ring { position: absolute; left: -13px; right: -13px; top: -9px; bottom: -14px; border-width: 5px; border-color: rgb(243, 223, 180); border-radius: 50px; display: none; }
-Button:focus > .ring { display: flex; }
-Button:hover > .ring, .blank > .ring { display: none; }
+.next { top: 95.4%; }
+/* The lump is in the scene: ClayLumpButton.cs. It shows the mouse, the press and the focus of the keyboard. */
+.lump, .lump:hover, .lump:active, .lump:focus { background-color: rgba(0, 0, 0, 0); border-width: 0; text-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+.caption { position: absolute; left: 0; right: 0; top: 0; bottom: 0; flex-direction: row; align-items: center; justify-content: center; }
+.caption .glyph { padding: 0 0.5px; }
+.caption .space { width: 14px; }
 .row { position: absolute; left: 0; right: 0; top: 92%; translate: 0 -50%; flex-direction: row; align-items: center; justify-content: center; }
 .task-flow { position: relative; top: 0; }
 .dashes { flex-direction: row; margin-left: 34px; }

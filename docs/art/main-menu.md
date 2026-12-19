@@ -52,7 +52,7 @@ Sizes, letters and the safe area follow [ui.md](ui.md). The link opens the board
 - A click on a link does not start a swipe, and the links go away while the knife works.
 - The language, the sound and the palette are remembered in the browser.
 - "Again" on the receipt starts order 1; "Main menu" below it comes back here, with the title whole again, at dawn and with new shapes for the next game (Sergei, 2026-12-19).
-- The language switch was a plain word like "Wall of Fame". It worked, but in playtest 2 Sergei asked for such a button, so now it has an outline.
+- The language switch was a plain word like "Wall of Fame". It worked, but in playtest 2 Sergei asked for such a button, so now it is a small dark lump of clay, like "Wall of Fame", see [clay-lettering.md](clay-lettering.md).
 - **[proposal]** The dashes that show where to cut are cream, as in the mock-up; the line of the player's own swipe stays dark, as in the orders.
 - **[proposal]** The twins stand a little lower than in the mock-up, or the sausages of the timber shop would hang over their foreheads.
 - The loading screen is not made: it belongs to the web page around the game, so it comes with the first HTML5 build.

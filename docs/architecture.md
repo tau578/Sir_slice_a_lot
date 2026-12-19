@@ -147,7 +147,8 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 | `CustomerGroup`, `Customer` | Who comes with an order. A customer has two places, at the item and behind the scale, a size, a neck and a stance for the hands that do not reach the counter; the pose itself is put on by `TwinPuppet` |
 | `Stances` | The idle poses of the back row: hands on hips, crossed arms |
 | `ClayDial` | A kitchen scale: the body, the plate that sinks, the needle |
-| `CounterText` | All the words on the counter, the result label in the centre and the bit of receipt, from `UI/Counter.uxml`; the colours and sizes are in `UI/Counter.uss`. The buttons have a fixed size, because a button with the focus ring inside does not measure its own text |
+| `CounterText` | All the words on the counter, the result label in the centre and the bit of receipt, from `UI/Counter.uxml`; the colours and sizes are in `UI/Counter.uss`. The buttons have a fixed size, because a button does not measure the letters inside it |
+| `ClayType`, `ClayLumpButton` | The big words and the buttons as clay meshes: a mesh from `SM_Letters.fbx` where the page has a letter or a button, the colour, thickness and focus string of a button. See [art/clay-lettering.md](art/clay-lettering.md#in-unity) |
 | `DaySounds` | Everything that can be heard: the music and its level, twelve voices for short sounds, the whistle of the scale. `Day` tells it what happens. The clips and the main volumes are on "Stage" |
 | `Shelves` | The gifts of the customers who have left; the garlic and sausages that hide the six kings |
 | `TimeOfDay` | Morning, day, evening, night: the light, the sky and copies of the materials, so that the assets do not change |
@@ -155,6 +156,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 - **The sounds are cut by a third recipe,** `Audio/Source~/Sounds.cs`; `Game.cs` takes them from `Audio/Cut/`. `DaySounds.Heard` tells what has been played, for checks.
 - **Three recipes, all replace what they make.** `Source~/Papers.cs` makes the receipt, the slips, the boards and the dawn sky. `Source~/Models.cs` sculpts the customers, the gifts and the kitchen scale into `Stage/Meshes/` (about 20 s, or one group with `Models.Only`). `Source~/Game.cs` builds the scene from `TwinsMotion.unity`, `ReferenceFrame.unity` and those meshes. So run the recipes of those two scenes first if they change, then `Game.Build`. The commands are at the top of the files.
+- The letters and the lump of the buttons come from Blender: the command is at the top of `Source~/sculpt_letters.py`. Run `Game.Build` after it.
 - Coordinates are the ones of the mock-ups; `Film.Place` converts them.
 - The eyes, brows, mouths, hands and sleeves of every customer are the twins' ones, recoloured. `Game.cs` says where they sit on each head.
 - The pupils of the round one are separate objects: the mesh of the lump is too coarse for them. Each is a child of the piece that has the front of the eye.

@@ -150,6 +150,8 @@ public static class Game
                 ("scaleHands", hands), ("dials", dials), ("cuttingBoard", cuttingBoard), ("threads", threads), ("crumbs", crumbs),
                 ("cheeseRind", rind), ("cheeseFlesh", flesh), ("clay", item), ("gold", gold), ("counterShadow", shade), ("pupil", Pupil(stage)));
 
+            ClayLetters(stage, camera, time, document, menuText, final);
+
             // A scene cannot be saved over an open one.
             if (replaces) EditorSceneManager.CloseScene(opened, true);
             if (!EditorSceneManager.SaveScene(_scene, ScenePath)) throw new Exception("The scene was not saved");
@@ -161,6 +163,28 @@ public static class Game
         }
         AssetDatabase.SaveAssets();
         return "Built " + ScenePath;
+    }
+
+    // The big words and the buttons: docs/art/clay-lettering.md. The model comes from Source~/sculpt_letters.py.
+    static void ClayLetters(Transform stage, Camera camera, TimeOfDay time, UIDocument counter, MenuText menu, FinalScreen final)
+    {
+        const string model = Meshes + "SM_Letters.fbx";
+        var importer = (ModelImporter)AssetImporter.GetAtPath(model);
+        // The lump of a button is stretched to its width and changes colour, so the game reads it.
+        if (!importer.isReadable || importer.materialImportMode != ModelImporterMaterialImportMode.None || importer.animationType != ModelImporterAnimationType.None)
+        {
+            importer.isReadable = true;
+            importer.materialImportMode = ModelImporterMaterialImportMode.None;
+            importer.animationType = ModelImporterAnimationType.None;
+            importer.SaveAndReimport();
+        }
+        Material clay = Saved("StageLetters", () => new Material(_clay));
+        clay.CopyPropertiesFromMaterial(_clay);
+        clay.SetFloat("_ClayScale", 1.6f);
+        EditorUtility.SetDirty(clay);
+        Set(New("Clay Type", stage).gameObject.AddComponent<ClayType>(), ("view", camera), ("time", time), ("clay", clay),
+            ("meshes", AssetDatabase.LoadAllAssetsAtPath(model).OfType<Mesh>().OrderBy(m => m.name, StringComparer.Ordinal).ToArray()),
+            ("pages", new[] { counter, menu.GetComponent<UIDocument>(), final.GetComponent<UIDocument>() }));
     }
 
     // ---------- the shop ----------

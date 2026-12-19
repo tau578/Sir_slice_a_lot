@@ -2,7 +2,8 @@
 /* The places are those of the mock-ups, 1280 x 720, times 1.5. The middle 16:9 of the window, as the camera sees it. */
 .picture { position: absolute; left: 50%; top: 0; width: 1920px; height: 1080px; translate: -50% 0; }
 .picture Label { margin: 0; padding: 0; white-space: nowrap; }
-.start { left: 960px; top: 1002px; font-size: 60px; translate: -50% -50%; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); -unity-font-style: normal; }
+.start { position: absolute; left: 960px; top: 1002px; flex-direction: row; font-size: 50px; translate: -50% -50%; }
+.start .space { width: 15px; }
 .links { position: absolute; left: 0; top: 972px; width: 1920px; height: 60px; }
 .link {
     position: absolute; top: 0; height: 60px; margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); color: rgb(248, 235, 203);
@@ -11,7 +12,7 @@
 .link:hover { color: rgb(255, 255, 255); translate: 0 -2px; }
 .link:active { translate: 0 2px; }
 .link:focus { border-width: 0; }
-.board-link { left: 240px; }
+.picture .board-link { left: 207px; width: 290px; }
 .picture .menu-language { left: 1368px; width: 172px; }
 .icon { width: 60px; }
 .sound { left: 1569px; padding: 9px; }
@@ -28,13 +29,11 @@
 .none > .cell-3 { font-size: 42px; color: rgb(174, 184, 214); }
 .board-empty { position: absolute; left: 0; right: 0; top: 561px; translate: 0 -50%; -unity-text-align: middle-center; font-size: 39px; }
 #back { left: 960px; }
-.picture .again { position: absolute; top: 1003px; translate: -50% -50%; margin: 0; width: 324px; height: 75px; font-size: 42px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); -unity-font-style: normal; }
+.picture .again { position: absolute; top: 1003px; translate: -50% -50%; margin: 0; width: 330px; height: 72px; font-size: 48px; }
 .picture .again:active { translate: -50% -44%; }
-/* A button that is not the main one: an outline, so that it does not look like a caption. One red button per screen: docs/art/ui.md. */
+/* A button that is not the main one: a smaller dark lump with flat letters. One red button per screen: docs/art/ui.md. */
 .picture .quiet {
-    color: rgb(248, 235, 203); background-color: rgba(58, 24, 16, 0.55); border-color: rgb(243, 223, 180); border-width: 3px; border-radius: 30px; text-shadow: 0 0 0 rgba(0, 0, 0, 0);
-    padding: 0; font-size: 31px; -unity-text-align: middle-center; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); -unity-font-style: normal;
+    color: rgb(248, 235, 203); text-shadow: 0 0 0 rgba(0, 0, 0, 0); padding: 0;
+    font-size: 33px; -unity-text-align: middle-center; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); -unity-font-style: normal;
 }
-.picture .quiet:hover { color: rgb(255, 255, 255); border-color: rgb(255, 255, 255); background-color: rgba(58, 24, 16, 0.85); }
-.picture .quiet:active { background-color: rgb(58, 24, 16); }
-.picture .quiet:focus { border-width: 3px; }
+.picture .quiet:hover { color: rgb(255, 255, 255); }

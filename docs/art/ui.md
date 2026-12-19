@@ -34,7 +34,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 
 ## The result label
 
-Agreed (Sergei, 2026-12-19): [Russian](result-1-centre-ru.jpg), [English](result-1-centre-en.jpg). It replaces "Мимо на 3,3 %" / "Off by 3.3%" of the first approved screens. In `Game.unity` since 2026-12-19, without the clay effect on the letters.
+Agreed (Sergei, 2026-12-19): [Russian](result-1-centre-ru.jpg), [English](result-1-centre-en.jpg). It replaces "Мимо на 3,3 %" / "Off by 3.3%" of the first approved screens. In `Game.unity` since 2026-12-19, modelled from clay.
 
 - It shows `max(0, 100 − 2E)` in percent, where `E` is the error from [design.md](../design.md) (Sergei, 2026-12-19, [decision 82](../decisions.md)). What one customer is missing another has too much of, and both count: an error of 3.3% is "93,4 % точно" / "93.4% fair". Until then it was `100 − E`, and the pictures on this page and on the others still show those numbers.
 - Two lines in the centre of the screen: the number at size 124, the word at size 64 below it. At a height of 720 their middles are at 382 and 476. It stays until the player presses the button.
@@ -74,9 +74,9 @@ Line 7, measured in Rubik Black in a browser: at size 40 the Russian line is 896
 Taken from the approved mock-ups. Sizes are given for a window height of 720.
 
 - **One family, two voices.** Rubik Black with the clay effect for what the game says out loud: tasks, percentages, titles. Rubik Medium (500) without the effect for small explanations: hints, the customers' line about the result, notes; 500-700 in tables.
-- **Sizes.** The result label 124 and 64, task 44, percentages 48 for two pieces and 30 for six, the shares owed 31, button 28, small text 22. Nothing is smaller than 18. The clay effect is not used below 30: it eats the letters. Button letters have only a hard shadow.
+- **Sizes.** The result label 124 and 64, task 44, percentages 48 for two pieces and 30 for six, the shares owed 31, button 32, small text 22. Nothing is smaller than 18. The letters are not modelled from clay below 30: the clay eats them. The letters of the main button are, at 32, see [clay-lettering.md](clay-lettering.md).
 - **Colours** (Sergei, 2026-12-19): cream letters and one red button, the same in all four palettes; the values, the button states and the contrast are in [palette.md](palette.md#letters-and-the-button). The pictures here are older and show the first colours. Letters go only on the counter, never on the sky, which changes from pale to dark; the [result label](#the-result-label) is the one exception and has a dark outline for it.
-- **One main button per screen**, a red lump of clay: [normal, hover, pressed, keyboard focus](ui-3-button.jpg). Hover is lighter; pressed is darker, smaller and 3 lower; focus is a cream outline. Other actions are plain small text, except two that are [quiet buttons](../decisions.md) since playtest 2 (decision 81): the language in the main menu and "Main menu" on the receipt. A quiet button has a cream outline on a darker counter and Rubik Medium, size 21; the class is `quiet` in `Menu.uss`.
+- **One main button per screen**, a red lump of clay: [normal, hover, pressed, keyboard focus](ui-3-button.jpg). Hover is lighter; pressed is darker, smaller and 3 lower; focus is a cream string around it. The other actions with words are smaller dark lumps with flat letters, Rubik Medium, size 22: the language and "Wall of Fame" in the main menu, "Main menu" on the receipt; the class is `quiet` in `Menu.uss`. Sound and palette are icons. See [clay-lettering.md](clay-lettering.md).
 - **Text.** Customers' lines may have full stops. Buttons, hints and notes have none. No exclamation marks.
 - **Numbers.** One decimal: `46,7 %` in Russian with a no-break space, `46.7%` in English.
 
@@ -94,20 +94,18 @@ Taken from the approved mock-ups. Sizes are given for a window height of 720.
 
 ## What is hard in UI Toolkit
 
-Checked against the API reference shipped with the 6000.3.11f1 editor, not tried in a build. What `Game.unity` does now is in the last three rows.
+Checked against the API reference shipped with the 6000.3.11f1 editor, not tried in a build. The clay letters and buttons of `Game.unity` are not in UI Toolkit but in the scene: [clay-lettering.md](clay-lettering.md#in-unity).
 
 | In the mock-up | In UI Toolkit |
 |---|---|
-| Clay letters (an SVG filter: displaced edge, highlight, shadow) | No SVG filters. `filter` with a custom function or `-unity-material` could carry a clay shader. **[not verified]** in a browser. Simple fallback: plain Rubik Black with `text-shadow` |
-| Clay button | A nine-slice picture. Not a USS border |
+| Clay letters (an SVG filter: displaced edge, highlight, shadow) | No SVG filters. `filter` with a custom function or `-unity-material` could carry a clay shader. **[not verified]** in a browser. Simple fallback: plain Rubik Black with `text-shadow`. Not used: the letters are meshes in the scene |
+| Clay button | A nine-slice picture. Not a USS border. Not used: the lump is a mesh in the scene |
 | Dashes | Small pictures next to the label |
 | Percentages and shares under the customers | Position from the scene through `RuntimePanelUtils.CameraTransformWorldToPanel`, as `ProgressionHud` already does |
 | Long strings | `-unity-text-auto-size` with a minimum of 30 for tasks. `CounterText` instead counts the letters: 0.66 of the size for one letter of Rubik Black |
 | Rubik | Three separate files for the weights 500, 600 and 900, in `Assets/_Project/Fonts/`. Not the variable font: loading it crashed the editor. The style stays `normal`: `bold` would thicken the letters once more |
-| The outline of the result label | `-unity-text-outline` on a whole word. On separate letters the outline of one would cover the next |
 | Words centred on a point, after the language changes | `translate: -50%` is not applied again when only the size of the element changes. `ClayPose.KeepCentred` sets it again |
 
 ## Still open
 
-- The clay effect on the letters: in `Game.unity` they are plain Rubik, see the table above. Letters and buttons with real volume are agreed from mock-ups, variant A: [clay-lettering.md](clay-lettering.md).
 - How letters appear and leave: "UI motion" in [animation.md](animation.md#topics).

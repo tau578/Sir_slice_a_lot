@@ -27,17 +27,24 @@ namespace SliceALot.TwinsMotion
         /// <param name="at">The step on which the first letters land.</param>
         public void Write(string text, int at)
         {
-            _root.Clear();
             _letters.Clear();
+            Spell(_root, text, _letters);
+            (_in, _out) = (at, Never);
+        }
+
+        /// <summary>Puts every letter into an element of its own, side by side.</summary>
+        /// <param name="letters">Gets the letters without the spaces, if given.</param>
+        public static void Spell(VisualElement root, string text, List<VisualElement> letters = null)
+        {
+            root.Clear();
             foreach (char c in text)
             {
-                VisualElement letter = Add(_root, new VisualElement(), "letter");
+                VisualElement letter = Add(root, new VisualElement(), "letter");
                 Add(letter, new Label(c.ToString()), "glyph");
-                Add(letter, new VisualElement(), "ball");
+                Add(letter, new VisualElement(), "ball").style.opacity = 0f;
                 if (char.IsWhiteSpace(c)) letter.AddToClassList("space");
-                else _letters.Add(letter);
+                else letters?.Add(letter);
             }
-            (_in, _out) = (at, Never);
         }
 
         /// <summary>Other words in the same line, with nothing moulded again.</summary>
