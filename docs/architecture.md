@@ -42,7 +42,7 @@ docs/              the wiki
 | `ItemKind`, `ItemGenerator` | Everything that is cut, by kind and number |
 | `RoundOne` | The customer of order 7 as one lump, which part of him a point belongs to, for the colours, and where his eyes are, for the pupils |
 | `ImplicitMesher` | A closed mesh from a formula of the shape (marching tetrahedra) |
-| `FairShare` | Who gets which piece, and the error, using the formula from the brief. `SortEqualShares`: people owed the same get their pieces from left to right |
+| `FairShare` | Who gets which piece, the error, using the formula from the brief, and the accuracy the player sees. `SortEqualShares`: people owed the same get their pieces from left to right |
 | `Points` | The points for an error, see [leaderboard.md](art/leaderboard.md#points) |
 | `BestGames` | The five best games with their dates, and how they are written into one line of text |
 | `ErrorStep` | Which step of the [customers' lines](art/verdicts.md) an error belongs to |

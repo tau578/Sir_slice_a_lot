@@ -22,6 +22,12 @@ namespace SliceALot.Core
         }
 
         /// <summary>
+        /// The number the player sees. What one person is missing somebody else has too much of, and both count: 60:40 instead of
+        /// halves is 80%, not 90%. From an error of a half on it is zero.
+        /// </summary>
+        public static double Accuracy(double error) => Math.Clamp(1 - 2 * error, 0, 1);
+
+        /// <summary>
         /// The number of the piece each person gets: the largest goes to whoever is owed most.
         /// If there are not enough pieces, somebody leaves empty-handed and gets -1.
         /// </summary>

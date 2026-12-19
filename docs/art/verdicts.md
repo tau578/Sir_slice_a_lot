@@ -4,7 +4,7 @@
 
 ## Agreed
 
-- **The result is judged in steps of 10% of error** (Sergei, 2026-12-18). The error is `E` in [design.md](../design.md); the screen shows `100 − E`, so off by 3.3% is ["96,7 % точно"](ui.md#the-result-label).
+- **The result is judged in steps of 10% of error** (Sergei, 2026-12-18). The error is `E` in [design.md](../design.md); the screen shows [`100 − 2E`](ui.md#the-result-label), so an error of 3.3% is "93,4 % точно", and the step "10–20%" below is 80–60% on the screen. The steps count `E` and did not change with the formula of the label.
 - The first step is divided into three: below 1%, below 5%, below 10%. Half of the blind cuts of a crooked cheese are within 5.1% and only one in ten is worse than 13.5%, see [design.md](../design.md#why-the-shape-is-so-crooked). With one step for all of them the player would see the same line too often.
 - **The customers say the line**, as they say the task. Not taken: the dry voice of the receipt ("Усушка, утруска").
 - The points do not change: they are computed from the exact error, see [leaderboard.md](leaderboard.md#points).

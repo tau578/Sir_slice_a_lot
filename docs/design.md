@@ -23,7 +23,7 @@ The knife becomes available when the camera has reached the cheese.
 
 The tilt of the scale is exaggerated so that a small difference is visible too: it grows as the square root of the difference in shares and stops at 14° when the difference is 30 percentage points (65:35).
 
-Scoring: `E = 1 − Σ min(share, goal)`. The grey scenes have no points; `Game.unity` has, see [leaderboard.md](art/leaderboard.md#points).
+Scoring: `E = 1 − Σ min(share, goal)`. The grey scenes have no points; `Game.unity` has, see [leaderboard.md](art/leaderboard.md#points). The grey scenes show `E` itself; `Game.unity` shows the accuracy, `max(0, 1 − 2E)`, see [ui.md](art/ui.md#the-result-label). The points, the reactions and the customers' lines count `E`.
 
 ## The whole game in a row
 

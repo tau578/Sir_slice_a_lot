@@ -36,13 +36,13 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 
 Agreed (Sergei, 2026-12-19): [Russian](result-1-centre-ru.jpg), [English](result-1-centre-en.jpg). It replaces "Мимо на 3,3 %" / "Off by 3.3%" of the first approved screens. In `Game.unity` since 2026-12-19, without the clay effect on the letters.
 
-- It shows `100 − E` in percent, where `E` is the error from [design.md](../design.md): off by 3.3% is "96,7 % точно" / "96.7% fair".
+- It shows `max(0, 100 − 2E)` in percent, where `E` is the error from [design.md](../design.md) (Sergei, 2026-12-19, [decision 82](../decisions.md)). What one customer is missing another has too much of, and both count: an error of 3.3% is "93,4 % точно" / "93.4% fair". Until then it was `100 − E`, and the pictures on this page and on the others still show those numbers.
 - Two lines in the centre of the screen: the number at size 124, the word at size 64 below it. At a height of 720 their middles are at 382 and 476. It stays until the player presses the button.
 - Rubik Black with the clay effect, cream, with a dark outline `#2A1A24` about 7 wide: it stands over the sky, the customers and the food, which can be pale or dark. The outline was in the approved pictures, nobody discussed it separately.
 - The number is shown below 1% of error too. The old proposal to hide it was about "Off by 0.0%".
 - **[proposal]** A number that rounds to 100.0 is written without the decimal: "100 % точно" / "100% fair".
 - **Known cost:** with six customers it covers the two middle pieces and touches two faces, see the last frame of the pictures. Sergei saw this and chose the centre.
-- A bad cut sounds good: 60:40 gives 90%. The joke is left to the customers' line.
+- 60:40 gives 80%, 75:25 gives 50%, and from an error of 50% on it is 0%.
 
 Not taken: [on the counter](result-2-counter-ru.jpg) ([en](result-2-counter-en.jpg)), [on a hanging sign](result-3-sign-ru.jpg) ([en](result-3-sign-en.jpg)), [first the centre, then the counter](result-4-centre-then-counter-ru.jpg) ([en](result-4-centre-then-counter-en.jpg)), which Claude had recommended; [other fonts and sizes, "accurate" and "spot on"](result-5-type.jpg). The counter with six scales and a small error: [ru](result-6-six-small-ru.jpg), [en](result-6-six-small-en.jpg), the upper two strips.
 

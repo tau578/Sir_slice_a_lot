@@ -19,7 +19,7 @@ The pictures show the nine orders of the present row. The places and sizes of th
 - Not taken: the credits as letters on the counter, with the title and the licence as links ([ru](leaderboard-3-final-ru.jpg), [en](leaderboard-3-final-en.jpg)).
 - The slip stays in the middle 4:3, and its text is size 18, the smallest allowed.
 - The first game and the new record are [redrawn too](leaderboard-4-states.jpg), in Russian.
-- **The column says "точно", not "мимо"** (Sergei, 2026-12-19, [decision 71](../decisions.md)): it shows `100 − E`, as the [label](ui.md#the-result-label) does. The English "fair" follows from the label and is a **[proposal]** here. The points do not change.
+- **The column says "точно", not "мимо"** (Sergei, 2026-12-19, [decision 71](../decisions.md)): it shows the same number as the [label](ui.md#the-result-label), `100 − 2E` since [decision 82](../decisions.md). The English "fair" follows from the label and is a **[proposal]** here. The points do not change.
 - The tightest line is "Lion and mouse": 9 is left between the name and the number.
 
 ## Points

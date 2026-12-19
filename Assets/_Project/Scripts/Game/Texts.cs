@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using SliceALot.Core;
 using UnityEngine;
 
 namespace SliceALot.Game
@@ -203,8 +204,12 @@ namespace SliceALot.Game
 
         public static string Percent(double share) => Percent(share, "0.0");
 
-        /// <summary>The number of the result label: how much went to the right one. A full hundred has no decimal.</summary>
-        public static string Accuracy(double error) => Percent(1 - error, error < 0.0005 ? "0" : "0.0");
+        /// <summary>The number of the result label and of the receipt, see FairShare. A full hundred has no decimal.</summary>
+        public static string Accuracy(double error)
+        {
+            double accuracy = FairShare.Accuracy(error);
+            return Percent(accuracy, accuracy >= 0.9995 ? "0" : "0.0");
+        }
 
         // A no-break space before the sign in Russian, none in English.
         static string Percent(double share, string format)
