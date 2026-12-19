@@ -1,6 +1,6 @@
 # One more order: a tribute to The Neverhood
 
-**Status: the idea is agreed (Sergei, 2026-12-18).** One customer modelled in the manner of The Neverhood asks the Sir to cut him in four. Details marked **[proposal]** were not confirmed separately. The other pages have this order; the game does not yet, see [what has to change](#what-has-to-change).
+**Status: the idea is agreed (Sergei, 2026-12-18).** One customer modelled in the manner of The Neverhood asks the Sir to cut him in four. Details marked **[proposal]** were not confirmed separately. He is in the game, see [in Unity](#in-unity).
 
 ## Agreed
 
@@ -20,11 +20,11 @@
 | What is new for the player | The customer is the item. Three cuts that must not cross: the musketeers taught the cross, here it makes a piece too many |
 | What it recalls | The creator alone in an empty world who made himself company; a world where everything is clay |
 
-[The order, a bad cut, a good cut](neverhood-8-scenes.jpg): the look chosen on 2026-12-19, not in the game yet. The figures keep the volume: their sizes agree with the percentages.
+[The order, a bad cut, a good cut](neverhood-8-scenes.jpg): the mock-up of the look chosen on 2026-12-19; [the same in the game](neverhood-9-unity.jpg). The figures keep the volume: their sizes agree with the percentages.
 
 ## How he looks
 
-**Chosen by Sergei in mock-ups (2026-12-19): the gangly one with four buttons**, [decision 85](../decisions.md). The game still has [the first look](#the-first-look).
+**Chosen by Sergei in mock-ups (2026-12-19): the gangly one with four buttons**, [decision 85](../decisions.md). In the game since the same day; before that it had [the first look](#the-first-look).
 
 - **On the counter** he sits as one closed lump: no neck, arms pressed to the sides, hands on the feet, so that the buttons are seen. There are no gaps between the arms and the body, see the [constraints](../story.md#constraints).
 - **On the scales** each piece unfolds into a gangly figure: a thin neck, shoulders wider than the hips, long thin arms and legs, big hands and feet. Nothing is cut there any more, so the arms and legs may be free.
@@ -33,23 +33,28 @@
 
 From the manner of the game: the thin neck, the lips, the teeth, the long limbs, the big hands. Kept away from on purpose: Klaymen's single tuft, red shirt and three buttons in a row, the ring on Willie Trombone's head, Klogg's claws and moustache. The clay and the light are the same as for the other customers.
 
-### Before he goes into the game
+### In Unity
 
-How hard he is to divide, calculated with one script for both shapes, 300 random angles each, straight cuts, error `E`. The script is simpler than the earlier measurement below, so compare only the two rows with each other:
+[The lump, a fair cut, a bad cut, the worst cut that was tried](neverhood-9-unity.jpg), all from `Game.unity`. The order itself is in `Order.cs` and `Texts.cs`. In the grey scenes he is a grey lump.
 
-| Shape | In half through the centre | Worst tenth from | In quarters at equal widths |
-|---|---|---|---|
-| In the game now | 5.3% | 9.7% | 21.3% |
-| Gangly lump | 8.7% | 18.2% | 24.1% |
+- **The lump** is made by `RoundOne.cs`, a little different for every seed. It is plumper than in the mock-up, and the feet and hands are closer to the body. The surface is taken as one closed shell, so the cavities under the hands of the mock-up cannot appear.
+- **His hair on the counter is straight**, three stubs of different length. A bent lock has air under it: the cut ended there too early, and the tip fell off as a crumb. On the scales the hair is bent, as in the mock-up.
+- The pupils and the holes of the buttons are separate small objects on the piece that has their place.
+- **The figures on the scales** are ready-made meshes from `Stage/Source~/sculpt_round.py`: five bodies and six heads, put together by `RoundFigure`. While the needle swings all four are bored. Then, below the error at which everybody nods, each has a pose of his own; above it the biggest is smug, the second bares his teeth, the smallest pouts, the other one is envious. **[proposal]**
+- **The size** goes with the cube root of the share. Four figures fit into the frame, also at 6 / 8 / 12 / 74%, where the hair of the biggest reaches the upper beam. The result label covers the bodies of the two in the middle, not their faces.
 
-So the new lump is harder. Three parallel cuts gave four pieces in 39 angles of 40 and five in one: in the model for the game the parts that stick out have to be pressed closer.
+How hard he is to divide, calculated on 2026-12-19 with the game's own cutting code, 20 shapes, 400 random angles, straight cuts, error `E`. The first look was measured again with the same script, so the rows can be compared with each other and not with the older numbers [below](#the-row-of-orders):
 
-- Checked on the model of the mock-up, in cells of 0.03: the lump is one piece and its outline has no gaps. The closed cavities under the hands are under 0.1% of the volume and have to be filled.
-- **[not verified]** Whether the four figures fit into the game's frame. The shop in the pictures is a simplified one, and the scales in the game stand closer together.
+| Shape | In half through the centre | Worst tenth from | In quarters at equal widths | The same from the front |
+|---|---|---|---|---|
+| The first look | 7.5% | 13.5% | 21.9% | 25.3% |
+| In the game now | 5.8% | 10.9% | 22.7% | 25.3% |
+
+So he is no harder than before. Three cuts that do not cross gave four portions and no crumbs in 240 tries of 240 (24 shapes, 10 angles in the plane of the screen); a test repeats 36 of them. The script is not in the repository, and this is not player behaviour.
 
 ### The first look
 
-In the game since 2026-12-18: [the order](neverhood-1-order.jpg), [after a good cut](neverhood-2-good.jpg), [after a bad cut](neverhood-3-bad.jpg). A wide cream head, three pegs for hair, an orange vest with one big purple button. In the game the fingers, the fat lips and the heavy eyelid were lost, and he looked like a chicken. After playtest 2 Sergei asked for a customer closer to The Neverhood and sent a drawn poster of its three main characters and a sheet of fan art; both belong to other people and are not in the repository.
+In the game from 2026-12-18 to 2026-12-19: [the order](neverhood-1-order.jpg), [after a good cut](neverhood-2-good.jpg), [after a bad cut](neverhood-3-bad.jpg). A wide cream head, three pegs for hair, an orange vest with one big purple button. In the game the fingers, the fat lips and the heavy eyelid were lost, and he looked like a chicken. After playtest 2 Sergei asked for a customer closer to The Neverhood and sent a drawn poster of its three main characters and a sheet of fan art; both belong to other people and are not in the repository.
 
 ## Scene by scene **[proposal]**
 
@@ -92,11 +97,7 @@ Calculated on 2026-12-18 on a simplified lump of 14 ellipsoids with the proporti
 
 This is a calculation, not player behaviour, and the script is not in the repository.
 
-The shape in the game was measured the same way on 2026-12-18, 20 shapes: in half 9.3%, the worst tenth from 13.1% (120 cuts); in quarters at equal widths 17.3% at random angles (60 cuts) and 24.5% from head to foot (20 cuts). Three parallel cuts gave four pieces every time. So he is harder to halve than the mock-up promised, and about as hard to quarter.
-
-## What has to change
-
-The order is in the code since 2026-12-18: `Order.cs`, `Texts.cs` and the lump in `RoundOne.cs`. In the grey scenes he is grey. In `Game.unity` he has his colours, his pieces grow into whole ones, and his gift stands on a shelf.
+The first shape in the game was measured the same way on 2026-12-18, 20 shapes: in half 9.3%, the worst tenth from 13.1% (120 cuts); in quarters at equal widths 17.3% at random angles (60 cuts) and 24.5% from head to foot (20 cuts). Three parallel cuts gave four pieces every time. So he is harder to halve than the mock-up promised, and about as hard to quarter.
 
 ## Rejected
 

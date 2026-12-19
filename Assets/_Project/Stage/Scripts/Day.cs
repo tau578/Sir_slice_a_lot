@@ -26,8 +26,8 @@ namespace SliceALot.Stage
         const float OutOfSight = 60f, FallTime = 2.6f, GloveSize = 0.8f, OnPlate = 0.92f, Opened = 2.05f, ScaleDepth = 0.75f, Counter = 0.28f, OnBoard = 0.42f;
         // The scales stand closer to the camera than the customers, so they stand closer together too.
         const float ScaleSpacing = 0.765f;
-        // How wide the round one is at size 1, and how far apart his four copies stand.
-        const float RoundWidth = 2.8f, RoundSpacing = 1.75f;
+        // How far apart the four figures of the round one stand, and the size of the one that got a fair share.
+        const float RoundSpacing = 1.75f, FigureSize = 0.58f;
         const double NotPlayed = -1;
         // Where the Moon and the mouse are beside the receipt, and how much smaller the Moon is there.
         const float MoonSmaller = 0.7f;
@@ -60,6 +60,8 @@ namespace SliceALot.Stage
         [Tooltip("The same for the nugget"), SerializeField] Material gold;
         [Tooltip("Darkens the counter and never the customers"), SerializeField] Material counterShadow;
         [Tooltip("For the round one: made for an eye of radius 0.18, with the centre of the eye as its own"), SerializeField] GameObject pupil;
+        [Tooltip("For the buttons of the round one: radius 1, flat towards the viewer"), SerializeField] GameObject buttonHole;
+        [Tooltip("What his pieces grow into"), SerializeField] RoundFigure figure;
 
         [Header("Playing")]
         [Tooltip("Order to begin with: 1 to 9 after the main menu, 10 is the epilogue. In Play Mode press 1 to 9 or 0"), Range(1, 10), SerializeField] int firstOrder = 1;
@@ -72,13 +74,12 @@ namespace SliceALot.Stage
         readonly double[] _errors = new double[Order.All.Length];
         readonly List<Flight> _flights = new();
         readonly List<CheesePiece> _loose = new();
-        readonly List<GameObject> _grown = new();
+        readonly List<RoundFigure> _grown = new();
         readonly Vector3[] _threadLeft = new Vector3[3], _threadRight = new Vector3[3];
         // The customers' lines already said in this game, by step.
         readonly Dictionary<int, List<int>> _said = new();
         Part _part;
         CustomerGroup _group;
-        CheesePiece _whole;
         Material _clay, _gold;
         Vector3 _exit, _boardPlace, _boardGone;
         // The step on which the item falls: later than 0 if the customers say something first.
@@ -260,10 +261,8 @@ namespace SliceALot.Stage
             _index = index;
             _flights.Clear();
             _loose.Clear();
-            foreach (GameObject each in _grown) Destroy(each);
+            foreach (RoundFigure each in _grown) Destroy(each.gameObject);
             _grown.Clear();
-            if (_whole != null) Destroy(_whole.gameObject);
-            _whole = null;
 
             _group = null;
             foreach (CustomerGroup each in groups)
@@ -307,23 +306,25 @@ namespace SliceALot.Stage
         void Dress(CheesePiece piece)
         {
             if (!IsCheese) ItemPaint.Paint(piece, Current.Item, Shape, _clay.GetFloat("_ClayScale"));
-            if (Current.Item == ItemKind.RoundOne) PutPupils(piece);
+            if (Current.Item == ItemKind.RoundOne) PutDots(piece);
             CounterShadow.Cast(piece, counterShadow);
         }
 
-        // On the piece that has the front of the eye. A pupil cut in two stays on both.
-        void PutPupils(CheesePiece piece)
+        // The pupils and the holes of the buttons go on the piece that has their place. A dot cut in two stays on both.
+        void PutDots(CheesePiece piece)
         {
-            const float near = 0.1f;
-            foreach ((Vector3 centre, Vector3 radii) in RoundOne.Eyes(Shape))
+            void Put(GameObject dot, Vector3 surface, Vector3 place, Quaternion turn, float size)
             {
-                Vector3 front = centre + Vector3.back * radii.z;
-                if (!piece.Solid.Positions.Exists(p => (p - front).sqrMagnitude < near * near)) continue;
-                Transform made = Instantiate(pupil, piece.transform).transform;
+                const float near = 0.1f;
+                if (!piece.Solid.Positions.Exists(p => (p - surface).sqrMagnitude < near * near)) return;
+                Transform made = Instantiate(dot, piece.transform).transform;
                 made.gameObject.SetActive(true);
-                made.localPosition = centre - piece.Center;
-                made.localScale = radii / 0.18f;
+                made.SetLocalPositionAndRotation(place - piece.Center, turn);
+                made.localScale = Vector3.one * size;
             }
+
+            foreach ((Vector3 centre, float radius) in RoundOne.Eyes(Shape)) Put(pupil, centre + Vector3.back * radius, centre, Quaternion.identity, radius / 0.18f);
+            foreach ((Vector3 place, Vector3 outward, float radius) in RoundOne.ButtonHoles(Shape)) Put(buttonHole, place, place, Quaternion.FromToRotation(Vector3.back, outward), radius);
         }
 
         // ---------- one step ----------
@@ -561,7 +562,7 @@ namespace SliceALot.Stage
             foreach (CheesePiece piece in _loose) Drop(piece, f);
             ShowThreads(_frame);
             ShowCrumbs(_frame);
-            ShowGrown(swing, reaction);
+            ShowGrown(swing, reaction, true);
 
             float middle = Film.Soft(f, 7, 19);
             Everybody((c, i) =>
@@ -693,27 +694,14 @@ namespace SliceALot.Stage
             }
         }
 
-        // ---------- order 7: every piece grows into a whole one of its own size ----------
+        // ---------- order 7: every piece grows into a figure of its own size ----------
 
         void GrowAll()
         {
-            _whole = CheesePiece.Create("Grown", board.Whole, _clay, _clay);
-            _whole.transform.SetParent(transform, false);
-            Dress(_whole);
-            var look = new MaterialPropertyBlock();
-            _whole.GetComponent<MeshRenderer>().GetPropertyBlock(look);
-            foreach (Flight _ in _flights)
-            {
-                // All of them share one mesh, and only the first one owns it.
-                GameObject copy = Instantiate(_whole.gameObject, transform);
-                copy.GetComponent<MeshRenderer>().SetPropertyBlock(look);
-                copy.SetActive(false);
-                _grown.Add(copy);
-            }
-            _whole.gameObject.SetActive(false);
+            foreach (Flight _ in _flights) _grown.Add(Instantiate(figure, transform));
         }
 
-        void ShowGrown(int swing, int reaction)
+        void ShowGrown(int swing, int reaction, bool moves)
         {
             for (int i = 0; i < _grown.Count; i++)
             {
@@ -722,26 +710,49 @@ namespace SliceALot.Stage
                 if (n < 0) continue;
                 if (n == 0) sounds.Pop();
                 flight.Piece.gameObject.SetActive(false);
-                _grown[i].SetActive(true);
-                double share = _shares[flight.Person], more = share - _fair[flight.Person];
+                _grown[i].gameObject.SetActive(true);
                 // A ball, a pancake, too tall, himself.
-                Vector3 squash = n == 0 ? new(0.8f, 0.6f, 0.8f) : n == 1 ? new(1.25f, 0.55f, 1.25f) : n == 2 ? new(0.88f, 1.16f, 0.88f) : Vector3.one;
+                Vector3 squash = n == 0 ? new(0.9f, 0.45f, 0.9f) : n == 1 ? new(1.2f, 0.55f, 1.2f) : n == 2 ? new(0.88f, 1.14f, 0.88f) : Vector3.one;
+                (RoundFigure.Pose pose, RoundFigure.Face face) = (RoundFigure.Pose.Hang, RoundFigure.Face.Bored);
                 float lean = 0f, hop = 0f;
                 if (reaction >= Silence)
                 {
-                    bool beat = (reaction / 3 + i) % 2 == 0;
-                    if (_error < evenBelow) (hop, lean) = (beat ? 0.09f : 0f, beat ? 5f : -5f);
-                    else if (more > 0) (squash, lean) = (new(0.96f, 1.07f, 0.96f), beat ? 3f : -3f);
-                    else (squash, lean) = (new(1.05f, 0.9f, 1.05f), i == 0 ? -7f : 7f);
+                    (pose, face) = MoodOf(flight.Person);
+                    if (moves)
+                    {
+                        if (reaction == Silence) squash = new(1.06f, 0.9f, 1.06f);
+                        bool beat = (reaction / 3 + i) % 2 == 0;
+                        lean = face == RoundFigure.Face.Pout ? -4f : beat ? 3f : -3f;
+                        if (_error < evenBelow && beat) hop = 0.07f;
+                    }
                 }
-                // The volumes are to each other as the shares are; a fair one is as wide as the plate.
-                float size = 2f * ClayDial.PlateRadius * DialSize / RoundWidth * Mathf.Pow((float)(share / _fair[flight.Person]), 1f / 3f);
-                Vector3 scale = squash * size, plate = Film.Place(transform.InverseTransformPoint(dials[flight.Person].Plate.position));
-                var turn = Quaternion.Euler(0f, 0f, lean);
+                // The volumes are to each other as the shares are.
+                float size = FigureSize * Mathf.Pow((float)(_shares[flight.Person] / _fair[flight.Person]), 1f / 3f);
+                Vector3 plate = Film.Place(transform.InverseTransformPoint(dials[flight.Person].Plate.position));
                 Transform t = _grown[i].transform;
-                t.SetLocalPositionAndRotation(Film.Place(plate + Vector3.up * (0.04f + hop)) + turn * Vector3.up * (_whole.DepthBelowPivot(Quaternion.identity) * scale.y), turn);
-                t.localScale = scale;
+                t.SetLocalPositionAndRotation(Film.Place(plate + Vector3.up * (0.03f + hop)), Quaternion.Euler(0f, 0f, lean));
+                t.localScale = squash * size;
+                _grown[i].Show(pose, face, -2f * lean);
             }
+        }
+
+        // Equal ones all behave in their own way; otherwise it goes by the share.
+        (RoundFigure.Pose, RoundFigure.Face) MoodOf(int person)
+        {
+            if (_error < evenBelow)
+                return (person % 4) switch
+                {
+                    0 => (RoundFigure.Pose.Wave, RoundFigure.Face.Talk),
+                    1 => (RoundFigure.Pose.Hips, RoundFigure.Face.Smug),
+                    2 => (RoundFigure.Pose.Protest, RoundFigure.Face.Angry),
+                    _ => (RoundFigure.Pose.Think, RoundFigure.Face.Bored)
+                };
+            int larger = 0;
+            for (int i = 0; i < People; i++)
+                if (_shares[i] > _shares[person] || (_shares[i] == _shares[person] && i < person)) larger++;
+            return larger == 0 ? (RoundFigure.Pose.Hips, RoundFigure.Face.Smug)
+                : larger == People - 1 ? (RoundFigure.Pose.Hang, RoundFigure.Face.Pout)
+                : larger == 1 ? (RoundFigure.Pose.Protest, RoundFigure.Face.Angry) : (RoundFigure.Pose.Think, RoundFigure.Face.Envy);
         }
 
         // ---------- the reaction and the words ----------
@@ -844,7 +855,7 @@ namespace SliceALot.Stage
             PutBoardAway(1f - Film.Soft(_frame, 6, LeaveTime - 1));
             foreach (Flight flight in _flights) flight.Piece.transform.localPosition = Film.Place(Rest(flight, true));
             foreach (CheesePiece piece in _loose) piece.transform.localPosition += Film.Place(new Vector3(0f, -0.1f * _frame, 0.5f));
-            ShowGrown(100, 0);
+            ShowGrown(100, Silence, false);
             if (_frame == 5) shelves.Show(_index + 1);
             Everybody((c, _) => TwinPoses.Stroll(c.Side, 1f, 24), 1f, Film.Soft(_frame, 3, LeaveTime - 1));
         }

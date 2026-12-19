@@ -49,7 +49,7 @@ Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-s
 | 3 | Musketeers, 4 | Blue tabards with a white cross, big hats with feathers; four builds and four different moustaches | "One for all", but each wants his own cheese | approved |
 | 4 | Lion and mouse | A huge dark mane and a tiny grey mouse with big ears. The lion is red-brown, because yellow belongs to the cheese | Literally the lion's share | approved |
 | 5 | Husband and wife | He: striped pyjamas, big moustache, nightcap with a bobble. She: pink nightdress and hair curlers | Each holds an end of the patchwork blanket | approved |
-| 7 | The round one, alone | A lump on the counter, gangly on the scales: two ball eyes under heavy lids, thick red lips with one tooth, three dark hairs, an orange vest with four purple buttons, see [neverhood.md](neverhood.md#how-he-looks) | He is bored and asks to be made into four | the new look is chosen in mock-ups (2026-12-19), the game still has the first one |
+| 7 | The round one, alone | A lump on the counter, gangly on the scales: two ball eyes under heavy lids, thick red lips with one tooth, three dark hairs, an orange vest with four purple buttons, see [neverhood.md](neverhood.md#how-he-looks) | He is bored and asks to be made into four | the new look is in the game (2026-12-19), [picture](neverhood-9-unity.jpg) |
 | 8 | Robbers: boss, safecracker, lookout | Black jumpers with white stripes, black masks, from the [mock-up](clay-4-robbers.jpg). Boss: a red beret. **[proposal]** He also has the long nose. Safecracker: the moustache and the blue cap. Lookout: the green beret | Thieves who demand a fair division. **[proposal]** The lookout watches the street, not the scale | approved; who is who and the sizes are a **[proposal]**, shown in the [new picture](customers-robbers.jpg) |
 | 9 | Kings, 6 | One colour each, white fur collars and one absurd crown each: tall spikes, balls, three crowns stacked, a tiny one, horns, a castle. Invented: no real flags or national dress | All six kingdoms fit on the counter | approved |
 
@@ -63,7 +63,7 @@ Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-s
 | Musketeers | Draw their swords | Hands up | all three are against the fourth |
 | Lion and mouse | The lion clutches his mane | The mouse dances on its piece | |
 | Husband and wife | Turns her back | Shrugs | |
-| The round one, now four of him **[proposal]** | The two smallest pout | Looks down at the others and is pleased | The next in size bares his teeth at the biggest; [picture](neverhood-8-scenes.jpg) |
+| The round one, now four of him **[proposal]** | The smallest pouts, the next one is envious | Looks down at the others and is pleased | The next in size bares his teeth at the biggest; [picture](neverhood-9-unity.jpg) |
 | Robbers | The lookout looks away, whistles and reaches for the next piece | Notices nothing | The boss admires his own gold |
 | Kings | The crown slides over his eyes | Laughs with his head thrown back | Look at the piece of the lucky one |
 

@@ -69,18 +69,26 @@ namespace SliceALot.Stage
                         return Color32.Lerp(Hex(0xF0B42E), ground, Mathf.InverseLerp(1.12f, 1.15f, high));
                     };
                 default:
-                    Func<Vector3, RoundOne.Part> parts = RoundOne.Parts(seed);
-                    return (p, _) => parts(p) switch
+                    Func<Vector3, (RoundOne.Part part, RoundOne.Part next, float mix)> parts = RoundOne.Parts(seed);
+                    return (p, _) =>
                     {
-                        RoundOne.Part.Vest => Hex(0xE08A22),
-                        RoundOne.Part.Eye => Glossy(0xF6F0E2),
-                        RoundOne.Part.Lips => Hex(0xD23A26),
-                        RoundOne.Part.Button => Hex(0x7A3F9A),
-                        RoundOne.Part.Peg => Hex(0x8A3F28),
-                        _ => Hex(0xE9D3A0)
+                        (RoundOne.Part part, RoundOne.Part next, float mix) = parts(p);
+                        return Color32.Lerp(ColourOf(part), ColourOf(next), mix);
                     };
             }
         }
+
+        // The same as in Source~/sculpt_round.py: his pieces grow into figures made there.
+        static Color32 ColourOf(RoundOne.Part part) => part switch
+        {
+            RoundOne.Part.Vest => Hex(0xE0761C),
+            RoundOne.Part.Eye => Glossy(0xF6F0E2),
+            RoundOne.Part.Lips => Hex(0xC93422),
+            RoundOne.Part.Tooth => Hex(0xF3ECDA),
+            RoundOne.Part.Button => Hex(0x73389A),
+            RoundOne.Part.Hair => Hex(0x3B2018),
+            _ => Hex(0xEBCB9C)
+        };
 
         static int Wrap(int i, int count) => (i % count + count) % count;
 

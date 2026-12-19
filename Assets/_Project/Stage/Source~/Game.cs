@@ -148,7 +148,8 @@ public static class Game
 
             Set(stage.gameObject.AddComponent<Day>(), ("board", board), ("text", text), ("menu", menu), ("final", final), ("time", time), ("shelves", shelves), ("sounds", sounds), ("groups", groups),
                 ("scaleHands", hands), ("dials", dials), ("cuttingBoard", cuttingBoard), ("threads", threads), ("crumbs", crumbs),
-                ("cheeseRind", rind), ("cheeseFlesh", flesh), ("clay", item), ("gold", gold), ("counterShadow", shade), ("pupil", Pupil(stage)));
+                ("cheeseRind", rind), ("cheeseFlesh", flesh), ("clay", item), ("gold", gold), ("counterShadow", shade), ("pupil", Pupil(stage)),
+                ("buttonHole", ButtonHole(stage)), ("figure", RoundFigure(stage, item, shade)));
 
             ClayLetters(stage, camera, time, document, menuText, final);
 
@@ -215,6 +216,50 @@ public static class Game
         Transform pupil = Joint("Pupil of the Round One", stage, Vector3.zero, Load<Material>(Twins + "ClayTwinA.mat"), "Pupil L");
         pupil.gameObject.SetActive(false);
         return pupil.gameObject;
+    }
+
+    // The meshes come from Source~/sculpt_round.py.
+    static Mesh[] RoundParts(string kind, Type names)
+    {
+        Dictionary<string, Mesh> meshes = Clays("SM_RoundFigure.fbx", false).ToDictionary(m => m.name);
+        return Enum.GetNames(names).Select(name => meshes[$"SM_Round_{kind}_{name}"]).ToArray();
+    }
+
+    static GameObject ButtonHole(Transform stage)
+    {
+        Transform hole = New("Button Hole of the Round One", stage);
+        HalfTurned("Mesh", hole, Clays("SM_RoundFigure.fbx", false).First(m => m.name == "SM_Round_Hole"), Load<Material>(Twins + "ClayTwinA.mat"));
+        hole.gameObject.SetActive(false);
+        return hole.gameObject;
+    }
+
+    static RoundFigure RoundFigure(Transform stage, Material clay, Material shade)
+    {
+        Transform figure = New("Figure of the Round One", stage), head = New("Head", figure);
+        head.localPosition = At(new(0f, 2.02f, 0f));
+        Mesh[] bodies = RoundParts("Body", typeof(RoundFigure.Pose)), faces = RoundParts("Head", typeof(RoundFigure.Face));
+
+        // Like CounterShadow: darkens the counter and not the neighbours.
+        MeshFilter[] WithShadow(Transform parent, Mesh mesh)
+        {
+            MeshFilter seen = HalfTurned("Mesh", parent, mesh, clay), shadow = HalfTurned("Shadow on the Counter", parent, mesh, shade);
+            seen.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+            shadow.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.ShadowsOnly;
+            return new[] { seen, shadow };
+        }
+
+        var made = figure.gameObject.AddComponent<RoundFigure>();
+        Set(made, ("bodies", bodies), ("faces", faces), ("body", WithShadow(figure, bodies[0])), ("face", WithShadow(head, faces[0])), ("head", head));
+        figure.gameObject.SetActive(false);
+        return made;
+    }
+
+    // Blender's models look away from the player.
+    static MeshFilter HalfTurned(string name, Transform parent, Mesh mesh, Material material)
+    {
+        Transform thing = Thing(name, parent, Vector3.zero, mesh, material);
+        thing.localRotation = Quaternion.Euler(0f, 180f, 0f);
+        return thing.GetComponent<MeshFilter>();
     }
 
     static Light Daylight()

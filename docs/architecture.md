@@ -40,7 +40,7 @@ docs/              the wiki
 | `TitleWord`, `TitleGlyphs` | The title of the game as letters of cheese: a solid of several loose parts, and a box round it for the knife. The outlines of the letters are data, made from Rubik Black by a script |
 | `Carving` | One item and all its pieces in the same coordinates: one line cuts them all. Counts the pieces without crumbs |
 | `ItemKind`, `ItemGenerator` | Everything that is cut, by kind and number |
-| `RoundOne` | The customer of order 7 as one lump, which part of him a point belongs to, for the colours, and where his eyes are, for the pupils |
+| `RoundOne` | The customer of order 7 as one lump, which parts of him are next to a point, for the colours, and where his eyes and the holes of his buttons are |
 | `ImplicitMesher` | A closed mesh from a formula of the shape (marching tetrahedra) |
 | `FairShare` | Who gets which piece, the error, using the formula from the brief, and the accuracy the player sees. `SortEqualShares`: people owed the same get their pieces from left to right |
 | `Points` | The points for an error, see [leaderboard.md](art/leaderboard.md#points) |
@@ -148,6 +148,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 | `Stances` | The idle poses of the back row: hands on hips, crossed arms |
 | `ClayDial` | A kitchen scale: the body, the plate that sinks, the needle |
 | `ClayKnife` | A cut left: the small knife after the task and the dent it leaves. See [art/hints-and-cuts.md](art/hints-and-cuts.md#in-unity) |
+| `RoundFigure` | What a piece of the round one grows into on the scale: one of five bodies and one of six heads. `Day` chooses them by the shares |
 | `CounterText` | All the words on the counter, the result label in the centre and the bit of receipt, from `UI/Counter.uxml`; the colours and sizes are in `UI/Counter.uss`. The buttons have a fixed size, because a button does not measure the letters inside it |
 | `ClayType`, `ClayLumpButton` | The big words, the buttons, the knives and the mice as clay meshes: a mesh from `SM_Letters.fbx` or `SM_Hints.fbx` where the page has a letter, a button or a `thing`, the colour, thickness and focus string of a button. See [art/clay-lettering.md](art/clay-lettering.md#in-unity) |
 | `DaySounds` | Everything that can be heard: the music and its level, twelve voices for short sounds, the whistle of the scale. `Day` tells it what happens. The clips and the main volumes are on "Stage" |
@@ -157,13 +158,13 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 - **The sounds are cut by a third recipe,** `Audio/Source~/Sounds.cs`; `Game.cs` takes them from `Audio/Cut/`. `DaySounds.Heard` tells what has been played, for checks.
 - **Three recipes, all replace what they make.** `Source~/Papers.cs` makes the receipt, the slips, the boards and the dawn sky. `Source~/Models.cs` sculpts the customers, the gifts and the kitchen scale into `Stage/Meshes/` (about 20 s, or one group with `Models.Only`). `Source~/Game.cs` builds the scene from `TwinsMotion.unity`, `ReferenceFrame.unity` and those meshes. So run the recipes of those two scenes first if they change, then `Game.Build`. The commands are at the top of the files.
-- The letters and the lump of the buttons come from Blender: the command is at the top of `Source~/sculpt_letters.py`. Run `Game.Build` after it.
+- The letters and the lump of the buttons come from Blender: the command is at the top of `Source~/sculpt_letters.py`. Run `Game.Build` after it. The figures of the round one come from `Source~/sculpt_round.py` in the same way; his colours are written there and in `ItemPaint`, change both.
 - Coordinates are the ones of the mock-ups; `Film.Place` converts them.
 - The eyes, brows, mouths, hands and sleeves of every customer are the twins' ones, recoloured. `Game.cs` says where they sit on each head.
-- The pupils of the round one are separate objects: the mesh of the lump is too coarse for them. Each is a child of the piece that has the front of the eye.
-- The weight: about 170,000 vertices in `Stage/Meshes/` for all groups together, of which one group is on the screen, and 9 MB in the repository. Not measured in a browser.
+- The pupils and the holes of the buttons of the round one are separate objects: the mesh of the lump is too coarse for them. Each is a child of the piece that has its place.
+- The weight: about 170,000 vertices in `Stage/Meshes/` for all groups together, of which one group is on the screen, and 9 MB in the repository. The figures of the round one add about 75,000 in twelve meshes; four figures on the screen are about 50,000. Not measured in a browser.
 - The nugget has its own material, `StageGold.mat`: the same clay shader with `_Metal` at 1. Gold is mostly dark and bright reflections, so a plain highlight on yellow clay looked like plastic. `_Metal` is 0 everywhere else.
-- In the editor the Moon is built in about 350 ms and the nugget in about 510 ms, the slowest of all the items; not measured in a browser.
+- In the editor the Moon is built in about 350 ms and the nugget in about 510 ms, the slowest but one. The round one takes about 740 ms (27,000 vertices) and 130 ms more for the colours; on that day the nugget took 655 ms. Not measured in a browser.
 - For checks `Day.Where` tells the order, the part, the step and what the knife is doing.
 
 ## Running and checking

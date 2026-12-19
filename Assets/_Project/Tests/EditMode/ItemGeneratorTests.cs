@@ -78,12 +78,12 @@ namespace SliceALot.Tests
         public void EyesOfTheRoundOneLieOnHisSurface([Values(1, 2, 3)] int seed)
         {
             Solid solid = RoundOne.Create(seed);
-            (Vector3 centre, Vector3 radii)[] eyes = RoundOne.Eyes(seed);
+            (Vector3 centre, float radius)[] eyes = RoundOne.Eyes(seed);
             Assert.That(eyes.Length, Is.EqualTo(2));
             Assert.That(eyes[0].centre.x, Is.LessThan(eyes[1].centre.x));
-            foreach ((Vector3 centre, Vector3 radii) in eyes)
+            foreach ((Vector3 centre, float radius) in eyes)
             {
-                Vector3 front = centre + Vector3.back * radii.z;
+                Vector3 front = centre + Vector3.back * radius;
                 Assert.That(solid.Positions.Min(p => (p - front).magnitude), Is.LessThan(0.1f));
             }
         }
@@ -92,13 +92,42 @@ namespace SliceALot.Tests
         public void RoundOneHasAFaceTowardsThePlayer([Values(1, 2, 3)] int seed)
         {
             var found = new System.Collections.Generic.HashSet<RoundOne.Part>();
+            var parts = RoundOne.Parts(seed);
             foreach (Vector3 p in ItemGenerator.Create(ItemKind.RoundOne, seed).Positions)
             {
-                RoundOne.Part part = RoundOne.PartAt(seed, p);
+                (RoundOne.Part part, RoundOne.Part next, float mix) = parts(p);
                 found.Add(part);
-                if (part is RoundOne.Part.Eye or RoundOne.Part.Lips or RoundOne.Part.Button) Assert.That(p.z, Is.LessThan(0f));
+                Assert.That(next, Is.Not.EqualTo(part));
+                Assert.That(mix, Is.InRange(0f, 0.5f));
+                if (part is RoundOne.Part.Eye or RoundOne.Part.Lips or RoundOne.Part.Tooth or RoundOne.Part.Button) Assert.That(p.z, Is.LessThan(0f));
             }
             Assert.That(found, Is.EquivalentTo(System.Enum.GetValues(typeof(RoundOne.Part))));
+        }
+
+        [Test]
+        public void ButtonsOfTheRoundOneHaveTwoHolesEach([Values(1, 2, 3)] int seed)
+        {
+            Solid solid = RoundOne.Create(seed);
+            var holes = RoundOne.ButtonHoles(seed);
+            Assert.That(holes, Has.Count.EqualTo(8));
+            foreach ((Vector3 place, Vector3 outward, float radius) in holes)
+            {
+                Assert.That(outward.z, Is.LessThan(-0.5f));
+                Assert.That(radius, Is.GreaterThan(0f));
+                Assert.That(solid.Positions.Min(p => (p - place).magnitude), Is.LessThan(0.07f));
+            }
+        }
+
+        // Four customers, three cuts: cuts that do not cross have to be enough from any side, and a lock of hair must not fall off as a crumb.
+        [Test]
+        public void ThreeCutsOfTheRoundOneGiveFourPieces([Values(1, 2, 3, 4, 5, 6)] int seed, [Values(0, 20, 45, 90, 135, 170)] int roll)
+        {
+            var viewpoint = new Viewpoint(Vector3.back * 8f, Quaternion.Euler(0f, 0f, roll));
+            var carving = new Carving(ItemGenerator.Create(ItemKind.RoundOne, seed));
+            foreach (float x in new[] { -0.07f, 0.001f, 0.07f })
+                Assert.That(carving.Cut(viewpoint, new[] { new Vector2(x, -1f), new Vector2(x, 1f) }, 0.02), Is.True);
+            Assert.That(carving.Pieces, Has.Count.EqualTo(4));
+            Assert.That(carving.CountPieces(0.02), Is.EqualTo(4));
         }
 
         // The first Moon could turn a bare side to the player.
