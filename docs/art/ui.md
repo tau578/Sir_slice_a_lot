@@ -109,5 +109,5 @@ Checked against the API reference shipped with the 6000.3.11f1 editor, not tried
 
 ## Still open
 
-- The clay effect on the letters: in `Game.unity` they are plain Rubik, see the table above.
+- The clay effect on the letters: in `Game.unity` they are plain Rubik, see the table above. Three mock-ups of letters and buttons with real volume wait for a choice: [clay-lettering.md](clay-lettering.md).
 - How letters appear and leave: "UI motion" in [animation.md](animation.md#topics).

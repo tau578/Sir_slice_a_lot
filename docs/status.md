@@ -45,6 +45,7 @@ Updated 2026-12-19.
 
 | Question | When we decide |
 |---|---|
+| Letters and buttons modelled from clay: puffy, cut from a slab or rolled, see [clay-lettering.md](art/clay-lettering.md) | Sergei looks at the mock-ups |
 | The first drafts of the customers in `Game.unity`, the reactions of three and more customers, the pieces of the round one growing into whole ones, the new poses of the back row, the gold, the new Moon, see [design.md](design.md#the-game-in-the-agreed-look) | after Sergei plays `Game.unity` |
 | The English lines, the break of the mouse's line into a large and a small part, and how long a line stays, see [story.md](story.md#what-they-say-when-they-come) | after Sergei plays `Game.unity` |
 | The sawing hand in Unity: is it the one from the mock-up, and is its speed right, see [animation.md](art/animation.md#the-cut) | after Sergei plays `TwinsMotion.unity` |

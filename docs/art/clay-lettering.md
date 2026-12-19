@@ -1,0 +1,39 @@
+# Letters and buttons modelled from clay
+
+**Status: mock-ups, waiting for Sergei's choice (2026-12-19).** Nothing here is in the game. They answer two remarks from playtest 2: the buttons fall out of the story, and the letters and buttons could be three-dimensional too. The places, sizes and colours of the letters stay as agreed in [ui.md](ui.md) and [palette.md](palette.md#letters-and-the-button).
+
+## The three variants
+
+Each sheet: the task, the result, the menu, the final screen, and at the bottom the main and the second button, normal, hover, pressed and with keyboard focus.
+
+| | Letters | Button |
+|---|---|---|
+| [A, puffy](ui-clay-1-puffy.jpg) **[proposal: this one]** | Rubik Black, thick and rounded, every letter a little crooked | A soft lump with raised letters |
+| [B, cut from a slab](ui-clay-2-slab.jpg) | Rubik Black with flat faces and knife-cut edges, like the cheese title | A plate on a wooden skewer, like the goods under the beam |
+| [C, rolled](ui-clay-3-rolled.jpg) | Rubik Medium, strokes like rolled sausages. Gives up the agreed Rubik Black | A flat cake with a rolled rim |
+
+[All three close up](ui-clay-4-compare.jpg). Why A: it looks the most like clay, keeps the agreed font, and the big number holds best over a busy picture. C is easier to read when small, but thinner and less like a lump. In B the skewer sticks out to the sides, where the customers' line, the slip and the sound icon are.
+
+## The same in all three
+
+- **Flat text.** Below size 30 (45 at 1920 x 1080) the letters stay flat: [clay above, flat below, at 48, 31, 24 and 18](ui-clay-5-small.jpg). So flat are the hints, the customers' lines, the second buttons, and everything on the receipt, the slips and the board.
+- **The letters of the main button are clay** and grow from 28 to 32. Before, the rule gave them only a hard shadow.
+- **The result label** keeps its dark outline: it is a thin plate of dark clay under each letter.
+- **The second button** is a smaller lump of dark wood colour, `#6B3A2A`, with flat letters: "Главное меню", "Доска почёта", the language. One red button per screen stays the rule.
+- **States.** Hover: lighter and thicker. Pressed: flattened and darker. Focus: a rolled cream string around it.
+- The mouse hints and the counter of cuts are designed separately; the dash in the pictures is a stand-in.
+
+## How to build it
+
+| Way | For | Against |
+|---|---|---|
+| **Ready-made meshes, one per letter, in the scene [proposal]** | Real volume, the light of the hour, real shadows on the counter; any word in both languages; the steps ball, pancake, letter stay possible | The text has to be laid out by our own code; a few dozen more objects on the screen |
+| Pictures of letters in an atlas, in UI Toolkit | Simple and cheap to draw | The light is baked in and does not follow the day; blurred in a large window; no shadow on the bumps of the counter |
+| A clay shader on the text in UI Toolkit | The text stays ordinary text | Only imitates volume, there are no side walls. Custom materials exist in 6000.3 for URP; in a browser **[not verified]** |
+| Free button pictures | Nothing to draw | A search found CC0 button sets, but none made of clay: they would fall out of the story too |
+
+Measured on variant A: the present big strings need 93 characters, about 890 vertices each, 1.3 MB compressed with the plainest packing. On a picture these light meshes cannot be told from the heavy ones. They are made once and stored, so the second that the cheese title takes to build does not come back. **[not verified]** in Unity: the frame time, a browser, the real size in a build.
+
+The buttons stay UI Toolkit buttons without a picture of their own, so the mouse, the keyboard and the focus work as now; the lump in the scene follows their state.
+
+The pictures are made in Blender from Rubik and the frames of playtest 2. The old letters were painted out, so the background behind the big number is slightly blurred; that is not part of the design.
