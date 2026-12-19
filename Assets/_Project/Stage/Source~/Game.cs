@@ -99,7 +99,7 @@ public static class Game
             Object.DestroyImmediate(document.GetComponent<Lettering>());
             document.visualTreeAsset = Load<VisualTreeAsset>(Folder + "UI/Counter.uxml");
             var text = document.gameObject.AddComponent<CounterText>();
-            Set(text, ("view", camera), ("slip", Paper(stage, "Order Slip", 640f, 592f, 2.04f, 0f)));
+            Set(text, ("view", camera));
 
             // The test scene's film already knows its hands, threads and crumbs.
             var film = stage.GetComponent<TwinsOrder>();
@@ -166,7 +166,7 @@ public static class Game
         return "Built " + ScenePath;
     }
 
-    // The big words, the buttons, the knives and the mice: docs/art/clay-lettering.md. The models come from Source~/sculpt_letters.py and sculpt_hints.py.
+    // The big words, the buttons, the knives, the mice and the tag of the points: docs/art/clay-lettering.md. The models come from Source~/sculpt_letters.py and sculpt_hints.py.
     static void ClayLetters(Transform stage, Camera camera, TimeOfDay time, UIDocument counter, MenuText menu, FinalScreen final)
     {
         // The lump of a button is stretched to its width and changes colour, so the game reads it.

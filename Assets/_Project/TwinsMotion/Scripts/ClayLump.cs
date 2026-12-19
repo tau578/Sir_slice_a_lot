@@ -3,16 +3,19 @@ using UnityEngine.UIElements;
 
 namespace SliceALot.TwinsMotion
 {
-    /// <summary>Words that come and go as one piece: a label, or an element that gets its letters one by one. Or a group with words of its own.</summary>
+    /// <summary>Words that come and go as one piece: a label, or an element that gets its letters one by one. Or a group: the elements
+    /// of the class "clay" inside it take one line of the text each.</summary>
     public sealed class ClayLump
     {
         readonly VisualElement _root;
+        readonly VisualElement[] _lines;
         readonly bool _flows;
         int _in = ClayLine.Never, _out = ClayLine.Never;
 
         public ClayLump(VisualElement root, bool flows = false)
         {
             (_root, _flows) = (root, flows);
+            _lines = root.Query(className: "clay").Where(e => e != root).ToList().ToArray();
             if (!flows) ClayPose.KeepCentred(root);
         }
 
@@ -21,7 +24,12 @@ namespace SliceALot.TwinsMotion
             set
             {
                 if (_root is Label label) label.text = value;
-                else ClayLine.Spell(_root, value);
+                else if (_lines.Length == 0) ClayLine.Spell(_root, value);
+                else
+                {
+                    string[] lines = value.Split('\n');
+                    for (int i = 0; i < _lines.Length; i++) ClayLine.Spell(_lines[i], i < lines.Length ? lines[i] : "");
+                }
             }
         }
 

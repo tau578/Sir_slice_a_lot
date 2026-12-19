@@ -13,7 +13,7 @@ Sergei chose the sounds by ear. The moments come from the page, where each sound
 | Sound | Author | Length | Moment | Also **[proposal]** |
 |---|---|---|---|---|
 | [Onion Capers](https://incompetech.com/music/royalty-free/music.html) | Kevin MacLeod | 2:15 | music for the day | the whole game, also the Moon |
-| [Cartoon Quick Zip 02](https://freesound.org/s/541507/) | se2001 | 0.2 s | every stroke of the saw | the bit of receipt comes out |
+| [Cartoon Quick Zip 02](https://freesound.org/s/541507/) | se2001 | 0.2 s | every stroke of the saw | nothing now; it was for the bit of receipt, which is gone |
 | [Stretch - Short](https://freesound.org/s/676988/) | NearTheAtmoshphere | 1.1 s | the threads of cheese stretch | the lump is pulled apart between orders; one turn of the Moon |
 | [Rubber Band Twang](https://freesound.org/s/882279/) | Qvantor | 0.7 s | a thread snaps | the neck of the lump snaps; the needles of the kitchen scales |
 | [Cartoon Smooch](https://freesound.org/s/444493/) | Breviceps | 0.6 s | the pieces come unstuck | a squeeze of the lump |

@@ -194,6 +194,19 @@ namespace SliceALot.Game
 
         public static int VerdictCount(int step) => Verdicts[step].Length;
 
+        /// <summary>Breaks a line that is too long beside the button where the longer half is shortest, rather after a comma or a full stop.</summary>
+        public static string InTwoLines(string text, int longest)
+        {
+            if (text.Length <= longest) return text;
+            int best = -1, least = int.MaxValue;
+            for (int i = text.IndexOf(' '); i >= 0; i = text.IndexOf(' ', i + 1))
+            {
+                int length = Math.Max(i, text.Length - i - 1) - (text[i - 1] is '.' or ',' ? 4 : 0);
+                if (length < least) (best, least) = (i, length);
+            }
+            return best < 0 ? text : text.Substring(0, best) + "\n" + text.Substring(best + 1);
+        }
+
         /// <summary>"2 pieces of 3".</summary>
         public static string PiecesOf(int made, int needed)
         {

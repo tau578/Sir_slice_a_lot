@@ -46,10 +46,11 @@ A lower limit belongs to its step: exactly 10% is "10–20%". The English lines 
 
 Agreed (Sergei, 2026-12-19): [Russian](result-1-centre-ru.jpg), [English](result-1-centre-en.jpg).
 
-- The line stands on the counter, in small text, size 22, while the [big label](ui.md#the-result-label) is in the centre of the screen. With two percentages the line is above the button, with three or more to its left, in two lines if it is long.
+- The line stands on the counter, to the left of the button, while the [big label](ui.md#the-result-label) is in the centre of the screen.
+- **It is in [clay letters](clay-lettering.md), like the task and the percentages** (Sergei, 2026-12-19, [decision 89](../decisions.md)): [pictures from the game](result-7-unity.jpg). Before this it was flat small text, size 22.
+- **[proposal]** The size is 40 at 1920 x 1080. A line longer than 18 characters breaks into two, where the halves are closest in length, rather after a comma or a full stop: `Texts.InTwoLines`. For the two lines the percentages stand 18 points higher.
 - The label is shown on every step, below 1% of error too. Before this the line was to stand there alone.
-- In `Game.unity` since 2026-12-19. The line beside the button may take 495 of 1920 before it breaks into two.
-- Not drawn together with the [bit of receipt](leaderboard.md#screens).
+- In `Game.unity` since 2026-12-19. A script showed all 19 lines in both languages: the widest, "something to discuss.", takes 519 of 1920 and ends 18 before the button. A new line must not be wider: there is no check in the game.
 
 ## Together with the reactions
 
@@ -66,4 +67,4 @@ Rejected: far off from 10%, so that the line and the gesture change together.
 ## Not verified
 
 - How often each step comes up for people. The shares of blind cuts are a calculation for one cheese divided in half.
-- Whether every line fits next to the button in both languages: only the ones that came up in the test runs were seen.
+- The lines in a window that is not 16:9.

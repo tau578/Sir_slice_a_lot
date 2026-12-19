@@ -20,27 +20,24 @@ namespace SliceALot.Stage
         // Before the place of the first knife, and from one to the next: docs/art/hints-and-cuts.md, the same in Counter.uss.
         const float KnivesGap = 14f, KnifeWidth = 58f;
 
-        // The bit of receipt: how far below its place it starts, and how far from the middle it lies: the percentages are there. In mock-up units.
-        const float SlipRise = -0.95f;
-        static readonly Vector2 SlipAside = new(1.35f, -0.58f);
+        // Letters of the customers' line that fit beside the button.
+        const int LongestVerdict = 18;
 
         [SerializeField] Camera view;
-        [Tooltip("The bit of receipt after every order"), SerializeField] Transform slip;
 
         readonly ClayKnife[] _knives = new ClayKnife[MostCuts];
         readonly ClayLine[] _shares = new ClayLine[MostPeople], _results = new ClayLine[MostPeople];
         VisualElement _screen, _knivesRow;
-        Label _slipPoints, _cutWord, _turnWord;
+        Label _cutWord, _turnWord;
         Button _nextButton;
-        ClayPaper _slip;
         ClayLine _task;
-        ClayLump _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict;
+        ClayLump _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict, _points;
         ClayLump[] _lumps;
         ClayButton _next;
         // Say the same words again in the other language.
         Action _sayTask, _sayResult;
         float _width = TaskWidth;
-        int _frame, _cuts, _slipIn = ClayLine.Never, _slipOut = ClayLine.Never;
+        int _frame, _cuts;
         bool _small;
 
         public event Action NextClicked;
@@ -60,12 +57,11 @@ namespace SliceALot.Stage
             _turnWord = root.Q<Label>("turn-word");
             _accuracy = new ClayLump(root.Q("accuracy"));
             _exact = new ClayLump(root.Q("exact"));
-            _verdict = new ClayLump(root.Q<Label>("verdict"));
-            _lumps = new[] { _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict };
+            _verdict = new ClayLump(root.Q("verdict"));
+            _points = new ClayLump(root.Q("points"));
+            _lumps = new[] { _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict, _points };
             _nextButton = root.Q<Button>("next");
             _next = new ClayButton(_nextButton);
-            _slipPoints = root.Q<Label>("slip-points");
-            _slip ??= new ClayPaper(slip, root.Q("slip"));
 
             _knivesRow = root.Q("knives");
             VisualElement labels = root.Q("labels");
@@ -105,7 +101,6 @@ namespace SliceALot.Stage
             foreach (ClayLine line in _shares) line.Hide();
             foreach (ClayLine line in _results) line.Hide();
             _next.Hide();
-            (_slipIn, _slipOut) = (ClayLine.Never, ClayLine.Never);
             _sayTask = _sayResult = null;
             Pose();
         }
@@ -232,16 +227,16 @@ namespace SliceALot.Stage
             }
             _accuracy.Show("", _frame + last + 4);
             _exact.Show("", _frame + last + 6);
-            (_slipIn, _slipOut) = (_frame + last + 8, ClayLine.Never);
-            _verdict.Show("", _frame + last + 9);
+            _verdict.Show("", _frame + last + 8);
+            _points.Show("", _frame + last + 10);
             _next.Show("", _frame + last + 12);
             _sayResult = () =>
             {
                 for (int i = 0; i < people; i++) _results[i].Replace(Texts.Percent(shares[i]));
                 _accuracy.Text = Texts.Accuracy(error);
                 _exact.Text = Texts.Get("exact");
-                _slipPoints.text = Texts.PointsOf(Points.Of(error));
-                _verdict.Text = Texts.Verdict(step, line);
+                _points.Text = Texts.PointsOf(Points.Of(error));
+                _verdict.Text = Texts.InTwoLines(Texts.Verdict(step, line), LongestVerdict);
                 _next.Text = Texts.Get("nextPlease");
             };
             _sayResult();
@@ -252,8 +247,8 @@ namespace SliceALot.Stage
             foreach (ClayLine line in _results) line.Squash(_frame);
             _accuracy.Squash(_frame);
             _exact.Squash(_frame);
-            _slipOut = _frame;
             _verdict.Squash(_frame);
+            _points.Squash(_frame);
             _next.Squash(_frame);
         }
 
@@ -270,18 +265,9 @@ namespace SliceALot.Stage
             _task.Pose(_frame);
             _next.Pose(_frame);
             foreach (ClayLump lump in _lumps) lump.Pose(_frame);
-            PoseSlip();
             foreach (ClayKnife knife in _knives) knife.Pose(_frame);
             foreach (ClayLine line in _shares) line.Pose(_frame);
             foreach (ClayLine line in _results) line.Pose(_frame);
-        }
-
-        // It comes from below the counter and goes back there.
-        void PoseSlip()
-        {
-            float up = Film.Soft(_frame, _slipIn, _slipIn + 3) - Film.Soft(_frame, _slipOut, _slipOut + 3);
-            if (up <= 0f) _slip.Hide();
-            else _slip.Show(SlipAside + new Vector2(0f, SlipRise * (1f - up)));
         }
 
         // Under a thing in the scene.

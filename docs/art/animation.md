@@ -233,7 +233,7 @@ What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is
 | Four frames after the knife comes out, when the hand no longer covers it | The small knife is pulled out, 4 frames, and its dent stays. The dents close when the task is squashed |
 | The pieces part after the last cut | The task is squashed |
 | The scale has stopped, the reaction starts | The left percentage, 3 frames later the next one |
-| 7 frames after the first percentage | The error. Now it is printed on a bit of receipt from under the scale, see [leaderboard.md](leaderboard.md#screens); how the paper moves is not drawn |
+| 7 frames after the first percentage | The error. Now the points stand on a price tag, see [leaderboard.md](leaderboard.md#screens); it lands like the words, flat and then at full height |
 | 11 frames after the first percentage | The button: a ball, a pancake, a button |
 | "Next" pressed | Everything is squashed at once |
 
@@ -301,7 +301,7 @@ Each scene takes 36 frames and follows the [table above](#customers-waiting-and-
 | 31 | The Moon is cut: as 3–8, the pieces stay in the air | 2 s in the prototype | Not drawn |
 | 32 | The task, the knives and the hints are modelled and squashed | 4 per letter, 9 for a line | [Approved](#ui-motion) |
 | 33 | Percentages, then the button | 11–14 | Approved |
-| 34 | The bit of receipt with the error and the points comes out from under the scale, see [leaderboard.md](leaderboard.md#screens) | – | Picture. It replaces the line with the error in 33 |
+| 34 | The price tag with the points lands beside the button, see [leaderboard.md](leaderboard.md#screens) | – | Picture. It replaces the line with the error in 33 |
 | 35 | "Next": lighter, pressed, squashed | at once; 3 to leave | Approved; the instant answer to the mouse is a **[proposal]** |
 | 36 | The long receipt, the "Record" stamp, the mouse cheers | – | Picture |
 | 37 | Menu: the title turns from clay to cheese while loading, the twins come out, the cut title falls apart, the twins pull the parts to themselves, see [main-menu.md](main-menu.md#behaviour) | – | Picture |

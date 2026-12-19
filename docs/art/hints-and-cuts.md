@@ -53,7 +53,7 @@ The pictures are drawn by code over frames of the game, with the old letters pai
 
 [Pictures from the game](hints-2-unity.jpg): order 1, order 2 after an order 1 without turning, order 7 after one cut, "Not enough for everyone", the menu.
 
-- The models are in `Stage/Meshes/SM_Hints.fbx`, made by `Stage/Source~/sculpt_hints.py` in Blender in about 20 s: the knife, its dent, the two mice, the dashed line and the arrow, 730 to 3,070 vertices each. One unit is 100 points of the page.
+- The models are in `Stage/Meshes/SM_Hints.fbx`, made by `Stage/Source~/sculpt_hints.py` in Blender in about 20 s: the knife, its dent, the two mice, the dashed line and the arrow, 730 to 3,070 vertices each. The [price tag](leaderboard.md#screens) with the points is there too, about 4,200. One unit is 100 points of the page.
 - They are shown [as the letters are](clay-lettering.md#in-unity): an element of the page with the class `thing` is invisible, and `ClayType` puts the mesh of the same name there, with its size and turn. `ClayKnife` moves a knife and its dent.
 - The dent is a dark flat shape with a lit edge: nothing is pressed into the counter itself.
 - The mice keep their distance from the middle of the window.

@@ -7,7 +7,7 @@ using UnityEngine;
 using static SliceALot.Stage.Editor.ClaySculptor;
 
 /// <summary>
-/// The receipt, the slip of the credits, the bit of receipt after an order, the boards of the Wall of Fame and the dawn sky of the main menu.
+/// The receipt, the slip of the credits, the boards of the Wall of Fame and the dawn sky of the main menu.
 /// The letters on them are UI Toolkit: Menu.uxml, Final.uxml, Counter.uxml. Places: docs/art/main-menu.md and docs/art/leaderboard.md,
 /// in pixels of the mock-ups, 1280 x 720. Runs in the open editor, before Game.Build:
 /// unity command script run --file "Assets/_Project/Stage/Source~/Papers.cs" --entry Papers.Build
@@ -24,7 +24,6 @@ public static class Papers
         if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) return "The editor is busy, try later";
         _log = new StringBuilder();
         Sheet("Receipt", 364f, 704f, 2.2f, 8, 22.6f);
-        Sheet("Order Slip", 150f, 40f, 2.04f, 7, 8f);
         Sheet("Credits Slip", 308f, 240f, 2f, 0, 0f);
         Sky();
 

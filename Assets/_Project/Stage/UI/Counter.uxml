@@ -21,12 +21,16 @@
         <ui:VisualElement name="labels" class="labels" picking-mode="Ignore" />
         <ui:VisualElement name="accuracy" class="label accuracy clay" picking-mode="Ignore" />
         <ui:VisualElement name="exact" class="label exact clay" picking-mode="Ignore" />
-        <ui:Label name="verdict" class="small verdict" picking-mode="Ignore" />
+        <ui:VisualElement name="verdict" class="verdict" picking-mode="Ignore">
+            <ui:VisualElement class="verdict-line clay" picking-mode="Ignore" />
+            <ui:VisualElement class="verdict-line clay" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:Button name="next" class="next lump blank">
             <ui:VisualElement name="caption" class="caption clay" picking-mode="Ignore" />
         </ui:Button>
-        <ui:VisualElement name="slip" class="slip" picking-mode="Ignore">
-            <ui:Label name="slip-points" class="slip-points" picking-mode="Ignore" />
+        <ui:VisualElement name="points" class="points-tag" picking-mode="Ignore">
+            <ui:VisualElement name="Tag" class="thing" picking-mode="Ignore" />
+            <ui:VisualElement class="caption clay ink" picking-mode="Ignore" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

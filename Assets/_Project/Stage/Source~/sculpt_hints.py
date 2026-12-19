@@ -1,5 +1,5 @@
-"""Sculpts the knife for a cut left, its dent in the counter, the two mice and the signs of movement. Exports SM_Hints.fbx.
-Look: docs/art/hints-and-cuts.md. The clay is that of sculpt_letters.py, next to this file.
+"""Sculpts the knife for a cut left, its dent in the counter, the two mice, the signs of movement and the price tag of the points. Exports SM_Hints.fbx.
+Look: docs/art/hints-and-cuts.md, the tag: docs/art/leaderboard.md. The clay is that of sculpt_letters.py, next to this file.
 
 blender -b --factory-startup -P sculpt_hints.py -- <path of the fbx> [<path of a picture to check>]
 
@@ -140,10 +140,26 @@ def arrow():
     return [clay(join([rope(turn, 0.046, 0.06), slab([(0.07, -0.07), (0.05, -0.41), (-0.23, -0.24)], 0.01, 0.12, 0.035)]), CREAM, 16, few=0.25)]
 
 
+def tag():
+    """A price tag: pointed on the left, with a hole in a red ring. As thick as the lump of a button, so that the letters stand on both alike."""
+    corner = lambda x, y, start, turn: [(x + 0.2 * math.cos(a), y + 0.2 * math.sin(a)) for a in np.radians(np.linspace(start, start + turn, 7))]
+    tip = [(-1.60, 0.07), (-1.61, 0), (-1.60, -0.07)]
+    plate = join([slab(corner(1.40, -0.16, -90, 90) + corner(1.40, 0.16, 0, 90) + corner(-1.24, 0.16, 90, 50) + tip + corner(-1.24, -0.16, 220, 50), 0, 0.40, 0.13)])
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.075, depth=2, location=(-1.28, 0, 0))
+    drill = bpy.context.object
+    cut = plate.modifiers.new("b", "BOOLEAN")
+    cut.object, cut.operation = drill, "DIFFERENCE"
+    bpy.context.view_layer.objects.active = plate
+    bpy.ops.object.modifier_apply(modifier="b")
+    bpy.data.objects.remove(drill)
+    ring = [(-1.28 + 0.12 * math.cos(a), 0.12 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 25)]
+    return [clay(plate, CREAM, 21, voxel=0.016, passes=8, size=0.7, few=0.16), clay(rope(ring, 0.04, 0.39), RED, 22, few=0.3)]
+
+
 def main(args):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     made = []
-    for name, parts in (("Knife", knife), ("Dent", dent), ("Mouse Left", lambda: mouse(-1)), ("Mouse Right", lambda: mouse(1)), ("Trail", trail), ("Arrow", arrow)):
+    for name, parts in (("Knife", knife), ("Dent", dent), ("Mouse Left", lambda: mouse(-1)), ("Mouse Right", lambda: mouse(1)), ("Trail", trail), ("Arrow", arrow), ("Tag", tag)):
         thing = join(parts())
         thing.name = thing.data.name = name
         made.append(thing)
@@ -174,7 +190,7 @@ def picture(made, path):
     links.new(power.outputs[0], shine.inputs["Base Color"])
     shine.inputs["Roughness"].default_value = 0.62
     for i, thing in enumerate(made):
-        thing.location = (i * 0.95 - 2.4, 0, 0)
+        thing.location = (i * 0.95 - 2.9 + (1.1 if i == 6 else 0), 0, 0)
         thing.data.materials.append(look)
     bpy.ops.mesh.primitive_plane_add(size=20)
     wood = bpy.data.materials.new("w")
@@ -187,7 +203,7 @@ def picture(made, path):
     from mathutils import Vector
     sun.rotation_euler = Vector((0.62, -0.95, -1.15)).to_track_quat("-Z", "Y").to_euler()
     eye = bpy.data.objects.new("e", bpy.data.cameras.new("e"))
-    eye.data.type, eye.data.ortho_scale, eye.location = "ORTHO", 6, (0, 0, 10)
+    eye.data.type, eye.data.ortho_scale, eye.location = "ORTHO", 9, (0.9, 0, 10)
     for thing in (sun, eye):
         scene.collection.objects.link(thing)
     scene.camera = eye

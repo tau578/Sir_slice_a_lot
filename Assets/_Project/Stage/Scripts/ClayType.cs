@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 namespace SliceALot.Stage
 {
     /// <summary>
-    /// The big words, the buttons, the knives and the mice as clay things in the scene: docs/art/clay-lettering.md. UI Toolkit still places them, moves them and
+    /// The big words, the buttons, the knives, the mice and the price tag as clay things in the scene: docs/art/clay-lettering.md. UI Toolkit still places them, moves them and
     /// answers to the mouse and the keyboard, but does not draw them: this puts a mesh where every one of them is.
     /// </summary>
     public sealed class ClayType : MonoBehaviour
@@ -17,6 +17,8 @@ namespace SliceALot.Stage
         const float Lean = 3.2f, Jump = 0.03f, Growth = 0.05f;
         // The letters on a button are thinner. The plate is behind its letter, the letters on a button stand on the lump.
         const float OnButton = 0.6f, OnLump = 0.5f;
+        // Letters of the class "ink", on cream clay. The colour of the clay, not of the screen.
+        static readonly Color32 Ink = new(74, 42, 80, 0);
         // Points of the page in one unit of SM_Hints.fbx.
         const float ThingUnit = 100f;
 
@@ -28,6 +30,7 @@ namespace SliceALot.Stage
 
         readonly Dictionary<string, Mesh> _byName = new();
         readonly Dictionary<char, (Mesh letter, Mesh plate)> _letters = new();
+        readonly Dictionary<Mesh, Mesh> _inked = new();
         // The words are spelled out in letters; a thing has the name of its mesh.
         readonly List<VisualElement> _words = new(), _things = new();
         readonly List<ClayLumpButton> _buttons = new();
@@ -61,6 +64,7 @@ namespace SliceALot.Stage
         void OnDestroy()
         {
             foreach (ClayLumpButton button in _buttons) button.Destroy();
+            foreach (Mesh mesh in _inked.Values) Destroy(mesh);
         }
 
         void LateUpdate()
@@ -85,7 +89,7 @@ namespace SliceALot.Stage
 
         void Put(VisualElement word)
         {
-            bool inAir = word.ClassListContains("label"), onButton = word.ClassListContains("caption");
+            bool inAir = word.ClassListContains("label"), onButton = word.ClassListContains("caption"), inInk = word.ClassListContains("ink");
             if (onButton && word.parent.ClassListContains("blank")) return;
             for (int i = 0; i < word.childCount; i++)
             {
@@ -103,7 +107,7 @@ namespace SliceALot.Stage
                 }
                 float size = glyph.resolvedStyle.fontSize, lift = onButton ? word.parent.layout.height * OnLump * ClayLumpButton.Thickness(word.parent) : 0f;
                 int seed = i * 7 + glyph.text[0];
-                Put(glyph, mesh, size, inAir ? Air : Counter, seed, onButton ? OnButton : 1f, lift, !inAir);
+                Put(glyph, inInk ? Inked(mesh) : mesh, size, inAir ? Air : Counter, seed, onButton ? OnButton : 1f, lift, !inAir);
                 if (inAir && plate != null) Put(glyph, plate, size, Air, seed, 1f, 0f, false);
             }
         }
@@ -114,6 +118,16 @@ namespace SliceALot.Stage
             _byName.TryGetValue($"L {(int)c:X4}", out Mesh letter);
             _byName.TryGetValue($"B {(int)c:X4}", out Mesh plate);
             return _letters[c] = (letter, plate);
+        }
+
+        Mesh Inked(Mesh letter)
+        {
+            if (_inked.TryGetValue(letter, out Mesh known)) return known;
+            Mesh mesh = Instantiate(letter);
+            var colours = new Color32[mesh.vertexCount];
+            System.Array.Fill(colours, Ink);
+            mesh.colors32 = colours;
+            return _inked[letter] = mesh;
         }
 
         void Put(VisualElement e, Mesh mesh, float size, float depth, int seed, float thick, float lift, bool shadow)

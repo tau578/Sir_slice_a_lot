@@ -49,18 +49,19 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | The end of the game | The receipt, the cut Moon, the mouse, the five best games with this one marked red, the credits on a slip under the Moon, "Again", since 2026-12-19 also "Main menu" | [ru](leaderboard-3-slip-ru.jpg), [en](leaderboard-3-slip-en.jpg); with the old row: [ru](leaderboard-1-final-ru.jpg), [en](leaderboard-1-final-en.jpg) |
 | First game | The same; places 2–5 are dashes. No "Record" stamp: there was nothing to beat | [states](leaderboard-4-states.jpg), left |
 | New record | A red stamp on the receipt, the game takes place 1, the mouse cheers | [states](leaderboard-4-states.jpg), right |
-| After each order | The first bit of the receipt lies beside the button: the points | [old picture](leaderboard-2-states.jpg), middle, still with the error |
+| After each order | A clay price tag beside the button: the points. [In the game](result-7-unity.jpg) | [old picture](leaderboard-2-states.jpg), middle, still with the error |
 | From the menu | The board with the five best games and their dates, "Back" | [states](leaderboard-2-states.jpg), bottom left |
 | From the menu, nothing played yet | Five dashes and a line | [states](leaderboard-2-states.jpg), bottom right |
 
-- **The bit of receipt shows only the points** (Sergei, 2026-12-19): the big [label](ui.md#the-result-label) already says how exact the cut was. Before the label it also carried "Off by 3.3%". **[proposal]** Its place: it lies to the right of the button, and the customers' line to the left.
+- **After an order only the points are shown** (Sergei, 2026-12-19): the big [label](ui.md#the-result-label) already says how exact the cut was. Before the label it also carried "Off by 3.3%". They stand to the right of the button, the customers' line to the left.
+- **The points are on a price tag of clay** (2026-12-19, [decision 89](../decisions.md)). Before, they were on a torn bit of receipt, and Sergei found it ugly and out of keeping with the buttons. **[proposal]** The tag: cream, as high and as thick as the button, pointed on the left, a hole in a red ring, the letters in dark plum, size 34 at 1920 x 1080. It is not a button: not red, and it does not answer to the mouse.
 - If this game is not among the best five, the board has no red line.
 - A game left halfway does not go into the table.
 - Everything stays in the middle 4:3 of the window.
 
 ## In Unity
 
-[Picture](leaderboard-5-unity.jpg): the bit of receipt in both places, the receipt with a record in two languages.
+[Picture](leaderboard-5-unity.jpg): the old bit of receipt in both places, the receipt with a record in two languages.
 
 - The paper and the boards are meshes, the letters on them are UI Toolkit and move together with them. The recipe of the meshes is `Stage/Source~/Papers.cs`.
 - The games are kept in the browser as one line of text, the points and the date of each: `Records.cs`, `BestGames.cs`.
@@ -84,7 +85,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | Board, menu link | Доска почёта | Wall of Fame |
 | Empty board | Сыр ещё цел | The cheese is still whole |
 | Buttons | Ещё раз, Главное меню, Назад | Again, Main menu, Back |
-| After an order, on the bit of receipt | 633 очка | 633 points |
+| After an order, on the price tag | 633 очка | 633 points |
 | Credits | Автор: Сергей Воронов, Шрифт: Rubik | Made by Sergei Voronov, Typeface: Rubik |
 
 The [text](sound.md#credit) that the licence of the music requires stands on the [slip](#the-receipt-redrawn), in English in both languages.

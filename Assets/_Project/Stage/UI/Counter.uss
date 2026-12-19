@@ -50,14 +50,22 @@
 .below { left: 50%; top: 97.6%; font-size: 36px; }
 .labels { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .share { top: 84.6%; font-size: 46px; }
-/* The percentages take the middle of the counter: the line stands beside the button, in two lines if it is long. */
-.result { top: 88.2%; }
+/* Two lines of clay letters must fit below the percentages. */
+.result { top: 86.5%; }
 .result .space { width: 12px; }
-.verdict { left: 26.2%; top: 95.2%; font-size: 33px; max-width: 495px; white-space: normal; -unity-text-align: middle-center; }
+/* The customers' line beside the button, in two lines if it is long: Texts.InTwoLines. */
+.verdict { position: absolute; left: 50%; margin-left: -460px; top: 95.2%; font-size: 40px; align-items: center; }
+.verdict-line { flex-direction: row; }
+.verdict .letter { height: 44px; }
+.verdict .glyph { padding: 0 0.5px; }
+.verdict .space { width: 13px; }
+/* The points on a price tag. The tag is 320 wide, its hole is on the left: SM_Hints.fbx. */
+.points-tag { position: absolute; left: 50%; margin-left: 392px; top: 95.4%; width: 320px; height: 72px; font-size: 34px; }
+.points-tag > .thing { left: 50%; top: 50%; }
+.points-tag > .caption { left: 58px; right: 14px; }
+.points-tag .letter { flex-shrink: 0; }
+.points-tag .space { width: 12px; }
 .again {
     align-self: center; margin-top: 24px; font-size: 46px; -unity-font-style: bold; border-radius: 36px;
 }
 .again:active { scale: 0.97 0.94; }
-/* The bit of receipt after an order; the paper is in the scene. 1920 x 1080 with the middle at 640, 590 of the mock-up. */
-.slip { position: absolute; left: 50%; top: 885px; width: 225px; height: 60px; margin-left: -112px; margin-top: -30px; align-items: center; justify-content: center; }
-.slip-points { margin: 0; padding: 0; font-size: 34px; color: rgb(74, 42, 80); white-space: nowrap; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-SemiBold.ttf"); -unity-font-style: normal; }
