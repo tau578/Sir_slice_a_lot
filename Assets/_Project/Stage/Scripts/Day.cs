@@ -23,7 +23,7 @@ namespace SliceALot.Stage
         const int KnifeOut = 2, ScaleDown = 18, Stopped = 38, Silence = 6, LeaveTime = 14, Rise = 9, MoonHangs = 24;
         // The customers' line before the item falls: how long it stays, with the small words below it too, and how long it is squashed.
         const int Line = 26, LongLine = 38, LineGone = 3;
-        const float OutOfSight = 60f, FallTime = 2.6f, GloveSize = 0.8f, OnPan = 0.92f, PanArm = 2.05f, ScaleDepth = 0.75f, Counter = 0.28f, OnBoard = 0.42f;
+        const float OutOfSight = 60f, FallTime = 2.6f, GloveSize = 0.8f, OnPlate = 0.92f, Opened = 2.05f, ScaleDepth = 0.75f, Counter = 0.28f, OnBoard = 0.42f;
         // The scales stand closer to the camera than the customers, so they stand closer together too.
         const float ScaleSpacing = 0.765f;
         // How wide the round one is at size 1, and how far apart his four copies stand.
@@ -46,7 +46,6 @@ namespace SliceALot.Stage
         [SerializeField] DaySounds sounds;
         [SerializeField] CustomerGroup[] groups;
         [Tooltip("Left and right; poses: holds, open"), SerializeField] SirHand[] scaleHands;
-        [SerializeField] ClayScale pans;
         [SerializeField] ClayDial[] dials;
         [Tooltip("Put away when the scales come"), SerializeField] Transform cuttingBoard;
         [SerializeField] ClaySausage[] threads;
@@ -83,7 +82,7 @@ namespace SliceALot.Stage
         // The step on which the item falls: later than 0 if the customers say something first.
         int _fall;
         int _index, _frame, _waiting, _seed, _cutsShown, _strokes;
-        float _clock, _answer, _timeFrom, _timeTo, _cutTime;
+        float _clock, _timeFrom, _timeTo, _cutTime;
         double[] _shares, _fair;
         double _error;
         bool _missing, _opened, _cheers;
@@ -102,7 +101,6 @@ namespace SliceALot.Stage
         // Not the same shape in two orders of one game.
         int Shape => _seed * Order.All.Length + _index;
         int People => Current.Shares.Length;
-        bool OnPans => Current.IsHalves;
         bool IsCheese => Current.Item is ItemKind.EvenCheese or ItemKind.CrookedCheese;
 
         /// <summary>For checks from outside: what is going on and on which step.</summary>
@@ -252,7 +250,6 @@ namespace SliceALot.Stage
             shelves.Show(index);
             shelves.Hang(People < 6);
             PutBoardAway(0f);
-            pans.Hide();
             foreach (ClayDial dial in dials) dial.Hide();
             foreach (SirHand hand in scaleHands) hand.Hide();
             foreach (ClaySausage thread in threads) thread.Hide();
@@ -453,22 +450,17 @@ namespace SliceALot.Stage
                 _fair[i] = Current.Shares[i] / owed;
                 if (given[i] < 0) continue;
                 _shares[i] = volumes[given[i]] / total;
-                widest = Mathf.Max(widest, 2f * pieces[given[i]].HalfWidth(Laid(pieces[given[i]], i)));
+                widest = Mathf.Max(widest, 2f * pieces[given[i]].HalfWidth(Laid(pieces[given[i]])));
             }
 
             // One size for all: otherwise the pieces could not be compared by eye.
-            float size = Mathf.Min(board.Size * OnPan, (OnPans ? 2.1f : 2.1f * ClayDial.PlateRadius * DialSize) / widest);
+            float size = Mathf.Min(board.Size * OnPlate, 2.1f * ClayDial.PlateRadius * DialSize / widest);
             for (int i = 0; i < People; i++)
                 if (given[i] >= 0) _flights.Add(Plan(pieces[given[i]], i, size));
             for (int i = 0; i < pieces.Count; i++)
                 if (Array.IndexOf(given, i) < 0) _loose.Add(pieces[i]);
 
             _error = _errors[_index] = FairShare.Error(volumes, Current.Shares);
-            if (OnPans)
-            {
-                var difference = (float)(_shares[1] - _shares[0]);
-                _answer = Mathf.Sign(difference) * Mathf.Min(0.17f, 0.17f * Mathf.Sqrt(Mathf.Abs(difference) / 0.2f));
-            }
             if (Current.Item == ItemKind.RoundOne) GrowAll();
             if (HasThreads)
                 for (int i = 0; i < threads.Length; i++)
@@ -484,7 +476,7 @@ namespace SliceALot.Stage
 
         Flight Plan(CheesePiece piece, int person, float size)
         {
-            Quaternion from = piece.transform.localRotation, to = Laid(piece, person);
+            Quaternion from = piece.transform.localRotation, to = Laid(piece);
             Vector3 away = Film.Place(from * piece.Away), start = Film.Place(piece.transform.localPosition);
             away.z = 0f;
             return new Flight
@@ -495,14 +487,13 @@ namespace SliceALot.Stage
         }
 
         // How a piece lies on its scale. A lump lies on its cut, an island or a blanket stays the right way up.
-        Quaternion Laid(CheesePiece piece, int person)
+        Quaternion Laid(CheesePiece piece)
         {
             Quaternion from = piece.transform.localRotation;
             List<Vector3> cuts = piece.Solid.CutNormals;
             if (!Current.LiesOnCut) return Quaternion.Slerp(Quaternion.identity, Current.View, Current.Item == ItemKind.Island ? 0.4f : 0.7f);
             if (cuts.Count == 0) return from;
-            // As in the storyboard: on the pans the left piece shows its cut to the player, the right one lies on it.
-            Vector3 face = Film.Place(OnPans && person == 0 ? new(0.5f, 0.16f, 0.85f) : new(-0.1f, -0.98f, 0.05f)).normalized;
+            Vector3 face = Film.Place(new(-0.1f, -0.98f, 0.05f)).normalized;
             return Quaternion.FromToRotation(from * cuts[^1], face) * from;
         }
 
@@ -532,8 +523,7 @@ namespace SliceALot.Stage
 
             float up = Film.Key(f, (5, -4f), (7, -3.1f), (9, -1.9f), (11, -0.6f), (12, 0.1f), (13, 0.42f), (14, 0.5f), (15, 0.45f), (16, 0.28f), (17, 0.1f), (18, 0f));
             float near = Film.Key(f, (5, 2.5f), (11, 2.3f), (12, 2f), (13, 1.6f), (14, 1.1f), (15, 0.65f), (16, 0.3f), (17, 0.1f), (18, 0f));
-            float tilt = !OnPans ? 0f : f is >= 12 and < ScaleDown ? f % 4 < 2 ? 0.012f : -0.012f : _answer * Film.Soft(swing, 9, 24) + Wobble(swing);
-            if (f >= 6) ShowScales(up, near, tilt, swing);
+            if (f >= 6) ShowScales(up, near, swing);
             _boardGone = cuttingBoard.localPosition - _boardPlace;
             PutBoardAway(Film.Soft(f, 2, 9));
             ShowScaleHands(f, up, near);
@@ -550,9 +540,9 @@ namespace SliceALot.Stage
                 if (f < 4) return TwinPoses.WatchKnife(c.Side, new(0f, 1.7f));
                 if (swing < 8) return TwinPoses.Stroll(c.Side, middle, f);
                 if (reaction >= 0) return React(c, i, reaction);
-                TwinPose p = TwinPoses.FollowScale(c.Side, swing, tilt);
-                // At the kitchen scales everybody stares at their own needle.
-                if (!OnPans) p.Look = new Vector2(Mathf.Sin(swing * 0.9f + i) * (swing < 30 ? 0.25f : 0.05f), -0.85f);
+                TwinPose p = TwinPoses.FollowScale(c.Side, swing, 0f);
+                // Everybody stares at their own needle.
+                p.Look = new Vector2(Mathf.Sin(swing * 0.9f + i) * (swing < 30 ? 0.25f : 0.05f), -0.85f);
                 return p;
             }, middle);
         }
@@ -561,13 +551,8 @@ namespace SliceALot.Stage
         static float Wobble(float swing) => Film.Swing(swing,
             (7, 0f), (10, -0.11f), (14, 0.15f), (18, -0.12f), (22, 0.09f), (26, -0.06f), (30, 0.035f), (34, -0.018f), (38, 0f));
 
-        void ShowScales(float up, float near, float tilt, int swing)
+        void ShowScales(float up, float near, int swing)
         {
-            if (OnPans)
-            {
-                pans.Show(tilt, up, near);
-                return;
-            }
             for (int i = 0; i < People; i++)
             {
                 // The swings are shifted by a step, so that the neighbours do not go together; all end by the same frame.
@@ -589,11 +574,8 @@ namespace SliceALot.Stage
         // Where the centre of a piece is when it lies on its scale.
         Vector3 Rest(Flight flight, bool settled)
         {
-            int side = flight.Person == 0 ? -1 : 1;
-            Transform holder = !OnPans ? dials[flight.Person].Plate : side < 0 ? pans.LeftPan : pans.RightPan;
-            // Until the scale stands still the piece aims at the place where its pan will be.
-            Vector3 p = settled ? Film.Place(transform.InverseTransformPoint(holder.position))
-                : OnPans ? new Vector3(side * PanArm, pans.Level, ScaleDepth) : ClayDial.PlateAt(DialPlace(flight.Person), DialSize);
+            // Until the scale stands still the piece aims at the place where its plate will be.
+            Vector3 p = settled ? Film.Place(transform.InverseTransformPoint(dials[flight.Person].Plate.position)) : ClayDial.PlateAt(DialPlace(flight.Person), DialSize);
             return p + Vector3.up * (0.05f + flight.Depth * flight.Size);
         }
 
@@ -605,7 +587,7 @@ namespace SliceALot.Stage
                 (12, 1.05f), (14, 1.42f), (16, 1.74f), (18, 1.95f), (20, 2.05f));
             // First away from the cut, wherever it goes, then each to its own place.
             Vector3 apart = flight.Start + flight.Away * open + Vector3.up * Film.Key(g, (0, 0.1f), (1, -0.04f), (2, 0.02f), (3, 0f));
-            var aside = new Vector3(Mathf.Lerp(flight.Start.x, rest.x, open / PanArm), Film.Key(g, (5, 1.86f), (8, 1.84f), (12, 1.98f), (16, 2.2f), (20, 2.32f)),
+            var aside = new Vector3(Mathf.Lerp(flight.Start.x, rest.x, open / Opened), Film.Key(g, (5, 1.86f), (8, 1.84f), (12, 1.98f), (16, 2.2f), (20, 2.32f)),
                 Mathf.Lerp(1f, 1.45f, Film.Soft(g, 8, 18)));
             Vector3 p = Vector3.Lerp(apart, aside, Film.Soft(g, 5, 14));
             if (f > 12)
@@ -666,7 +648,7 @@ namespace SliceALot.Stage
         // The hands bring the scales over the front edge of the counter, let go and leave downwards.
         void ShowScaleHands(int f, float up, float near)
         {
-            float gone = Film.Soft(f, 19, 24), reach = OnPans ? 0.72f : Mathf.Abs(DialPlace(People - 1).x) + 0.75f * DialSize;
+            float gone = Film.Soft(f, 19, 24), reach = Mathf.Abs(DialPlace(People - 1).x) + 0.75f * DialSize;
             for (int i = 0; i < scaleHands.Length; i++)
             {
                 if (f is < 6 or >= 25)
@@ -752,10 +734,10 @@ namespace SliceALot.Stage
             // The twins' poses: whoever has less stands to the left of whoever has more, or everything is mirrored.
             bool poor = difference < 0, rivalOnTheRight = rival > me;
             TwinPose p = TwinPoses.React(rivalOnTheRight ? -1 : 1, Mathf.Min(frame, verdict == Verdict.Big && !poor ? 77 : 41), verdict, poor == rivalOnTheRight);
-            // Behind a kitchen scale nobody sinks: his own piece would hide him.
-            if (!OnPans && p.Dy < 0f) p.Dy *= 0.25f;
-            // On the pans the piece is at the twin's side, on a kitchen scale it is right in front.
-            if (verdict == Verdict.Slight && !poor && !OnPans && frame >= 13)
+            // Behind a scale nobody sinks: his own piece would hide him.
+            if (p.Dy < 0f) p.Dy *= 0.25f;
+            // The poses come from the two pans, where the piece was at the twin's side; here it is right in front.
+            if (verdict == Verdict.Slight && !poor && frame >= 13)
             {
                 float slap = frame is >= 23 and < 27 ? 0.08f : 0f;
                 p.Dx *= 0.3f;
@@ -806,10 +788,9 @@ namespace SliceALot.Stage
         void ShowResult()
         {
             var places = new List<Vector3>();
-            for (int i = 0; i < People; i++)
-                places.Add(OnStage(OnPans ? new Vector3((i == 0 ? -1f : 1f) * PanArm, Counter, ScaleDepth) : DialPlace(i)));
+            for (int i = 0; i < People; i++) places.Add(OnStage(DialPlace(i)));
             int step = ErrorStep.Of(_error);
-            text.ShowResult(_shares, places, _error, step, LineFor(step), OnPans);
+            text.ShowResult(_shares, places, _error, step, LineFor(step));
         }
 
         // A line is not repeated while its step still has an unused one.
@@ -828,10 +809,8 @@ namespace SliceALot.Stage
         void ShowLeaving()
         {
             float up = Film.Key(_frame, (0, 0f), (2, -0.15f), (8, -4f)), near = Film.Key(_frame, (0, 0f), (2, 1.6f), (4, 2.3f));
-            if (OnPans) pans.Show(_answer, up, near);
-            else
-                for (int i = 0; i < People; i++)
-                    dials[i].Show(DialPlace(i) + new Vector3(0f, up, near), DialSize, (float)Dial.Angle(_shares[i], _fair[i]), 0.04f);
+            for (int i = 0; i < People; i++)
+                dials[i].Show(DialPlace(i) + new Vector3(0f, up, near), DialSize, (float)Dial.Angle(_shares[i], _fair[i]), 0.04f);
             PutBoardAway(1f - Film.Soft(_frame, 6, LeaveTime - 1));
             foreach (Flight flight in _flights) flight.Piece.transform.localPosition = Film.Place(Rest(flight, true));
             foreach (CheesePiece piece in _loose) piece.transform.localPosition += Film.Place(new Vector3(0f, -0.1f * _frame, 0.5f));

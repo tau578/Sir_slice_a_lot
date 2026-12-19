@@ -12,7 +12,7 @@
 - The palette changes only colours. The cheese, its light, the robbers and the lettering stay the same, so judging by eye is equally hard in all four.
 - In the mock-up only the palette icon and the language work.
 
-In Unity since 2026-12-19. The colours of the four palettes are in `Palette.cs`. `Recolour` finds the Blue colours in the vertices of the shop, the twins and their scale and replaces them, shades included; models and textures are not duplicated. The other customers, the goods and the gifts keep their colours. So in Quiet the goods are not muted yet, as [art.md](../art.md#agreed) says they should be. Looked at: the menu in all four, orders 1, 5, 9 and the receipt in Brick.
+In Unity since 2026-12-19. The colours of the four palettes are in `Palette.cs`. `Recolour` finds the Blue colours in the vertices of the shop and the twins and replaces them, shades included; models and textures are not duplicated. The other customers, the goods, the gifts and the kitchen scales keep their colours. The row "Scale" below is the old balance with two pans, which is not in the game any more. So in Quiet the goods are not muted yet, as [art.md](../art.md#agreed) says they should be. Looked at: the menu in all four, orders 1, 5, 9 and the receipt in Brick.
 
 ## The four palettes
 

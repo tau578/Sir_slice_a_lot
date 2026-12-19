@@ -36,12 +36,10 @@ Button:hover > .ring, .blank > .ring { display: none; }
 .below { left: 50%; top: 97.6%; font-size: 36px; }
 .labels { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .share { top: 84.6%; font-size: 46px; }
-.result { top: 91.7%; }
+/* The percentages take the middle of the counter: the line stands beside the button, in two lines if it is long. */
+.result { top: 88.2%; }
 .result .space { width: 12px; }
-.verdict { left: 50%; top: 89.2%; font-size: 33px; }
-/* Three and more percentages take the whole counter: the line stands beside the button, in two lines if it is long. */
-.many .result { top: 88.2%; }
-.many .verdict { left: 26.2%; top: 95.2%; max-width: 495px; white-space: normal; -unity-text-align: middle-center; }
+.verdict { left: 26.2%; top: 95.2%; font-size: 33px; max-width: 495px; white-space: normal; -unity-text-align: middle-center; }
 .again {
     align-self: center; margin-top: 24px; font-size: 46px; -unity-font-style: bold; border-radius: 36px;
 }

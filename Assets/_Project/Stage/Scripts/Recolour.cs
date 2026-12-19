@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SliceALot.Stage
 {
     /// <summary>
-    /// Puts the chosen palette on the shop, the twins, their scale and the Sir's sleeves. The models have the Blue colours in their
+    /// Puts the chosen palette on the shop, the twins and the Sir's sleeves. The models have the Blue colours in their
     /// vertices; a shade of a colour stays the same shade of the new one. Everything else keeps its colours: docs/art/palette.md.
     /// </summary>
     public sealed class Recolour : MonoBehaviour
@@ -17,7 +17,6 @@ namespace SliceALot.Stage
         [SerializeField] Transform shop;
         [Tooltip("Not wood of the shop"), SerializeField] Transform cuttingBoard;
         [SerializeField] Transform[] twins;
-        [SerializeField] Transform scale;
         [Tooltip("The rest of the twins: one colour each"), SerializeField] Renderer[] jumpers;
         [SerializeField] Renderer[] sleeves;
 
@@ -27,7 +26,6 @@ namespace SliceALot.Stage
         {
             Collect(shop, ("#D8452E", p => p.Awning), ("#F6F0E2", p => p.AwningOther), ("#8E4630", p => p.Post), ("#6B4134", p => p.Plank), ("#BC8350", p => p.Shelf), ("#8B5433", p => p.Counter));
             foreach (Transform twin in twins) Collect(twin, ("#5B3A5E", p => p.Twin), ("#D8452E", p => p.Bow));
-            Collect(scale, ("#5B3A5E", p => p.Scale), ("#D8452E", p => p.Awning));
             Palette.Changed += Paint;
             Paint();
         }

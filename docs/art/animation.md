@@ -188,7 +188,7 @@ Frames of the approved mock-up, 12 per second, and the [storyboard](animation-6-
 | 38 | The scale stops at the answer |
 | 44 | The reaction starts, as in [the table above](#customers-waiting-and-reacting) |
 
-- Two pans and kitchen scales have the same timing. On the kitchen scales the needles start and stop together, the pieces touch them 1–2 frames apart.
+- Since 2026-12-19 the game has only kitchen scales ([decision 79](../decisions.md)); the two pans of these frames are left in the test scene. Both have the same timing. On the kitchen scales the needles start and stop together, the pieces touch them 1–2 frames apart.
 - **[proposal]** At the kitchen scales a customer cannot sink behind the counter: their own piece hides them. They duck a little and come back.
 - **[proposal]** The percentages appear together with the reaction, not before it. How they appear: [UI motion](#ui-motion).
 - The lion and the mouse in the mock-up are drawn after the drafts; the approved looks are in [customers.md](customers.md#who-they-are).

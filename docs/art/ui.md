@@ -27,7 +27,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 | Transition | Nothing; the new task appears together with the cheese |
 
 - The dash is the same dashed line the knife draws. Colour alone never shows anything.
-- The button is always in the same place. The customers' line is above it when the middle is free, and to its left when there are three or more percentages.
+- The button is always in the same place. The customers' line is to its left, the bit of receipt to its right, the percentages above them. Until the pairs got kitchen scales (2026-12-19) their line stood above the button.
 - Removed compared with the prototype: the order number, the customers' names, the long hint, "owed", the language switch. Language and sound are in the main menu.
 - No picture of a wheel cut into sectors: three sectors need three cuts to the centre, and the player has two straight ones.
 - Letters never catch the mouse: a swipe can start on top of them. Only the button does.

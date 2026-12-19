@@ -16,7 +16,7 @@ namespace SliceALot.Stage
         // The task with its dashes must fit between the marks of the approved layout, in points of a 1920 x 1080 screen.
         const float TaskWidth = 1050f, LargestTask = 84f, TaskWithSmallWords = 62f, SmallestTask = 45f, LetterWidth = 0.66f, DashWidth = 34f;
 
-        // The bit of receipt: how far below its place it starts, and where it lies when the percentages take the whole counter, in mock-up units.
+        // The bit of receipt: how far below its place it starts, and how far from the middle it lies: the percentages are there. In mock-up units.
         const float SlipRise = -0.95f;
         static readonly Vector2 SlipAside = new(1.35f, -0.58f);
 
@@ -38,7 +38,7 @@ namespace SliceALot.Stage
         // Say the same words again in the other language.
         Action _sayTask, _sayResult;
         int _frame, _cuts, _slipIn = ClayLine.Never, _slipOut = ClayLine.Never;
-        bool _small, _slipBeside;
+        bool _small;
 
         public event Action NextClicked;
         /// <summary>Something has hit the counter on the last step.</summary>
@@ -209,12 +209,10 @@ namespace SliceALot.Stage
 
         /// <param name="step">See ErrorStep.</param>
         /// <param name="line">Number of the customers' line inside its step.</param>
-        /// <param name="onPans">Two shares far apart; otherwise the middle of the counter is taken.</param>
-        public void ShowResult(IReadOnlyList<double> shares, IReadOnlyList<Vector3> places, double error, int step, int line, bool onPans)
+        public void ShowResult(IReadOnlyList<double> shares, IReadOnlyList<Vector3> places, double error, int step, int line)
         {
             int people = shares.Count, last = 0;
-            _screen.EnableInClassList("many", !onPans);
-            float size = onPans ? 72f : people switch { <= 3 => 72f, 4 => 66f, _ => 46f };
+            float size = people switch { <= 3 => 72f, 4 => 66f, _ => 46f };
             for (int i = 0; i < people; i++)
             {
                 Stand(_results[i], places[i]);
@@ -224,7 +222,7 @@ namespace SliceALot.Stage
             }
             _accuracy.Show("", _frame + last + 4);
             _exact.Show("", _frame + last + 6);
-            (_slipIn, _slipOut, _slipBeside) = (_frame + last + 8, ClayLine.Never, !onPans);
+            (_slipIn, _slipOut) = (_frame + last + 8, ClayLine.Never);
             _verdict.Show("", _frame + last + 9);
             _next.Show("", _frame + last + 12);
             _sayResult = () =>
@@ -273,7 +271,7 @@ namespace SliceALot.Stage
         {
             float up = Film.Soft(_frame, _slipIn, _slipIn + 3) - Film.Soft(_frame, _slipOut, _slipOut + 3);
             if (up <= 0f) _slip.Hide();
-            else _slip.Show((_slipBeside ? SlipAside : Vector2.zero) + new Vector2(0f, SlipRise * (1f - up)));
+            else _slip.Show(SlipAside + new Vector2(0f, SlipRise * (1f - up)));
         }
 
         // Under a thing in the scene.

@@ -100,7 +100,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 ## Limits of several cuts
 
-- `PanScale` tilts by the difference between the pieces, not by the distance from the goal: an exact 2:1 cut would look completely unbalanced. So only 1:1 orders use it; the others use `KitchenScale`, which shows the distance from the goal.
+- `PanScale` tilts by the difference between the pieces, not by the distance from the goal: an exact 2:1 cut would look completely unbalanced. So in `Progression` only 1:1 orders use it; the others use `KitchenScale`, which shows the distance from the goal. `Game.unity` has only kitchen scales.
 - `Silhouette` is built once per swipe from the whole item, and `KnifeStroke` stops at the first silhouette it crosses. An item with a gap in its silhouette gives a cut that ends in the gap, if at least 2% is cut off by then. This is why the pirate ship is gone.
 - The pieces are children of "Cheese Anchor" only until the last cut; then `Carry` moves them.
 - `FairShare` gives one piece to one person. Two small pieces cannot make up one share.
@@ -131,7 +131,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 ## The game scene
 
-`Stage/Game.unity` is the whole game in the agreed look: the main menu, nine orders, the Moon, the receipt. It takes the cutting, the hand, the pans, the poses and the clay words from `SliceALot.TwinsMotion`, the rules from `Core` and the table of orders from `SliceALot.Game`. Its own assembly is `SliceALot.Stage`. `Prototype` and `Progression` do not use it.
+`Stage/Game.unity` is the whole game in the agreed look: the main menu, nine orders, the Moon, the receipt. It takes the cutting, the hand, the poses and the clay words from `SliceALot.TwinsMotion`, the rules from `Core` and the table of orders from `SliceALot.Game`. Its own assembly is `SliceALot.Stage`. `Prototype` and `Progression` do not use it.
 
 | Component | Responsible for |
 |---|---|
@@ -140,7 +140,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 | `MenuText`, `FinalScreen` | The words of the menu and the board (`UI/Menu.uxml`), of the receipt, the credits and the small board (`UI/Final.uxml`) |
 | `ClayPaper` | A sheet or a board in the scene together with the letters on it |
 | `Records`, `SoundSwitch`, `Palette` | What the browser remembers: the best games, the sound, the palette. `Palette` also holds the colours of all four |
-| `Recolour` | Puts the palette on the shop, the twins and their scale, in copies of the meshes. It reads their vertices, so `SM_Twin.fbx` and `SM_TwinsMotion.fbx` are imported readable |
+| `Recolour` | Puts the palette on the shop, the twins and the sleeves, in copies of the meshes. It reads their vertices, so `SM_Twin.fbx` and `SM_TwinsMotion.fbx` are imported readable |
 | `DawnSky` | The striped sky of the menu, which turns into the morning |
 | `SoundIcon`, `PaletteIcon`, `DottedLine`, `Rows` | Two icons and a line drawn by code, the lines of the tables |
 | `CounterShadow` | The shadow of a whole cheese on the counter |

@@ -49,11 +49,11 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | The end of the game | The receipt, the cut Moon, the mouse, the five best games with this one marked red, the credits on a slip under the Moon, "Again" | [ru](leaderboard-3-slip-ru.jpg), [en](leaderboard-3-slip-en.jpg); with the old row: [ru](leaderboard-1-final-ru.jpg), [en](leaderboard-1-final-en.jpg) |
 | First game | The same; places 2–5 are dashes. No "Record" stamp: there was nothing to beat | [states](leaderboard-4-states.jpg), left |
 | New record | A red stamp on the receipt, the game takes place 1, the mouse cheers | [states](leaderboard-4-states.jpg), right |
-| After each order | The first bit of the receipt sticks out from under the scale: the points | [old picture](leaderboard-2-states.jpg), middle, still with the error |
+| After each order | The first bit of the receipt lies beside the button: the points | [old picture](leaderboard-2-states.jpg), middle, still with the error |
 | From the menu | The board with the five best games and their dates, "Back" | [states](leaderboard-2-states.jpg), bottom left |
 | From the menu, nothing played yet | Five dashes and a line | [states](leaderboard-2-states.jpg), bottom right |
 
-- **The bit of receipt shows only the points** (Sergei, 2026-12-19): the big [label](ui.md#the-result-label) already says how exact the cut was. Before the label it also carried "Off by 3.3%". **[proposal]** Its place: with the two pans it sticks out from under the foot of the scale, above the customers' line; with three and more customers it lies to the right of the button, and their line to the left.
+- **The bit of receipt shows only the points** (Sergei, 2026-12-19): the big [label](ui.md#the-result-label) already says how exact the cut was. Before the label it also carried "Off by 3.3%". **[proposal]** Its place: it lies to the right of the button, and the customers' line to the left.
 - If this game is not among the best five, the board has no red line.
 - A game left halfway does not go into the table.
 - Everything stays in the middle 4:3 of the window.

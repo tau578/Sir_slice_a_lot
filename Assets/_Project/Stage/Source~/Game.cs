@@ -14,7 +14,7 @@ using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
 /// <summary>
-/// Puts the whole game together: the cutting and the scale from TwinsMotion.unity, the shop and the square from ReferenceFrame.unity,
+/// Puts the whole game together: the cutting from TwinsMotion.unity, the shop and the square from ReferenceFrame.unity,
 /// the customers, the gifts and the kitchen scales from Models.cs, the receipt and the boards from Papers.cs, the sounds from Audio/Source~/Sounds.cs. Run those recipes first. In the open editor:
 /// unity command script run --file "Assets/_Project/Stage/Source~/Game.cs" --entry Game.Build
 /// The scene that is open in the editor stays open; if it is Game.unity, the new one takes its place. Manual changes in it are lost.
@@ -57,7 +57,7 @@ public static class Game
         bool replaces = opened.path == ScenePath;
         if (replaces && opened.isDirty) return "Game.unity is open with unsaved changes";
         if (!AssetDatabase.IsValidFolder(Materials)) AssetDatabase.CreateFolder(Folder.TrimEnd('/'), "Materials");
-        // Recolour.cs reads the colours of the twins and of their scale.
+        // Recolour.cs reads the colours of the twins.
         foreach (string model in new[] { "ClayTwins/SM_Twin.fbx", "TwinsMotion/SM_TwinsMotion.fbx" })
         {
             var importer = (ModelImporter)AssetImporter.GetAtPath("Assets/_Project/" + model);
@@ -82,8 +82,8 @@ public static class Game
             CustomerGroup[] groups = Customers(stage);
             ClayDial[] dials = Dials(stage);
             Shelves shelves = Shelve(goods);
-            ClayScale pans = stage.GetComponentInChildren<ClayScale>(true);
-            Set(pans, ("counter", 0.28f));
+            // The two pans stay in the test scene: here everybody has a kitchen scale.
+            Object.DestroyImmediate(stage.GetComponentInChildren<ClayScale>(true).gameObject);
 
             Renderer sky = town.Find("Sky").GetComponent<Renderer>(), hill = town.Find("Hill").GetComponent<Renderer>();
             sky.sharedMaterial = Clay("StageSky", "#5F9CC6");
@@ -143,11 +143,11 @@ public static class Game
             Set(final, ("receipt", Paper(stage, "Receipt", 670f, 322f, 2.2f, 0.01f)), ("credits", Paper(stage, "Credits Slip", 316f, 582f, 2f, 0.008f)), ("board", best), ("strip", strip));
 
             CustomerGroup twins = groups.First(g => g.name == "Order twins");
-            Set(stage.gameObject.AddComponent<Recolour>(), ("shop", shop), ("cuttingBoard", cuttingBoard), ("twins", twins.Customers.Select(c => c.transform).ToArray()), ("scale", pans.transform),
+            Set(stage.gameObject.AddComponent<Recolour>(), ("shop", shop), ("cuttingBoard", cuttingBoard), ("twins", twins.Customers.Select(c => c.transform).ToArray()),
                 ("jumpers", Using("MotionJumper", twins.transform)), ("sleeves", Using("MotionSleeve", _scene.GetRootGameObjects().Select(g => g.transform).ToArray())));
 
             Set(stage.gameObject.AddComponent<Day>(), ("board", board), ("text", text), ("menu", menu), ("final", final), ("time", time), ("shelves", shelves), ("sounds", sounds), ("groups", groups),
-                ("scaleHands", hands), ("pans", pans), ("dials", dials), ("cuttingBoard", cuttingBoard), ("threads", threads), ("crumbs", crumbs),
+                ("scaleHands", hands), ("dials", dials), ("cuttingBoard", cuttingBoard), ("threads", threads), ("crumbs", crumbs),
                 ("cheeseRind", rind), ("cheeseFlesh", flesh), ("clay", item), ("gold", gold), ("counterShadow", shade), ("pupil", Pupil(stage)));
 
             // A scene cannot be saved over an open one.
@@ -299,6 +299,9 @@ public static class Game
 
     const string Skin1 = "#F0BE98", Skin2 = "#E9A27C", Skin3 = "#D98B6A", Skin4 = "#8A4B36", Hair = "#7A3E22";
 
+    // How far from the middle two customers stand behind their scales: closer, and the result label would cover the pieces.
+    const float PairApart = 2.1f;
+
     static CustomerGroup[] Customers(Transform stage)
     {
         Transform all = New("Customers", stage);
@@ -323,7 +326,7 @@ public static class Game
         Who Side(string name, int side, string skin, string sleeve) => new()
         {
             Name = name, Parts = new[] { name }, Side = side, Skin = skin, Sleeve = sleeve, Brows = Hair,
-            Waits = new Vector3(side * 2.25f, 2.42f, -1.3f), Weighs = new Vector3(side * 1.02f, 2.95f, -1.3f), Shift = side < 0 ? 0 : 7
+            Waits = new Vector3(side * 2.25f, 2.42f, -1.3f), Weighs = new Vector3(side * PairApart, 2.95f, -1.3f), Shift = side < 0 ? 0 : 7
         };
 
         // 1. The twins come from the test scene.
@@ -335,7 +338,7 @@ public static class Game
             var puppet = twin.GetComponent<TwinPuppet>();
             Set(puppet, ("standingDepth", 0f));
             var customer = place.gameObject.AddComponent<Customer>();
-            Set(customer, ("puppet", puppet), ("waiting", new Vector3(side * 2.25f, 2.42f, -1.3f)), ("weighing", new Vector3(side * 1.02f, 2.95f, -1.3f)), ("shift", 0));
+            Set(customer, ("puppet", puppet), ("waiting", new Vector3(side * 2.25f, 2.42f, -1.3f)), ("weighing", new Vector3(side * PairApart, 2.95f, -1.3f)), ("shift", 0));
             return customer;
         }).ToArray());
 
@@ -352,7 +355,7 @@ public static class Game
             Transform body = Thing("Trunk", group.transform, place, Sculpted("Dragon Trunk Body"), _clay);
             Set(group, ("body", body), ("bodyPlace", place));
         }
-        Trunk(Group("dragon2", Put(all, Dragon("Head Left", -1, new(-2.3f, 2.6f, -1.3f), 0.95f, new(-1.05f, 2.95f, -1.3f), -0.85f, 0)), Put(all, Dragon("Head Right", 1, new(2.3f, 2.6f, -1.3f), 0.95f, new(1.05f, 2.95f, -1.3f), 0.85f, 7))));
+        Trunk(Group("dragon2", Put(all, Dragon("Head Left", -1, new(-2.3f, 2.6f, -1.3f), 0.95f, new(-PairApart, 2.95f, -1.3f), -0.85f, 0)), Put(all, Dragon("Head Right", 1, new(2.3f, 2.6f, -1.3f), 0.95f, new(PairApart, 2.95f, -1.3f), 0.85f, 7))));
 
         // 3. Two in front, two behind them, taller.
         const string cloth = "#3D6FA8";
