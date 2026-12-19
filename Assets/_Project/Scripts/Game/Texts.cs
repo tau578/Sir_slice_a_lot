@@ -72,6 +72,7 @@ namespace SliceALot.Game
             ["fame"] = ("Доска почёта", "Wall of Fame"),
             ["fame.empty"] = ("Сыр ещё цел", "The cheese is still whole"),
             ["back"] = ("Назад", "Back"),
+            ["toMenu"] = ("Главное меню", "Main menu"),
             ["points"] = ("очки", "points"),
             ["free"] = ("даром", "free"),
             ["total"] = ("Итого", "Total"),

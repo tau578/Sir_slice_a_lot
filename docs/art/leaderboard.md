@@ -46,7 +46,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 
 | Moment | On the screen | Picture |
 |---|---|---|
-| The end of the game | The receipt, the cut Moon, the mouse, the five best games with this one marked red, the credits on a slip under the Moon, "Again" | [ru](leaderboard-3-slip-ru.jpg), [en](leaderboard-3-slip-en.jpg); with the old row: [ru](leaderboard-1-final-ru.jpg), [en](leaderboard-1-final-en.jpg) |
+| The end of the game | The receipt, the cut Moon, the mouse, the five best games with this one marked red, the credits on a slip under the Moon, "Again", since 2026-12-19 also "Main menu" | [ru](leaderboard-3-slip-ru.jpg), [en](leaderboard-3-slip-en.jpg); with the old row: [ru](leaderboard-1-final-ru.jpg), [en](leaderboard-1-final-en.jpg) |
 | First game | The same; places 2–5 are dashes. No "Record" stamp: there was nothing to beat | [states](leaderboard-4-states.jpg), left |
 | New record | A red stamp on the receipt, the game takes place 1, the mouse cheers | [states](leaderboard-4-states.jpg), right |
 | After each order | The first bit of the receipt lies beside the button: the points | [old picture](leaderboard-2-states.jpg), middle, still with the error |
@@ -83,7 +83,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | Stamp | Рекорд | Record |
 | Board, menu link | Доска почёта | Wall of Fame |
 | Empty board | Сыр ещё цел | The cheese is still whole |
-| Buttons | Ещё раз, Назад | Again, Back |
+| Buttons | Ещё раз, Главное меню, Назад | Again, Main menu, Back |
 | After an order, on the bit of receipt | 633 очка | 633 points |
 | Credits | Автор: Сергей Воронов, Шрифт: Rubik | Made by Sergei Voronov, Typeface: Rubik |
 

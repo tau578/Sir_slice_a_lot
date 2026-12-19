@@ -37,7 +37,7 @@ Each picture shows Russian on the left and English on the right. The stall, the 
 | Loading | Лепим сыр | Shaping the cheese |
 | Hint | Режьте, чтобы начать | Slice to start |
 | Results | Доска почёта | Wall of Fame |
-| Language switch | English | Русский |
+| Language switch, a [quiet button](ui.md#shared-rules-for-every-screen) | English | Русский |
 | Sound | icon, on or off | icon, on or off |
 | Palette | icon, a click turns on the next one | icon, a click turns on the next one |
 
@@ -51,7 +51,8 @@ Sizes, letters and the safe area follow [ui.md](ui.md). The link opens the board
 - The bigger part goes with the pleased face. Nobody says so in words.
 - A click on a link does not start a swipe, and the links go away while the knife works.
 - The language, the sound and the palette are remembered in the browser.
-- "Again" on the receipt starts order 1, not the menu. **[proposal]**
+- "Again" on the receipt starts order 1; "Main menu" below it comes back here, with the title whole again, at dawn and with new shapes for the next game (Sergei, 2026-12-19).
+- The language switch was a plain word like "Wall of Fame". It worked, but in playtest 2 Sergei asked for such a button, so now it has an outline.
 - **[proposal]** The dashes that show where to cut are cream, as in the mock-up; the line of the player's own swipe stays dark, as in the orders.
 - **[proposal]** The twins stand a little lower than in the mock-up, or the sausages of the timber shop would hang over their foreheads.
 - The loading screen is not made: it belongs to the web page around the game, so it comes with the first HTML5 build.

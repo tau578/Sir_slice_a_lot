@@ -99,6 +99,8 @@ Scene `Assets/_Project/Stage/Game.unity`, put together from the test scenes. The
 9. The same customers' line does not come back until all the others of its step have been said.
 10. The nugget has its own metal material, `StageGold.mat`; everything else that is not cheese is plain clay.
 
+11. The receipt has two buttons: "Again" starts order 1 at once, "Main menu" goes back to the menu. Both give new shapes and keep the best games.
+
 Not there yet: the [transition](art/animation.md#transition-between-customers), instead of which the customers sink behind the counter; the loading screen of the [main menu](art/main-menu.md#in-unity).
 
 ## The shape of the cheese

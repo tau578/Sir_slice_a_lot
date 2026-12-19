@@ -11,7 +11,7 @@
         <ui:Label name="start" class="small start" picking-mode="Ignore" />
         <ui:VisualElement name="links" class="links" picking-mode="Ignore">
             <ui:Button name="board-link" class="link board-link" />
-            <ui:Button name="language" class="link menu-language" />
+            <ui:Button name="language" class="link quiet menu-language" />
             <stage:SoundIcon name="sound" class="link icon sound" />
             <stage:PaletteIcon name="palette" class="link icon palette" />
         </ui:VisualElement>

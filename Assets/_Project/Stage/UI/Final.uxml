@@ -32,5 +32,8 @@
         <ui:Button name="again" class="again blank">
             <ui:VisualElement class="ring" picking-mode="Ignore" />
         </ui:Button>
+        <ui:Button name="to-menu" class="again quiet blank">
+            <ui:VisualElement class="ring" picking-mode="Ignore" />
+        </ui:Button>
     </ui:VisualElement>
 </ui:UXML>

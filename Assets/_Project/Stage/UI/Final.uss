@@ -36,4 +36,5 @@
 .credits > Label { height: 35px; }
 .credits > .dots { margin: 8px 6px 6px 0; }
 .credits > .music { height: auto; white-space: normal; }
-#again { left: 1500px; }
+#again { left: 1500px; top: 966px; }
+#to-menu { left: 1500px; top: 1038px; width: 264px; height: 54px; }

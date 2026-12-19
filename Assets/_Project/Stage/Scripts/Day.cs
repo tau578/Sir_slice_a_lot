@@ -119,6 +119,7 @@ namespace SliceALot.Stage
             text.NextClicked += Next;
             menu.Finished += StartGame;
             final.AgainClicked += Again;
+            final.MenuClicked += BackToMenu;
             board.PieceMade += Dress;
         }
 
@@ -127,6 +128,7 @@ namespace SliceALot.Stage
             text.NextClicked -= Next;
             menu.Finished -= StartGame;
             final.AgainClicked -= Again;
+            final.MenuClicked -= BackToMenu;
             board.PieceMade -= Dress;
         }
 
@@ -141,6 +143,11 @@ namespace SliceALot.Stage
                 Show();
                 return;
             }
+            OpenMenu();
+        }
+
+        void OpenMenu()
+        {
             // The morning comes while the cheese of order 1 falls.
             _timeTo = TimeOfDay.Dawn;
             Prepare(0);
@@ -199,11 +206,25 @@ namespace SliceALot.Stage
 
         void Again()
         {
+            ForgetTheGame();
+            Begin(0);
+            sounds.Press();
+        }
+
+        void BackToMenu()
+        {
+            ForgetTheGame();
+            sounds.Hush();
+            OpenMenu();
+            sounds.Press();
+        }
+
+        // The next one has other shapes. The best games stay.
+        void ForgetTheGame()
+        {
             _seed++;
             _said.Clear();
             Array.Fill(_errors, NotPlayed);
-            Begin(0);
-            sounds.Press();
         }
 
         // Morning, day and evening last three orders each, then the night comes.

@@ -12,7 +12,7 @@
 .link:active { translate: 0 2px; }
 .link:focus { border-width: 0; }
 .board-link { left: 240px; }
-.menu-language { right: 390px; }
+.picture .menu-language { left: 1368px; width: 172px; }
 .icon { width: 60px; }
 .sound { left: 1569px; padding: 9px; }
 .palette { left: 1650px; }
@@ -30,3 +30,11 @@
 #back { left: 960px; }
 .picture .again { position: absolute; top: 1003px; translate: -50% -50%; margin: 0; width: 324px; height: 75px; font-size: 42px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); -unity-font-style: normal; }
 .picture .again:active { translate: -50% -44%; }
+/* A button that is not the main one: an outline, so that it does not look like a caption. One red button per screen: docs/art/ui.md. */
+.picture .quiet {
+    color: rgb(248, 235, 203); background-color: rgba(58, 24, 16, 0.55); border-color: rgb(243, 223, 180); border-width: 3px; border-radius: 30px; text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    padding: 0; font-size: 31px; -unity-text-align: middle-center; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); -unity-font-style: normal;
+}
+.picture .quiet:hover { color: rgb(255, 255, 255); border-color: rgb(255, 255, 255); background-color: rgba(58, 24, 16, 0.85); }
+.picture .quiet:active { background-color: rgb(58, 24, 16); }
+.picture .quiet:focus { border-width: 3px; }
