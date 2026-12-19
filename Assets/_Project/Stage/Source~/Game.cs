@@ -361,10 +361,12 @@ public static class Game
             bool back = i is 1 or 4;
             return new Who
             {
-                Name = "Musketeer " + i, Parts = new[] { "Musketeer " + i }, Side = x < 0 ? -1 : 1, Skin = skin, Sleeve = cloth, Brows = brows, Mouth = new Vector3(0f, -0.1f, 0f), Shift = 5 * i,
+                Name = "Musketeer " + i, Parts = new[] { "Musketeer " + i }, Side = x < 0 ? -1 : 1, Skin = skin, Sleeve = cloth, Brows = brows, Mouth = new Vector3(0f, -0.1f, 0f),
+                // The two behind do the same, half a loop apart.
+                Shift = i == 4 ? 38 : 5 * i,
                 Waits = back ? new(x, 2.68f, -1.9f) : new(x, 1.75f, -1.3f), Size = 0.74f, WeighingSize = 0.8f, Weighs = Row(i - 1, 4, 1.75f, 0.8f, i % 2 == 0 ? 0.1f : 0.2f),
                 // The two behind have nothing to lean on.
-                Stance = i == 1 ? Stance.HandsOnHips : i == 4 ? Stance.ArmsCrossed : Stance.OnTheBelly
+                Stance = back ? Stance.ArmsCrossed : Stance.OnTheBelly
             };
         }
         Group("musketeers", Put(all, Musketeer(1, -2.95f, Skin1, "#2E2030")), Put(all, Musketeer(2, -2.02f, Skin3, "#8A4426")), Put(all, Musketeer(3, 2.02f, Skin1, "#A9A296")), Put(all, Musketeer(4, 2.95f, Skin2, "#B4622C")));
