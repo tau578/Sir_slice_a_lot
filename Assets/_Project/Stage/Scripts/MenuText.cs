@@ -18,7 +18,7 @@ namespace SliceALot.Stage
         Label _title, _empty;
         Button _boardLink, _language, _sound, _palette, _backButton;
         ClayLump _hint;
-        ClayButton _back;
+        ClayButton _back, _boardCaption, _languageCaption;
         ClayPaper _wall;
         int _frame;
 
@@ -43,6 +43,7 @@ namespace SliceALot.Stage
             _empty = root.Q<Label>("board-empty");
             _backButton = root.Q<Button>("back");
             _back = new ClayButton(_backButton);
+            (_boardCaption, _languageCaption) = (new ClayButton(_boardLink), new ClayButton(_language));
             _wall ??= new ClayPaper(board, root.Q("board"));
 
             foreach (Button each in new[] { _boardLink, _language, _sound, _palette, _backButton })
@@ -98,7 +99,7 @@ namespace SliceALot.Stage
         public void ShowLinks()
         {
             _row.style.display = DisplayStyle.Flex;
-            _language.text = Texts.Get("language");
+            _languageCaption.Text = Texts.Get("language");
             _hint.Show(_frame + 2);
         }
 
@@ -118,8 +119,8 @@ namespace SliceALot.Stage
 
         void Say()
         {
-            _language.text = Texts.Get("language");
-            _boardLink.text = _title.text = Texts.Get("fame");
+            _languageCaption.Text = Texts.Get("language");
+            _boardCaption.Text = _title.text = Texts.Get("fame");
             ClayLine.Spell(_words, Texts.Get("menu.start"));
             _back.Text = Texts.Get("back");
             _empty.text = Texts.Get("fame.empty");

@@ -56,7 +56,7 @@ Pieces stay closed solids, so they can be cut again.
 | Component | Responsible for |
 |---|---|
 | `Order` | The table of orders: who, what, shares, planned cuts, initial tilt |
-| `KnifeInput` | Mouse: the right button rotates, the left one moves the knife. After a cut it waits for the button to be released. Takes every event of the mouse in order, not only where it is in each frame: at 30 frames per second a quick swipe is already inside the cheese in the frame after the press, and did not cut; `InputSystem_Actions` is left over from the template and is not used |
+| `KnifeInput` | Mouse: the right button rotates, the left one moves the knife. After a cut it waits for the button to be released. Takes every event of the mouse in order, not only where it is in each frame: at 30 frames per second a quick swipe is already inside the cheese in the frame after the press, and did not cut. For the same reason it sets `disableRedundantEventsMerging`, or the Input System joins the press with the movement after it; `InputSystem_Actions` is left over from the template and is not used |
 | `CutLine` | The dashed knife trail: a `LineRenderer` with the `Dash.png` texture |
 | `CheesePiece` | The mesh of a piece: rind and flesh are two materials. For cheese it also gives the shader the point inside the whole cheese, the depth under the rind and how open the point is to light |
 | `Texts` | All wording in Russian and English; remembers the chosen language |

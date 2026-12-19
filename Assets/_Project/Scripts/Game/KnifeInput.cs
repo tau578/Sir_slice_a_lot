@@ -30,7 +30,12 @@ namespace SliceALot.Game
         /// <summary>The next cut needs a new press: a hand still swinging after a cut must not cut again.</summary>
         public void WaitForRelease() => _waitsForRelease = true;
 
-        void OnEnable() => InputSystem.onEvent += Remember;
+        void OnEnable()
+        {
+            // Otherwise a press and the movement after it become one event within a frame, and the swipe starts where the movement ended.
+            InputSystem.settings.disableRedundantEventsMerging = true;
+            InputSystem.onEvent += Remember;
+        }
 
         void OnDisable()
         {

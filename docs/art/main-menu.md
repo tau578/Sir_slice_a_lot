@@ -37,7 +37,7 @@ Each picture shows Russian on the left and English on the right. The stall, the 
 | Loading | Лепим сыр | Shaping the cheese |
 | Hint, after a [mouse with the left button marked](hints-and-cuts.md#the-main-menu) (agreed 2026-12-19, in Unity) | Режьте, чтобы начать | Slice to start |
 | Results | Доска почёта | Wall of Fame |
-| Language switch, a [quiet button](ui.md#shared-rules-for-every-screen) | English | Русский |
+| Language switch, a [red button](ui.md#shared-rules-for-every-screen) | English | Русский |
 | Sound | icon, on or off | icon, on or off |
 | Palette | icon, a click turns on the next one | icon, a click turns on the next one |
 
@@ -52,7 +52,8 @@ Sizes, letters and the safe area follow [ui.md](ui.md). The link opens the board
 - A click on a link does not start a swipe, and the links go away while the knife works.
 - The language, the sound and the palette are remembered in the browser.
 - "Again" on the receipt starts order 1; "Main menu" below it comes back here, with the title whole again, at dawn and with new shapes for the next game (Sergei, 2026-12-19).
-- The language switch was a plain word like "Wall of Fame". It worked, but in playtest 2 Sergei asked for such a button, so now it is a small dark lump of clay, like "Wall of Fame", see [clay-lettering.md](clay-lettering.md).
+- The language switch was a plain word like "Wall of Fame". It worked, but in playtest 2 Sergei asked for such a button, so it became a small dark lump of clay, like "Wall of Fame".
+- **Both buttons look like the ones in the game** (Sergei, 2026-12-19, [decision 97](../decisions.md)): the red lump, 72 high, with clay letters in Rubik Black: [picture](main-menu-9-buttons.jpg). The letters are 40 instead of 48, or the Russian row does not fit; the sound and the palette stand a little further to the right for the same reason. The older pictures show the dark ones.
 - **[proposal]** The dashes that show where to cut are cream, as in the mock-up; the line of the player's own swipe stays dark, as in the orders.
 - **[proposal]** The twins stand a little lower than in the mock-up, or the sausages of the timber shop would hang over their foreheads.
 - The loading screen is in the web page around the game, `Assets/WebGLTemplates/FairShare/index.html`: two pictures of the menu without the twins and the words, the title in clay and in cheese, and the second one opens from left to right. There are two pairs, one for each language. If the menu or the title changes, the pictures have to be made again.

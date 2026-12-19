@@ -8,7 +8,7 @@
 .start .space { width: 15px; }
 /* Closer than in the task, or the Russian line comes too near the language button. */
 .start .glyph { padding: 0 0.5px; }
-.links { position: absolute; left: 0; top: 972px; width: 1920px; height: 60px; }
+.links { position: absolute; left: 0; top: 966px; width: 1920px; height: 72px; }
 .link {
     position: absolute; top: 0; height: 60px; margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); color: rgb(248, 235, 203);
     font-size: 33px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); -unity-text-align: middle-left; border-radius: 12px;
@@ -16,11 +16,15 @@
 .link:hover { color: rgb(255, 255, 255); translate: 0 -2px; }
 .link:active { translate: 0 2px; }
 .link:focus { border-width: 0; }
-.picture .board-link { left: 207px; width: 290px; }
-.picture .menu-language { left: 1368px; width: 172px; }
-.icon { width: 60px; }
-.sound { left: 1569px; padding: 9px; }
-.palette { left: 1650px; }
+/* The same red lump, height and room round the words as the main button in the game. The letters are a little smaller, or the Russian row does not fit. */
+.link-button { position: absolute; top: 0; height: 72px; margin: 0; padding: 0; font-size: 40px; }
+.link-button .space { width: 12px; }
+.link-button:active { translate: 0 2px; }
+.picture .board-link { left: 155px; width: 390px; }
+.picture .menu-language { left: 1360px; width: 250px; }
+.icon { top: 6px; width: 60px; }
+.sound { left: 1626px; padding: 9px; }
+.palette { left: 1698px; }
 .board { position: absolute; color: rgb(246, 231, 196); -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-SemiBold.ttf"); }
 .wall { left: 618px; top: 192px; width: 684px; height: 642px; rotate: -0.46deg; }
 .board-title { position: absolute; left: 0; right: 0; top: 66px; translate: 0 -50%; -unity-text-align: middle-center; font-size: 63px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); text-shadow: 0 4px 0 rgb(20, 26, 52); }
@@ -35,7 +39,7 @@
 #back { left: 960px; }
 .picture .again { position: absolute; top: 1003px; translate: -50% -50%; margin: 0; width: 330px; height: 72px; font-size: 48px; }
 .picture .again:active { translate: -50% -44%; }
-/* A button that is not the main one: a smaller dark lump with flat letters. One red button per screen: docs/art/ui.md. */
+/* "Main menu" on the receipt: a smaller dark lump with flat letters, docs/art/ui.md. */
 .picture .quiet {
     color: rgb(248, 235, 203); text-shadow: 0 0 0 rgba(0, 0, 0, 0); padding: 0;
     font-size: 33px; -unity-text-align: middle-center; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); -unity-font-style: normal;

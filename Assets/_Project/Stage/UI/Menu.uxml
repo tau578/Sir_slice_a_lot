@@ -13,8 +13,12 @@
             <ui:VisualElement name="start-words" class="start-words clay" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="links" class="links" picking-mode="Ignore">
-            <ui:Button name="board-link" class="link quiet lump board-link" />
-            <ui:Button name="language" class="link quiet lump menu-language" />
+            <ui:Button name="board-link" class="link-button lump board-link">
+                <ui:VisualElement name="caption" class="caption clay" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="language" class="link-button lump menu-language">
+                <ui:VisualElement name="caption" class="caption clay" picking-mode="Ignore" />
+            </ui:Button>
             <stage:SoundIcon name="sound" class="link icon sound" />
             <stage:PaletteIcon name="palette" class="link icon palette" />
         </ui:VisualElement>

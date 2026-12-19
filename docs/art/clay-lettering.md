@@ -21,7 +21,7 @@ Sergei saw this together with the variants and had no remarks; it was not discus
 - **Flat text.** Below size 30 (45 at 1920 x 1080) the letters stay flat: [clay above, flat below, at 48, 31, 24 and 18](ui-clay-5-small.jpg). So flat are the second buttons and everything on the receipt, the slips and the board. **On the counter every word is clay, the small ones too** (Sergei, 2026-12-19, decisions [89 and 91](../decisions.md)): the customers' line about the result and the second line under a task at 40, the points on their [price tag](leaderboard.md#screens) and the words of the mouse hints at 34, at 1920 x 1080. In Rubik Black with a little room between the letters they stay readable: [the small lines in the game](ui-clay-7-small-unity.jpg), [the result](result-7-unity.jpg).
 - **The letters of the main button are clay** and grow from 28 to 32. Before, the rule gave them only a hard shadow.
 - **The result label** keeps its dark outline: it is a thin plate of dark clay under each letter.
-- **The second button** is a smaller lump of dark wood colour, `#6B3A2A`, with flat letters: "Главное меню", "Доска почёта", the language. One red button per screen stays the rule.
+- **The second button** is a smaller lump of dark wood colour, `#6B3A2A`, with flat letters: "Главное меню" on the receipt. "Доска почёта" and the language were like that too; since [decision 97](../decisions.md) they are red with clay letters.
 - **States.** Hover: lighter and thicker. Pressed: flattened and darker. Focus: a rolled cream string around it.
 - The mouse hints and the counter of cuts are on [their own page](hints-and-cuts.md); the dash in the pictures is a stand-in.
 
@@ -32,7 +32,7 @@ Sergei saw this together with the variants and had no remarks; it was not discus
 - The model is `Stage/Meshes/SM_Letters.fbx`, made by `Stage/Source~/sculpt_letters.py` in Blender in about 15 s: both alphabets, the digits and a few signs, the dark plates for the digits and for "точно" and "fair", the ball, the lump, the string. 163 meshes, 115,000 vertices together, at most 3,540 in one; about 33,000 are on the screen with a result. The file is 6 MB; its size in a build is not known.
 - **A new character needs a new model.** One that has no mesh is shown flat. A new word for the result label also needs its letters in `PLATES`, or it has no dark plate.
 - Letters of the class `ink` are the same meshes in dark plum, for the cream price tag. `ClayType` makes a copy with other colours when a letter is first needed.
-- The lump is stretched only in the middle, so one model serves every width. The main buttons are 72 high; "Main menu" is 54 and the links 60.
+- The lump is stretched only in the middle, so one model serves every width. The red buttons are 72 high, "Main menu" is 54.
 - The light of the game is cooler and brighter than that of the mock-ups, so the clay has other numbers than the screen: `#FFDF9C` comes out as about `#EBDEB4`, against `#F6DFB2` in the mock-up. The inner holes of the letters are a little wider than in the mock-up, or "9" and "6" closed up.
 - "Режьте, чтобы начать" is at size 50, not 60: the approved menu with the mouse icon has it so, and at 60 it touched the language button.
 - **Smoothing of edges (MSAA 4x) is on for the whole game**, in both quality levels: without it the letters had jagged edges. It was off before. [Decision 86](../decisions.md).
