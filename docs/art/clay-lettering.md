@@ -1,6 +1,6 @@
 # Letters and buttons modelled from clay
 
-**Status: mock-ups, waiting for Sergei's choice (2026-12-19).** Nothing here is in the game. They answer two remarks from playtest 2: the buttons fall out of the story, and the letters and buttons could be three-dimensional too. The places, sizes and colours of the letters stay as agreed in [ui.md](ui.md) and [palette.md](palette.md#letters-and-the-button).
+**Status: variant A, "puffy", is chosen (Sergei, 2026-12-19, [decision 83](../decisions.md)). It is not in the game yet.** The mock-ups answer two remarks from playtest 2: the buttons fall out of the story, and the letters and buttons could be three-dimensional too. The places, sizes and colours of the letters stay as agreed in [ui.md](ui.md) and [palette.md](palette.md#letters-and-the-button).
 
 ## The three variants
 
@@ -8,13 +8,15 @@ Each sheet: the task, the result, the menu, the final screen, and at the bottom 
 
 | | Letters | Button |
 |---|---|---|
-| [A, puffy](ui-clay-1-puffy.jpg) **[proposal: this one]** | Rubik Black, thick and rounded, every letter a little crooked | A soft lump with raised letters |
+| **[A, puffy](ui-clay-1-puffy.jpg), chosen** | Rubik Black, thick and rounded, every letter a little crooked | A soft lump with raised letters |
 | [B, cut from a slab](ui-clay-2-slab.jpg) | Rubik Black with flat faces and knife-cut edges, like the cheese title | A plate on a wooden skewer, like the goods under the beam |
 | [C, rolled](ui-clay-3-rolled.jpg) | Rubik Medium, strokes like rolled sausages. Gives up the agreed Rubik Black | A flat cake with a rolled rim |
 
-[All three close up](ui-clay-4-compare.jpg). Why A: it looks the most like clay, keeps the agreed font, and the big number holds best over a busy picture. C is easier to read when small, but thinner and less like a lump. In B the skewer sticks out to the sides, where the customers' line, the slip and the sound icon are.
+[All three close up](ui-clay-4-compare.jpg). Why Claude proposed A: it looks the most like clay, keeps the agreed font, and the big number holds best over a busy picture. C is easier to read when small, but thinner and less like a lump. In B the skewer sticks out to the sides, where the customers' line, the slip and the sound icon are.
 
 ## The same in all three
+
+Sergei saw this together with the variants and had no remarks; it was not discussed point by point.
 
 - **Flat text.** Below size 30 (45 at 1920 x 1080) the letters stay flat: [clay above, flat below, at 48, 31, 24 and 18](ui-clay-5-small.jpg). So flat are the hints, the customers' lines, the second buttons, and everything on the receipt, the slips and the board.
 - **The letters of the main button are clay** and grow from 28 to 32. Before, the rule gave them only a hard shadow.

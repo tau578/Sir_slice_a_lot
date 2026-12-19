@@ -27,6 +27,7 @@ Updated 2026-12-19.
 - The final screen and the points formula are agreed in mock-ups, see [leaderboard.md](art/leaderboard.md). Both are in `Game.unity`.
 - The customers' lines about the result are agreed, in steps of 10% of error, see [verdicts.md](art/verdicts.md). They are in `Game.unity`.
 - **The result label is in `Game.unity`**: a big "96,7 % точно" / "96.7% fair" in the centre instead of "Off by 3.3%", and all the words are in Rubik, see [ui.md](art/ui.md#the-result-label). A script looked at the results of orders 1, 2, 4, 6, 7, 8 and 9, at six tasks and at "Not enough for everyone", in both languages between them; no errors in the console. The clay effect on the letters is still missing.
+- The letters and the buttons modelled from clay are agreed in mock-ups, variant A, "puffy", see [clay-lettering.md](art/clay-lettering.md). They are not in `Game.unity` yet.
 - The animation is agreed in moving mock-ups with the twins as the example, see [animation.md](art/animation.md). What is still to be drawn is in its list for production.
 - A test scene of this motion: order 1 with the twins, `Assets/_Project/TwinsMotion/TwinsMotion.unity`, see [animation.md](art/animation.md#the-test-scene-in-unity). The cheese moves smoothly until the cut, the pieces and the rest in 12 steps per second. Sergei keeps it this way. The cut is new: first the line, then a hand that saws along it and turns with it, see [the cut](art/animation.md#the-cut). Sergei chose it in a mock-up and has not played it in Unity yet. The two grey scenes do not have this motion.
 - The cheese is yellow in every scene. The base of the reference frame is built in a separate scene, `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`: the timber shop, the square, the goods, the light. The musketeers, the glove and the letters are stand-ins. [Compared with the mock-up](art.md#the-frame-in-unity); no errors in the console, not run in Play Mode.
@@ -45,7 +46,6 @@ Updated 2026-12-19.
 
 | Question | When we decide |
 |---|---|
-| Letters and buttons modelled from clay: puffy, cut from a slab or rolled, see [clay-lettering.md](art/clay-lettering.md) | Sergei looks at the mock-ups |
 | The first drafts of the customers in `Game.unity`, the reactions of three and more customers, the pieces of the round one growing into whole ones, the new poses of the back row, the gold, the new Moon, see [design.md](design.md#the-game-in-the-agreed-look) | after Sergei plays `Game.unity` |
 | The English lines, the break of the mouse's line into a large and a small part, and how long a line stays, see [story.md](story.md#what-they-say-when-they-come) | after Sergei plays `Game.unity` |
 | The sawing hand in Unity: is it the one from the mock-up, and is its speed right, see [animation.md](art/animation.md#the-cut) | after Sergei plays `TwinsMotion.unity` |
