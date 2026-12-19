@@ -28,10 +28,9 @@ namespace SliceALot.Stage
         readonly ClayKnife[] _knives = new ClayKnife[MostCuts];
         readonly ClayLine[] _shares = new ClayLine[MostPeople], _results = new ClayLine[MostPeople];
         VisualElement _screen, _knivesRow;
-        Label _cutWord, _turnWord;
         Button _nextButton;
         ClayLine _task;
-        ClayLump _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict, _points;
+        ClayLump _below, _cutHint, _turnHint, _accuracy, _exact, _verdict, _points;
         ClayLump[] _lumps;
         ClayButton _next;
         // Say the same words again in the other language.
@@ -49,17 +48,14 @@ namespace SliceALot.Stage
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             _screen = root.Q("screen");
             _task = new ClayLine(root.Q("task"), 2, true);
-            _above = new ClayLump(root.Q<Label>("above"));
-            _below = new ClayLump(root.Q<Label>("below"));
+            _below = new ClayLump(root.Q("below"));
             _cutHint = new ClayLump(root.Q("hint-cut"));
             _turnHint = new ClayLump(root.Q("hint-turn"));
-            _cutWord = root.Q<Label>("cut-word");
-            _turnWord = root.Q<Label>("turn-word");
             _accuracy = new ClayLump(root.Q("accuracy"));
             _exact = new ClayLump(root.Q("exact"));
             _verdict = new ClayLump(root.Q("verdict"));
             _points = new ClayLump(root.Q("points"));
-            _lumps = new[] { _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict, _points };
+            _lumps = new[] { _below, _cutHint, _turnHint, _accuracy, _exact, _verdict, _points };
             _nextButton = root.Q<Button>("next");
             _next = new ClayButton(_nextButton);
 
@@ -130,11 +126,10 @@ namespace SliceALot.Stage
         public void ShowTask(string order, int cuts, int delay, bool cutHint, bool turnHint)
         {
             int at = _frame + delay;
-            string above = order + ".above", below = order + ".below";
+            string below = order + ".below";
             MakeRoom(cuts, turnHint && !cutHint ? WidthBesideMouse : TaskWidth);
-            _small = Texts.Has(above) || Texts.Has(below);
+            _small = Texts.Has(below);
             _task.Write("", at);
-            if (Texts.Has(above)) _above.Show("", at);
             if (Texts.Has(below)) _below.Show("", at + 8);
             for (int i = 0; i < cuts; i++) _knives[i].Show(at + 8 + i);
             if (cutHint) _cutHint.Show(at + 11);
@@ -142,10 +137,9 @@ namespace SliceALot.Stage
             _sayTask = () =>
             {
                 WriteTask(Texts.Get(order + ".task"));
-                if (Texts.Has(above)) _above.Text = Texts.Get(above);
                 if (Texts.Has(below)) _below.Text = Texts.Get(below);
-                _cutWord.text = Texts.Get("hint.cut");
-                _turnWord.text = Texts.Get("hint.turn");
+                _cutHint.Text = Texts.Get("hint.cut");
+                _turnHint.Text = Texts.Get("hint.turn");
             };
             _sayTask();
         }
@@ -187,7 +181,6 @@ namespace SliceALot.Stage
         /// <summary>The planned cuts are made, but somebody would leave with nothing.</summary>
         public void ShowMissing(int pieces, int people)
         {
-            _above.Squash(_frame);
             _small = true;
             // The dents go with the old task.
             foreach (ClayKnife knife in _knives) knife.Hide();
@@ -206,7 +199,6 @@ namespace SliceALot.Stage
         public void SquashTask()
         {
             _task.Squash(_frame);
-            _above.Squash(_frame);
             _below.Squash(_frame);
             foreach (ClayKnife knife in _knives) knife.Squash(_frame);
             foreach (ClayLine line in _shares) line.Squash(_frame);

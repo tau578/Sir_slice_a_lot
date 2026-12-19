@@ -2,21 +2,20 @@
     <ui:Style src="/Assets/_Project/TwinsMotion/UI/Lettering.uss" />
     <ui:Style src="Counter.uss" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
-        <ui:Label name="above" class="small above" picking-mode="Ignore" />
         <ui:VisualElement name="row" class="row" picking-mode="Ignore">
             <ui:VisualElement name="task" class="line task-flow clay" picking-mode="Ignore" />
             <ui:VisualElement name="knives" class="knives" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:Label name="below" class="small below" picking-mode="Ignore" />
+        <ui:VisualElement name="below" class="below clay" picking-mode="Ignore" />
         <ui:VisualElement name="hint-cut" class="hint hint-cut" picking-mode="Ignore">
             <ui:VisualElement name="Mouse Left" class="thing hint-mouse" picking-mode="Ignore" />
             <ui:VisualElement name="Trail" class="thing hint-sign" picking-mode="Ignore" />
-            <ui:Label name="cut-word" class="small hint-word" picking-mode="Ignore" />
+            <ui:VisualElement class="hint-word clay" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="hint-turn" class="hint hint-turn" picking-mode="Ignore">
             <ui:VisualElement name="Mouse Right" class="thing hint-mouse" picking-mode="Ignore" />
             <ui:VisualElement name="Arrow" class="thing hint-sign" picking-mode="Ignore" />
-            <ui:Label name="turn-word" class="small hint-word" picking-mode="Ignore" />
+            <ui:VisualElement class="hint-word clay" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="labels" class="labels" picking-mode="Ignore" />
         <ui:VisualElement name="accuracy" class="label accuracy clay" picking-mode="Ignore" />

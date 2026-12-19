@@ -2,7 +2,6 @@
 .screen { -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); }
 /* The files are the weights: a bold style would thicken them once more. */
 .glyph, .next, .label { -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); -unity-font-style: normal; }
-.small { -unity-font-style: normal; }
 /* The letters are laid out here and modelled in the scene. */
 .clay .glyph, .clay .ball { visibility: hidden; }
 .clay .glyph { padding: 0 1.5px; }
@@ -13,7 +12,6 @@
 .label .space { width: 45px; }
 .exact { top: 66.1%; font-size: 96px; }
 /* The agreed colours, the same in all four palettes: docs/art/palette.md, "Letters and the button". */
-.small { color: rgb(248, 235, 203); }
 .next, .again {
     /* A button does not measure its own letters, and the size is the same in both languages. */
     width: 366px; height: 72px; padding: 0; margin: 0; font-size: 48px;
@@ -27,7 +25,7 @@
 /* With a height of its own its middle stays in place whatever the size of the words; a translate of -50% would not follow them. */
 .row { position: absolute; left: 0; right: 0; top: 92%; height: 120px; margin-top: -60px; flex-direction: row; align-items: center; justify-content: center; }
 .task-flow { position: relative; top: 0; }
-.over-small { top: -8px; }
+.over-small { top: -14px; }
 /* A clay thing in the scene, with its middle in the middle of this box: ClayType.cs. The name is that of the mesh in SM_Hints.fbx. */
 .thing { position: absolute; width: 66px; height: 92px; translate: -50% -50%; }
 /* The cuts left. The numbers are in CounterText.cs too. A knife is 32 wide, so the first one stands 26 from the task. */
@@ -45,9 +43,12 @@
 .hint-sign { left: 137px; }
 .hint-turn > .hint-mouse { left: 72px; }
 .hint-turn > .hint-sign { left: 142px; }
-.hint-word { left: 0; right: 0; bottom: 0; font-size: 38px; -unity-text-align: lower-center; }
-.above { left: 50%; top: 86.6%; font-size: 36px; }
-.below { left: 50%; top: 97.6%; font-size: 36px; }
+.hint-word { position: absolute; left: 0; right: 0; bottom: 0; flex-direction: row; justify-content: center; font-size: 34px; }
+.hint-word .letter { flex-shrink: 0; }
+/* The second, smaller line of the customers: the line about the pieces too. */
+.below { position: absolute; left: 50%; top: 97.5%; flex-direction: row; font-size: 40px; }
+.below .space { width: 13px; }
+.hint-word .glyph, .below .glyph { padding: 0 0.5px; }
 .labels { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .share { top: 84.6%; font-size: 46px; }
 /* Two lines of clay letters must fit below the percentages. */

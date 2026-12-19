@@ -32,7 +32,7 @@ Not taken, [all four side by side](cuts-5-compare.jpg):
 
 [Order 1 in both languages](hints-1-order.jpg). That they are mouse icons with words was decided before; Sergei saw this drawing and asked for no changes.
 
-- A clay mouse 66 x 92. The button to press is red and pressed in. Next to it is the movement: the dashed line of the knife, or a turning arrow. Below it is the word, flat, size 38: "Режьте" / "Cut", "Вращайте" / "Turn".
+- A clay mouse 66 x 92. The button to press is red and pressed in. Next to it is the movement: the dashed line of the knife, or a turning arrow. Below it is the word in clay letters, size 34 (flat and 38 until [decision 90](../decisions.md), [picture](ui-clay-7-small-unity.jpg)): "Режьте" / "Cut", "Вращайте" / "Turn".
 - They stand at the ends of the counter, the middles of the words at 345 and 1574, inside the middle 4:3.
 - Only in order 1. **[proposal]** Each one goes when the player has done its action: "Cut" when the line has cut the item, "Turn" after 15 degrees of turning. A press that cuts nothing leaves them. If the item was never turned in order 1, "Turn" comes once more in order 2. There the line and its knife get 930 instead of 1050, or the Russian one runs into the mouse.
 
