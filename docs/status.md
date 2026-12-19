@@ -1,6 +1,6 @@
 # Where we are now
 
-Updated 2026-12-19.
+Updated 2026-12-19. The work is on the branch `main`.
 
 **Stage: the first version of the whole game in the agreed look is ready to play:** `Assets/_Project/Stage/Game.unity`, see [design.md](design.md#the-game-in-the-agreed-look). The two grey scenes stay: `Assets/_Project/Scenes/Prototype.unity` is one cut, for the first playtest. `Assets/_Project/Scenes/Progression.unity` is the whole game in a row: nine orders and the epilogue.
 
