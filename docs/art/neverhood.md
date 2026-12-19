@@ -28,6 +28,26 @@ A wide cream head, two ball eyes of different sizes, one eyelid half down, thick
 
 To be cut he sits on the counter as one solid lump: no neck, arms pressed to the sides, hands on the belly. There are no gaps between the arms and the body, see the [constraints](../story.md#constraints).
 
+## A new look after playtest 2 **[proposal]**
+
+**Waiting for Sergei's choice.** After playtest 2 (2026-12-19) he asked for a customer closer to The Neverhood and sent a drawn poster of the three main characters and a sheet of fan art; both belong to other people and are not in the repository. In the game the customer had lost his fingers, the fat lips and the heavy eyelid, and looked like a chicken.
+
+What the two pictures have in common, and what we take: a small head on a thin neck, lips wider than the face, big teeth, shoulders wider than the hips, long thin arms and legs, big hands and feet.
+
+Each picture shows the order above and the four of him after a bad cut below, with the shares of the playtest.
+
+| Variant | Who he is | Colours |
+|---|---|---|
+| [1. Gangly](neverhood-4-gangly.jpg) | The agreed round one, sitting in a lump; on the scales he unfolds into a figure with a neck, thin arms and legs | as agreed |
+| [2. Long](neverhood-5-long.jpg) | A drooping nose, a long head, an acorn cap. He winds his long arms round himself like ropes | green jumper, orange button |
+| [3. Ball](neverhood-6-ball.jpg) | The head is the whole body: eyes on top, a mouth from ear to ear, one tooth; on the scales thin legs | as agreed, with trunks instead of the vest |
+
+In all three he is a closed lump only while he is cut. On the scales nothing is cut any more, so the arms and legs may be free.
+
+Checked on the models of the mock-ups, in cells of 0.03: each lump is one piece, its outline has no gaps bigger than a few cells, and the closed cavities are under 0.1% of the volume; they have to be filled in the model for the game. **[not verified]** How hard each shape is to divide, and whether four big figures fit into the game's frame: the shop in these pictures is a simplified one.
+
+Kept away from on purpose: Klaymen's single tuft, red shirt and three buttons, the ring on Willie Trombone's head, Klogg's claws and moustache. A curl on the head of variant 2 looked like that ring and was replaced by the cap.
+
 ## Scene by scene **[proposal]**
 
 1. He comes to the counter alone, climbs on it and presses himself into a lump.
