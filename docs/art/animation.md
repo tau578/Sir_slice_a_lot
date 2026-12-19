@@ -228,8 +228,8 @@ What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is
 | Moment | What happens |
 |---|---|
 | The cheese has landed | The task, two letters per frame from left to right, 0.75 s for "Двоим поровну" |
-| After the line | A dash for each cut left is pressed in |
-| After the dash, order 1 only | The mouse hints; they are squashed at the first press of the knife |
+| After the line | A dash for each cut left is pressed in. Agreed since: [knives instead of dashes](hints-and-cuts.md), their motion is a proposal there |
+| After the dash, order 1 only | The mouse hints; they are squashed at the first press of the knife. [Proposal](hints-and-cuts.md#the-mouse-hints): each after its own action |
 | Four frames after the knife comes out, when the hand no longer covers it | The dash breaks in two and falls, 4 frames |
 | The pieces part after the last cut | The task is squashed |
 | The scale has stopped, the reaction starts | The left percentage, 3 frames later the next one |

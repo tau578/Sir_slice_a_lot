@@ -144,6 +144,7 @@ Each topic was discussed with Sergei separately and has its own page.
 | Cheese | [cheese.md](art/cheese.md) | made in Unity, in the chosen yellow |
 | Customers | [customers.md](art/customers.md) | layout, looks and reactions approved |
 | In-game UI | [ui.md](art/ui.md) | mock-ups approved |
+| Mouse hints and the cuts left | [hints-and-cuts.md](art/hints-and-cuts.md) | agreed in mock-ups, not in `Game.unity` yet |
 | Leaderboard | [leaderboard.md](art/leaderboard.md) | the receipt, the points formula and the screens approved, in `Game.unity` |
 | Customers' lines about the result | [verdicts.md](art/verdicts.md) | the steps and the Russian lines agreed |
 | Main menu | [main-menu.md](art/main-menu.md) | title and mock-ups approved, in `Game.unity` |
