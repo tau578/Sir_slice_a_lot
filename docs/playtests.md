@@ -72,7 +72,7 @@ Ten remarks. "Done" means it is in `Game.unity` and Sergei has not seen it yet (
 | 4 | A "Main menu" button on the results | Done, [decision 81](decisions.md) |
 | 5 | A button for the language in the main menu | Done, decision 81. There was a switch and it worked, but it looked like a caption |
 | 6 | The formula of the accuracy | Done, [decision 82](decisions.md): what is missing and what is extra both count |
-| 7 | The round customer should look more like The Neverhood | Being drawn, see [neverhood.md](art/neverhood.md) |
+| 7 | The round customer should look more like The Neverhood | Chosen in mock-ups, [decision 85](decisions.md), not in the game yet |
 | 8 | The buttons stand out of the story; buttons and letters should look modelled from clay | Being designed |
 | 9 | Mouse icons together with the words for cutting and turning, in the main menu too | Agreed in mock-ups, [decision 84](decisions.md), not in the game yet |
 | 10 | A better counter of the cuts left | Agreed in mock-ups, decision 84: knives instead of dashes, not in the game yet |

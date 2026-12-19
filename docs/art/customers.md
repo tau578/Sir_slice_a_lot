@@ -40,7 +40,7 @@ Both variants with the new customers: [A, at the sides](customers-count-sides.jp
 
 The numbers are the orders in [story.md](../story.md#orders). All of them are in `Game.unity` as first drafts: newly sculpted heads, hats and bodies with the eyes, mouths and hands of the twins, see [architecture.md](../architecture.md#the-game-scene). Sergei has not judged them yet. [Pictures from the game](game-1-orders.jpg).
 
-Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-sides.jpg); [robbers](customers-robbers.jpg); [husband and wife](customers-spouses-aliens.jpg); [twins](twins-model-1-inspect.jpg); [the round one](neverhood-1-order.jpg). They were made before two changes: they still show the aliens, who are out, and the boss in a red fez.
+Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-sides.jpg); [robbers](customers-robbers.jpg); [husband and wife](customers-spouses-aliens.jpg); [twins](twins-model-1-inspect.jpg); [the round one](neverhood-8-scenes.jpg). They were made before two changes: they still show the aliens, who are out, and the boss in a red fez.
 
 | No. | Group | Look | Funny detail | State |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-s
 | 3 | Musketeers, 4 | Blue tabards with a white cross, big hats with feathers; four builds and four different moustaches | "One for all", but each wants his own cheese | approved |
 | 4 | Lion and mouse | A huge dark mane and a tiny grey mouse with big ears. The lion is red-brown, because yellow belongs to the cheese | Literally the lion's share | approved |
 | 5 | Husband and wife | He: striped pyjamas, big moustache, nightcap with a bobble. She: pink nightdress and hair curlers | Each holds an end of the patchwork blanket | approved |
-| 7 | The round one, alone | Wide cream head, two ball eyes of different sizes, thick red lips, three pegs for hair, an orange vest with a big purple button, see [neverhood.md](neverhood.md#how-he-looks) | He is bored and asks to be made into four | the customer is agreed; details marked there are a **[proposal]** |
+| 7 | The round one, alone | A lump on the counter, gangly on the scales: two ball eyes under heavy lids, thick red lips with one tooth, three dark hairs, an orange vest with four purple buttons, see [neverhood.md](neverhood.md#how-he-looks) | He is bored and asks to be made into four | the new look is chosen in mock-ups (2026-12-19), the game still has the first one |
 | 8 | Robbers: boss, safecracker, lookout | Black jumpers with white stripes, black masks, from the [mock-up](clay-4-robbers.jpg). Boss: a red beret. **[proposal]** He also has the long nose. Safecracker: the moustache and the blue cap. Lookout: the green beret | Thieves who demand a fair division. **[proposal]** The lookout watches the street, not the scale | approved; who is who and the sizes are a **[proposal]**, shown in the [new picture](customers-robbers.jpg) |
 | 9 | Kings, 6 | One colour each, white fur collars and one absurd crown each: tall spikes, balls, three crowns stacked, a tiny one, horns, a castle. Invented: no real flags or national dress | All six kingdoms fit on the counter | approved |
 
@@ -63,7 +63,7 @@ Pictures: [dragon, lion and mouse, robbers, musketeers, kings](customers-count-s
 | Musketeers | Draw their swords | Hands up | all three are against the fourth |
 | Lion and mouse | The lion clutches his mane | The mouse dances on its piece | |
 | Husband and wife | Turns her back | Shrugs | |
-| The round one, now four of him **[proposal]** | The two smallest pout | Looks down at the others and is pleased | The next in size bares his teeth at the biggest; [picture](neverhood-3-bad.jpg) |
+| The round one, now four of him **[proposal]** | The two smallest pout | Looks down at the others and is pleased | The next in size bares his teeth at the biggest; [picture](neverhood-8-scenes.jpg) |
 | Robbers | The lookout looks away, whistles and reaches for the next piece | Notices nothing | The boss admires his own gold |
 | Kings | The crown slides over his eyes | Laughs with his head thrown back | Look at the piece of the lucky one |
 

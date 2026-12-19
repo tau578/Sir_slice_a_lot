@@ -20,41 +20,20 @@
 | What is new for the player | The customer is the item. Three cuts that must not cross: the musketeers taught the cross, here it makes a piece too many |
 | What it recalls | The creator alone in an empty world who made himself company; a world where everything is clay |
 
-Pictures: [the order](neverhood-1-order.jpg), [after a good cut](neverhood-2-good.jpg), [after a bad cut](neverhood-3-bad.jpg). The dashed lines only show the number of cuts. The figures keep the volume: their sizes agree with the percentages.
+[The order, a bad cut, a good cut](neverhood-8-scenes.jpg): the look chosen on 2026-12-19, not in the game yet. The figures keep the volume: their sizes agree with the percentages.
 
 ## How he looks
 
-A wide cream head, two ball eyes of different sizes, one eyelid half down, thick red lips, three pegs for hair, an orange vest with a big purple button, puffed sleeves, large hands. From the manner of the game: thick lips, ball eyes, the big button, puffed sleeves. The clay and the light are the same as for the other customers.
+**Chosen by Sergei in mock-ups (2026-12-19): the gangly one with four buttons**, [decision 85](../decisions.md). The game still has [the first look](#the-first-look).
 
-To be cut he sits on the counter as one solid lump: no neck, arms pressed to the sides, hands on the belly. There are no gaps between the arms and the body, see the [constraints](../story.md#constraints).
+- **On the counter** he sits as one closed lump: no neck, arms pressed to the sides, hands on the feet, so that the buttons are seen. There are no gaps between the arms and the body, see the [constraints](../story.md#constraints).
+- **On the scales** each piece unfolds into a gangly figure: a thin neck, shoulders wider than the hips, long thin arms and legs, big hands and feet. Nothing is cut there any more, so the arms and legs may be free.
+- **The face**: two ball eyes of different sizes under heavy lids, thick red lips wider than the face with a dip in the middle, one tooth; when he is angry or talks, two rows of teeth.
+- **The rest**: warm cream skin, three dark bent hairs of different length, an orange vest, four purple buttons in two rows of two, as many as the parts he asks for.
 
-## A new look after playtest 2 **[proposal]**
+From the manner of the game: the thin neck, the lips, the teeth, the long limbs, the big hands. Kept away from on purpose: Klaymen's single tuft, red shirt and three buttons in a row, the ring on Willie Trombone's head, Klogg's claws and moustache. The clay and the light are the same as for the other customers.
 
-**The direction is chosen: 1, gangly, with several buttons instead of one** (Sergei, 2026-12-19). The refined version below waits for his approval. After playtest 2 (2026-12-19) he asked for a customer closer to The Neverhood and sent a drawn poster of the three main characters and a sheet of fan art; both belong to other people and are not in the repository. In the game the customer had lost his fingers, the fat lips and the heavy eyelid, and looked like a chicken.
-
-What the two pictures have in common, and what we take: a small head on a thin neck, lips wider than the face, big teeth, shoulders wider than the hips, long thin arms and legs, big hands and feet.
-
-Each picture shows the order above and the four of him after a bad cut below, with the shares of the playtest.
-
-| Variant | Who he is | Colours |
-|---|---|---|
-| [1. Gangly](neverhood-4-gangly.jpg) | The agreed round one, sitting in a lump; on the scales he unfolds into a figure with a neck, thin arms and legs | as agreed |
-| [2. Long](neverhood-5-long.jpg) | A drooping nose, a long head, an acorn cap. He winds his long arms round himself like ropes | green jumper, orange button |
-| [3. Ball](neverhood-6-ball.jpg) | The head is the whole body: eyes on top, a mouth from ear to ear, one tooth; on the scales thin legs | as agreed, with trunks instead of the vest |
-
-In all three he is a closed lump only while he is cut. On the scales nothing is cut any more, so the arms and legs may be free.
-
-Checked on the models of the mock-ups, in cells of 0.03: each lump is one piece, its outline has no gaps bigger than a few cells, and the closed cavities are under 0.1% of the volume; they have to be filled in the model for the game. **[not verified]** Whether four big figures fit into the game's frame: the shop in these pictures is a simplified one.
-
-Kept away from on purpose: Klaymen's single tuft, red shirt and three buttons, the ring on Willie Trombone's head, Klogg's claws and moustache. A curl on the head of variant 2 looked like that ring and was replaced by the cap. For the same reason the buttons of the chosen one do not stand in a row across the chest.
-
-### The gangly one, refined
-
-Pictures: [three sets of buttons](neverhood-7-buttons.jpg), [the order, a bad cut, a good cut](neverhood-8-scenes.jpg).
-
-- **Less of a bird**: the hair is dark, bent and of three lengths instead of a red comb; the lips have a dip in the middle and one tooth; the skin is a little warmer.
-- **Buttons**: 1 a column of three, 2 three odd ones, sewn on anyhow, 3 two rows of two. The scenes are drawn with 2. In the lump the hands moved to the feet, so that the buttons are seen.
-- A nose and ears were tried and left out: without them he is closer to the game.
+### Before he goes into the game
 
 How hard he is to divide, calculated with one script for both shapes, 300 random angles each, straight cuts, error `E`. The script is simpler than the earlier measurement below, so compare only the two rows with each other:
 
@@ -64,6 +43,13 @@ How hard he is to divide, calculated with one script for both shapes, 300 random
 | Gangly lump | 8.7% | 18.2% | 24.1% |
 
 So the new lump is harder. Three parallel cuts gave four pieces in 39 angles of 40 and five in one: in the model for the game the parts that stick out have to be pressed closer.
+
+- Checked on the model of the mock-up, in cells of 0.03: the lump is one piece and its outline has no gaps. The closed cavities under the hands are under 0.1% of the volume and have to be filled.
+- **[not verified]** Whether the four figures fit into the game's frame. The shop in the pictures is a simplified one, and the scales in the game stand closer together.
+
+### The first look
+
+In the game since 2026-12-18: [the order](neverhood-1-order.jpg), [after a good cut](neverhood-2-good.jpg), [after a bad cut](neverhood-3-bad.jpg). A wide cream head, three pegs for hair, an orange vest with one big purple button. In the game the fingers, the fat lips and the heavy eyelid were lost, and he looked like a chicken. After playtest 2 Sergei asked for a customer closer to The Neverhood and sent a drawn poster of its three main characters and a sheet of fan art; both belong to other people and are not in the repository.
 
 ## Scene by scene **[proposal]**
 
@@ -120,8 +106,12 @@ The order is in the code since 2026-12-18: `Order.cs`, `Texts.cs` and the lump i
 | The black void and the land of the game as the background | The background stays ours (Sergei) |
 | A second customer: a long one, a beast, the author's hand, a headless one | He stays alone (Sergei) |
 | Other items: a hole, a fruit, a lump of clay, a spare head, a cake for three guests | He himself was chosen (Sergei) |
+| The new look as a long one: a drooping nose, an acorn cap, arms wound round him like ropes | Sergei chose the gangly one |
+| The new look as a ball: the head is the whole body, on thin legs | Sergei chose the gangly one |
+| One big button; three in a column; three odd ones | Sergei asked for several and chose four |
+| A nose or ears for the gangly one | Claude left them out: without them he is closer to the game |
 
-The pictures of the rejected variants are in the commits `a70119c`, `d096c20` and `a61f3a2`.
+The pictures of the rejected variants are in the commits `a70119c`, `d096c20` and `a61f3a2`; of the new look, in `e6fd372` and `fc8b856`.
 
 ## Rights
 
