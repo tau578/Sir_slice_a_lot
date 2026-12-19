@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace SliceALot.TwinsMotion
 {
-    /// <summary>Words that come and go as one piece: a label, or an element that gets its letters one by one.</summary>
+    /// <summary>Words that come and go as one piece: a label, or an element that gets its letters one by one. Or a group with words of its own.</summary>
     public sealed class ClayLump
     {
         readonly VisualElement _root;
@@ -28,8 +28,10 @@ namespace SliceALot.TwinsMotion
         public void Show(string text, int at)
         {
             Text = text;
-            (_in, _out) = (at, ClayLine.Never);
+            Show(at);
         }
+
+        public void Show(int at) => (_in, _out) = (at, ClayLine.Never);
 
         public void Squash(int at) => _out = Mathf.Min(_out, at);
 

@@ -8,7 +8,10 @@
             <ui:VisualElement name="board-rows" class="board-rows" picking-mode="Ignore" />
             <ui:Label name="board-empty" class="board-empty" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="start" class="start clay" picking-mode="Ignore" />
+        <ui:VisualElement name="start" class="start" picking-mode="Ignore">
+            <ui:VisualElement name="Mouse Left" class="thing start-mouse" picking-mode="Ignore" />
+            <ui:VisualElement name="start-words" class="start-words clay" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="links" class="links" picking-mode="Ignore">
             <ui:Button name="board-link" class="link quiet lump board-link" />
             <ui:Button name="language" class="link quiet lump menu-language" />

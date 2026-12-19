@@ -165,26 +165,31 @@ public static class Game
         return "Built " + ScenePath;
     }
 
-    // The big words and the buttons: docs/art/clay-lettering.md. The model comes from Source~/sculpt_letters.py.
+    // The big words, the buttons, the knives and the mice: docs/art/clay-lettering.md. The models come from Source~/sculpt_letters.py and sculpt_hints.py.
     static void ClayLetters(Transform stage, Camera camera, TimeOfDay time, UIDocument counter, MenuText menu, FinalScreen final)
     {
-        const string model = Meshes + "SM_Letters.fbx";
-        var importer = (ModelImporter)AssetImporter.GetAtPath(model);
         // The lump of a button is stretched to its width and changes colour, so the game reads it.
-        if (!importer.isReadable || importer.materialImportMode != ModelImporterMaterialImportMode.None || importer.animationType != ModelImporterAnimationType.None)
-        {
-            importer.isReadable = true;
-            importer.materialImportMode = ModelImporterMaterialImportMode.None;
-            importer.animationType = ModelImporterAnimationType.None;
-            importer.SaveAndReimport();
-        }
+        IEnumerable<Mesh> meshes = Clays("SM_Letters.fbx", true).Concat(Clays("SM_Hints.fbx", false));
         Material clay = Saved("StageLetters", () => new Material(_clay));
         clay.CopyPropertiesFromMaterial(_clay);
         clay.SetFloat("_ClayScale", 1.6f);
         EditorUtility.SetDirty(clay);
         Set(New("Clay Type", stage).gameObject.AddComponent<ClayType>(), ("view", camera), ("time", time), ("clay", clay),
-            ("meshes", AssetDatabase.LoadAllAssetsAtPath(model).OfType<Mesh>().OrderBy(m => m.name, StringComparer.Ordinal).ToArray()),
+            ("meshes", meshes.ToArray()),
             ("pages", new[] { counter, menu.GetComponent<UIDocument>(), final.GetComponent<UIDocument>() }));
+    }
+
+    static IEnumerable<Mesh> Clays(string file, bool isReadable)
+    {
+        var importer = (ModelImporter)AssetImporter.GetAtPath(Meshes + file);
+        if (importer.isReadable != isReadable || importer.materialImportMode != ModelImporterMaterialImportMode.None || importer.animationType != ModelImporterAnimationType.None)
+        {
+            importer.isReadable = isReadable;
+            importer.materialImportMode = ModelImporterMaterialImportMode.None;
+            importer.animationType = ModelImporterAnimationType.None;
+            importer.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAllAssetsAtPath(Meshes + file).OfType<Mesh>().OrderBy(m => m.name, StringComparer.Ordinal);
     }
 
     // ---------- the shop ----------

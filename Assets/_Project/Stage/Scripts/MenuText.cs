@@ -14,7 +14,7 @@ namespace SliceALot.Stage
     {
         [SerializeField] Transform board;
 
-        VisualElement _screen, _row, _rows;
+        VisualElement _screen, _row, _rows, _words;
         Label _title, _empty;
         Button _boardLink, _language, _sound, _palette, _backButton;
         ClayLump _hint;
@@ -37,6 +37,7 @@ namespace SliceALot.Stage
             _sound = root.Q<Button>("sound");
             _palette = root.Q<Button>("palette");
             _hint = new ClayLump(root.Q("start"));
+            _words = root.Q("start-words");
             _title = root.Q<Label>("board-title");
             _rows = root.Q("board-rows");
             _empty = root.Q<Label>("board-empty");
@@ -98,7 +99,7 @@ namespace SliceALot.Stage
         {
             _row.style.display = DisplayStyle.Flex;
             _language.text = Texts.Get("language");
-            _hint.Show(Texts.Get("menu.start"), _frame + 2);
+            _hint.Show(_frame + 2);
         }
 
         public void HideLinks()
@@ -119,7 +120,7 @@ namespace SliceALot.Stage
         {
             _language.text = Texts.Get("language");
             _boardLink.text = _title.text = Texts.Get("fame");
-            _hint.Text = Texts.Get("menu.start");
+            ClayLine.Spell(_words, Texts.Get("menu.start"));
             _back.Text = Texts.Get("back");
             _empty.text = Texts.Get("fame.empty");
             IReadOnlyList<(int points, DateTime date)> games = Records.Best.Games;

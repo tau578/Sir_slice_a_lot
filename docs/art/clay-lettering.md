@@ -23,7 +23,7 @@ Sergei saw this together with the variants and had no remarks; it was not discus
 - **The result label** keeps its dark outline: it is a thin plate of dark clay under each letter.
 - **The second button** is a smaller lump of dark wood colour, `#6B3A2A`, with flat letters: "Главное меню", "Доска почёта", the language. One red button per screen stays the rule.
 - **States.** Hover: lighter and thicker. Pressed: flattened and darker. Focus: a rolled cream string around it.
-- The mouse hints and the counter of cuts are designed separately; the dash in the pictures is a stand-in.
+- The mouse hints and the counter of cuts are on [their own page](hints-and-cuts.md); the dash in the pictures is a stand-in.
 
 ## In Unity
 

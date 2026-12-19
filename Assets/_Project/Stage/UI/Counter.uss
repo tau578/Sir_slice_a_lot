@@ -14,7 +14,6 @@
 .exact { top: 66.1%; font-size: 96px; }
 /* The agreed colours, the same in all four palettes: docs/art/palette.md, "Letters and the button". */
 .small { color: rgb(248, 235, 203); }
-.dash-part { background-color: rgb(243, 223, 180); }
 .next, .again {
     /* A button does not measure its own letters, and the size is the same in both languages. */
     width: 366px; height: 72px; padding: 0; margin: 0; font-size: 48px;
@@ -25,11 +24,28 @@
 .caption { position: absolute; left: 0; right: 0; top: 0; bottom: 0; flex-direction: row; align-items: center; justify-content: center; }
 .caption .glyph { padding: 0 0.5px; }
 .caption .space { width: 14px; }
-.row { position: absolute; left: 0; right: 0; top: 92%; translate: 0 -50%; flex-direction: row; align-items: center; justify-content: center; }
+/* With a height of its own its middle stays in place whatever the size of the words; a translate of -50% would not follow them. */
+.row { position: absolute; left: 0; right: 0; top: 92%; height: 120px; margin-top: -60px; flex-direction: row; align-items: center; justify-content: center; }
 .task-flow { position: relative; top: 0; }
-.dashes { flex-direction: row; margin-left: 34px; }
-.dash-slot { width: 34px; rotate: 14deg; }
-.dash-slot > .dash { position: relative; height: 70px; width: 14px; }
+.over-small { top: -8px; }
+/* A clay thing in the scene, with its middle in the middle of this box: ClayType.cs. The name is that of the mesh in SM_Hints.fbx. */
+.thing { position: absolute; width: 66px; height: 92px; translate: -50% -50%; }
+/* The cuts left. The numbers are in CounterText.cs too. A knife is 32 wide, so the first one stands 26 from the task. */
+.knives { flex-direction: row; margin-left: 14px; }
+.knife-slot { width: 58px; height: 2px; }
+/* Lower and smaller, or the tips cover the shares above the task. */
+.under-shares > .knife-slot { scale: 0.8; translate: 0 8px; }
+.knife-slot > .thing { left: 50%; top: 50%; }
+/* The mice of order 1, as far from the middle in a window of any width. */
+.hint { width: 200px; height: 150px; left: 50%; top: 985px; position: absolute; }
+.hint-cut { margin-left: -615px; }
+.hint-turn { margin-left: 614px; }
+.hint > .thing { top: 42px; }
+.hint-mouse { left: 73px; }
+.hint-sign { left: 137px; }
+.hint-turn > .hint-mouse { left: 72px; }
+.hint-turn > .hint-sign { left: 142px; }
+.hint-word { left: 0; right: 0; bottom: 0; font-size: 38px; -unity-text-align: lower-center; }
 .above { left: 50%; top: 86.6%; font-size: 36px; }
 .below { left: 50%; top: 97.6%; font-size: 36px; }
 .labels { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

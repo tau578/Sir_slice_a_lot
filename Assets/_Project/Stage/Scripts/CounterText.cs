@@ -13,8 +13,12 @@ namespace SliceALot.Stage
     public sealed class CounterText : MonoBehaviour
     {
         const int MostCuts = 3, MostPeople = 6;
-        // The task with its dashes must fit between the marks of the approved layout, in points of a 1920 x 1080 screen.
-        const float TaskWidth = 1050f, LargestTask = 84f, TaskWithSmallWords = 62f, SmallestTask = 45f, LetterWidth = 0.66f, DashWidth = 34f;
+        // In order 2 the mouse that turns stands beside a long Russian line.
+        const float WidthBesideMouse = 930f;
+        // The task with its knives must fit between the marks of the approved layout, in points of a 1920 x 1080 screen.
+        const float TaskWidth = 1050f, LargestTask = 84f, TaskWithSmallWords = 62f, SmallestTask = 45f, LetterWidth = 0.66f;
+        // Before the place of the first knife, and from one to the next: docs/art/hints-and-cuts.md, the same in Counter.uss.
+        const float KnivesGap = 14f, KnifeWidth = 58f;
 
         // The bit of receipt: how far below its place it starts, and how far from the middle it lies: the percentages are there. In mock-up units.
         const float SlipRise = -0.95f;
@@ -23,12 +27,10 @@ namespace SliceALot.Stage
         [SerializeField] Camera view;
         [Tooltip("The bit of receipt after every order"), SerializeField] Transform slip;
 
-        readonly ClayDash[] _dashes = new ClayDash[MostCuts];
+        readonly ClayKnife[] _knives = new ClayKnife[MostCuts];
         readonly ClayLine[] _shares = new ClayLine[MostPeople], _results = new ClayLine[MostPeople];
-        // Only the planned cuts take a place in the line, so that it stays in the middle.
-        readonly VisualElement[] _slots = new VisualElement[MostCuts];
-        VisualElement _screen;
-        Label _slipPoints;
+        VisualElement _screen, _knivesRow;
+        Label _slipPoints, _cutWord, _turnWord;
         Button _nextButton;
         ClayPaper _slip;
         ClayLine _task;
@@ -37,6 +39,7 @@ namespace SliceALot.Stage
         ClayButton _next;
         // Say the same words again in the other language.
         Action _sayTask, _sayResult;
+        float _width = TaskWidth;
         int _frame, _cuts, _slipIn = ClayLine.Never, _slipOut = ClayLine.Never;
         bool _small;
 
@@ -51,8 +54,10 @@ namespace SliceALot.Stage
             _task = new ClayLine(root.Q("task"), 2, true);
             _above = new ClayLump(root.Q<Label>("above"));
             _below = new ClayLump(root.Q<Label>("below"));
-            _cutHint = new ClayLump(root.Q<Label>("hint-cut"));
-            _turnHint = new ClayLump(root.Q<Label>("hint-turn"));
+            _cutHint = new ClayLump(root.Q("hint-cut"));
+            _turnHint = new ClayLump(root.Q("hint-turn"));
+            _cutWord = root.Q<Label>("cut-word");
+            _turnWord = root.Q<Label>("turn-word");
             _accuracy = new ClayLump(root.Q("accuracy"));
             _exact = new ClayLump(root.Q("exact"));
             _verdict = new ClayLump(root.Q<Label>("verdict"));
@@ -62,13 +67,9 @@ namespace SliceALot.Stage
             _slipPoints = root.Q<Label>("slip-points");
             _slip ??= new ClayPaper(slip, root.Q("slip"));
 
-            VisualElement dashes = root.Q("dashes"), labels = root.Q("labels");
-            for (int i = 0; i < MostCuts; i++)
-            {
-                VisualElement dash = Dash(dashes);
-                _slots[i] = dash.parent;
-                _dashes[i] = new ClayDash(dash, true);
-            }
+            _knivesRow = root.Q("knives");
+            VisualElement labels = root.Q("labels");
+            for (int i = 0; i < MostCuts; i++) _knives[i] = new ClayKnife(_knivesRow, i);
             for (int i = 0; i < MostPeople; i++)
             {
                 _shares[i] = new ClayLine(Make(labels, "line", "share", "clay"), 9);
@@ -98,8 +99,9 @@ namespace SliceALot.Stage
         public void Clear()
         {
             _task.Hide();
+            _knivesRow.RemoveFromClassList("under-shares");
             foreach (ClayLump lump in _lumps) lump.Hide();
-            foreach (ClayDash dash in _dashes) dash.Hide();
+            foreach (ClayKnife knife in _knives) knife.Hide();
             foreach (ClayLine line in _shares) line.Hide();
             foreach (ClayLine line in _results) line.Hide();
             _next.Hide();
@@ -114,9 +116,8 @@ namespace SliceALot.Stage
         {
             string line = order + ".intro", below = order + ".introBelow";
             if (!Texts.Has(line)) return false;
-            (_cuts, _small) = (0, Texts.Has(below));
-            // With its margin too, or the line would not be in the middle.
-            _slots[0].parent.style.display = DisplayStyle.None;
+            _small = Texts.Has(below);
+            MakeRoom(0, TaskWidth);
             _task.Write("", _frame + delay);
             if (_small) _below.Show("", _frame + delay + 12);
             _sayTask = () =>
@@ -129,44 +130,52 @@ namespace SliceALot.Stage
         }
 
         /// <param name="delay">Steps until the first letters land.</param>
-        public void ShowTask(string order, int cuts, int delay, bool hints)
+        /// <param name="cutHint">Show the mouse that cuts.</param>
+        /// <param name="turnHint">Show the mouse that turns the item.</param>
+        public void ShowTask(string order, int cuts, int delay, bool cutHint, bool turnHint)
         {
             int at = _frame + delay;
             string above = order + ".above", below = order + ".below";
-            _cuts = cuts;
+            MakeRoom(cuts, turnHint && !cutHint ? WidthBesideMouse : TaskWidth);
             _small = Texts.Has(above) || Texts.Has(below);
             _task.Write("", at);
             if (Texts.Has(above)) _above.Show("", at);
             if (Texts.Has(below)) _below.Show("", at + 8);
-            _slots[0].parent.style.display = DisplayStyle.Flex;
-            for (int i = 0; i < MostCuts; i++) _slots[i].style.display = i < cuts ? DisplayStyle.Flex : DisplayStyle.None;
-            for (int i = 0; i < cuts; i++) _dashes[i].Show(at + 8 + i);
-            if (hints)
-            {
-                _cutHint.Show("", at + 11);
-                _turnHint.Show("", at + 12);
-            }
+            for (int i = 0; i < cuts; i++) _knives[i].Show(at + 8 + i);
+            if (cutHint) _cutHint.Show(at + 11);
+            if (turnHint) _turnHint.Show(at + 12);
             _sayTask = () =>
             {
                 WriteTask(Texts.Get(order + ".task"));
                 if (Texts.Has(above)) _above.Text = Texts.Get(above);
                 if (Texts.Has(below)) _below.Text = Texts.Get(below);
-                _cutHint.Text = Texts.Get("hint.cut");
-                _turnHint.Text = Texts.Get("hint.turn");
+                _cutWord.text = Texts.Get("hint.cut");
+                _turnWord.text = Texts.Get("hint.turn");
             };
             _sayTask();
         }
 
+        // Only the planned cuts take a place in the line, so that it stays in the middle.
+        void MakeRoom(int cuts, float width)
+        {
+            (_cuts, _width) = (cuts, width);
+            // With its margins too, or a line without knives would not be in the middle.
+            _knivesRow.style.display = cuts > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            for (int i = 0; i < MostCuts; i++) _knives[i].Slot.style.display = i < cuts ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         void WriteTask(string text)
         {
-            float room = TaskWidth - DashWidth * (_cuts + 1);
+            float room = _cuts == 0 ? _width : _width - KnivesGap - KnifeWidth * _cuts;
             _task.Root.style.fontSize = Mathf.Clamp(room / (LetterWidth * text.Length), SmallestTask, _small ? TaskWithSmallWords : LargestTask);
+            _task.Root.EnableInClassList("over-small", _small);
             _task.Replace(text);
         }
 
         /// <summary>The share owed in front of every customer, when the shares differ.</summary>
         public void ShowShares(IReadOnlyList<string> fractions, IReadOnlyList<Vector3> places, int delay)
         {
+            _knivesRow.AddToClassList("under-shares");
             for (int i = 0; i < fractions.Count; i++)
             {
                 Stand(_shares[i], places[i]);
@@ -174,23 +183,23 @@ namespace SliceALot.Stage
             }
         }
 
-        public void HideHints()
-        {
-            _cutHint.Squash(_frame);
-            _turnHint.Squash(_frame + 1);
-        }
+        public void HideCutHint() => _cutHint.Squash(_frame);
+        public void HideTurnHint() => _turnHint.Squash(_frame);
 
         /// <param name="left">Planned cuts left after this one.</param>
-        public void BreakDash(int left) => _dashes[left].Break(_frame);
+        public void PullKnife(int left) => _knives[left].Pull(_frame);
 
         /// <summary>The planned cuts are made, but somebody would leave with nothing.</summary>
         public void ShowMissing(int pieces, int people)
         {
             _above.Squash(_frame);
-            (_cuts, _small) = (1, true);
+            _small = true;
+            // The dents go with the old task.
+            foreach (ClayKnife knife in _knives) knife.Hide();
+            MakeRoom(1, TaskWidth);
             _task.Write("", _frame);
             _below.Show("", _frame + 6);
-            _dashes[0].Show(_frame + 8);
+            _knives[0].Show(_frame + 8);
             _sayTask = () =>
             {
                 WriteTask(Texts.Get("notEnough"));
@@ -204,6 +213,7 @@ namespace SliceALot.Stage
             _task.Squash(_frame);
             _above.Squash(_frame);
             _below.Squash(_frame);
+            foreach (ClayKnife knife in _knives) knife.Squash(_frame);
             foreach (ClayLine line in _shares) line.Squash(_frame);
         }
 
@@ -261,7 +271,7 @@ namespace SliceALot.Stage
             _next.Pose(_frame);
             foreach (ClayLump lump in _lumps) lump.Pose(_frame);
             PoseSlip();
-            foreach (ClayDash dash in _dashes) dash.Pose(_frame);
+            foreach (ClayKnife knife in _knives) knife.Pose(_frame);
             foreach (ClayLine line in _shares) line.Pose(_frame);
             foreach (ClayLine line in _results) line.Pose(_frame);
         }
@@ -277,14 +287,6 @@ namespace SliceALot.Stage
         // Under a thing in the scene.
         void Stand(ClayLine line, Vector3 place) =>
             line.Root.style.left = RuntimePanelUtils.CameraTransformWorldToPanel(_screen.panel, place, view).x;
-
-        static VisualElement Dash(VisualElement parent)
-        {
-            VisualElement dash = Make(Make(parent, "dash-slot"), "dash");
-            Make(dash, "dash-part");
-            Make(dash, "dash-part");
-            return dash;
-        }
 
         static VisualElement Make(VisualElement parent, params string[] looks)
         {

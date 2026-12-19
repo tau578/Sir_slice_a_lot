@@ -73,6 +73,8 @@ namespace SliceALot.TwinsMotion
         public Blade State { get; private set; }
         /// <summary>Steps since the button was pressed or released.</summary>
         public int Steps { get; private set; }
+        /// <summary>How many degrees the player has turned the item, there and back.</summary>
+        public float Turned { get; private set; }
         public IReadOnlyList<CheesePiece> Pieces => _pieces;
         /// <summary>The item before any cut.</summary>
         public Solid Whole => _carving.Whole;
@@ -142,6 +144,7 @@ namespace SliceALot.TwinsMotion
             Cut = null;
             State = Blade.Away;
             Steps = 1000;
+            Turned = 0f;
             gap.enabled = false;
 
             _carving = new Carving(solid);
@@ -179,6 +182,7 @@ namespace SliceALot.TwinsMotion
         {
             if (State != Blade.Away || !_turns) return;
             Vector2 degrees = pixels * (degreesPerScreen / Screen.height);
+            Turned += degrees.magnitude;
             _aim = Quaternion.AngleAxis(degrees.y, view.transform.right) * Quaternion.AngleAxis(-degrees.x, view.transform.up) * _aim;
             anchor.localRotation = _aim;
         }

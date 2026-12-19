@@ -35,7 +35,7 @@ Each picture shows Russian on the left and English on the right. The stall, the 
 |---|---|---|
 | Title | ПОРОВНУ | FAIR SHARE |
 | Loading | Лепим сыр | Shaping the cheese |
-| Hint, after a [mouse with the left button marked](hints-and-cuts.md#the-main-menu) (agreed 2026-12-19, the mouse is not in Unity yet) | Режьте, чтобы начать | Slice to start |
+| Hint, after a [mouse with the left button marked](hints-and-cuts.md#the-main-menu) (agreed 2026-12-19, in Unity) | Режьте, чтобы начать | Slice to start |
 | Results | Доска почёта | Wall of Fame |
 | Language switch, a [quiet button](ui.md#shared-rules-for-every-screen) | English | Русский |
 | Sound | icon, on or off | icon, on or off |

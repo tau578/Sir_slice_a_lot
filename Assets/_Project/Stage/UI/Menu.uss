@@ -2,8 +2,12 @@
 /* The places are those of the mock-ups, 1280 x 720, times 1.5. The middle 16:9 of the window, as the camera sees it. */
 .picture { position: absolute; left: 50%; top: 0; width: 1920px; height: 1080px; translate: -50% 0; }
 .picture Label { margin: 0; padding: 0; white-space: nowrap; }
-.start { position: absolute; left: 960px; top: 1002px; flex-direction: row; font-size: 50px; translate: -50% -50%; }
+.start { position: absolute; left: 960px; top: 1002px; flex-direction: row; align-items: center; font-size: 50px; translate: -50% -50%; }
+.start-mouse { position: relative; translate: 0 0; margin-right: 26px; }
+.start-words { flex-direction: row; }
 .start .space { width: 15px; }
+/* Closer than in the task, or the Russian line comes too near the language button. */
+.start .glyph { padding: 0 0.5px; }
 .links { position: absolute; left: 0; top: 972px; width: 1920px; height: 60px; }
 .link {
     position: absolute; top: 0; height: 60px; margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); color: rgb(248, 235, 203);

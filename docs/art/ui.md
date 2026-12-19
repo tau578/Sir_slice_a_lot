@@ -17,7 +17,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 |---|---|
 | The customers have come, orders 1, 5–9 and the Moon | Only [their line](../story.md#what-they-say-when-they-come), where the task will be; no item and no knives yet |
 | Inspection, order 1 | The task, a [knife for each cut left](hints-and-cuts.md), two [mouse hints](hints-and-cuts.md#the-mouse-hints): left button "Режьте" / "Cut", right button "Вращайте" / "Turn" |
-| Inspection, later orders | The task and the knives, no hints |
+| Inspection, later orders | The task and the knives, no hints; only in order 2 "Turn" once more, if the item was never turned in order 1 |
 | Inspection, order 7 | Also a hint that the cuts must not cross: "Три разреза, четыре куска" / "Three cuts, four pieces" |
 | Unequal shares | Also the share owed, on the counter in front of each customer: 1/2, 1/3, 1/6 |
 | Cut | The same. After each cut a knife goes and leaves a dent |
@@ -26,7 +26,7 @@ Approved (Sergei, 2026-12-18): [Russian](ui-1-screens-ru.jpg), [English](ui-1-sc
 | Result | The [label](#the-result-label) "96,7 % точно" / "96.7% fair" in the centre, a percentage under each piece, the [customers' line](verdicts.md#on-the-screen), the button "Следующие" / "Next, please" |
 | Transition | Nothing; the new task appears together with the cheese |
 
-- The knives replaced the dashes of the approved pictures (Sergei, 2026-12-19, [decision 84](../decisions.md)): a dash looked like an exclamation mark. `Game.unity` still has the dashes and the hints without icons. Colour alone never shows anything.
+- The knives replaced the dashes of the approved pictures (Sergei, 2026-12-19, [decision 84](../decisions.md)): a dash looked like an exclamation mark. Both are in `Game.unity`. Colour alone never shows anything.
 - The button is always in the same place. The customers' line is to its left, the bit of receipt to its right, the percentages above them. Until the pairs got kitchen scales (2026-12-19) their line stood above the button.
 - Removed compared with the prototype: the order number, the customers' names, the long hint, "owed", the language switch. Language and sound are in the main menu.
 - No picture of a wheel cut into sectors: three sectors need three cuts to the centre, and the player has two straight ones.

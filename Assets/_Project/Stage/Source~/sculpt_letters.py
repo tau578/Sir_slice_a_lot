@@ -212,4 +212,6 @@ def main(args):
         bpy.ops.wm.save_as_mainfile(filepath=args[1])
 
 
-main(sys.argv[sys.argv.index("--") + 1:])
+# sculpt_hints.py takes the clay from here.
+if __name__ == "__main__":
+    main(sys.argv[sys.argv.index("--") + 1:])

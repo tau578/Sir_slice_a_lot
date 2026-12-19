@@ -33,6 +33,8 @@ namespace SliceALot.Stage
         const float MoonSmaller = 0.7f;
         // More voices at once are noise.
         const int MostVoices = 3;
+        // Degrees after which the player knows that the item turns.
+        const float TurnLearned = 15f;
 
         static readonly Vector3 MoonMiddle = new(0f, 1.9f, 1f), MoonAside = new(-2.3f, 2.62f, 0.6f), MouseAside = new(2.96f, 0.95f, -1.3f);
         static readonly float[] CrumbSpeed = { -0.5f, 0.42f, -0.16f, 0.75f }, CrumbJump = { 1.5f, 1.9f, 1.1f, 1.2f };
@@ -86,6 +88,8 @@ namespace SliceALot.Stage
         double[] _shares, _fair;
         double _error;
         bool _missing, _opened, _cheers;
+        // Nobody has turned the item since order 1: the hint comes once more in order 2.
+        bool _mustLearnToTurn;
 
         /// <summary>A piece on its way to its scale.</summary>
         sealed class Flight
@@ -289,7 +293,8 @@ namespace SliceALot.Stage
         // The words land after the item.
         void SayTheTask()
         {
-            text.ShowTask(Current.Id, Current.Cuts, 6, _index == 0);
+            if (_index == 0) _mustLearnToTurn = true;
+            text.ShowTask(Current.Id, Current.Cuts, 6, _index == 0, _mustLearnToTurn && _index < 2);
             if (_group != null && Current.IsWeighed && !Array.TrueForAll(Current.Shares, s => s == Current.Shares[0]))
             {
                 var places = new List<Vector3>();
@@ -350,8 +355,12 @@ namespace SliceALot.Stage
         void FollowTheCut()
         {
             bool closing = board.State == SwipeBoard.Blade.Closing, through = board.State == SwipeBoard.Blade.Through;
-            if (board.State != SwipeBoard.Blade.Away) text.HideHints();
-            if ((closing || through) && _cutsShown != board.CutsLeft) text.BreakDash(_cutsShown = board.CutsLeft);
+            // Each hint goes when its action is done; with the item cut it is too late for both.
+            bool cut = board.State is not (SwipeBoard.Blade.Away or SwipeBoard.Blade.Marking);
+            if (board.Turned > TurnLearned) _mustLearnToTurn = false;
+            if (cut) text.HideCutHint();
+            if (cut || !_mustLearnToTurn) text.HideTurnHint();
+            if ((closing || through) && _cutsShown != board.CutsLeft) text.PullKnife(_cutsShown = board.CutsLeft);
             if ((closing || through) && !_opened) sounds.Unstick();
             _opened = closing || through;
             // Said again after every cut that did not help.
@@ -440,7 +449,7 @@ namespace SliceALot.Stage
             _exit = board.Cut.Point(board.Cut.Length);
             (_part, _frame) = (Current.IsWeighed ? Part.Weighing : Part.Moon, 0);
             // The one left if the pieces were not enough.
-            text.BreakDash(0);
+            text.PullKnife(0);
             var pieces = new List<CheesePiece>(board.Pieces);
             // Equal shares are handed out from left to right, so that the pieces do not cross in the air.
             pieces.Sort((a, b) => a.transform.position.x.CompareTo(b.transform.position.x));

@@ -228,9 +228,9 @@ What is on the screen and when is agreed in [ui.md](ui.md#screens); this page is
 | Moment | What happens |
 |---|---|
 | The cheese has landed | The task, two letters per frame from left to right, 0.75 s for "Двоим поровну" |
-| After the line | A dash for each cut left is pressed in. Agreed since: [knives instead of dashes](hints-and-cuts.md), their motion is a proposal there |
-| After the dash, order 1 only | The mouse hints; they are squashed at the first press of the knife. [Proposal](hints-and-cuts.md#the-mouse-hints): each after its own action |
-| Four frames after the knife comes out, when the hand no longer covers it | The dash breaks in two and falls, 4 frames |
+| After the line | A [knife for each cut left](hints-and-cuts.md) is pressed in, 3 frames. In the mock-up it was a dash; the motion of the knife is a proposal |
+| After the knife, order 1 only | The [mouse hints](hints-and-cuts.md#the-mouse-hints); each is squashed after its own action (a proposal) |
+| Four frames after the knife comes out, when the hand no longer covers it | The small knife is pulled out, 4 frames, and its dent stays. The dents close when the task is squashed |
 | The pieces part after the last cut | The task is squashed |
 | The scale has stopped, the reaction starts | The left percentage, 3 frames later the next one |
 | 7 frames after the first percentage | The error. Now it is printed on a bit of receipt from under the scale, see [leaderboard.md](leaderboard.md#screens); how the paper moves is not drawn |
@@ -299,7 +299,7 @@ Each scene takes 36 frames and follows the [table above](#customers-waiting-and-
 | 29 | The kings leave, night, the mouse comes | – | Not drawn |
 | 30 | The Moon is unscrewed and lights up in the hands | 72 | [Approved](#finale-the-sir-takes-the-moon-down) |
 | 31 | The Moon is cut: as 3–8, the pieces stay in the air | 2 s in the prototype | Not drawn |
-| 32 | The task, the dashes and the hints are modelled and squashed | 4 per letter, 9 for a line | [Approved](#ui-motion) |
+| 32 | The task, the knives and the hints are modelled and squashed | 4 per letter, 9 for a line | [Approved](#ui-motion) |
 | 33 | Percentages, then the button | 11–14 | Approved |
 | 34 | The bit of receipt with the error and the points comes out from under the scale, see [leaderboard.md](leaderboard.md#screens) | – | Picture. It replaces the line with the error in 33 |
 | 35 | "Next": lighter, pressed, squashed | at once; 3 to leave | Approved; the instant answer to the mouse is a **[proposal]** |

@@ -6,8 +6,8 @@ using UnityEngine.UIElements;
 namespace SliceALot.Stage
 {
     /// <summary>
-    /// The big words and the buttons as clay things in the scene: docs/art/clay-lettering.md. UI Toolkit still places them, moves them and
-    /// answers to the mouse and the keyboard, but does not draw them: this puts a mesh where every letter and button is.
+    /// The big words, the buttons, the knives and the mice as clay things in the scene: docs/art/clay-lettering.md. UI Toolkit still places them, moves them and
+    /// answers to the mouse and the keyboard, but does not draw them: this puts a mesh where every one of them is.
     /// </summary>
     public sealed class ClayType : MonoBehaviour
     {
@@ -17,16 +17,19 @@ namespace SliceALot.Stage
         const float Lean = 3.2f, Jump = 0.03f, Growth = 0.05f;
         // The letters on a button are thinner. The plate is behind its letter, the letters on a button stand on the lump.
         const float OnButton = 0.6f, OnLump = 0.5f;
+        // Points of the page in one unit of SM_Hints.fbx.
+        const float ThingUnit = 100f;
 
         [SerializeField] Camera view;
         [SerializeField] TimeOfDay time;
         [SerializeField] Material clay;
-        [Tooltip("From SM_Letters.fbx, found by their names"), SerializeField] Mesh[] meshes;
+        [Tooltip("From SM_Letters.fbx and SM_Hints.fbx, found by their names"), SerializeField] Mesh[] meshes;
         [SerializeField] UIDocument[] pages;
 
         readonly Dictionary<string, Mesh> _byName = new();
         readonly Dictionary<char, (Mesh letter, Mesh plate)> _letters = new();
-        readonly List<VisualElement> _words = new();
+        // The words are spelled out in letters; a thing has the name of its mesh.
+        readonly List<VisualElement> _words = new(), _things = new();
         readonly List<ClayLumpButton> _buttons = new();
         readonly List<Piece> _pieces = new();
         int _used;
@@ -50,6 +53,7 @@ namespace SliceALot.Stage
             foreach (UIDocument page in pages)
             {
                 page.rootVisualElement.Query(className: "clay").ForEach(_words.Add);
+                page.rootVisualElement.Query(className: "thing").ForEach(_things.Add);
                 page.rootVisualElement.Query<Button>(className: "lump").ForEach(b => _buttons.Add(new ClayLumpButton(b, transform, _byName["Lump"], _byName["String"], clay)));
             }
         }
@@ -65,6 +69,8 @@ namespace SliceALot.Stage
             foreach (ClayLumpButton button in _buttons) button.Follow(this);
             foreach (VisualElement word in _words)
                 if (IsShown(word)) Put(word);
+            foreach (VisualElement thing in _things)
+                if (IsShown(thing)) Put(thing, _byName[thing.name], ThingUnit, Counter, 0, 1f, 0f, true);
             for (int i = _used; i < _pieces.Count; i++) _pieces[i].Place.gameObject.SetActive(false);
         }
 
