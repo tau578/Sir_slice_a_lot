@@ -66,7 +66,7 @@ The method is decided; the notes are **[proposal]**.
 | One vertex with its triangles | 40 bytes, about 28 after gzip |
 | Lumps in a frame with two customers | 69–112 |
 
-So the weight comes from storing a new model for every frame, not from the clay look. The small bumps are computed in `Clay.shader`, so the models can be much coarser. The shader itself is heavy for a browser; its own comment says the bumps must be baked into a texture.
+So the weight comes from storing a new model for every frame, not from the clay look. The small bumps are computed in `Clay.shader`, so the models can be much coarser. The shader of the game, `ClayPart.shader`, computes the same bumps and is fast enough for a browser since decision 95, so nothing is baked.
 
 ## Animation
 
@@ -78,7 +78,7 @@ Everything except the whole cheese moves in steps, 12 times per second, see [ani
 
 ## Target weight
 
-**[proposal]**, to be checked in the first browser build.
+**[proposal]** The first browser build, 2026-12-19, is over it: 20.5 MB of meshes before compression, 29 MB to download for the whole game. It was not cut down: nobody has complained about the wait yet, and there is no clay texture.
 
 | What | Limit after compression |
 |---|---|

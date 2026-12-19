@@ -59,7 +59,7 @@ Pieces stay closed solids, so they can be cut again.
 | `Progression` | `Progression` only: the orders in a row, weighing, the epilogue, the list of errors, the number keys |
 | `Order` | The table of orders: who, what, shares, planned cuts, initial tilt |
 | `Carry`, `Tween` | Moving a piece to its place |
-| `KnifeInput` | Mouse: the right button rotates, the left one moves the knife. After a cut it waits for the button to be released. Reads `Mouse.current`; `InputSystem_Actions` is left over from the template and is not used |
+| `KnifeInput` | Mouse: the right button rotates, the left one moves the knife. After a cut it waits for the button to be released. Takes every event of the mouse in order, not only where it is in each frame: at 30 frames per second a quick swipe is already inside the cheese in the frame after the press, and did not cut; `InputSystem_Actions` is left over from the template and is not used |
 | `CutLine` | The dashed knife trail: a `LineRenderer` with the `Dash.png` texture |
 | `CheesePiece` | The mesh of a piece: rind and flesh are two materials. For cheese it also gives the shader the point inside the whole cheese, the depth under the rind and how open the point is to light |
 | `PanScale`, `KitchenScale` | The two pans, and a dial for one customer |
@@ -188,7 +188,16 @@ Made only when Sergei asks. It goes into `Build/FairShare/`, which is not in git
 - **Settings:** Brotli without the fallback, so the server must send `Content-Encoding: br`; the canvas 960×540; no Unity splash screen; quality "PC", because "Mobile" has hard shadows and draws at 80% of the size.
 - **Not in git:** the code optimisation "Runtime Speed" is kept in `Library/`. On another computer set it in the Build Profiles window, or the default "Build Times" is used.
 - The first build, 2026-12-19: 13 minutes, 31 MB to download, no errors or warnings. Of 33 MB unpacked, the meshes are 20.5: the letters 6.9, the figures of the round one 4.6.
-- **It is slow on integrated graphics** (Intel UHD, Chrome): about 22 frames per second at 1200×675 and 16 at 1563×879. The time grows with the number of pixels, so it goes to the shaders and the full-screen passes, not to the scripts. What to do about it is not decided.
+- **Speed**, measured in Chrome on integrated graphics (Intel UHD), in the menu. The time grows with the number of pixels, so it goes to drawing, not to the scripts:
+
+| Picture | First build | Now |
+|---|---|---|
+| 1563×879 | 64 ms, 16 frames per second | 32 ms, 31 |
+| 1200×675, about the window on itch.io with the display at 125% | 45 ms, 22 | 22 ms, 45 |
+| 800×450 | 26 ms, 39 | 14 ms, 70 |
+
+- **What made it faster** (decision 95): the slope of the bumps in the clay and the cheese comes from the formula, `Cheese/Noise.hlsl`, instead of three more samples; four passes that no shader of ours reads are off in `PC_RPAsset` and `PC_Renderer`: ambient occlusion, the copies of the colour and the depth, HDR. The same frames were drawn with the old and the new shaders: on average 0.6–0.8 of 255 apart; the passes change no pixel.
+- **What is left, if it has to be faster,** changes the picture. At 1600×900, of 33 ms: no soft shadows 4, no shadows at all 7, no smoothing of edges 7, smoothing 2x instead of 4x 3.
 
 ## The scene of the reference frame
 

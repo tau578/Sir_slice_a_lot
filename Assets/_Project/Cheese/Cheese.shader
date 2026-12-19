@@ -60,6 +60,7 @@ Shader "Sir Slice-a-lot/Cheese"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/_Project/Cheese/Noise.hlsl"
 
             struct Varyings
             {
@@ -81,29 +82,20 @@ Shader "Sir Slice-a-lot/Cheese"
                 return o;
             }
 
-            float Hash(float3 p)
-            {
-                p = frac(p * 0.3183099 + 0.1) * 17.0;
-                return frac(p.x * p.y * p.z * (p.x + p.y + p.z));
-            }
-
-            float Noise(float3 x)
-            {
-                float3 i = floor(x), f = frac(x);
-                f = f * f * (3.0 - 2.0 * f);
-                return lerp(lerp(lerp(Hash(i), Hash(i + float3(1, 0, 0)), f.x), lerp(Hash(i + float3(0, 1, 0)), Hash(i + float3(1, 1, 0)), f.x), f.y),
-                    lerp(lerp(Hash(i + float3(0, 0, 1)), Hash(i + float3(1, 0, 1)), f.x), lerp(Hash(i + float3(0, 1, 1)), Hash(i + float3(1, 1, 1)), f.x), f.y), f.z);
-            }
-
             // Pores, scuffs and the print of the cloth the wheel was pressed in.
-            float RindHeight(float3 p)
+            float3 RindSlope(float3 p, out float grain)
             {
-                float cloth = sin(p.x * 95.0 + 3.0 * Noise(p * 3.0)) * sin(p.z * 95.0 + 3.0 * Noise(p * 3.0 + 5.0));
-                return 0.0040 * Noise(p * 14.0) + 0.0030 * Noise(p * 37.0) + 0.0005 * cloth;
+                float4 warp = NoiseSlope(p * 3.0), weft = NoiseSlope(p * 3.0 + 5.0), pores = NoiseSlope(p * 37.0);
+                float2 across, along;
+                sincos(p.x * 95.0 + 3.0 * warp.w, across.x, across.y);
+                sincos(p.z * 95.0 + 3.0 * weft.w, along.x, along.y);
+                float3 cloth = across.y * along.x * (float3(95, 0, 0) + 9.0 * warp.xyz) + across.x * along.y * (float3(0, 0, 95) + 9.0 * weft.xyz);
+                grain = pores.w;
+                return 0.0040 * 14.0 * NoiseSlope(p * 14.0).xyz + 0.0030 * 37.0 * pores.xyz + 0.0005 * cloth;
             }
 
             // Much fainter than the rind: the player must not take it for dents.
-            float FleshHeight(float3 p) { return 0.0012 * Noise(p * 9.0) + 0.0005 * Noise(p * 40.0); }
+            float3 FleshSlope(float3 p) { return 0.0012 * 9.0 * NoiseSlope(p * 9.0).xyz + 0.0005 * 40.0 * NoiseSlope(p * 40.0).xyz; }
 
             half4 Frag(Varyings i) : SV_Target
             {
@@ -114,16 +106,16 @@ Shader "Sir Slice-a-lot/Cheese"
                 float border = depth - _RindThickness * (0.7 + 0.6 * Noise(p * 4.0));
                 float flesh = smoothstep(-0.5, 0.5, border / max(fwidth(border), 1e-4));
 
-                const float e = 0.006;
-                float rindHeight = RindHeight(p), fleshHeight = FleshHeight(p);
-                float3 slope = lerp(
-                    (float3(RindHeight(p + float3(e, 0, 0)), RindHeight(p + float3(0, e, 0)), RindHeight(p + float3(0, 0, e))) - rindHeight) * _RindBump,
-                    float3(FleshHeight(p + float3(e, 0, 0)), FleshHeight(p + float3(0, e, 0)), FleshHeight(p + float3(0, 0, e))) - fleshHeight, flesh) / e;
-                slope = TransformObjectToWorldDir(slope, false);
+                // Only the side of the border that is seen.
+                float grain = 0.5;
+                float3 rindSlope = 0.0, fleshSlope = 0.0;
+                if (flesh < 1.0) rindSlope = RindSlope(p, grain) * _RindBump;
+                if (flesh > 0.0) fleshSlope = FleshSlope(p);
+                float3 slope = TransformObjectToWorldDir(lerp(rindSlope, fleshSlope, flesh), false);
                 n = normalize(n - (slope - dot(slope, n) * n));
 
                 float patches = smoothstep(0.3, 0.75, 0.6 * Noise(p * 2.2) + 0.4 * Noise(p * 7.0));
-                float3 rindColour = lerp(_Rind.rgb, _RindDark.rgb, patches * 0.6) * (0.94 + 0.12 * Noise(p * 37.0));
+                float3 rindColour = lerp(_Rind.rgb, _RindDark.rgb, patches * 0.6) * (0.94 + 0.12 * grain);
 
                 float3 fleshColour = lerp(_FleshNearRind.rgb, _Flesh.rgb, smoothstep(0.0, 0.22, depth)) * (0.97 + 0.06 * Noise(p * 3.0));
                 float gloss = _FleshGloss;

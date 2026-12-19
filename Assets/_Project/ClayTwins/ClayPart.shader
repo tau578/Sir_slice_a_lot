@@ -1,5 +1,5 @@
 // Clay for rigid parts. The same look as ClayTransition/Clay.shader (gloss variant B), but the bumps are tied to the part itself,
-// so a part can move and turn without its bumps sliding. Draft: for a browser the bumps must be baked into a texture.
+// so a part can move and turn without its bumps sliding.
 Shader "Sir Slice-a-lot/Clay Part"
 {
     Properties
@@ -60,6 +60,7 @@ Shader "Sir Slice-a-lot/Clay Part"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/_Project/Cheese/Noise.hlsl"
 
             struct Varyings
             {
@@ -88,25 +89,13 @@ Shader "Sir Slice-a-lot/Clay Part"
                 return o;
             }
 
-            float Hash(float3 p)
-            {
-                p = frac(p * 0.3183099 + 0.1) * 17.0;
-                return frac(p.x * p.y * p.z * (p.x + p.y + p.z));
-            }
-
-            float Noise(float3 x)
-            {
-                float3 i = floor(x), f = frac(x);
-                f = f * f * (3.0 - 2.0 * f);
-                return lerp(lerp(lerp(Hash(i), Hash(i + float3(1, 0, 0)), f.x), lerp(Hash(i + float3(0, 1, 0)), Hash(i + float3(1, 1, 0)), f.x), f.y),
-                    lerp(lerp(Hash(i + float3(0, 0, 1)), Hash(i + float3(1, 0, 1)), f.x), lerp(Hash(i + float3(0, 1, 1)), Hash(i + float3(1, 1, 1)), f.x), f.y), f.z);
-            }
-
-            // Height of the surface. The alpha of the colour is the kind: 0 clay, 1 eye.
-            float Height(float3 p, float kind)
+            // Slope of the surface: 0.030 of large bumps, 0.016 of creases, 0.0045 of small bumps.
+            // The alpha of the colour is the kind: 0 clay, 1 eye.
+            float3 Slope(float3 p, float kind)
             {
                 if (kind > 0.5) return 0.0;
-                return 0.030 * Noise(p * 3.1) + 0.016 * abs(Noise(p * 6.3 + 9.0) - 0.5) + 0.0045 * Noise(p * 19.0);
+                float4 crease = NoiseSlope(p * 6.3 + 9.0);
+                return 0.030 * 3.1 * NoiseSlope(p * 3.1).xyz + 0.016 * 6.3 * sign(crease.w - 0.5) * crease.xyz + 0.0045 * 19.0 * NoiseSlope(p * 19.0).xyz;
             }
 
             // Width 0 is a pinpoint, 1 is a soft patch across half a figure.
@@ -118,10 +107,7 @@ Shader "Sir Slice-a-lot/Clay Part"
             {
                 float kind = i.color.a;
                 float3 p = i.clay.xyz, n = normalize(i.normalWS), v = GetWorldSpaceNormalizeViewDir(i.positionWS);
-                const float e = 0.004;
-                float h = Height(p, kind);
-                float3 slope = float3(Height(p + float3(e, 0, 0), kind), Height(p + float3(0, e, 0), kind), Height(p + float3(0, 0, e), kind)) - h;
-                slope = TransformObjectToWorldDir(slope / e, false) * 1.25 * _BumpStrength;
+                float3 slope = TransformObjectToWorldDir(Slope(p, kind), false) * 1.25 * _BumpStrength;
                 float3 smoothNormal = n;
                 n = normalize(n - (slope - dot(slope, n) * n));
                 float3 sparkNormal = normalize(lerp(smoothNormal, n, _SpecDetail));

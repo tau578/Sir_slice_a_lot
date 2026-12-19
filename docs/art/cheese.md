@@ -29,5 +29,5 @@ Photos of Emmental on Wikimedia Commons, only looked at, nothing is copied into 
 - **[not verified]** The yellow was compared only with the Blue palette by day, not with the other three. Sergei has not seen it in the game yet.
 - Checked in Unity from three sides and on cuts: the rind, the flesh, the eyes and the cut are still easy to tell apart.
 - The number and the size of the eyes: Sergei has not looked at them in the game yet.
-- **[not verified]** The shader computes its noise for every pixel. It has not been tried in a browser.
+- The shader computes its noise for every pixel. It runs in a browser, see [architecture.md](../architecture.md#the-html5-build).
 - The Moon still looks grey: is it made of cheese too?
