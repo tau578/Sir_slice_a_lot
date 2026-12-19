@@ -52,6 +52,31 @@ What Sergei said, and what was done the same day ([pictures](art/game-2-after-pl
 | The aliens do not fit in; the kings come last before the Moon | [Decision 66](decisions.md) |
 | The two-pan scale stands on the cutting board (said on 2026-12-19) | It stands on the counter, see [decision 75](decisions.md) |
 
+## Playtest 2 of the whole game, 2026-12-19
+
+Sergei again, one run in the editor, with the main menu, the receipt and the Wall of Fame. 3467 points of 9000. Accuracy by order, in percent:
+
+| 1 twins | 2 dragon | 3 musketeers | 4 lion | 5 couple | 6 dragon, three heads | 7 round one | 8 robbers | 9 kings |
+|---|---|---|---|---|---|---|---|---|
+| 96.5 | 99.9 | 93.2 | 86.8 | 97.0 | 91.1 | 80.5 | 89.5 | 80.7 |
+
+In playtest 1 orders 6 to 9 never got above 89%; now 6 and 8 are at 91.1 and 89.5. It is one run of the author, so it shows practice rather than the difficulty.
+
+Ten remarks. "Done" means it is in `Game.unity` and Sergei has not seen it yet ([pictures](art/game-3-after-playtest-2.jpg)):
+
+| No. | Remark | State |
+|---|---|---|
+| 1 | The leftmost musketeer should stand like the rightmost one | Done: crossed arms, mirrored. They touch their hats in turn |
+| 2 | The pairs should have kitchen scales too | Done, [decision 79](decisions.md) |
+| 3 | The mouse should ask "А правда, что Луна тоже сделана из сыра?" | Done, [decision 80](decisions.md) |
+| 4 | A "Main menu" button on the results | Done, [decision 81](decisions.md) |
+| 5 | A button for the language in the main menu | Done, decision 81. There was a switch and it worked, but it looked like a caption |
+| 6 | The formula of the accuracy | Under discussion with Sergei |
+| 7 | The round customer should look more like The Neverhood | Being drawn, see [neverhood.md](art/neverhood.md) |
+| 8 | The buttons stand out of the story; buttons and letters should look modelled from clay | Being designed |
+| 9 | Mouse icons together with the words for cutting and turning | Being designed |
+| 10 | A better counter of the cuts left | Being designed |
+
 ## Results
 
 No names: player 1, player 2.

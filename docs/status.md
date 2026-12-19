@@ -6,8 +6,9 @@ Updated 2026-12-19.
 
 ## Done
 
-- **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the nine orders, the sawing hand, both kinds of scales, the reactions, the customers' lines, the gifts, the Moon and, at first, a list of errors. A script played it with simulated mouse events while there were still ten orders: all of them and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures before playtest 1](art/game-1-orders.jpg). The customers other than the twins are first drafts.
-- **The main menu, the receipt, the points, the Wall of Fame and the four palettes are in `Game.unity`** (2026-12-19), see [main-menu.md](art/main-menu.md#in-unity) and [leaderboard.md](art/leaderboard.md#in-unity). A script played a whole game from the first cut through the title to "Again", the board with and without games, a record, a level cut of the title, both languages; no errors in the console. Nobody has played it by hand yet.
+- **Five of the ten remarks of playtest 2 are in `Game.unity`** (2026-12-19): the pose of the leftmost musketeer, kitchen scales for the pairs, the mouse's line about the Moon, "Main menu" on the receipt, the language as a button. The other five are being discussed or drawn, see [playtests.md](playtests.md#playtest-2-of-the-whole-game-2026-12-19). A script played a whole game in Russian and one in English, "Again", and the way from the receipt to the menu and into a second game; no errors in the console, 132 tests passed.
+- **The whole game put together**, `Assets/_Project/Stage/Game.unity`: the timber shop, the square, the time of day, the nine orders, the sawing hand, the scales, the reactions, the customers' lines, the gifts, the Moon and, at first, a list of errors. A script played it with simulated mouse events while there were still ten orders: all of them and the epilogue, "Next", the language switch, not enough pieces, "Again"; no errors in the console. [Pictures before playtest 1](art/game-1-orders.jpg). The customers other than the twins are first drafts.
+- **The main menu, the receipt, the points, the Wall of Fame and the four palettes are in `Game.unity`** (2026-12-19), see [main-menu.md](art/main-menu.md#in-unity) and [leaderboard.md](art/leaderboard.md#in-unity). A script played a whole game from the first cut through the title to "Again", the board with and without games, a record, a level cut of the title, both languages; no errors in the console. Sergei played it in playtest 2.
 - **Playtest 1**: Sergei played the whole game three times and likes it. The remarks are done: the paws, the back row, the gold, the beret, the Moon, no aliens: [pictures](art/game-2-after-playtest-1.jpg). After that a script played all nine orders, the epilogue and "Again", no errors in the console. See [playtests.md](playtests.md#playtest-1-of-the-whole-game-2026-12-18).
 - **The agreed colours of the letters, the button and the counter are in `Game.unity`**, for the Blue palette, see [palette.md](art/palette.md#letters-and-the-button). A script looked at orders 1, 3 and 4, the result, the button states and the final list, no errors in the console.
 - **The sound is in `Game.unity`**: the music and nine of the ten chosen sounds, see [sound.md](art/sound.md#in-the-game-scene-proposal). A script played all nine orders and the Moon: every sound came at its moment, no errors in the console.
@@ -35,7 +36,7 @@ Updated 2026-12-19.
 
 ## Next
 
-1. Sergei looks at the changes after playtest 1. Then, in the order he chooses: the transition between customers, better models of the customers.
+1. Sergei looks at the five changes after playtest 2 and settles the other five remarks. Then, in the order he chooses: the transition between customers, better models of the customers.
 2. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
 3. Sergei looks at [the frame in Unity](art.md#the-frame-in-unity) next to the mock-up and says what is wrong. The grey scenes stay grey until he says otherwise.
 4. Sergei decides on the shares, the number of cuts and the items that do not work.
@@ -45,7 +46,7 @@ Updated 2026-12-19.
 | Question | When we decide |
 |---|---|
 | The first drafts of the customers in `Game.unity`, the reactions of three and more customers, the pieces of the round one growing into whole ones, the new poses of the back row, the gold, the new Moon, see [design.md](design.md#the-game-in-the-agreed-look) | after Sergei plays `Game.unity` |
-| The new line of the mouse, "А я за сыром.", the English lines and how long a line stays, see [story.md](story.md#what-they-say-when-they-come) | after Sergei plays `Game.unity` |
+| The English lines, the break of the mouse's line into a large and a small part, and how long a line stays, see [story.md](story.md#what-they-say-when-they-come) | after Sergei plays `Game.unity` |
 | The sawing hand in Unity: is it the one from the mock-up, and is its speed right, see [animation.md](art/animation.md#the-cut) | after Sergei plays `TwinsMotion.unity` |
 | The base of the reference frame in Unity: is it close enough to the mock-up, and do the plank walls stay, see [art.md](art.md#the-frame-in-unity) | after Sergei looks at the picture |
 | Order 7, the round one: the reactions, the gift and his name on the receipt are proposals, see [neverhood.md](art/neverhood.md) and [leaderboard.md](art/leaderboard.md#texts) | after Sergei plays the order |
@@ -63,6 +64,7 @@ Updated 2026-12-19.
 
 ## Not verified
 
+- The new buttons on the receipt and in the menu were pressed by a script, not with a real mouse. Pairs with kitchen scales were looked at only in the Blue palette.
 - `Game.unity`: how long a frame takes, a browser, a window that is not 16:9. The title takes about 1 s to build in the editor, at the start and at the first switch of the language. The orders in Plum and Quiet have not been looked at. Sergei has played it without the menu at full speed and had no remarks about the pace.
 - One scripted run of `Game.unity` got no answer to the mouse at all: none of its strokes marked a line. It came right after a full test run; five later runs, one of them after a full test run again, were fine. The cause is not found. If the knife ever does not answer to a person, start here.
 - Nobody but Sergei has played yet: we do not know what feels good or fair.
