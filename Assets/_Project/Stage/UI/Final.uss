@@ -1,0 +1,39 @@
+/* Over Menu.uss. The receipt, the best games and the credits: docs/art/leaderboard.md. The mock-ups' 1280 x 720, times 1.5. */
+.paper { position: absolute; color: rgb(74, 42, 80); -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-SemiBold.ttf"); }
+.at { position: absolute; translate: 0 -50%; }
+.dots { height: 6px; color: rgb(122, 85, 99); }
+.receipt { left: 732px; top: 0; width: 546px; height: 1046px; rotate: -0.57deg; }
+.receipt-title { left: 0; right: 0; top: 72px; -unity-text-align: middle-center; font-size: 63px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); }
+.column { font-size: 27px; color: rgb(122, 85, 99); -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); }
+.accurate { right: 159px; top: 141px; }
+.points { right: 45px; top: 141px; }
+.receipt-rows { position: absolute; left: 48px; right: 45px; top: 164px; }
+.receipt-row { height: 54.75px; flex-direction: row; align-items: center; }
+.receipt-row > .cell-1 { flex-grow: 1; font-size: 31.5px; }
+.receipt-row > .cell-2 { font-size: 28.5px; color: rgb(122, 85, 99); -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); }
+.receipt-row > .cell-3 { width: 114px; font-size: 34.5px; -unity-text-align: middle-right; }
+.moon { left: 48px; top: 685px; font-size: 31.5px; }
+.free { right: 45px; top: 685px; font-size: 31.5px; color: rgb(181, 48, 31); }
+.receipt > .dots { position: absolute; left: 48px; width: 453px; }
+.line-1 { top: 724px; }
+.line-2 { top: 907px; }
+.total { left: 48px; top: 801px; font-size: 51px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); }
+.sum { right: 45px; top: 798px; font-size: 87px; color: rgb(181, 48, 31); -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); }
+.most { right: 45px; top: 870px; }
+.bye { left: 0; right: 0; top: 960px; -unity-text-align: middle-center; font-size: 30px; }
+.stamp {
+    left: 28px; top: 843px; width: 220px; height: 62px; translate: 0 0; rotate: -9deg; font-size: 39px; -unity-text-align: middle-center; color: rgb(181, 48, 31); -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf");
+    border-width: 5px; border-color: rgb(181, 48, 31); border-radius: 10px;
+}
+.best { left: 1326px; top: 183px; width: 348px; height: 411px; rotate: 1.15deg; }
+.best-title { top: 51px; font-size: 40.5px; text-shadow: 0 3px 0 rgb(20, 26, 52); }
+.best-rows { position: absolute; left: 45px; right: 42px; top: 91px; }
+.best-row { height: 61.5px; flex-direction: row; align-items: center; }
+.best-row > .cell-1 { flex-grow: 1; font-size: 36px; color: rgb(174, 184, 214); }
+.best-row > .cell-2 { font-size: 40.5px; }
+.now > .cell-1 { color: rgb(246, 231, 196); }
+.credits { left: 243px; top: 693px; width: 462px; height: 360px; padding: 20px 14px 0 27px; font-size: 27px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); }
+.credits > Label { height: 35px; }
+.credits > .dots { margin: 8px 6px 6px 0; }
+.credits > .music { height: auto; white-space: normal; }
+#again { left: 1500px; }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using SliceALot.Game;
 using SliceALot.Stage;
 using SliceALot.TwinsMotion;
 using UnityEditor;
@@ -14,7 +15,7 @@ using Object = UnityEngine.Object;
 
 /// <summary>
 /// Puts the whole game together: the cutting and the scale from TwinsMotion.unity, the shop and the square from ReferenceFrame.unity,
-/// the customers, the gifts and the kitchen scales from Models.cs, the sounds from Audio/Source~/Sounds.cs. Run those recipes first. In the open editor:
+/// the customers, the gifts and the kitchen scales from Models.cs, the receipt and the boards from Papers.cs, the sounds from Audio/Source~/Sounds.cs. Run those recipes first. In the open editor:
 /// unity command script run --file "Assets/_Project/Stage/Source~/Game.cs" --entry Game.Build
 /// The scene that is open in the editor stays open; if it is Game.unity, the new one takes its place. Manual changes in it are lost.
 /// </summary>
@@ -56,6 +57,14 @@ public static class Game
         bool replaces = opened.path == ScenePath;
         if (replaces && opened.isDirty) return "Game.unity is open with unsaved changes";
         if (!AssetDatabase.IsValidFolder(Materials)) AssetDatabase.CreateFolder(Folder.TrimEnd('/'), "Materials");
+        // Recolour.cs reads the colours of the twins and of their scale.
+        foreach (string model in new[] { "ClayTwins/SM_Twin.fbx", "TwinsMotion/SM_TwinsMotion.fbx" })
+        {
+            var importer = (ModelImporter)AssetImporter.GetAtPath("Assets/_Project/" + model);
+            if (importer.isReadable) continue;
+            importer.isReadable = true;
+            importer.SaveAndReimport();
+        }
         ReadParts();
         _clay = Load<Material>(Frame + "ReferenceClay.mat");
 
@@ -80,9 +89,9 @@ public static class Game
             sky.sharedMaterial = Clay("StageSky", "#5F9CC6");
             hill.sharedMaterial = Clay("StageHill", "#7F9150");
             var time = stage.gameObject.AddComponent<TimeOfDay>();
-            // docs/art/palette.md: the Blue column and the light of the four times.
+            // docs/art/palette.md: the light of the four times. The colours are in Palette.cs.
             Set(time, ("sun", sun), ("sky", sky), ("hill", hill),
-                ("skies", Hex("#8FA9C4", "#5F9CC6", "#5A4F86", "#1C2348")), ("hills", Hex("#A9C4B0", "#7F9150", "#4A4A68", "#2B3350")),
+                ("dawn", Dawn(stage)),
                 ("lights", new Vector3[] { new(1f, 0.88f, 0.8f), new(0.97f, 0.92f, 0.82f), new(1.2f, 0.82f, 0.52f), new(0.82f, 0.9f, 1.08f) }),
                 ("shadows", new Vector3[] { new(0.74f, 0.56f, 0.66f), new(0.48f, 0.64f, 0.84f), new(0.64f, 0.42f, 0.74f), new(0.36f, 0.46f, 0.8f) }));
 
@@ -90,7 +99,7 @@ public static class Game
             Object.DestroyImmediate(document.GetComponent<Lettering>());
             document.visualTreeAsset = Load<VisualTreeAsset>(Folder + "UI/Counter.uxml");
             var text = document.gameObject.AddComponent<CounterText>();
-            Set(text, ("view", camera));
+            Set(text, ("view", camera), ("slip", Paper(stage, "Order Slip", 640f, 592f, 2.04f, 0f)));
 
             // The test scene's film already knows its hands, threads and crumbs.
             var film = stage.GetComponent<TwinsOrder>();
@@ -117,9 +126,29 @@ public static class Game
                 ("stretch", Sound("Stretch")), ("twang", Sound("Twang")), ("whistleDown", Sound("WhistleDown")), ("whistleTone", Sound("WhistleTone")), ("gulp", Sound("Gulp")), ("plop", Sound("Plop")),
                 ("glad", Voices("Glad")), ("talk", Voices("Talk")), ("sad", Voices("Sad")));
 
-            Set(stage.gameObject.AddComponent<Day>(), ("board", Root("Board").GetComponent<SwipeBoard>()), ("text", text), ("time", time), ("shelves", shelves), ("sounds", sounds), ("groups", groups),
-                ("scaleHands", hands), ("pans", pans), ("dials", dials), ("cuttingBoard", shop.Find("Cutting Board")), ("threads", threads), ("crumbs", crumbs),
-                ("cheeseRind", Load<Material>(Twins + "TwinsCheeseRind.mat")), ("cheeseFlesh", Load<Material>(Twins + "TwinsCheeseFlesh.mat")), ("clay", item), ("gold", gold), ("counterShadow", shade), ("pupil", Pupil(stage)));
+            Material rind = Load<Material>(Twins + "TwinsCheeseRind.mat"), flesh = Load<Material>(Twins + "TwinsCheeseFlesh.mat");
+            var board = Root("Board").GetComponent<SwipeBoard>();
+            Transform cuttingBoard = shop.Find("Cutting Board");
+
+            var menuText = Page("Main Menu UI", document, "Menu").gameObject.AddComponent<MenuText>();
+            Set(menuText, ("board", Paper(stage, "Wall of Fame", 640f, 342f, -0.3f, 0.008f)));
+            var menu = stage.gameObject.AddComponent<MainMenu>();
+            Set(menu, ("board", board), ("text", menuText), ("time", time), ("sounds", sounds), ("hint", Hint(board)), ("crumbs", crumbs), ("cuttingBoard", cuttingBoard),
+                ("cheeseRind", rind), ("cheeseFlesh", flesh), ("counterShadow", shade));
+
+            var final = Page("Final UI", document, "Final").gameObject.AddComponent<FinalScreen>();
+            Transform best = Paper(stage, "Best Games Board", 1000f, 259f, -0.3f, -0.02f);
+            // In front of the slab, under the first line.
+            Transform strip = Thing("Best Games Strip", best, new Vector3(0f, (259f - 202f) * 10.9f / 1454f, 0.06f), Sculpted("Best Games Strip"), _clay);
+            Set(final, ("receipt", Paper(stage, "Receipt", 670f, 322f, 2.2f, 0.01f)), ("credits", Paper(stage, "Credits Slip", 316f, 582f, 2f, 0.008f)), ("board", best), ("strip", strip));
+
+            CustomerGroup twins = groups.First(g => g.name == "Order twins");
+            Set(stage.gameObject.AddComponent<Recolour>(), ("shop", shop), ("cuttingBoard", cuttingBoard), ("twins", twins.Customers.Select(c => c.transform).ToArray()), ("scale", pans.transform),
+                ("jumpers", Using("MotionJumper", twins.transform)), ("sleeves", Using("MotionSleeve", _scene.GetRootGameObjects().Select(g => g.transform).ToArray())));
+
+            Set(stage.gameObject.AddComponent<Day>(), ("board", board), ("text", text), ("menu", menu), ("final", final), ("time", time), ("shelves", shelves), ("sounds", sounds), ("groups", groups),
+                ("scaleHands", hands), ("pans", pans), ("dials", dials), ("cuttingBoard", cuttingBoard), ("threads", threads), ("crumbs", crumbs),
+                ("cheeseRind", rind), ("cheeseFlesh", flesh), ("clay", item), ("gold", gold), ("counterShadow", shade), ("pupil", Pupil(stage)));
 
             // A scene cannot be saved over an open one.
             if (replaces) EditorSceneManager.CloseScene(opened, true);
@@ -210,6 +239,61 @@ public static class Game
             return scale;
         }).ToArray();
     }
+
+    // ---------- the main menu and the end ----------
+
+    // In front of the plain sky, behind the hills.
+    static DawnSky Dawn(Transform stage)
+    {
+        Transform dawn = Thing("Dawn Sky", stage, new Vector3(0f, 0f, -4.15f), Sculpted("Dawn Sky"), _clay);
+        dawn.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+        return dawn.gameObject.AddComponent<DawnSky>();
+    }
+
+    /// <summary>A sheet or a board from Papers.cs with its middle at this pixel of the mock-up, 1280 x 720.</summary>
+    static Transform Paper(Transform stage, string name, float x, float y, float z, float tilt)
+    {
+        Transform paper = Thing(name, stage, Pixel(x, y, z), Sculpted(name), _clay);
+        paper.localRotation = Quaternion.Euler(0f, 0f, tilt * Mathf.Rad2Deg);
+        return paper;
+    }
+
+    // The camera of the mock-ups: from (0, 2.15, 10.6) to (0, 1.78, 0), focal length 2.02.
+    static Vector3 Pixel(float x, float y, float z)
+    {
+        Vector3 eye = new(0f, 2.15f, 10.6f), ahead = (new Vector3(0f, 1.78f, 0f) - eye).normalized, right = Vector3.right, up = new(0f, -ahead.z, ahead.y);
+        Vector3 ray = ahead * 2.02f + right * ((x - 640f) / 720f) + up * ((360f - y) / 720f);
+        return eye + ray * ((z - eye.z) / ray.z);
+    }
+
+    // Another layer of words over the same window.
+    static UIDocument Page(string name, UIDocument counter, string page)
+    {
+        var document = New(name, null).gameObject.AddComponent<UIDocument>();
+        document.panelSettings = counter.panelSettings;
+        document.visualTreeAsset = Load<VisualTreeAsset>(Folder + "UI/" + page + ".uxml");
+        document.sortingOrder = 1;
+        return document;
+    }
+
+    // The dashes of the swipe, once more: they show where to cut.
+    static CutLine Hint(SwipeBoard board)
+    {
+        var line = (CutLine)new SerializedObject(board).FindProperty("cutLine").objectReferenceValue;
+        GameObject hint = Object.Instantiate(line.gameObject);
+        // A copy without a parent lands in the scene that was open before.
+        SceneManager.MoveGameObjectToScene(hint, _scene);
+        hint.name = "Hint Line";
+        // Cream, as in the mock-up; the swipe itself stays dark.
+        Material cream = Saved("StageHint", () => new Material(hint.GetComponent<LineRenderer>().sharedMaterial));
+        cream.SetColor("_BaseColor", ColorUtility.TryParseHtmlString("#F8EBCB", out Color c) ? c : Color.white);
+        EditorUtility.SetDirty(cream);
+        hint.GetComponent<LineRenderer>().sharedMaterial = cream;
+        return hint.GetComponent<CutLine>();
+    }
+
+    static Renderer[] Using(string material, params Transform[] roots) =>
+        roots.SelectMany(r => r.GetComponentsInChildren<Renderer>(true)).Where(r => r.sharedMaterial != null && r.sharedMaterial.name == material).ToArray();
 
     // ---------- the customers ----------
 

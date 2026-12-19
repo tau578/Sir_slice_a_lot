@@ -17,13 +17,8 @@
         <ui:Button name="next" class="next blank">
             <ui:VisualElement class="ring" picking-mode="Ignore" />
         </ui:Button>
-        <ui:VisualElement name="final" class="final">
-            <ui:Label name="final-title" class="final-title" />
-            <ui:VisualElement name="final-rows" />
-            <ui:Button name="again" class="again">
-                <ui:VisualElement class="ring" picking-mode="Ignore" />
-            </ui:Button>
+        <ui:VisualElement name="slip" class="slip" picking-mode="Ignore">
+            <ui:Label name="slip-points" class="slip-points" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:Button name="language" class="language" />
     </ui:VisualElement>
 </ui:UXML>

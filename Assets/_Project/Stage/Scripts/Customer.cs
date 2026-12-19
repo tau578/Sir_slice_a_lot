@@ -38,7 +38,11 @@ namespace SliceALot.Stage
 
         /// <param name="middle">0 at the side of the item, 1 behind the scale.</param>
         /// <param name="sunk">1 is out of sight behind the counter.</param>
-        public void Show(TwinPose pose, float middle, float sunk = 0f)
+        public void Show(TwinPose pose, float middle, float sunk = 0f) => Stand(pose, Place(middle), Mathf.Lerp(size, weighingSize, middle), sunk);
+
+        /// <summary>Anywhere else: in the main menu and at the end.</summary>
+        /// <param name="at">The centre of the head.</param>
+        public void Stand(TwinPose pose, Vector3 at, float s, float sunk = 0f)
         {
             gameObject.SetActive(sunk < 1f);
             if (sunk >= 1f)
@@ -46,8 +50,7 @@ namespace SliceALot.Stage
                 if (neck != null) neck.Hide();
                 return;
             }
-            Vector3 at = Place(middle);
-            float s = Mathf.Lerp(size, weighingSize, middle), down = sunk * (at.y + 1.6f * s);
+            float down = sunk * (at.y + 1.6f * s);
             pose.At = Vector2.zero;
             float rest = (Counter - at.y) / s;
             pose.Rest.y = rest;

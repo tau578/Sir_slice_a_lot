@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SliceALot.Core;
 using SliceALot.Game;
 using SliceALot.TwinsMotion;
 using UnityEngine;
@@ -15,25 +16,31 @@ namespace SliceALot.Stage
         // The task with its dashes must fit between the marks of the approved layout, in points of a 1920 x 1080 screen.
         const float TaskWidth = 1050f, LargestTask = 84f, TaskWithSmallWords = 62f, SmallestTask = 45f, LetterWidth = 0.66f, DashWidth = 34f;
 
+        // The bit of receipt: how far below its place it starts, and where it lies when the percentages take the whole counter, in mock-up units.
+        const float SlipRise = -0.95f;
+        static readonly Vector2 SlipAside = new(1.35f, -0.58f);
+
         [SerializeField] Camera view;
+        [Tooltip("The bit of receipt after every order"), SerializeField] Transform slip;
 
         readonly ClayDash[] _dashes = new ClayDash[MostCuts];
         readonly ClayLine[] _shares = new ClayLine[MostPeople], _results = new ClayLine[MostPeople];
         // Only the planned cuts take a place in the line, so that it stays in the middle.
         readonly VisualElement[] _slots = new VisualElement[MostCuts];
-        VisualElement _screen, _final, _finalRows;
-        Label _finalTitle;
-        Button _nextButton, _again, _language;
+        VisualElement _screen;
+        Label _slipPoints;
+        Button _nextButton;
+        ClayPaper _slip;
         ClayLine _task;
         ClayLump _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict;
         ClayLump[] _lumps;
         ClayButton _next;
         // Say the same words again in the other language.
-        Action _sayTask, _sayResult, _sayFinal;
-        int _frame, _cuts;
-        bool _small;
+        Action _sayTask, _sayResult;
+        int _frame, _cuts, _slipIn = ClayLine.Never, _slipOut = ClayLine.Never;
+        bool _small, _slipBeside;
 
-        public event Action NextClicked, AgainClicked;
+        public event Action NextClicked;
         /// <summary>Something has hit the counter on the last step.</summary>
         public bool Landed { get; private set; }
 
@@ -52,11 +59,8 @@ namespace SliceALot.Stage
             _lumps = new[] { _above, _below, _cutHint, _turnHint, _accuracy, _exact, _verdict };
             _nextButton = root.Q<Button>("next");
             _next = new ClayButton(_nextButton);
-            _final = root.Q("final");
-            _finalTitle = root.Q<Label>("final-title");
-            _finalRows = root.Q("final-rows");
-            _again = root.Q<Button>("again");
-            _language = root.Q<Button>("language");
+            _slipPoints = root.Q<Label>("slip-points");
+            _slip ??= new ClayPaper(slip, root.Q("slip"));
 
             VisualElement dashes = root.Q("dashes"), labels = root.Q("labels");
             for (int i = 0; i < MostCuts; i++)
@@ -71,8 +75,6 @@ namespace SliceALot.Stage
                 _results[i] = new ClayLine(Make(labels, "line", "result"), 9);
             }
             _nextButton.clicked += OnNext;
-            _again.clicked += OnAgain;
-            _language.clicked += SwitchLanguage;
             Texts.Changed += SayAgain;
             Clear();
         }
@@ -80,21 +82,15 @@ namespace SliceALot.Stage
         void OnDisable()
         {
             _nextButton.clicked -= OnNext;
-            _again.clicked -= OnAgain;
-            _language.clicked -= SwitchLanguage;
             Texts.Changed -= SayAgain;
         }
 
         void OnNext() => NextClicked?.Invoke();
-        void OnAgain() => AgainClicked?.Invoke();
-        static void SwitchLanguage() => Texts.Russian = !Texts.Russian;
 
         void SayAgain()
         {
-            _language.text = Texts.Get("language");
             _sayTask?.Invoke();
             _sayResult?.Invoke();
-            _sayFinal?.Invoke();
             Pose();
         }
 
@@ -107,9 +103,8 @@ namespace SliceALot.Stage
             foreach (ClayLine line in _shares) line.Hide();
             foreach (ClayLine line in _results) line.Hide();
             _next.Hide();
-            _final.style.display = DisplayStyle.None;
-            _language.text = Texts.Get("language");
-            _sayTask = _sayResult = _sayFinal = null;
+            (_slipIn, _slipOut) = (ClayLine.Never, ClayLine.Never);
+            _sayTask = _sayResult = null;
             Pose();
         }
 
@@ -229,6 +224,7 @@ namespace SliceALot.Stage
             }
             _accuracy.Show("", _frame + last + 4);
             _exact.Show("", _frame + last + 6);
+            (_slipIn, _slipOut, _slipBeside) = (_frame + last + 8, ClayLine.Never, !onPans);
             _verdict.Show("", _frame + last + 9);
             _next.Show("", _frame + last + 12);
             _sayResult = () =>
@@ -236,6 +232,7 @@ namespace SliceALot.Stage
                 for (int i = 0; i < people; i++) _results[i].Replace(Texts.Percent(shares[i]));
                 _accuracy.Text = Texts.Accuracy(error);
                 _exact.Text = Texts.Get("exact");
+                _slipPoints.text = Texts.PointsOf(Points.Of(error));
                 _verdict.Text = Texts.Verdict(step, line);
                 _next.Text = Texts.Get("nextPlease");
             };
@@ -247,27 +244,9 @@ namespace SliceALot.Stage
             foreach (ClayLine line in _results) line.Squash(_frame);
             _accuracy.Squash(_frame);
             _exact.Squash(_frame);
+            _slipOut = _frame;
             _verdict.Squash(_frame);
             _next.Squash(_frame);
-        }
-
-        /// <param name="errors">By order; below zero if it was not played.</param>
-        public void ShowFinal(IReadOnlyList<(string order, double error)> errors)
-        {
-            _sayFinal = () =>
-            {
-                _finalTitle.text = Texts.Get("summary");
-                _again.text = Texts.Get("again");
-                _finalRows.Clear();
-                foreach ((string order, double error) in errors)
-                {
-                    VisualElement row = Make(_finalRows, "final-row");
-                    row.Add(new Label(Texts.Get(order + ".who")));
-                    row.Add(new Label(error < 0 ? "–" : Texts.Percent(error)));
-                }
-            };
-            _sayFinal();
-            _final.style.display = DisplayStyle.Flex;
         }
 
         /// <summary>One step of the film.</summary>
@@ -283,9 +262,18 @@ namespace SliceALot.Stage
             _task.Pose(_frame);
             _next.Pose(_frame);
             foreach (ClayLump lump in _lumps) lump.Pose(_frame);
+            PoseSlip();
             foreach (ClayDash dash in _dashes) dash.Pose(_frame);
             foreach (ClayLine line in _shares) line.Pose(_frame);
             foreach (ClayLine line in _results) line.Pose(_frame);
+        }
+
+        // It comes from below the counter and goes back there.
+        void PoseSlip()
+        {
+            float up = Film.Soft(_frame, _slipIn, _slipIn + 3) - Film.Soft(_frame, _slipOut, _slipOut + 3);
+            if (up <= 0f) _slip.Hide();
+            else _slip.Show((_slipBeside ? SlipAside : Vector2.zero) + new Vector2(0f, SlipRise * (1f - up)));
         }
 
         // Under a thing in the scene.

@@ -58,7 +58,7 @@ What `Stage/Game.unity` plays. The moments are Claude's reading of the table abo
 - **The whistle does not give the answer away:** it follows only the swing, which is the same for every result, and not the heavier piece.
 - **Repeated sounds change their pitch a little** every time, and three customers in a row never say the same phrase.
 - **"Cartoon Bonk Head Hit" is not used yet:** there is no "Record" stamp in the scene.
-- **There is no switch for the sound yet:** it belongs to the menu, see [main-menu.md](main-menu.md#behaviour).
+- The switch is an icon in the menu: it mutes everything and is remembered, see [main-menu.md](main-menu.md#behaviour).
 - **The game plays cuts, not the downloads.** `Audio/Source~/Sounds.cs` makes `Audio/Cut/`: no silence around a sound, mono, about equally loud. The voice is cut at its own pauses into nine phrases, three for each mood. The whistle gives the way down and one long even note, whose pitch the game bends with the scale. To change a cut, change its seconds there, run the recipe and press Play.
 
 ## Licences

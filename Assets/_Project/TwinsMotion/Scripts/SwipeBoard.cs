@@ -28,7 +28,7 @@ namespace SliceALot.TwinsMotion
             Through
         }
 
-        static readonly Vector3 Centre = new(0f, 1.9f, 1f);
+        static readonly Vector3 Middle = new(0f, 1.9f, 1f);
         // How far the pieces stand apart on each step of Closing; the last number stays until the next cut.
         static readonly float[] Closing = { 0.04f, 0.09f, 0.12f, 0.12f, 0.1f, 0.06f, 0.03f, Seam };
         const float Seam = 0.012f;
@@ -64,6 +64,11 @@ namespace SliceALot.TwinsMotion
         // Steps until the knife is out; zero until the film has given the cut its first frame.
         int _stepsLeft, _customers;
         float _spread;
+        // Where the item is, in mock-up units, how large, and whether the right button turns it.
+        Vector3 _centre = Middle;
+        float _size = 1f;
+        bool _turns = true;
+        Solid _outline;
 
         public Blade State { get; private set; }
         /// <summary>Steps since the button was pressed or released.</summary>
@@ -71,7 +76,7 @@ namespace SliceALot.TwinsMotion
         public IReadOnlyList<CheesePiece> Pieces => _pieces;
         /// <summary>The item before any cut.</summary>
         public Solid Whole => _carving.Whole;
-        public float Size => size;
+        public float Size => _size;
         /// <summary>Planned cuts still to be made. At zero the cutting goes on if somebody would get no piece.</summary>
         public int CutsLeft { get; private set; }
         /// <summary>Pieces that can be given to a customer: crumbs do not count.</summary>
@@ -84,10 +89,13 @@ namespace SliceALot.TwinsMotion
         public SawCut Cut { get; private set; }
 
         /// <summary>The knife, or the end of the line while it is being marked. Mock-up units.</summary>
-        public Vector3 Knife => Cut?.Point(Cut.Way) ?? At(_mouse, Mathf.Lerp(Centre.z, _front, 0.8f));
+        public Vector3 Knife => Cut?.Point(Cut.Way) ?? At(_mouse, Mathf.Lerp(_centre.z, _front, 0.8f));
 
         /// <summary>A point on the line of the cut, 0 is where the knife went in.</summary>
-        public Vector3 OnCut(float way) => At(_line[Mathf.RoundToInt(way * (_line.Count - 1))], Mathf.Lerp(Centre.z, _front, 0.55f));
+        public Vector3 OnCut(float way) => At(_line[Mathf.RoundToInt(way * (_line.Count - 1))], Mathf.Lerp(_centre.z, _front, 0.55f));
+
+        /// <summary>Whether the last cut left this piece to the left of its line, as the knife went.</summary>
+        public bool IsLeft(CheesePiece piece) => _carving.IsLeft(piece.Solid);
 
         void OnEnable()
         {
@@ -112,6 +120,22 @@ namespace SliceALot.TwinsMotion
         /// <param name="customers">After the planned cuts the cutting goes on until each of them has a piece.</param>
         public void Place(Solid solid, Quaternion rotation, int cuts = 1, int customers = 0)
         {
+            (_centre, _size, _turns, _outline) = (Middle, size, true, solid);
+            Put(solid, rotation, cuts, customers);
+        }
+
+        /// <summary>The title of the game: it stands still, and one cut divides it.</summary>
+        /// <param name="outline">The knife is inside it between the letters too.</param>
+        /// <param name="centre">In mock-up units; the letters are in them already.</param>
+        public void PlaceTitle(Solid letters, Solid outline, Vector3 centre)
+        {
+            (_centre, _size, _turns, _outline) = (centre, 1f, false, outline);
+            Put(letters, Quaternion.identity, 1, 0);
+            Lift(centre.y, 1f);
+        }
+
+        void Put(Solid solid, Quaternion rotation, int cuts, int customers)
+        {
             knife.enabled = false;
             hand.Hide();
             RemovePieces();
@@ -123,7 +147,7 @@ namespace SliceALot.TwinsMotion
             _carving = new Carving(solid);
             (CutsLeft, PieceCount, _customers, _spread) = (cuts, 1, customers, 0f);
             anchor.localRotation = _aim = rotation;
-            anchor.localScale = Vector3.one * size;
+            anchor.localScale = Vector3.one * _size;
             ShowPieces();
         }
 
@@ -140,11 +164,12 @@ namespace SliceALot.TwinsMotion
         }
 
         public void GiveKnife() => knife.enabled = true;
+        public void TakeKnife() => knife.enabled = false;
 
         /// <param name="height">Of the centre of the cheese, in mock-up units.</param>
         public void Lift(float height, float flat)
         {
-            squash.localPosition = Film.Place(new Vector3(Centre.x, height, Centre.z));
+            squash.localPosition = Film.Place(new Vector3(_centre.x, height, _centre.z));
             squash.localScale = new Vector3(1f, flat, 1f);
         }
 
@@ -152,7 +177,7 @@ namespace SliceALot.TwinsMotion
 
         void Rotate(Vector2 pixels)
         {
-            if (State != Blade.Away) return;
+            if (State != Blade.Away || !_turns) return;
             Vector2 degrees = pixels * (degreesPerScreen / Screen.height);
             _aim = Quaternion.AngleAxis(degrees.y, view.transform.right) * Quaternion.AngleAxis(-degrees.x, view.transform.up) * _aim;
             anchor.localRotation = _aim;
@@ -161,16 +186,16 @@ namespace SliceALot.TwinsMotion
         void StartStroke(Vector2 screen)
         {
             Quaternion toCheese = Quaternion.Inverse(_aim);
-            Vector3 centre = stage.TransformPoint(Film.Place(Centre));
-            _viewpoint = new Viewpoint(toCheese * (view.transform.position - centre) / (size * stage.lossyScale.x), toCheese * view.transform.rotation);
+            Vector3 centre = stage.TransformPoint(Film.Place(_centre));
+            _viewpoint = new Viewpoint(toCheese * (view.transform.position - centre) / (_size * stage.lossyScale.x), toCheese * view.transform.rotation);
             _mouse = ViewPoint(screen);
             // The hand may still be leaving after the previous cut.
             Cut = null;
             hand.Hide();
-            _stroke = new KnifeStroke(_mouse, tailLength, new Silhouette(_carving.Whole, _viewpoint).Contains);
+            _stroke = new KnifeStroke(_mouse, tailLength, new Silhouette(_outline, _viewpoint).Contains);
             float nearest = 0f;
             foreach (Vector3 p in _carving.Whole.Positions) nearest = Mathf.Max(nearest, -(_aim * p).z);
-            _front = Centre.z + nearest * size;
+            _front = _centre.z + nearest * _size;
             Steps = 0;
             State = Blade.Marking;
         }
@@ -220,7 +245,7 @@ namespace SliceALot.TwinsMotion
             for (int i = 0; i < real.Length; i++)
             {
                 surface[i] = OnStage(_line[i], even[i]);
-                _above.Add(stage.TransformPoint(Film.Place(OnStage(_line[i], Mathf.Min(even[i], real[i]) - 0.13f / size))));
+                _above.Add(stage.TransformPoint(Film.Place(OnStage(_line[i], Mathf.Min(even[i], real[i]) - 0.13f / _size))));
             }
             Cut = new SawCut(surface, Film.Place(stage.InverseTransformPoint(view.transform.position)));
             _stepsLeft = 0;
@@ -264,7 +289,7 @@ namespace SliceALot.TwinsMotion
             }
             hand.Follow(Cut, frames / Film.FramesPerSecond);
             if (State != Blade.Cutting) return;
-            squash.localPosition = Film.Place(Centre + Cut.CheeseShift);
+            squash.localPosition = Film.Place(_centre + Cut.CheeseShift);
             ShowDashes();
             ShowGap();
         }
@@ -274,7 +299,7 @@ namespace SliceALot.TwinsMotion
             Steps = 0;
             gap.enabled = false;
             cutLine.Hide();
-            squash.localPosition = Film.Place(Centre);
+            squash.localPosition = Film.Place(_centre);
             ShowPieces();
             if (!IsDone)
             {
@@ -288,8 +313,8 @@ namespace SliceALot.TwinsMotion
                 Transform t = piece.transform;
                 t.SetParent(stage, false);
                 t.localRotation = _aim;
-                t.localScale = Vector3.one * size;
-                t.localPosition = Film.Place(Centre) + _aim * (piece.Center + piece.Away * _spread) * size;
+                t.localScale = Vector3.one * _size;
+                t.localPosition = Film.Place(_centre) + _aim * (piece.Center + piece.Away * _spread) * _size;
             }
         }
 
@@ -368,7 +393,7 @@ namespace SliceALot.TwinsMotion
         }
 
         // A view point at a depth counted in the cheese's own units, as Viewpoint counts it.
-        Vector3 OnStage(Vector2 point, float depth) => Centre + Film.Place(_aim * _viewpoint.PointAt(point, depth) * size);
+        Vector3 OnStage(Vector2 point, float depth) => _centre + Film.Place(_aim * _viewpoint.PointAt(point, depth) * _size);
 
         // A view point at a given z. Both in mock-up units.
         Vector3 At(Vector2 point, float z)

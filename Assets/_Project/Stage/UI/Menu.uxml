@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:stage="SliceALot.Stage">
+    <ui:Style src="/Assets/_Project/TwinsMotion/UI/Lettering.uss" />
+    <ui:Style src="Counter.uss" />
+    <ui:Style src="Menu.uss" />
+    <ui:VisualElement name="menu" class="picture" picking-mode="Ignore">
+        <ui:VisualElement name="board" class="board wall" picking-mode="Ignore">
+            <ui:Label name="board-title" class="board-title" picking-mode="Ignore" />
+            <ui:VisualElement name="board-rows" class="board-rows" picking-mode="Ignore" />
+            <ui:Label name="board-empty" class="board-empty" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="start" class="small start" picking-mode="Ignore" />
+        <ui:VisualElement name="links" class="links" picking-mode="Ignore">
+            <ui:Button name="board-link" class="link board-link" />
+            <ui:Button name="language" class="link menu-language" />
+            <stage:SoundIcon name="sound" class="link icon sound" />
+            <stage:PaletteIcon name="palette" class="link icon palette" />
+        </ui:VisualElement>
+        <ui:Button name="back" class="again blank">
+            <ui:VisualElement class="ring" picking-mode="Ignore" />
+        </ui:Button>
+    </ui:VisualElement>
+</ui:UXML>

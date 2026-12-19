@@ -1,0 +1,32 @@
+/* Over Counter.uss. The main menu and the Wall of Fame: docs/art/main-menu.md, docs/art/leaderboard.md. */
+/* The places are those of the mock-ups, 1280 x 720, times 1.5. The middle 16:9 of the window, as the camera sees it. */
+.picture { position: absolute; left: 50%; top: 0; width: 1920px; height: 1080px; translate: -50% 0; }
+.picture Label { margin: 0; padding: 0; white-space: nowrap; }
+.start { left: 960px; top: 1002px; font-size: 60px; translate: -50% -50%; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); -unity-font-style: normal; }
+.links { position: absolute; left: 0; top: 972px; width: 1920px; height: 60px; }
+.link {
+    position: absolute; top: 0; height: 60px; margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); color: rgb(248, 235, 203);
+    font-size: 33px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); -unity-text-align: middle-left; border-radius: 12px;
+}
+.link:hover { color: rgb(255, 255, 255); translate: 0 -2px; }
+.link:active { translate: 0 2px; }
+.link:focus { border-width: 0; }
+.board-link { left: 240px; }
+.menu-language { right: 390px; }
+.icon { width: 60px; }
+.sound { left: 1569px; padding: 9px; }
+.palette { left: 1650px; }
+.board { position: absolute; color: rgb(246, 231, 196); -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-SemiBold.ttf"); }
+.wall { left: 618px; top: 192px; width: 684px; height: 642px; rotate: -0.46deg; }
+.board-title { position: absolute; left: 0; right: 0; top: 66px; translate: 0 -50%; -unity-text-align: middle-center; font-size: 63px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); text-shadow: 0 4px 0 rgb(20, 26, 52); }
+.board-rows { position: absolute; left: 66px; right: 66px; top: 128px; }
+.fame-row { height: 87px; flex-direction: row; align-items: center; }
+.close > .fame-row { height: 69px; }
+.fame-row > .cell-1 { width: 75px; font-size: 45px; color: rgb(174, 184, 214); }
+.fame-row > .cell-2 { flex-grow: 1; font-size: 33px; color: rgb(201, 208, 230); -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Medium.ttf"); }
+.fame-row > .cell-3 { font-size: 54px; text-shadow: 0 3px 0 rgb(20, 26, 52); }
+.none > .cell-3 { font-size: 42px; color: rgb(174, 184, 214); }
+.board-empty { position: absolute; left: 0; right: 0; top: 561px; translate: 0 -50%; -unity-text-align: middle-center; font-size: 39px; }
+#back { left: 960px; }
+.picture .again { position: absolute; top: 1003px; translate: -50% -50%; margin: 0; width: 324px; height: 75px; font-size: 42px; -unity-font-definition: url("/Assets/_Project/Fonts/Rubik-Black.ttf"); -unity-font-style: normal; }
+.picture .again:active { translate: -50% -44%; }

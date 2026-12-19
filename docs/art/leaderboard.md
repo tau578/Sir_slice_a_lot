@@ -1,6 +1,6 @@
 # Leaderboard and results
 
-**Status: approved (Sergei, 2026-12-18): the receipt, the points formula, the screens below and a list of your own games only.** What is still marked **[proposal]** was not part of that approval. Nothing here is in Unity yet. The approved pictures have nine lines, as many as there are [orders](../story.md#orders) now, but from the old row: the aliens, who are out since, are the last line, the round one is missing, and the dragon returns before the married couple. The receipt for the present row is in [the receipt redrawn](#the-receipt-redrawn).
+**Status: approved (Sergei, 2026-12-18): the receipt, the points formula, the screens below and a list of your own games only.** What is still marked **[proposal]** was not part of that approval. **All of it is in `Game.unity` since 2026-12-19**, see [in Unity](#in-unity). The approved pictures have nine lines, as many as there are [orders](../story.md#orders) now, but from the old row: the aliens, who are out since, are the last line, the round one is missing, and the dragon returns before the married couple. The receipt for the present row is in [the receipt redrawn](#the-receipt-redrawn).
 
 ## Agreed
 
@@ -53,10 +53,20 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | From the menu | The board with the five best games and their dates, "Back" | [states](leaderboard-2-states.jpg), bottom left |
 | From the menu, nothing played yet | Five dashes and a line | [states](leaderboard-2-states.jpg), bottom right |
 
-- **The bit of receipt shows only the points** (Sergei, 2026-12-19): the big [label](ui.md#the-result-label) already says how exact the cut was. Before the label it also carried "Off by 3.3%". Its place next to the customers' line is not drawn and not agreed yet.
+- **The bit of receipt shows only the points** (Sergei, 2026-12-19): the big [label](ui.md#the-result-label) already says how exact the cut was. Before the label it also carried "Off by 3.3%". **[proposal]** Its place: with the two pans it sticks out from under the foot of the scale, above the customers' line; with three and more customers it lies to the right of the button, and their line to the left.
 - If this game is not among the best five, the board has no red line.
 - A game left halfway does not go into the table.
 - Everything stays in the middle 4:3 of the window.
+
+## In Unity
+
+[Picture](leaderboard-5-unity.jpg): the bit of receipt in both places, the receipt with a record in two languages.
+
+- The paper and the boards are meshes, the letters on them are UI Toolkit and move together with them. The recipe of the meshes is `Stage/Source~/Papers.cs`.
+- The games are kept in the browser as one line of text, the points and the date of each: `Records.cs`, `BestGames.cs`.
+- An order that was not played has a dash on the receipt. It happens only with the digit keys; such a game does not go to the board.
+- The credit for the music is the full text with "https://"; the address of the licence is broken into two lines.
+- The Moon is smaller here than when it is cut, and the mouse stands aside, so that both fit beside the receipt.
 
 ## Texts
 
@@ -77,7 +87,7 @@ The numbers are placeholders, but the points and the total follow the formula. T
 | After an order, on the bit of receipt | 633 очка | 633 points |
 | Credits | Автор: Сергей Воронов, Шрифт: Rubik | Made by Sergei Voronov, Typeface: Rubik |
 
-The music has to join the credits as soon as a scene plays it: its licence requires the [text](sound.md#credit). It stands on the [slip](#the-receipt-redrawn), in English in both languages.
+The [text](sound.md#credit) that the licence of the music requires stands on the [slip](#the-receipt-redrawn), in English in both languages.
 
 ## Type
 
@@ -86,4 +96,4 @@ Rubik for everything, as in [ui.md](ui.md#shared-rules-for-every-screen). Black 
 ## Not verified
 
 - What happens to the points when a cut leaves a lot of crumbs: they count as an error, and nobody has played it yet.
-- The receipt in UI Toolkit. The paper is a picture, the lines on it are ordinary labels.
+- A window that is not 16:9, and a browser.

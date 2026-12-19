@@ -131,22 +131,30 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 ## The game scene
 
-`Stage/Game.unity` is the whole game in the agreed look: nine orders, the Moon, the list of errors. It takes the cutting, the hand, the pans, the poses and the clay words from `SliceALot.TwinsMotion`, the rules from `Core` and the table of orders from `SliceALot.Game`. Its own assembly is `SliceALot.Stage`. `Prototype` and `Progression` do not use it.
+`Stage/Game.unity` is the whole game in the agreed look: the main menu, nine orders, the Moon, the receipt. It takes the cutting, the hand, the pans, the poses and the clay words from `SliceALot.TwinsMotion`, the rules from `Core` and the table of orders from `SliceALot.Game`. Its own assembly is `SliceALot.Stage`. `Prototype` and `Progression` do not use it.
 
 | Component | Responsible for |
 |---|---|
-| `Day` | The only clock, 12 steps per second, and the order of events: landing, inspection, weighing, leaving, the Moon, the final list. All the motion of the pieces and scales |
+| `Day` | The clock of the orders, 12 steps per second, and the order of events: landing, inspection, weighing, leaving, the Moon, the receipt. All the motion of the pieces and scales. It opens `MainMenu` and waits for it |
+| `MainMenu` | The title, the twins behind it, the first cut, the halves, the Wall of Fame. Its own clock at the same speed; it borrows the board with the knife and the twins from the orders |
+| `MenuText`, `FinalScreen` | The words of the menu and the board (`UI/Menu.uxml`), of the receipt, the credits and the small board (`UI/Final.uxml`) |
+| `ClayPaper` | A sheet or a board in the scene together with the letters on it |
+| `Records`, `SoundSwitch`, `Palette` | What the browser remembers: the best games, the sound, the palette. `Palette` also holds the colours of all four |
+| `Recolour` | Puts the palette on the shop, the twins and their scale, in copies of the meshes. It reads their vertices, so `SM_Twin.fbx` and `SM_TwinsMotion.fbx` are imported readable |
+| `DawnSky` | The striped sky of the menu, which turns into the morning |
+| `SoundIcon`, `PaletteIcon`, `DottedLine`, `Rows` | Two icons and a line drawn by code, the lines of the tables |
+| `CounterShadow` | The shadow of a whole cheese on the counter |
 | `CustomerGroup`, `Customer` | Who comes with an order. A customer has two places, at the item and behind the scale, a size, a neck and a stance for the hands that do not reach the counter; the pose itself is put on by `TwinPuppet` |
 | `Stances` | The idle poses of the back row: hands on hips, crossed arms |
 | `ClayDial` | A kitchen scale: the body, the plate that sinks, the needle |
-| `CounterText` | All the words on the counter, the result label in the centre and the final list, from `UI/Counter.uxml`; the colours and sizes are in `UI/Counter.uss`. The buttons have a fixed size, because a button with the focus ring inside does not measure its own text |
+| `CounterText` | All the words on the counter, the result label in the centre and the bit of receipt, from `UI/Counter.uxml`; the colours and sizes are in `UI/Counter.uss`. The buttons have a fixed size, because a button with the focus ring inside does not measure its own text |
 | `DaySounds` | Everything that can be heard: the music and its level, twelve voices for short sounds, the whistle of the scale. `Day` tells it what happens. The clips and the main volumes are on "Stage" |
 | `Shelves` | The gifts of the customers who have left; the garlic and sausages that hide the six kings |
 | `TimeOfDay` | Morning, day, evening, night: the light, the sky and copies of the materials, so that the assets do not change |
 | `ItemPaint` | The colours of everything that is not cheese, into the vertices. The same point of an item has the same colour in every piece |
 
 - **The sounds are cut by a third recipe,** `Audio/Source~/Sounds.cs`; `Game.cs` takes them from `Audio/Cut/`. `DaySounds.Heard` tells what has been played, for checks.
-- **Two recipes, both replace what they make.** `Source~/Models.cs` sculpts the customers, the gifts and the kitchen scale into `Stage/Meshes/` (about 20 s, or one group with `Models.Only`). `Source~/Game.cs` builds the scene from `TwinsMotion.unity`, `ReferenceFrame.unity` and those meshes. So run the recipes of those two scenes first if they change, then `Game.Build`. The commands are at the top of the files.
+- **Three recipes, all replace what they make.** `Source~/Papers.cs` makes the receipt, the slips, the boards and the dawn sky. `Source~/Models.cs` sculpts the customers, the gifts and the kitchen scale into `Stage/Meshes/` (about 20 s, or one group with `Models.Only`). `Source~/Game.cs` builds the scene from `TwinsMotion.unity`, `ReferenceFrame.unity` and those meshes. So run the recipes of those two scenes first if they change, then `Game.Build`. The commands are at the top of the files.
 - Coordinates are the ones of the mock-ups; `Film.Place` converts them.
 - The eyes, brows, mouths, hands and sleeves of every customer are the twins' ones, recoloured. `Game.cs` says where they sit on each head.
 - The pupils of the round one are separate objects: the mesh of the lump is too coarse for them. Each is a child of the piece that has the front of the eye.
@@ -158,7 +166,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 ## Running and checking
 
 - To play: open `Progression.unity` (the whole game) or `Prototype.unity` (one cut) and press Play. In `Progression` the keys 1–9 jump to an order, 0 to the epilogue; `firstOrder` on "Game" sets the one to start with.
-- To play in the agreed look: open `Stage/Game.unity` and press Play. The keys are the same as in `Progression`; `firstOrder` is on "Stage".
+- To play in the agreed look: open `Stage/Game.unity` and press Play. The keys are the same as in `Progression` and also skip the menu. To forget the best games, the palette and the sound in the editor: Edit → Clear All PlayerPrefs (it forgets the language too).
 - To try the agreed motion: open `TwinsMotion/TwinsMotion.unity` and press Play.
 - A script that plays with a fixed frame time: set `Time.captureDeltaTime` to 1/60, then one step of the film is exactly five frames. Set it back to 0. Such a run goes faster or slower than real time, so the speed of the motion cannot be judged from it.
 - Tests: Window → General → Test Runner → EditMode, or `unity command test run --mode editor` with the editor open. The command refuses to run if the scene has unsaved changes.
@@ -172,7 +180,7 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 - The scene is made by `Source~/ReferenceFrame.cs`. It repeats the mock-up's recipe: lumps with positions, sizes and colours. Lumps of one colour grow together, different colours are separate surfaces in one mesh.
 - To rebuild: `unity command script run --file "Assets/_Project/ReferenceFrame/Source~/ReferenceFrame.cs" --entry ReferenceFrame.Build --timeout 120`. **It replaces everything in the scene**, so change the recipe, not the scene. `ReferenceFrame.Only` with the start of a name (`--args '["Counter"]'`) refills only those meshes and leaves the scene alone: enough for a new colour, and `Game.unity` shows it at once. `ReferenceFrame.Shoot` takes a picture; right after a shader change the first one may come out without the cheese, take it again.
-- All the clay is one material, `ReferenceClay.mat`, with `ClayTwins/ClayPart.shader`. The colour is in the vertices, so a palette switch needs something more: **[not decided]** how.
+- All the clay is one material, `ReferenceClay.mat`, with `ClayTwins/ClayPart.shader`. The colour is in the vertices; in `Game.unity` `Recolour` changes it there for the other palettes.
 - The soft dark corners are counted once, into the vertices, from the shop and the square only. Stand-ins and goods leave no mark there, so they can be replaced.
 - `CounterShadow.shader` casts the shadow of the cheese only where it lands on the counter. The height and the far edge of the counter are numbers in `CheeseShadow.mat`.
 - The weight: about 83,000 vertices, over the limit of 60,000 in [asset-production.md](art/asset-production.md#target-weight): shop 30,000, cheese 18,000, stand-ins 14,000, goods 11,000, square 10,000. The meshes take 9 MB in the repository as text.

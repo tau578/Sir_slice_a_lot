@@ -62,9 +62,33 @@ namespace SliceALot.Game
             ["piecesOf"] = ("{0} {1} из {2}", "{0} {1} of {2}"),
             ["hint.cut"] = ("Режьте", "Cut"),
             ["hint.turn"] = ("Вращайте", "Turn"),
-            ["off"] = ("Мимо на {0}", "Off by {0}"),
             ["exact"] = ("точно", "fair"),
             ["nextPlease"] = ("Следующие", "Next, please"),
+
+            // The main menu, the receipt and the Wall of Fame: docs/art/main-menu.md and docs/art/leaderboard.md.
+            ["title"] = ("Поровну", "Fair Share"),
+            ["menu.start"] = ("Режьте, чтобы начать", "Slice to start"),
+            ["fame"] = ("Доска почёта", "Wall of Fame"),
+            ["fame.empty"] = ("Сыр ещё цел", "The cheese is still whole"),
+            ["back"] = ("Назад", "Back"),
+            ["points"] = ("очки", "points"),
+            ["free"] = ("даром", "free"),
+            ["total"] = ("Итого", "Total"),
+            ["most"] = ("из {0}", "of {0}"),
+            ["bye"] = ("Луна возврату не подлежит", "No refunds on the Moon"),
+            ["record"] = ("Рекорд", "Record"),
+            ["credits.author"] = ("Автор: Сергей Воронов", "Made by Sergei Voronov"),
+            ["credits.font"] = ("Шрифт: Rubik", "Typeface: Rubik"),
+            ["twins.line"] = ("Близнецы", "Twins"),
+            ["dragon2.line"] = ("Дракон", "Dragon"),
+            ["musketeers.line"] = ("Мушкетёры", "Musketeers"),
+            ["lion.line"] = ("Лев и мышь", "Lion and mouse"),
+            ["couple.line"] = ("Муж и жена", "Married couple"),
+            ["dragon3.line"] = ("Снова дракон", "Dragon again"),
+            ["round.line"] = ("Круглый", "The round one"),
+            ["robbers.line"] = ("Грабители", "Robbers"),
+            ["kings.line"] = ("Короли", "Kings"),
+            ["moon.line"] = ("Луна", "The Moon"),
 
             ["twins.who"] = ("Близнецы", "Twins"),
             ["twins.ask"] = ("Сыр пополам, обоим поровну", "The cheese in half, the same for both"),
@@ -131,6 +155,15 @@ namespace SliceALot.Game
             new[] { ("Проще было не резать.", "Better not to have cut it at all."), ("В следующий раз режем сами.", "Next time we'll cut it ourselves.") }
         };
 
+        static readonly (string ru, string en)[] Months =
+        {
+            ("января", "January"), ("февраля", "February"), ("марта", "March"), ("апреля", "April"), ("мая", "May"), ("июня", "June"),
+            ("июля", "July"), ("августа", "August"), ("сентября", "September"), ("октября", "October"), ("ноября", "November"), ("декабря", "December")
+        };
+
+        /// <summary>The licence of the music asks for exactly these words: docs/art/sound.md. Only the line break is ours.</summary>
+        public const string MusicCredit = "\"Onion Capers\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/\nlicenses/by/4.0/";
+
         static bool? _russian;
 
         public static event Action Changed;
@@ -177,6 +210,21 @@ namespace SliceALot.Game
             string number = (share * 100).ToString(format, CultureInfo.InvariantCulture);
             return Russian ? number.Replace('.', ',') + "\u00a0%" : number + "%";
         }
+
+        /// <summary>"633 points".</summary>
+        public static string PointsOf(int value)
+        {
+            string word = Russian ? value % 100 is > 10 and < 15 ? "очков" : (value % 10) switch { 1 => "очко", 2 or 3 or 4 => "очка", _ => "очков" }
+                : value == 1 ? "point" : "points";
+            return Number(value) + " " + word;
+        }
+
+        /// <summary>"5 099" in Russian, with a thin space, "5,099" in English.</summary>
+        public static string Number(int value) => value < 1000 ? value.ToString(CultureInfo.InvariantCulture)
+            : value / 1000 + (Russian ? "\u2009" : ",") + (value % 1000).ToString("000", CultureInfo.InvariantCulture);
+
+        /// <summary>"18 December".</summary>
+        public static string Date(DateTime date) => $"{date.Day} {(Russian ? Months[date.Month - 1].ru : Months[date.Month - 1].en)}";
 
         // Play Mode may start without reloading the code, while static subscriptions remain.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

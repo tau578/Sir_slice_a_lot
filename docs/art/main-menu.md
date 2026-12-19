@@ -1,6 +1,6 @@
 # Main menu
 
-**Status: the title and the mock-ups are approved (Sergei, 2026-12-18).**
+**Status: the title and the mock-ups are approved (Sergei, 2026-12-18). The menu is in `Game.unity` since 2026-12-19, [without the loading screen](#in-unity).**
 
 ## Title
 
@@ -36,12 +36,25 @@ Each picture shows Russian on the left and English on the right. The stall, the 
 | Title | ПОРОВНУ | FAIR SHARE |
 | Loading | Лепим сыр | Shaping the cheese |
 | Hint | Режьте, чтобы начать | Slice to start |
-| Results | Таблица лидеров | Leaderboard |
+| Results | Доска почёта | Wall of Fame |
 | Language switch | English | Русский |
 | Sound | icon, on or off | icon, on or off |
 | Palette | icon, a click turns on the next one | icon, a click turns on the next one |
 
-Sizes, letters and the safe area follow [ui.md](ui.md). The wording of "Leaderboard" depends on [leaderboard.md](leaderboard.md).
+Sizes, letters and the safe area follow [ui.md](ui.md). The link opens the board from [leaderboard.md](leaderboard.md), which also says why it is called so. The mock-ups show the older "Таблица лидеров" / "Leaderboard".
+
+## In Unity
+
+[Picture](main-menu-6-unity.jpg): the menu in Russian, in English with the Plum palette, after the cut, the Wall of Fame.
+
+- The title is a real solid, `TitleWord`, cut by the same slicer as the cheese. Any line through it works, level ones too: then one twin gets the upper halves of the letters and the other the lower ones.
+- The bigger part goes with the pleased face. Nobody says so in words.
+- A click on a link does not start a swipe, and the links go away while the knife works.
+- The language, the sound and the palette are remembered in the browser.
+- "Again" on the receipt starts order 1, not the menu. **[proposal]**
+- **[proposal]** The dashes that show where to cut are cream, as in the mock-up; the line of the player's own swipe stays dark, as in the orders.
+- **[proposal]** The twins stand a little lower than in the mock-up, or the sausages of the timber shop would hang over their foreheads.
+- The loading screen is not made: it belongs to the web page around the game, so it comes with the first HTML5 build.
 
 ## Settings and credits
 
@@ -57,4 +70,6 @@ Agreed (Sergei, 2026-12-18):
 
 ## Not verified
 
-- Cutting the title in Unity. `PolygonTriangulator` supports outlines with holes, but nobody has tried the slicer on a word made of several letters.
+- The title takes about 1 s to build in the editor, at the start and at the first switch of the language. Not measured in a browser, where it will be slower.
+- A window that is not 16:9.
+- Only a script has played the menu so far, with simulated mouse events.

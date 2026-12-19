@@ -278,7 +278,8 @@ public static class TwinsMotion
         importer.importNormals = ModelImporterNormals.Import;
         importer.importTangents = ModelImporterTangents.None;
         importer.meshCompression = ModelImporterMeshCompression.Off;
-        importer.isReadable = false;
+        // Recolour.cs reads the colours.
+        importer.isReadable = true;
         importer.SaveAndReimport();
     }
 

@@ -1,0 +1,36 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:stage="SliceALot.Stage">
+    <ui:Style src="/Assets/_Project/TwinsMotion/UI/Lettering.uss" />
+    <ui:Style src="Counter.uss" />
+    <ui:Style src="Menu.uss" />
+    <ui:Style src="Final.uss" />
+    <ui:VisualElement name="final" class="picture" picking-mode="Ignore">
+        <ui:VisualElement name="credits" class="paper credits" picking-mode="Ignore">
+            <ui:Label name="credits-author" picking-mode="Ignore" />
+            <ui:Label name="credits-font" picking-mode="Ignore" />
+            <stage:DottedLine class="dots" picking-mode="Ignore" />
+            <ui:Label name="credits-music" class="music" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="best" class="board best" picking-mode="Ignore">
+            <ui:Label name="best-title" class="board-title best-title" picking-mode="Ignore" />
+            <ui:VisualElement name="best-rows" class="best-rows" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="receipt" class="paper receipt" picking-mode="Ignore">
+            <ui:Label name="receipt-title" class="at receipt-title" picking-mode="Ignore" />
+            <ui:Label name="receipt-accurate" class="at column accurate" picking-mode="Ignore" />
+            <ui:Label name="receipt-points" class="at column points" picking-mode="Ignore" />
+            <ui:VisualElement name="receipt-rows" class="receipt-rows" picking-mode="Ignore" />
+            <ui:Label name="receipt-moon" class="at moon" picking-mode="Ignore" />
+            <ui:Label name="receipt-free" class="at free" picking-mode="Ignore" />
+            <stage:DottedLine class="dots line-1" picking-mode="Ignore" />
+            <ui:Label name="receipt-total" class="at total" picking-mode="Ignore" />
+            <ui:Label name="receipt-sum" class="at sum" picking-mode="Ignore" />
+            <ui:Label name="receipt-most" class="at column most" picking-mode="Ignore" />
+            <stage:DottedLine class="dots line-2" picking-mode="Ignore" />
+            <ui:Label name="receipt-bye" class="at bye" picking-mode="Ignore" />
+            <ui:Label name="stamp" class="at stamp" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Button name="again" class="again blank">
+            <ui:VisualElement class="ring" picking-mode="Ignore" />
+        </ui:Button>
+    </ui:VisualElement>
+</ui:UXML>

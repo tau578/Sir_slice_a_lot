@@ -5,7 +5,6 @@ using SliceALot.Game;
 using SliceALot.TwinsMotion;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 
 namespace SliceALot.Stage
 {
@@ -30,13 +29,18 @@ namespace SliceALot.Stage
         // How wide the round one is at size 1, and how far apart his four copies stand.
         const float RoundWidth = 2.8f, RoundSpacing = 1.75f;
         const double NotPlayed = -1;
+        // Where the Moon and the mouse are beside the receipt, and how much smaller the Moon is there.
+        const float MoonSmaller = 0.7f;
         // More voices at once are noise.
         const int MostVoices = 3;
 
+        static readonly Vector3 MoonMiddle = new(0f, 1.9f, 1f), MoonAside = new(-2.3f, 2.62f, 0.6f), MouseAside = new(2.96f, 0.95f, -1.3f);
         static readonly float[] CrumbSpeed = { -0.5f, 0.42f, -0.16f, 0.75f }, CrumbJump = { 1.5f, 1.9f, 1.1f, 1.2f };
 
         [SerializeField] SwipeBoard board;
         [SerializeField] CounterText text;
+        [SerializeField] MainMenu menu;
+        [SerializeField] FinalScreen final;
         [SerializeField] TimeOfDay time;
         [SerializeField] Shelves shelves;
         [SerializeField] DaySounds sounds;
@@ -57,7 +61,7 @@ namespace SliceALot.Stage
         [Tooltip("For the round one: made for an eye of radius 0.18, with the centre of the eye as its own"), SerializeField] GameObject pupil;
 
         [Header("Playing")]
-        [Tooltip("Order to begin with: 1 to 9, 10 is the epilogue. In Play Mode press 1 to 9 or 0"), Range(1, 10), SerializeField] int firstOrder = 1;
+        [Tooltip("Order to begin with: 1 to 9 after the main menu, 10 is the epilogue. In Play Mode press 1 to 9 or 0"), Range(1, 10), SerializeField] int firstOrder = 1;
         [Tooltip("Number of the first set of shapes; 0 is random"), SerializeField] int firstSeed;
 
         [Header("Reaction: decision 58")]
@@ -82,7 +86,7 @@ namespace SliceALot.Stage
         float _clock, _answer, _timeFrom, _timeTo, _cutTime;
         double[] _shares, _fair;
         double _error;
-        bool _missing, _opened;
+        bool _missing, _opened, _cheers;
 
         /// <summary>A piece on its way to its scale.</summary>
         sealed class Flight
@@ -115,14 +119,16 @@ namespace SliceALot.Stage
         void OnEnable()
         {
             text.NextClicked += Next;
-            text.AgainClicked += Again;
+            menu.Finished += StartGame;
+            final.AgainClicked += Again;
             board.PieceMade += Dress;
         }
 
         void OnDisable()
         {
             text.NextClicked -= Next;
-            text.AgainClicked -= Again;
+            menu.Finished -= StartGame;
+            final.AgainClicked -= Again;
             board.PieceMade -= Dress;
         }
 
@@ -130,8 +136,22 @@ namespace SliceALot.Stage
         {
             _clay = time.Copy(clay);
             _gold = time.Copy(gold);
-            _timeTo = TimeOf(firstOrder - 1);
-            Begin(firstOrder - 1);
+            if (firstOrder > 1)
+            {
+                _timeTo = TimeOf(firstOrder - 1);
+                Begin(firstOrder - 1);
+                Show();
+                return;
+            }
+            // The morning comes while the cheese of order 1 falls.
+            _timeTo = TimeOfDay.Dawn;
+            Prepare(0);
+            menu.Open(_group.Customers);
+        }
+
+        void StartGame()
+        {
+            Begin(0);
             Show();
         }
 
@@ -139,7 +159,12 @@ namespace SliceALot.Stage
         {
             Keyboard keyboard = Keyboard.current;
             for (int i = 0; keyboard != null && i < Order.All.Length; i++)
-                if (keyboard[Key.Digit1 + i].wasPressedThisFrame) Begin(i);
+                if (keyboard[Key.Digit1 + i].wasPressedThisFrame)
+                {
+                    if (menu.IsOpen) menu.Close();
+                    Begin(i);
+                }
+            if (menu.IsOpen) return;
 
             // After a long frame the film does not hurry to catch up.
             float frames = Mathf.Min(Time.deltaTime, 0.25f) * Film.FramesPerSecond;
@@ -152,7 +177,9 @@ namespace SliceALot.Stage
                 board.Step();
                 Show();
                 text.Step();
+                final.Step();
                 if (text.Landed) sounds.Letter();
+                if (final.Stamps) sounds.Press();
             }
             if (_part == Part.Landing)
             {
@@ -186,12 +213,28 @@ namespace SliceALot.Stage
 
         void Begin(int index)
         {
-            _index = index;
             (_part, _frame, _waiting) = (Part.Landing, 0, 0);
             (_timeFrom, _timeTo) = (_timeTo, TimeOf(index));
+            Prepare(index);
             (_missing, _opened, _cutsShown, _strokes, _cutTime) = (false, false, Current.Cuts, 0, 0f);
             sounds.Hush();
             sounds.MusicOpen();
+
+            if (IsCheese) board.Use(cheeseRind, cheeseFlesh);
+            else if (Current.Item == ItemKind.Nugget) board.Use(_gold, _gold);
+            else board.Use(_clay, _clay);
+            board.Clear();
+            board.Place(ItemGenerator.Create(Current.Item, Shape), Current.View, Current.Cuts, People);
+
+            _fall = !text.ShowIntro(Current.Id, 5) ? 0 : Texts.Has(Current.Id + ".introBelow") ? LongLine : Line;
+            Fall(0f);
+            if (_fall == 0) SayTheTask();
+        }
+
+        // The stage as it is before the order: the right customers, the shelves of that hour, nothing on the counter.
+        void Prepare(int index)
+        {
+            _index = index;
             _flights.Clear();
             _loose.Clear();
             foreach (GameObject each in _grown) Destroy(each);
@@ -214,17 +257,8 @@ namespace SliceALot.Stage
             foreach (SirHand hand in scaleHands) hand.Hide();
             foreach (ClaySausage thread in threads) thread.Hide();
             foreach (Transform crumb in crumbs) crumb.gameObject.SetActive(false);
-
-            if (IsCheese) board.Use(cheeseRind, cheeseFlesh);
-            else if (Current.Item == ItemKind.Nugget) board.Use(_gold, _gold);
-            else board.Use(_clay, _clay);
-            board.Clear();
-            board.Place(ItemGenerator.Create(Current.Item, Shape), Current.View, Current.Cuts, People);
-
             text.Clear();
-            _fall = !text.ShowIntro(Current.Id, 5) ? 0 : Texts.Has(Current.Id + ".introBelow") ? LongLine : Line;
-            Fall(0f);
-            if (_fall == 0) SayTheTask();
+            final.Hide();
         }
 
         // Whoever plays again has read it already. The customers still have to come up.
@@ -251,13 +285,7 @@ namespace SliceALot.Stage
         {
             if (!IsCheese) ItemPaint.Paint(piece, Current.Item, Shape, _clay.GetFloat("_ClayScale"));
             if (Current.Item == ItemKind.RoundOne) PutPupils(piece);
-            piece.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
-            var shadow = new GameObject("Shadow on the Counter", typeof(MeshFilter), typeof(MeshRenderer));
-            shadow.transform.SetParent(piece.transform, false);
-            shadow.GetComponent<MeshFilter>().sharedMesh = piece.GetComponent<MeshFilter>().sharedMesh;
-            var look = shadow.GetComponent<MeshRenderer>();
-            look.sharedMaterials = new[] { counterShadow, counterShadow };
-            look.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
+            CounterShadow.Cast(piece, counterShadow);
         }
 
         // On the piece that has the front of the eye. A pupil cut in two stays on both.
@@ -818,10 +846,32 @@ namespace SliceALot.Stage
         {
             // The pieces drift apart and hang in the air.
             float open = _part == Part.Final ? 0.42f : 0.42f * Film.Soft(_frame, 0, 16), sway = 0.02f * Mathf.Sin(_waiting * 0.35f);
+            // At the end the receipt takes the middle: the Moon goes to the left of it, the mouse to the right.
+            float aside = _part == Part.Final ? Film.Soft(_frame, 0, 12) : 0f;
             if (_part == Part.Moon && _frame == 3) text.SquashTask();
             foreach (Flight flight in _flights)
-                flight.Piece.transform.localPosition = Film.Place(flight.Start + flight.Away * open + Vector3.up * sway);
-            Everybody((c, _) => _part == Part.Moon && _frame < 8 ? TwinPoses.Gape(c.Side) : Waiting(c), 0f);
+            {
+                Vector3 p = flight.Start + flight.Away * open;
+                flight.Piece.transform.localPosition = Film.Place(Vector3.Lerp(p, MoonAside + (p - MoonMiddle) * MoonSmaller, aside) + Vector3.up * sway);
+                flight.Piece.transform.localScale = Vector3.one * (board.Size * Mathf.Lerp(1f, MoonSmaller, aside));
+            }
+            if (_part == Part.Moon)
+            {
+                Everybody((c, _) => _frame < 8 ? TwinPoses.Gape(c.Side) : Waiting(c), 0f);
+                return;
+            }
+            Customer mouse = _group.Customers[0];
+            TwinPose pose = Waiting(mouse);
+            (pose.Look, pose.HeadYaw, pose.Mood) = (new(-0.9f, 0.15f), -0.3f, 1);
+            if (_cheers && _frame > 12)
+            {
+                float high = _frame % 4 < 2 ? 0.12f : 0f;
+                pose.Grin = 0.95f;
+                pose.Dy = high;
+                pose.Left = new(new(-1.05f, -0.55f + high, 0.6f), new(-1f, -1.2f, 0.35f));
+                pose.Right = new(new(1.05f, -0.55f + high, 0.6f), new(1f, -1.2f, 0.35f));
+            }
+            mouse.Stand(pose, Vector3.Lerp(mouse.Place(0f), MouseAside, aside), 0.6f);
         }
 
         void EndGame()
@@ -830,7 +880,13 @@ namespace SliceALot.Stage
             var errors = new List<(string, double)>();
             for (int i = 0; i < Order.All.Length; i++)
                 if (Order.All[i].IsWeighed) errors.Add((Order.All[i].Id, _errors[i]));
-            text.ShowFinal(errors);
+            int total = 0;
+            foreach ((string _, double error) in errors) total += error < 0 ? 0 : Points.Of(error);
+            // A game with a skipped order is not a game.
+            bool whole = errors.TrueForAll(e => e.Item2 >= 0);
+            (BestGames best, int place, bool record) = whole ? Records.Add(total) : (Records.Best, -1, false);
+            _cheers = place == 0;
+            final.Show(errors, total, best, place, record);
             Debug.Log($"[Playtest] game over, set={_seed} errors={string.Join(" ", errors.ConvertAll(e => e.Item2 < 0 ? "-" : Texts.Percent(e.Item2)))}");
         }
 

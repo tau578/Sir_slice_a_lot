@@ -23,7 +23,7 @@ The knife becomes available when the camera has reached the cheese.
 
 The tilt of the scale is exaggerated so that a small difference is visible too: it grows as the square root of the difference in shares and stops at 14° when the difference is 30 percentage points (65:35).
 
-Scoring: `E = 1 − Σ min(share, goal)`. Neither scene has points.
+Scoring: `E = 1 − Σ min(share, goal)`. The grey scenes have no points; `Game.unity` has, see [leaderboard.md](art/leaderboard.md#points).
 
 ## The whole game in a row
 
@@ -91,7 +91,7 @@ Scene `Assets/_Project/Stage/Game.unity`, put together from the test scenes. The
 1. **The motion** is the one of [animation.md](art/animation.md): the item falls on the counter, the player marks the line, the Sir saws along it, the hands bring the scale, the customers react. 1:1 orders for two use the pans, the others kitchen scales.
 2. **The customers** stand on both sides of the item, and behind their own scale when it is weighed. While they wait they blink and look at the item, while the knife moves they watch it. Those in the back row cannot reach the counter, so they wait with their hands on their hips and twirl the moustache, or with crossed arms and touch the hat: two of the musketeers, the safecracker and two of the kings. The poses are in `Assets/_Project/Stage/Scripts/Stances.cs`.
 3. **The words** stand on the front of the counter. In orders 1, 5–9 and with the Moon the customers first say [a line](story.md#what-they-say-when-they-come), and the item falls only after it: 26 steps of the film (2.2 s) after they begin to come up, 38 (3.2 s) if there is a small line below. A click of the left button cuts the line short. The numbers are a **[proposal]**. Then come the task, a dash for every planned cut, the fractions for unequal shares. If somebody has nothing, "Not enough for everyone" says how many pieces there are.
-4. **The result**, in this order: the percentages, the big label "96,7 % точно" / "96.7% fair" in the centre ([ui.md](art/ui.md#the-result-label)), the [customers' line](art/verdicts.md), the button.
+4. **The result**, in this order: the percentages, the big label "96,7 % точно" / "96.7% fair" in the centre ([ui.md](art/ui.md#the-result-label)), the [bit of receipt](art/leaderboard.md#screens) with the points, the [customers' line](art/verdicts.md), the button.
 5. **The reactions** have the limits of decision 58. With more than two customers each reacts to their own share: whoever is owed more looks for the one who got the most too much, and whoever has about the right share looks on. **[proposal]**
 6. **Order 7**: every piece of the round one grows into a whole one, as large as the piece. **[proposal]** for the moment when it happens: when the scale has begun to swing.
 7. Both kinds of scales stand on the counter itself: the cutting board leaves before they come and is back for the next order. Extra pieces fall on the board and leave with it. They still count as an error.
@@ -99,7 +99,7 @@ Scene `Assets/_Project/Stage/Game.unity`, put together from the test scenes. The
 9. The same customers' line does not come back until all the others of its step have been said.
 10. The nugget has its own metal material, `StageGold.mat`; everything else that is not cheese is plain clay.
 
-Not there yet: the [transition](art/animation.md#transition-between-customers), instead of which the customers sink behind the counter; the [points and the receipt](art/leaderboard.md); the [main menu](art/main-menu.md) with the palettes; sound.
+Not there yet: the [transition](art/animation.md#transition-between-customers), instead of which the customers sink behind the counter; the loading screen of the [main menu](art/main-menu.md#in-unity).
 
 ## The shape of the cheese
 
