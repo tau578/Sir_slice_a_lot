@@ -1,12 +1,10 @@
 # How the game behaves now
 
-The whole game in the agreed look is [`Game.unity`](#the-game-in-the-agreed-look). Before it there are two grey scenes. `Prototype.unity` is the first prototype: one cheese, one cut, divided in half; it is kept for the first playtest. `Progression.unity` is [the whole game in a row](#the-whole-game-in-a-row). The idea of the whole game is in [brief.md](brief.md).
+The whole game in the agreed look is [`Game.unity`](#the-game-in-the-agreed-look). Before it there were two grey scenes, now [deleted](architecture.md#deleted-scenes): `Prototype.unity`, one cut divided in half, and `Progression.unity`, the whole game in a row. Their rules are described first, because `Game.unity` keeps them, except for what its [own section](#the-game-in-the-agreed-look) lists. The idea of the whole game is in [brief.md](brief.md).
 
-All the numbers below come from the scene, not from the code. To change them, see [architecture.md](architecture.md#where-to-change-the-numbers).
+To change the numbers, see [architecture.md](architecture.md#where-to-change-the-numbers).
 
 ## One attempt
-
-This is `Prototype.unity`.
 
 1. The cheese hangs in front of the camera; the scale is below the frame.
 2. The right button rotates the cheese from anywhere on the screen. Dragging the height of the screen turns it by 300°.
@@ -23,11 +21,11 @@ The knife becomes available when the camera has reached the cheese.
 
 The tilt of the scale is exaggerated so that a small difference is visible too: it grows as the square root of the difference in shares and stops at 14° when the difference is 30 percentage points (65:35).
 
-Scoring: `E = 1 − Σ min(share, goal)`. The grey scenes have no points; `Game.unity` has, see [leaderboard.md](art/leaderboard.md#points). The grey scenes show `E` itself; `Game.unity` shows the accuracy, `max(0, 1 − 2E)`, see [ui.md](art/ui.md#the-result-label). The points, the reactions and the customers' lines count `E`.
+Scoring: `E = 1 − Σ min(share, goal)`. The points: [leaderboard.md](art/leaderboard.md#points). The grey scenes showed `E` itself; `Game.unity` shows the accuracy, `max(0, 1 − 2E)`, see [ui.md](art/ui.md#the-result-label). The points, the reactions and the customers' lines count `E`.
 
 ## The whole game in a row
 
-Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all in grey. The code keeps the table of orders in `Order.cs`; the row is the one in [story.md](story.md#orders). The cut itself works as described above. What is different:
+Nine orders and the epilogue. The code keeps the table of orders in `Order.cs`; the row is the one in [story.md](story.md#orders). The cut itself works as described above. What is different:
 
 1. The order is written at the top: number, customers, what they ask for. Below are the planned cuts left, the pieces made and needed, and a hint.
 2. An order has 1, 2 or 3 planned cuts, and [more if there are not enough pieces](#when-the-cutting-ends). After a cut that is not the last, the pieces open for a moment, close again and leave a thin seam. They stay in place and rotate together. **[proposal]**
@@ -37,7 +35,7 @@ Scene `Progression.unity`: nine orders, the epilogue and the list of errors, all
 6. Each label shows who it is, the share received and the share owed. Pieces are handed out in the way that gives the smallest error; equal shares go from left to right. Extra pieces lie on the table with their own label and count as an error.
 7. "Next" starts the next order. In the epilogue there is no scale, percentage or score: the cut Moon hangs for 2 s, then the nine errors and "Again" appear. "Again" gives new shapes.
 
-In Play Mode, here and in `Game.unity`, the keys 1–9 open an order and 0 opens the epilogue; the minus does nothing any more. Orders that were skipped have no error in the list.
+In Play Mode the keys 1–9 open an order and 0 opens the epilogue; the minus does nothing any more. Orders that were skipped have no error in the list.
 
 ### When the cutting ends
 
@@ -63,7 +61,7 @@ The angle is `150° × d / (|d| + 15)`, where `d` is the difference from the fai
 |---|---|---|---|---|---|
 | Needle | 9° | 38° | 60° | 75° | 100° |
 
-Before the pieces land, the needle shows "nothing received". When the piece lands, the needle swings with a random push, and the shares appear after the same 2.4 s as with the pans. The numbers are in `Dial.cs`, the swing is on the `KitchenScale` prefab.
+Before the pieces land, the needle shows "nothing received". When the piece lands, the needle swings with a random push, and the shares appear after the same 2.4 s as with the pans. The numbers are in `Dial.cs`.
 
 ### What is cut
 
@@ -88,7 +86,7 @@ Measured on 2026-12-18 outside the editor: 72 cuts of the blanket and of the isl
 
 Scene `Assets/_Project/Stage/Game.unity`, put together from the test scenes. The orders, shares, cuts, items and the rule for [when the cutting ends](#when-the-cutting-ends) are the same as in `Progression.unity`. What is different:
 
-1. **The motion** is the one of [animation.md](art/animation.md): the item falls on the counter, the player marks the line, the Sir saws along it, the hands bring the scale, the customers react. Every customer has a [kitchen scale](#kitchen-scales), pairs too; the two pans are only in the grey scenes and in `TwinsMotion.unity` ([decision 79](decisions.md)). A pair stands as far apart as the outer two of three customers, or the result label would cover the pieces.
+1. **The motion** is the one of [animation.md](art/animation.md): the item falls on the counter, the player marks the line, the Sir saws along it, the hands bring the scale, the customers react. Every customer has a [kitchen scale](#kitchen-scales), pairs too; the two pans were only in the deleted scenes ([decision 79](decisions.md)). A pair stands as far apart as the outer two of three customers, or the result label would cover the pieces.
 2. **The customers** stand on both sides of the item, and behind their own scale when it is weighed. While they wait they blink and look at the item, while the knife moves they watch it. Those in the back row cannot reach the counter, so they wait with crossed arms and touch the hat (two musketeers, the safecracker, a king) or with their hands on their hips and twirl the moustache (another king). The two musketeers do it in turn, half a loop apart. The poses are in `Assets/_Project/Stage/Scripts/Stances.cs`.
 3. **The words** stand on the front of the counter. In orders 1, 5–9 and with the Moon the customers first say [a line](story.md#what-they-say-when-they-come), and the item falls only after it: 26 steps of the film (2.2 s) after they begin to come up, 38 (3.2 s) if there is a small line below. A click of the left button cuts the line short. The numbers are a **[proposal]**. Then come the task, a [small knife](art/hints-and-cuts.md) for every planned cut, the fractions for unequal shares. If somebody has nothing, "Not enough for everyone" says how many pieces there are.
 4. **The result**, in this order: the percentages, the big label "96,7 % точно" / "96.7% fair" in the centre ([ui.md](art/ui.md#the-result-label)), the [customers' line](art/verdicts.md), the [price tag](art/leaderboard.md#screens) with the points, the button.
@@ -101,7 +99,7 @@ Scene `Assets/_Project/Stage/Game.unity`, put together from the test scenes. The
 
 11. The receipt has two buttons: "Again" starts order 1 at once, "Main menu" goes back to the menu. Both give new shapes and keep the best games.
 
-Not there yet: the [transition](art/animation.md#transition-between-customers), instead of which the customers sink behind the counter; the loading screen of the [main menu](art/main-menu.md#in-unity).
+Not there yet: the [transition](art/animation.md#transition-between-customers), instead of which the customers sink behind the counter.
 
 ## The shape of the cheese
 

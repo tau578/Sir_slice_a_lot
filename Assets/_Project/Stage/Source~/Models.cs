@@ -8,7 +8,7 @@ using static SliceALot.Stage.Editor.ClaySculptor;
 
 /// <summary>
 /// Sculpts the first drafts of the customers, the gifts and the kitchen scale for the game scene. Eyes, mouths, brows, hands and arms
-/// are not here: every customer gets the twins' ones from Game.cs. Looks: docs/art/customers.md, docs/art/shop-7-gifts.jpg.
+/// are not here: in Game.unity every customer has the twins' ones. Looks: docs/art/customers.md, docs/art/shop-7-gifts.jpg.
 /// Runs in the open editor:
 /// unity command script run --file "Assets/_Project/Stage/Source~/Models.cs" --entry Models.Build
 /// unity command script run --file "Assets/_Project/Stage/Source~/Models.cs" --entry Models.Only --args '["Lion"]'

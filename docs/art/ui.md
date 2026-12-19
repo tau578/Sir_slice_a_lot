@@ -101,7 +101,7 @@ Checked against the API reference shipped with the 6000.3.11f1 editor, not tried
 | Clay letters (an SVG filter: displaced edge, highlight, shadow) | No SVG filters. `filter` with a custom function or `-unity-material` could carry a clay shader. **[not verified]** in a browser. Simple fallback: plain Rubik Black with `text-shadow`. Not used: the letters are meshes in the scene |
 | Clay button | A nine-slice picture. Not a USS border. Not used: the lump is a mesh in the scene |
 | Dashes | Small pictures next to the label |
-| Percentages and shares under the customers | Position from the scene through `RuntimePanelUtils.CameraTransformWorldToPanel`, as `ProgressionHud` already does |
+| Percentages and shares under the customers | Position from the scene through `RuntimePanelUtils.CameraTransformWorldToPanel` |
 | Long strings | `-unity-text-auto-size` with a minimum of 30 for tasks. `CounterText` instead counts the letters: 0.66 of the size for one letter of Rubik Black |
 | Rubik | Three separate files for the weights 500, 600 and 900, in `Assets/_Project/Fonts/`. Not the variable font: loading it crashed the editor. The style stays `normal`: `bold` would thicken the letters once more |
 | Words centred on a point, after the language changes | `translate: -50%` is not applied again when only the size of the element changes. `ClayPose.KeepCentred` sets it again |

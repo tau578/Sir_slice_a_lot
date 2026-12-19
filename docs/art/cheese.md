@@ -21,8 +21,8 @@ Photos of Emmental on Wikimedia Commons, only looked at, nothing is copied into 
 
 - The pattern must not lie about the volume: no painted holes, and the bumps on the flesh are fainter than any dent.
 - The cheese has its own light strength and colour in the shader, the same in every scene and at any time of day, see [palette.md](palette.md#time-of-day). Only the direction and the shadows come from the scene.
-- `ClayTwins.unity` uses variants of the two materials that cast no shadow on the customers.
-- In `ReferenceFrame.unity` the cheese casts a shadow only where it lands on the counter: `CounterShadow.shader`.
+- `Game.unity` uses variants of the two materials, `ClayTwins/TwinsCheeseFlesh.mat` and `TwinsCheeseRind.mat`, that cast no shadow on the customers.
+- The cheese casts a shadow only where it lands on the counter: `CounterShadow.shader`.
 
 ## Open
 

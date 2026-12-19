@@ -75,14 +75,12 @@ The gesture belongs to the piece, not to the character: whoever gets too little 
 
 The first customers modelled for the game, not for a mock-up. **Waiting for Sergei's opinion.** Pictures from Unity: [inspection](twins-model-1-inspect.jpg), [at the scale](twins-model-2-weigh.jpg), [from the side](twins-model-3-side.jpg).
 
-- To play: open `Assets/_Project/ClayTwins/ClayTwins.unity`. It is a copy of `Prototype.unity`, which stays grey. Changed in the copy: the twins, clay materials, the key light of the mock-ups, and the weighing camera further back, or the heads leave the frame. The cheese casts no shadow, as agreed in [animation.md](animation.md).
+- They were first seen in a copy of the grey prototype, `ClayTwins.unity`, now [deleted](../architecture.md#deleted-scenes). In the game: `Game.unity`, order 1.
 - One model for both. The difference is the pose: the turn of the pupils and the brows, the tilt of the head, the mouth. The happy one and the suspicious one are a **[proposal]**.
 - 15 separate rigid parts, no skeleton. The pivot of a pupil is the centre of the eye, so turning it moves the gaze. There are two mouths to swap, happy and sad.
 - 13,518 vertices and 26,968 triangles for one twin, 27,036 vertices for both: less than half of the 60,000 proposed for a frame in [asset-production.md](asset-production.md#target-weight). The hair and the body take more than half. The FBX is 0.7 MB.
-- The proportions come from the approved sketch in `ClayTransition/Editor/transition.json`. The mouths and the brows are pressed onto the face, so they do not hang in the air from the side.
-- To remodel: run `ClayTwins/Source~/sculpt_twin.py` in Blender, then `ClayTwins.Build` from `Source~/ClayTwins.cs`; the commands are at the top of each file. The sculpting script stops if a part is not closed or has faces with more than four corners. `Build` puts the twins back in their poses, so manual changes to them are lost.
-
-**[not verified]** The scene has not been run in Play Mode: the pictures show it standing still. `ClayPart.shader` computes the bumps on the fly, like the shader of the mock-ups, and is heavy for a browser.
+- The proportions come from the approved sketch of the transition, `transition.json` in the git history. The mouths and the brows are pressed onto the face, so they do not hang in the air from the side.
+- To remodel: run `ClayTwins/Source~/sculpt_twin.py` in Blender; the command is at the top of the file. The script stops if a part is not closed or has faces with more than four corners.
 
 **Known flaws.** During inspection the hands are below the frame, because the prototype's camera looks at the cheese high above the table.
 

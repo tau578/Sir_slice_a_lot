@@ -31,7 +31,7 @@
 
 ## The test scene in Unity
 
-`Assets/_Project/TwinsMotion/TwinsMotion.unity`: order 1 from the falling cheese to "next", the cheese and the sawing hand smooth, the rest in 12 steps per second. How it is built: [architecture.md](../architecture.md#the-test-scene-of-the-motion).
+The scene is now [deleted](../architecture.md#deleted-scenes), its motion lives on in `Game.unity`. It was order 1 from the falling cheese to "next", the cheese and the sawing hand smooth, the rest in 12 steps per second. The code: [architecture.md](../architecture.md#the-motion).
 
 The present version was played by a script with simulated mouse events, at 60 and at 20 frames per second: straight lines from above, from below, from both sides and across, an arc, a sharp corner, a zigzag, cuts after turning the cheese, a release inside the cheese, a press inside it, a swipe past it, the three reactions and "next". The blade stayed on the line, at most 5° off its direction; no errors in the console. Sergei has seen this hand in the mock-up, not yet in Unity. He decided to keep the switch from the smooth cheese to the stepped pieces (2026-12-18).
 

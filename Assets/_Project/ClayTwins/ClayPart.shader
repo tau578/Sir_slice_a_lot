@@ -1,4 +1,4 @@
-// Clay for rigid parts. The same look as ClayTransition/Clay.shader (gloss variant B), but the bumps are tied to the part itself,
+// Clay for rigid parts. The look was agreed on mock-ups (gloss variant B). The bumps are tied to the part itself,
 // so a part can move and turn without its bumps sliding.
 Shader "Sir Slice-a-lot/Clay Part"
 {

@@ -9,9 +9,9 @@ The row is added in the same change as the file itself. An asset without a licen
 | Figures the round customer grows into: five bodies, six heads, the hole of a button | `Assets/_Project/Stage/Meshes/SM_RoundFigure.fbx` | Made by a script, `Stage/Source~/sculpt_round.py`, in Blender 5.2 | Our own | — | no |
 | Dash of the knife trail | `Assets/_Project/Materials/Dash.png` | Made by a script: a white 64×4 strip, 60% opaque | Our own | — | no |
 | Twin, the first customer | `Assets/_Project/ClayTwins/SM_Twin.fbx` | Modelled from code in Blender: `ClayTwins/Source~/sculpt_twin.py` | Our own | — | not decided |
-| Parts for the motion test: the twin's torso, hands, mouths and eyelids, the Sir's gloves, knife, clay scale | `Assets/_Project/TwinsMotion/SM_TwinsMotion.fbx` | Modelled from code in Blender: `TwinsMotion/Source~/sculpt_motion.py` | Our own | — | not decided |
-| Shop, goods, town square and stand-ins of the reference frame | `Assets/_Project/ReferenceFrame/Meshes/` | Modelled from code in the editor: `ReferenceFrame/Source~/ReferenceFrame.cs` | Our own | — | not decided |
-| Customers of orders 2–9, their gifts, the kitchen scale: first drafts | `Assets/_Project/Stage/Meshes/` | Modelled from code in the editor: `Stage/Source~/Models.cs`, recoloured twin parts: `Stage/Source~/Game.cs` | Our own | — | not decided |
+| Parts for the motion: the twin's torso, hands, mouths and eyelids, the Sir's gloves, knife, clay scale | `Assets/_Project/TwinsMotion/SM_TwinsMotion.fbx` | Modelled from code in Blender: `TwinsMotion/Source~/sculpt_motion.py` | Our own | — | not decided |
+| Shop, goods and town square | `Assets/_Project/ReferenceFrame/Meshes/` | Modelled from code in the editor: `ReferenceFrame/Source~/ReferenceFrame.cs` | Our own | — | not decided |
+| Customers of orders 2–9, their gifts, the kitchen scale: first drafts | `Assets/_Project/Stage/Meshes/` | Modelled from code in the editor: `Stage/Source~/Models.cs`, the recoloured twin parts by a recipe that is now only in the git history | Our own | — | not decided |
 | Receipt, slips, boards of the Wall of Fame, dawn sky | `Assets/_Project/Stage/Meshes/` (`SM_Receipt`, `SM_CreditsSlip`, `SM_BestGamesBoard`, `SM_BestGamesStrip`, `SM_WallofFame`, `SM_DawnSky`) | Modelled from code in the editor: `Stage/Source~/Papers.cs` | Our own | — | no |
 | Outlines of the letters of the cheese title | `Assets/_Project/Scripts/Core/TitleGlyphs.cs` | Taken from Rubik Black, see the font below | [SIL OFL 1.1](https://openfontlicense.org/) | Only the letters of the two titles, as points | no |
 | Pictures of the loading screen: the menu with the title in clay and in cheese, in two languages | `Assets/WebGLTemplates/FairShare/*.jpg` | Frames of `Game.unity` | Our own | — | no |
@@ -30,7 +30,7 @@ The row is added in the same change as the file itself. An asset without a licen
 | "Cartoon Bonk Head Hit" | `Assets/_Project/Audio/SFX_Bonk.mp3` | [Freesound 882289](https://freesound.org/s/882289/), Qvantor | CC0 | — | yes |
 | Font Rubik 2.300: Medium, SemiBold, Black | `Assets/_Project/Fonts/` | [Google Fonts](https://fonts.google.com/specimen/Rubik), The Rubik Project Authors, downloaded 2026-12-19 | [SIL OFL 1.1](https://openfontlicense.org/), the text is next to the files: `OFL.txt` | — | yes |
 
-Only the music, the sounds and the font are third-party. The game plays the music as it is, and the sounds as cuts in `Assets/_Project/Audio/Cut/`: trimmed, mono, equally loud, made by `Audio/Source~/Sounds.cs`; "Cartoon Bonk Head Hit" is not used yet. The sounds from Freesound are its MP3 previews, 128 kbps, downloaded on 2026-12-18; the originals need a sign-in there. The cheese and the scale are built from code and Unity primitives.
+Only the music, the sounds and the font are third-party. The game plays the music as it is, and the sounds as cuts in `Assets/_Project/Audio/Cut/`: trimmed, mono, equally loud, made by `Audio/Source~/Sounds.cs`; "Cartoon Bonk Head Hit" is not used yet. The sounds from Freesound are its MP3 previews, 128 kbps, downloaded on 2026-12-18; the originals need a sign-in there. The cheese is built from code.
 
 ## Shared library
 

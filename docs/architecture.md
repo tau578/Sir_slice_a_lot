@@ -5,19 +5,20 @@
 ```
 Assets/_Project/
   Scripts/Core/    geometry and scoring: no scene, input or UI
-  Scripts/Game/    scene, input, scale, UI
+  Scripts/Game/    input, pieces, the table of orders, texts
   Tests/EditMode/  tests for Core
-  UI/              Hud and Progression: .uxml is the layout, .uss the look; HudPanel, Theme
-  Scenes/          Prototype.unity (one cut), Progression.unity (the whole game)
-  Materials/       grey prototype materials
-  Prefabs/          KitchenScale, built from primitives
-  Cheese/          the cheese shader and its two materials, used by every scene
+  UI/              HudPanel and Theme, shared by the pages of Stage/UI
+  Materials/       CutLine, the dashed line of the knife
+  Plugins/WebGL/   Page.jslib: what the game tells the web page, see below
+  Cheese/          the cheese shader and its two materials
   Audio/           the music and the downloaded sounds; Cut/ is what the game plays, made by Source~/Sounds.cs; what plays where: art/sound.md
-  TwinsMotion/     a test of the agreed motion: TwinsMotion.unity and its own assembly, see below
-  ReferenceFrame/  the base of the reference frame: a still scene, its meshes and the recipe, see below
+  ClayTwins/       the clay shader, the model and the materials of the twins
+  TwinsMotion/     the motion: the cutting, the hand, the poses, the clay words; its own assembly, see below
+  ReferenceFrame/  the meshes of the shop and the square, and their recipe, see below
   Stage/           the whole game in the agreed look: Game.unity, its own assembly, UI, meshes and recipes, see below
   Stage/Editor/    ClaySculptor: models things from lumps of clay for the recipes in Source~, editor only
 Assets/Settings/   URP settings from the Unity template
+Assets/WebGLTemplates/  our web page for the HTML5 build, see below
 docs/              the wiki
 ```
 
@@ -54,84 +55,56 @@ Pieces stay closed solids, so they can be cut again.
 
 | Component | Responsible for |
 |---|---|
-| `CuttingBoard` | The item in front of the player: rotation, the knife, several cuts, the seams, whether the cutting is over. Used by both scenes |
-| `CuttingRound` | `Prototype` only: one attempt, the scale, the result, a new shape |
-| `Progression` | `Progression` only: the orders in a row, weighing, the epilogue, the list of errors, the number keys |
 | `Order` | The table of orders: who, what, shares, planned cuts, initial tilt |
-| `Carry`, `Tween` | Moving a piece to its place |
 | `KnifeInput` | Mouse: the right button rotates, the left one moves the knife. After a cut it waits for the button to be released. Takes every event of the mouse in order, not only where it is in each frame: at 30 frames per second a quick swipe is already inside the cheese in the frame after the press, and did not cut; `InputSystem_Actions` is left over from the template and is not used |
 | `CutLine` | The dashed knife trail: a `LineRenderer` with the `Dash.png` texture |
 | `CheesePiece` | The mesh of a piece: rind and flesh are two materials. For cheese it also gives the shader the point inside the whole cheese, the depth under the rind and how open the point is to light |
-| `PanScale`, `KitchenScale` | The two pans, and a dial for one customer |
-| `Swing` | The damped swing of both |
-| `Hud`, `ProgressionHud` | Labels and buttons of each scene |
-| `ShareTag` | What one label says: who, received, owed |
 | `Texts` | All wording in Russian and English; remembers the chosen language |
-
-## Scene
-
-| Object | What is on it |
-|---|---|
-| "Game" | `CuttingBoard`, `KnifeInput` and the flow (`CuttingRound` or `Progression`): almost all settings are here |
-| "Cheese Anchor" | An empty anchor: this is what rotates, and the cheese is created inside it |
-| "Scale" | `PanScale`; the beam and pans are built from primitives |
-| "Crumb Spot" | Where extra pieces fall |
-| "Camera" | `CinemachineBrain`: the move takes 0.8 s. Change it together with `travelTime` on "Game", or the camera and the pieces will drift apart |
-| "Camera: Inspect", "Camera: Weigh" | Cinemachine, FOV 35; switched by priority |
-| "Row", "Camera: Row" | Only in `Progression`: the middle of the row of kitchen scales and the camera for it. `Progression` creates the scales from the prefab for each order |
-| "UI" | `UIDocument` and `Hud` or `ProgressionHud` |
-| "Cut Line" | `CutLine` |
 
 ### Where to change the numbers
 
-The shape, timing and scale values are saved in the scene: change them in the inspector on "Game" and "Scale". `CheeseShape.Default` is used only by tests and by a newly added component; it does not affect the game. So change the shape in three places at once: `Prototype.unity`, `ClayTwins.unity` and `Default`.
-
-`Progression` takes nothing from that: its crooked cheese is `CheeseShape.Default`, the other items are in `ItemGenerator`, and the shares and cuts are in `Order`. Its timing and layout are on "Game".
+The shares and the cuts are in `Order`, the shapes in `CheeseShape.Default` and `ItemGenerator`. Timing and layout are in the code of `Day` and on "Stage" in `Game.unity`.
 
 ## How a cut works
 
-1. On press, `CuttingBoard` stores a `Viewpoint` and builds a `Silhouette` of the whole item. The cheese and the camera do not move during a swipe.
+1. On press, `SwipeBoard` stores a `Viewpoint` and builds a `Silhouette` of the whole item. The cheese and the camera do not move during a swipe.
 2. `KnifeStroke` moves the knife in steps of 0.003 (about 5 pixels), so a fast swipe cannot jump over the cheese. Once the silhouette has been crossed, it returns a line with both ends outside.
 3. `Carving` passes every piece to `SolidSlicer`, which splits the vertices into two sides by parity: a mesh edge crossed by the line joins different sides. The line does not have to be extended past the cheese, and the pieces are closed whatever its shape. A concave cheese can give more than two pieces. A part that the line does not touch, such as a letter of the title, goes to the side it lies on.
-4. `Prototype`: the two largest go to the pans. `Progression`: `FairShare.Assign` chooses the pieces. The rest count as crumbs.
-5. `FairShare` computes the error, and the labels show it after `weighTime`.
+4. `FairShare.Assign` chooses the pieces. The rest count as crumbs.
+5. `FairShare` computes the error, and `Day` shows it when the scales have stopped.
 
 Precision: the line is laid onto the cheese mesh, so details smaller than its triangle (about 0.05) are lost. Shares are computed from the finished pieces, that is, from what is visible on screen. `LineRenderer` silently drops points closer together than about 0.003, so `CutLine` uses every third one.
 
 ## Limits of several cuts
 
-- `PanScale` tilts by the difference between the pieces, not by the distance from the goal: an exact 2:1 cut would look completely unbalanced. So in `Progression` only 1:1 orders use it; the others use `KitchenScale`, which shows the distance from the goal. `Game.unity` has only kitchen scales.
 - `Silhouette` is built once per swipe from the whole item, and `KnifeStroke` stops at the first silhouette it crosses. An item with a gap in its silhouette gives a cut that ends in the gap, if at least 2% is cut off by then. This is why the pirate ship is gone.
-- The pieces are children of "Cheese Anchor" only until the last cut; then `Carry` moves them.
 - `FairShare` gives one piece to one person. Two small pieces cannot make up one share.
 - The shapes from `ImplicitMesher` have details no smaller than about 0.07, the cheese 0.055: thin parts come out thick and edges slightly jagged.
 
-## The test scene of the motion
+## The motion
 
-`TwinsMotion/TwinsMotion.unity` is order 1 with the motion of [animation.md](art/animation.md). It is a test: `Prototype` and `Progression` do not use it. The assembly `SliceALot.TwinsMotion` takes the input, the cut line, the pieces and `Core` from the game.
+The assembly `SliceALot.TwinsMotion` holds the motion of [animation.md](art/animation.md). It began as a test scene of order 1 with the twins, which is [deleted](#deleted-scenes). It takes the input, the cut line, the pieces and `Core` from the game.
 
 | Component | Responsible for |
 |---|---|
-| `TwinsOrder` | The only clock, 12 steps per second, and the order of events: from the falling cheese to "next". `Show` poses everything on a step, the cut pieces too; `ShowSmooth` moves the whole cheese and the hand that saws it on every frame |
-| `SwipeBoard` | The cheese: turning, marking the line with the rules of the prototype, cutting the geometry the moment the line is ready. The old cheese stays on the screen until the knife is out, then `Step` opens it. It can also make several cuts with the rules of `CuttingBoard`: `Place` takes the number of cuts and customers, and after a cut that is not the last the pieces open, close and keep a thin seam (`Closing`) |
+| `SwipeBoard` | The cheese: turning, marking the line, cutting the geometry the moment the line is ready. The old cheese stays on the screen until the knife is out, then `Step` opens it. `Place` takes the number of cuts and customers, and after a cut that is not the last the pieces open, close and keep a thin seam (`Closing`) |
 | `SawCut` | Where the knife is at every moment of one cut, planned from the whole line. No scene, only numbers |
 | `KnifeHand` | The knife from `SawCut` and the arm behind it: the glove round the handle, the wrist, the elbow |
 | `Relief` | How far the rind is under any point of the line, so that the knife, the dashes and the gap lie on it |
 | `Film` | Keys, easing, and the conversion from mock-up units to Unity: twice as large, z flipped |
 | `TwinPoses`, `TwinPose`, `TwinPuppet` | What a twin does on a step, the pose as numbers, the pose on the model |
-| `SirHand`, `ClayScale`, `ClaySausage` | Gloves, scale, and bending arms, sleeves and cheese threads |
-| `ClayLine`, `ClayLump`, `ClayButton`, `ClayDash`, `ClayPose` | Words made of clay lumps, one lump, the button, the dash of a planned cut, the pose of any of them on a step |
-| `Lettering` | Which of these words stand on the counter in this scene |
+| `SirHand`, `ClaySausage` | Gloves, and bending arms, sleeves and cheese threads |
+| `ClayLine`, `ClayLump`, `ClayButton`, `ClayPose` | Words made of clay lumps, one lump, the button, the pose of any of them on a step |
 
 - The coordinates and frame numbers are the ones of the mock-ups, so a storyboard can be compared with the code.
-- The scene is built by `TwinsMotion.Build` from `Source~/TwinsMotion.cs`, the command is at the top of the file. Manual changes to the scene are lost.
-- The limits of the three reactions are fields on "Stage".
 - The shares cannot depend on the hand: `Carving.Cut` gets the marked line before `SawCut` exists.
-- In the editor the frame in which the line is ready takes 50–80 ms, most of it `Carving.Cut`, which the prototype has too; `Relief` is about 17 ms of it. The frame in which the cheese opens takes about 30 ms. Not measured in a browser.
+- In the editor the frame in which the line is ready takes 50–80 ms, most of it `Carving.Cut`; `Relief` is about 17 ms of it. The frame in which the cheese opens takes about 30 ms. Not measured in a browser.
 
 ## The game scene
 
-`Stage/Game.unity` is the whole game in the agreed look: the main menu, nine orders, the Moon, the receipt. It takes the cutting, the hand, the poses and the clay words from `SliceALot.TwinsMotion`, the rules from `Core` and the table of orders from `SliceALot.Game`. Its own assembly is `SliceALot.Stage`. `Prototype` and `Progression` do not use it.
+`Stage/Game.unity` is the whole game in the agreed look: the main menu, nine orders, the Moon, the receipt. It takes the cutting, the hand, the poses and the clay words from `SliceALot.TwinsMotion`, the rules from `Core` and the table of orders from `SliceALot.Game`. Its own assembly is `SliceALot.Stage`.
+
+**The scene is edited by hand now.** The recipe that put it together took parts of it from the deleted test scenes, so it is gone too. The recipes of the meshes and the sounds stay and refill their files in place; the scene shows the change at once.
 
 | Component | Responsible for |
 |---|---|
@@ -156,11 +129,11 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 | `TimeOfDay` | Morning, day, evening, night: the light, the sky and copies of the materials, so that the assets do not change |
 | `ItemPaint` | The colours of everything that is not cheese, into the vertices. The same point of an item has the same colour in every piece |
 
-- **The sounds are cut by a third recipe,** `Audio/Source~/Sounds.cs`; `Game.cs` takes them from `Audio/Cut/`. `DaySounds.Heard` tells what has been played, for checks.
-- **Three recipes, all replace what they make.** `Source~/Papers.cs` makes the receipt, the slips, the boards and the dawn sky. `Source~/Models.cs` sculpts the customers, the gifts and the kitchen scale into `Stage/Meshes/` (about 20 s, or one group with `Models.Only`). `Source~/Game.cs` builds the scene from `TwinsMotion.unity`, `ReferenceFrame.unity` and those meshes. So run the recipes of those two scenes first if they change, then `Game.Build`. The commands are at the top of the files.
-- The letters and the lump of the buttons come from Blender: the command is at the top of `Source~/sculpt_letters.py`. Run `Game.Build` after it. The figures of the round one come from `Source~/sculpt_round.py` in the same way; his colours are written there and in `ItemPaint`, change both.
+- **The sounds are cut by a third recipe,** `Audio/Source~/Sounds.cs`; the scene takes them from `Audio/Cut/`. `DaySounds.Heard` tells what has been played, for checks.
+- **Two recipes, both replace what they make.** `Source~/Papers.cs` makes the receipt, the slips, the boards and the dawn sky. `Source~/Models.cs` sculpts the customers, the gifts and the kitchen scale into `Stage/Meshes/` (about 20 s, or one group with `Models.Only`).
+- The letters and the lump of the buttons come from Blender: the command is at the top of `Source~/sculpt_letters.py`. The figures of the round one come from `Source~/sculpt_round.py` in the same way; his colours are written there and in `ItemPaint`, change both.
 - Coordinates are the ones of the mock-ups; `Film.Place` converts them.
-- The eyes, brows, mouths, hands and sleeves of every customer are the twins' ones, recoloured. `Game.cs` says where they sit on each head.
+- The eyes, brows, mouths, hands and sleeves of every customer are the twins' ones, recoloured.
 - The pupils and the holes of the buttons of the round one are separate objects: the mesh of the lump is too coarse for them. Each is a child of the piece that has its place.
 - The weight: about 170,000 vertices in `Stage/Meshes/` for all groups together, of which one group is on the screen, and 9 MB in the repository. The figures of the round one add about 75,000 in twelve meshes; four figures on the screen are about 50,000. Not measured in a browser.
 - The nugget has its own material, `StageGold.mat`: the same clay shader with `_Metal` at 1. Gold is mostly dark and bright reflections, so a plain highlight on yellow clay looked like plastic. `_Metal` is 0 everywhere else.
@@ -169,13 +142,10 @@ Precision: the line is laid onto the cheese mesh, so details smaller than its tr
 
 ## Running and checking
 
-- To play: open `Progression.unity` (the whole game) or `Prototype.unity` (one cut) and press Play. In `Progression` the keys 1–9 jump to an order, 0 to the epilogue; `firstOrder` on "Game" sets the one to start with.
-- To play in the agreed look: open `Stage/Game.unity` and press Play. The keys are the same as in `Progression` and also skip the menu. To forget the best games, the palette and the sound in the editor: Edit → Clear All PlayerPrefs (it forgets the language too).
-- To try the agreed motion: open `TwinsMotion/TwinsMotion.unity` and press Play.
+- To play: open `Stage/Game.unity` and press Play. The keys 1–9 jump to an order, 0 to the epilogue; they also skip the menu. To forget the best games, the palette and the sound in the editor: Edit → Clear All PlayerPrefs (it forgets the language too).
 - A script that plays with a fixed frame time: set `Time.captureDeltaTime` to 1/60, then one step of the film is exactly five frames. Set it back to 0. Such a run goes faster or slower than real time, so the speed of the motion cannot be judged from it.
 - Tests: Window → General → Test Runner → EditMode, or `unity command test run --mode editor` with the editor open. The command refuses to run if the scene has unsaved changes.
-- In Play Mode, each attempt writes a `[Playtest]` line to the console: attempt and shape numbers, shares, error, number of pieces, inspection time.
-- `Progression` and `Game` write one `[Playtest]` line per order (order, shape, shares, error, pieces, seconds until the last cut) and one at the end with all the errors.
+- In Play Mode the game writes one `[Playtest]` line per order (order, shape, shares, error, pieces, seconds until the last cut) and one at the end with all the errors.
 - Checking with simulated mouse events while the editor is in the background: UI Toolkit ignores the mouse until the editor window has focus, so buttons seem dead while the knife works. After the editor has had focus and lost it, the Input System ignores the simulated mouse and keyboard as well: for the run, set `InputSystem.settings` in memory to `IgnoreFocus` and `AllDeviceInputAlwaysGoesToGameView`, then set it back. Press a button with a `NavigationSubmitEvent`.
 
 ## The HTML5 build
@@ -199,13 +169,28 @@ Made only when Sergei asks. It goes into `Build/FairShare/`, which is not in git
 - **What made it faster** (decision 95): the slope of the bumps in the clay and the cheese comes from the formula, `Cheese/Noise.hlsl`, instead of three more samples; four passes that no shader of ours reads are off in `PC_RPAsset` and `PC_Renderer`: ambient occlusion, the copies of the colour and the depth, HDR. The same frames were drawn with the old and the new shaders: on average 0.6–0.8 of 255 apart; the passes change no pixel.
 - **What is left, if it has to be faster,** changes the picture. At 1600×900, of 33 ms: no soft shadows 4, no shadows at all 7, no smoothing of edges 7, smoothing 2x instead of 4x 3.
 
-## The scene of the reference frame
+## The shop and the square
 
-`ReferenceFrame/ReferenceFrame.unity` is a still picture for comparing with [the mock-up](art.md#the-frame-in-unity). No scripts run in it and the game does not use the scene itself; `Game.unity` takes its shop, square and goods.
+The meshes in `ReferenceFrame/Meshes/` began as a still scene for comparing with [the mock-up](art.md#the-frame-in-unity); the scene is [deleted](#deleted-scenes).
 
-- The scene is made by `Source~/ReferenceFrame.cs`. It repeats the mock-up's recipe: lumps with positions, sizes and colours. Lumps of one colour grow together, different colours are separate surfaces in one mesh.
-- To rebuild: `unity command script run --file "Assets/_Project/ReferenceFrame/Source~/ReferenceFrame.cs" --entry ReferenceFrame.Build --timeout 120`. **It replaces everything in the scene**, so change the recipe, not the scene. `ReferenceFrame.Only` with the start of a name (`--args '["Counter"]'`) refills only those meshes and leaves the scene alone: enough for a new colour, and `Game.unity` shows it at once. `ReferenceFrame.Shoot` takes a picture; right after a shader change the first one may come out without the cheese, take it again.
+- The meshes are made by `Source~/ReferenceFrame.cs`. It repeats the mock-up's recipe: lumps with positions, sizes and colours. Lumps of one colour grow together, different colours are separate surfaces in one mesh.
+- To refill the meshes whose names begin with "Counter", for example after a new colour: `unity command script run --file "Assets/_Project/ReferenceFrame/Source~/ReferenceFrame.cs" --entry ReferenceFrame.Only --args '["Counter"]' --timeout 120`. `Game.unity` shows it at once. **Do not run `ReferenceFrame.Build`:** it makes the deleted still scene again.
 - All the clay is one material, `ReferenceClay.mat`, with `ClayTwins/ClayPart.shader`. The colour is in the vertices; in `Game.unity` `Recolour` changes it there for the other palettes.
-- The soft dark corners are counted once, into the vertices, from the shop and the square only. Stand-ins and goods leave no mark there, so they can be replaced.
-- `CounterShadow.shader` casts the shadow of the cheese only where it lands on the counter. The height and the far edge of the counter are numbers in `CheeseShadow.mat`.
-- The weight: about 83,000 vertices, over the limit of 60,000 in [asset-production.md](art/asset-production.md#target-weight): shop 30,000, cheese 18,000, stand-ins 14,000, goods 11,000, square 10,000. The meshes take 9 MB in the repository as text.
+- The soft dark corners are counted once, into the vertices, from the shop and the square only. The goods leave no mark there, so they can be replaced.
+- `CounterShadow.shader` casts the shadow of the cheese only where it lands on the counter. The height and the far edge of the counter are numbers in `Stage/Materials/StageShadow.mat`.
+- The weight: about 51,000 vertices: shop 30,000, goods 11,000, square 10,000.
+
+## Deleted scenes
+
+On 2026-12-19, when the first browser build was made, Sergei asked to remove the earlier scenes (decision 96). They are in the git history, the last commit with them is `56cccfc`:
+
+| Scene | What it was |
+|---|---|
+| `Scenes/Prototype.unity` | One cut in grey, for the first playtest |
+| `Scenes/Progression.unity` | The whole game in grey |
+| `ClayTwins/ClayTwins.unity` | The prototype with the first clay twins |
+| `TwinsMotion/TwinsMotion.unity` | Order 1 with the agreed motion |
+| `ReferenceFrame/ReferenceFrame.unity` | The still frame to compare with the mock-up |
+| `ClayTransition/ClayTransition.unity` | A draft of the transition between customers |
+
+Their own scripts, materials and recipes went with them.

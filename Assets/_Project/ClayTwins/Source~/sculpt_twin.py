@@ -2,7 +2,7 @@
 
 blender -b --factory-startup --python-exit-code 1 -P sculpt_twin.py -- <out.fbx> [<preview.png>]
 
-The proportions come from the approved sketch (ClayTransition/Editor/transition.json, frame 0).
+The proportions come from the approved sketch (frame 0 of transition.json, now only in the git history).
 Sketch axes: x right, y up, z towards the viewer. Every part is a closed quad mesh with its own pivot.
 Vertex colour: RGB is the clay colour in sRGB, alpha is the kind (0 clay, 1 eye). UV0.x is how open the point is to light.
 """

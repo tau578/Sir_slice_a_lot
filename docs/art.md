@@ -114,7 +114,7 @@ What had to be changed to make the parts work together:
 
 ### The frame in Unity
 
-[The mock-up and Unity, one above the other](art/reference-frame-unity-1.jpg). The scene is `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`; how it is built: [architecture.md](architecture.md#the-scene-of-the-reference-frame). Sergei likes the material as a whole (2026-12-18); the fingerprints he asked to remove are gone, though this picture still shows them. He has not judged the rest yet.
+[The mock-up and Unity, one above the other](art/reference-frame-unity-1.jpg). The still scene of this picture is [deleted](architecture.md#deleted-scenes); the shop and the square are in `Game.unity`, how they are made: [architecture.md](architecture.md#the-shop-and-the-square). Sergei likes the material as a whole (2026-12-18); the fingerprints he asked to remove are gone, though this picture still shows them. He has not judged the rest yet.
 
 Checked in Unity, in the editor:
 
@@ -163,9 +163,8 @@ Not taken, from the pictures with the four variants ([day](art/shop-6-day.jpg), 
 
 Rejected: the [second round](art/shop-5-day.jpg) except its view from the seller's place, and the [first](art/shop-4-street-day.jpg), of which only the town square stays. Earlier drafts: [wood](art/shop-1-wood.jpg), [street](art/shop-2-street.jpg), [brick](art/shop-3-brick.jpg).
 
-**The transition between customers**, a draft in a separate scene, `Assets/_Project/ClayTransition/ClayTransition.unity`: [storyboard](art/clay-6-transition.jpg). The Sir's hands push the twins into one lump, knead it and tear it in two, and a groom and a bride come out. The hat, the veil and the cheese fall from above. The figures change 12 times per second; the cheese falls smoothly. It lasts 4.5 s.
+**The transition between customers**, a draft in a separate scene, now [deleted](architecture.md#deleted-scenes): [storyboard](art/clay-6-transition.jpg). The Sir's hands push the twins into one lump, knead it and tear it in two, and a groom and a bride come out. The hat, the veil and the cheese fall from above. The figures change 12 times per second; the cheese falls smoothly. It lasts 4.5 s.
 
 - Each frame is a separate model: 40 models, a 71 MB file. This will not do for a browser: it is a test of the motion, not a way to make assets.
-- The figures are modelled from `Editor/transition.json`. After editing it: Tools → Sir Slice-a-lot → "Перелепить переход между клиентами" ("Remodel the transition between customers"), about a minute.
-- The film, `TransitionFilm.asset`, is not in git ([decision 27](decisions.md)). In a fresh clone, run the same menu item, then assign the film and its stall and cheese meshes in `ClayTransition.unity` again: the new file gets a new GUID.
-- The transition is not connected to the game (`Prototype.unity`).
+- The figures were modelled from `Editor/transition.json` by `ClayBaker.cs`; both are in the git history, so the draft can be made again.
+- The transition was never connected to the game.

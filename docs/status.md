@@ -2,7 +2,7 @@
 
 Updated 2026-12-19. The work is on the branch `main`.
 
-**Stage: the first version of the whole game in the agreed look is ready to play:** `Assets/_Project/Stage/Game.unity`, see [design.md](design.md#the-game-in-the-agreed-look). The two grey scenes stay: `Assets/_Project/Scenes/Prototype.unity` is one cut, for the first playtest. `Assets/_Project/Scenes/Progression.unity` is the whole game in a row: nine orders and the epilogue.
+**Stage: the first version of the whole game in the agreed look is ready to play:** `Assets/_Project/Stage/Game.unity`, see [design.md](design.md#the-game-in-the-agreed-look). It is the only scene: the earlier ones are [deleted](architecture.md#deleted-scenes), and where this page speaks of them, it is history.
 
 ## Done
 
@@ -35,17 +35,17 @@ Updated 2026-12-19. The work is on the branch `main`.
 - **The small lines and the words of the mouse hints are in clay letters too** (2026-12-19), see [clay-lettering.md](art/clay-lettering.md#the-same-in-all-three) and the [picture](art/ui-clay-7-small-unity.jpg). A script looked at every arrival line and task, "Not enough for everyone" and both hints in both languages; no errors in the console, 178 tests passed. Not seen: a browser, a window that is not 16:9.
 - **The knives for the cuts left, the mouse hints and the mouse in the main menu are in `Game.unity`** (2026-12-19), see [hints-and-cuts.md](art/hints-and-cuts.md#in-unity) and the [picture](art/hints-2-unity.jpg). A script looked at all the tasks, 1 to 3 cuts, "Not enough for everyone", both hints and the menu, and at a 4:3 window; no errors in the console, 139 tests passed. Sergei has not seen them in the game yet.
 - The animation is agreed in moving mock-ups with the twins as the example, see [animation.md](art/animation.md). What is still to be drawn is in its list for production.
-- A test scene of this motion: order 1 with the twins, `Assets/_Project/TwinsMotion/TwinsMotion.unity`, see [animation.md](art/animation.md#the-test-scene-in-unity). The cheese moves smoothly until the cut, the pieces and the rest in 12 steps per second. Sergei keeps it this way. The cut is new: first the line, then a hand that saws along it and turns with it, see [the cut](art/animation.md#the-cut). Sergei chose it in a mock-up and has not played it in Unity yet. The two grey scenes do not have this motion.
-- The cheese is yellow in every scene. The base of the reference frame is built in a separate scene, `Assets/_Project/ReferenceFrame/ReferenceFrame.unity`: the timber shop, the square, the goods, the light. The musketeers, the glove and the letters are stand-ins. [Compared with the mock-up](art.md#the-frame-in-unity); no errors in the console, not run in Play Mode.
+- A test scene of this motion, now deleted: order 1 with the twins, see [animation.md](art/animation.md#the-test-scene-in-unity). The cheese moves smoothly until the cut, the pieces and the rest in 12 steps per second. Sergei keeps it this way. The cut is new: first the line, then a hand that saws along it and turns with it, see [the cut](art/animation.md#the-cut). Sergei chose it in a mock-up and plays it in `Game.unity`.
+- The cheese is yellow in every scene. The base of the reference frame was built in a separate scene, now deleted: the timber shop, the square, the goods, the light. The musketeers, the glove and the letters are stand-ins. [Compared with the mock-up](art.md#the-frame-in-unity); no errors in the console, not run in Play Mode.
 - The clay has no fingerprints any more, in every scene that uses it, see [art.md](art.md#agreed). Looked at only in the reference frame.
-- A draft of the first customers: the twins as clay models in a copy of the prototype scene, `Assets/_Project/ClayTwins/ClayTwins.unity`, see [customers.md](art/customers.md#the-twins-as-a-model). Not run in Play Mode yet.
+- A draft of the first customers: the twins as clay models in a copy of the prototype scene, now deleted, see [customers.md](art/customers.md#the-twins-as-a-model).
 - **A draft of the itch.io page**: texts in two languages, the key art, the cover and the background Sergei chose, the colours, five screenshots that are out of date. No build on it, not public, see [itch.md](itch.md).
 
 ## Next
 
 1. Sergei looks at the ten changes after playtest 2. Then, in the order he chooses: the transition between customers, better models of the customers.
 2. First playtest, following [playtests.md](playtests.md): is cutting pleasant, is there room for skill, do people want another go.
-3. Sergei looks at [the frame in Unity](art.md#the-frame-in-unity) next to the mock-up and says what is wrong. The grey scenes stay grey until he says otherwise.
+3. Sergei looks at [the frame in Unity](art.md#the-frame-in-unity) next to the mock-up and says what is wrong.
 4. Sergei decides on the shares, the number of cuts and the items that do not work.
 
 ## Waiting for a decision
@@ -54,20 +54,20 @@ Updated 2026-12-19. The work is on the branch `main`.
 |---|---|
 | The first drafts of the customers in `Game.unity`, the reactions of three and more customers, the poses and faces of the four round ones, the new poses of the back row, the gold, the new Moon, see [design.md](design.md#the-game-in-the-agreed-look) | after Sergei plays `Game.unity` |
 | The English lines, the break of the mouse's line into a large and a small part, and how long a line stays, see [story.md](story.md#what-they-say-when-they-come) | after Sergei plays `Game.unity` |
-| The sawing hand in Unity: is it the one from the mock-up, and is its speed right, see [animation.md](art/animation.md#the-cut) | after Sergei plays `TwinsMotion.unity` |
+| The sawing hand in Unity: is it the one from the mock-up, and is its speed right, see [animation.md](art/animation.md#the-cut) | after Sergei says so about `Game.unity` |
 | The base of the reference frame in Unity: is it close enough to the mock-up, and do the plank walls stay, see [art.md](art.md#the-frame-in-unity) | after Sergei looks at the picture |
 | Order 7, the round one: the reactions, the gift and his name on the receipt are proposals, see [neverhood.md](art/neverhood.md) and [leaderboard.md](art/leaderboard.md#texts) | after Sergei plays the order |
 | The new cheese, whose look and yellow colour are chosen from the mock-up: the number and size of the eyes, and whether the Moon is made of the same cheese, see [cheese.md](art/cheese.md#open) | after Sergei looks at it in the game |
 | The rest of the colours in the four palettes: awning, twins, sky, hills. The counter, the wood, the letters and the button are agreed; all four are in `Game.unity`, see [palette.md](art/palette.md#switching-in-the-main-menu) | after Sergei clicks through them in the menu |
 | The twins as a model: do the shape and the two characters work, see [customers.md](art/customers.md#the-twins-as-a-model) | before the other customers are modelled |
-| The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the kings is staged, see [story.md](story.md) | after trying `Progression.unity` |
-| What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | after trying `Progression.unity` |
+| The turning points: the dragon growing a third head, how to show the fame growing, how the finale with the kings is staged, see [story.md](story.md) | not set |
+| What ends the cutting: is 2% a fair limit for a crumb, and should the planned cuts be made even if there are enough pieces early (for order 7 Sergei said yes, decision 57), see [design.md](design.md#when-the-cutting-ends) | not set |
 | Sound in `Game.unity`: the moments, the music during the cutting, whether the previews from Freesound are good enough, see [sound.md](art/sound.md#open-questions) | after Sergei listens to the game |
 | The itch.io page: the texts, the tags, the AI disclosure, see [itch.md](itch.md) | after Sergei looks at the draft |
 | The price tag with the points and the size of the small clay letters on the counter (decisions 89 and 91), and where "Again" leads, see [leaderboard.md](art/leaderboard.md#screens) | after Sergei sees it in `Game.unity` |
 | The clay letters and buttons in the game: the look, the states, the smoothing of edges (decision 86), see [clay-lettering.md](art/clay-lettering.md#in-unity) | after Sergei looks at them in `Game.unity` |
 | The makeweight | after the playtest |
-| Whether the cheese can be rotated between cuts and whether the pieces stay in place. In the prototype: yes to both | after trying `Progression.unity` |
+| Whether the cheese can be rotated between cuts and whether the pieces stay in place. Now: yes to both | not set |
 | Git LFS for models and textures | before the first large asset |
 
 ## Not verified
